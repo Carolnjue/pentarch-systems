@@ -70,7 +70,7 @@ FORM = '''<form class="tf" id="pss-form"><label>What would you like to see?<sele
 <button class="go" type="submit">BUTTON</button><p>We use your details only to arrange the demo.</p></form>'''
 
 FONT_CSS = ""
-for fam, pkg, ws in [("Bricolage Grotesque", "bricolage-grotesque", (400, 500, 600, 700, 800)), ("DM Sans", "dm-sans", (400, 500, 600, 700)), ("JetBrains Mono", "jetbrains-mono", (400, 500, 600))]:
+for fam, pkg, ws in [("IBM Plex Sans", "ibm-plex-sans", (400, 500, 600, 700)), ("IBM Plex Mono", "ibm-plex-mono", (400, 500, 600))]:
     for wt in ws:
         f = glob.glob(os.path.join(HERE, "fonts", f"fontsource-{pkg}-*", "package", "files", f"{pkg}-latin-{wt}-normal.woff2"))
         if f:
