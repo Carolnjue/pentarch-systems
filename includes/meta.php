@@ -42,7 +42,8 @@ add_action(
 			return;
 		}
 		list( $desc, $shot ) = $map[ $slug ];
-		$img   = PSS_URL . 'assets/img/pss-shot-' . $shot . '.jpg';
+		$card  = 'home' === $slug;
+		$img   = PSS_URL . ( $card ? 'assets/img/pss-share-card.jpg?v=1' : 'assets/img/pss-shot-' . $shot . '.jpg' );
 		$title = wp_get_document_title();
 		$url   = is_front_page() ? home_url( '/' ) : get_permalink( $p );
 		echo "\n" . '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
@@ -52,6 +53,12 @@ add_action(
 		echo '<meta property="og:description" content="' . esc_attr( $desc ) . '">' . "\n";
 		echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
 		echo '<meta property="og:image" content="' . esc_url( $img ) . '">' . "\n";
+		if ( $card ) {
+			echo '<meta property="og:image:width" content="1200">' . "\n";
+			echo '<meta property="og:image:height" content="630">' . "\n";
+			echo '<meta property="og:image:alt" content="Pentarch Systems Solutions: systems Kenyan organisations run on, even when the internet is down.">' . "\n";
+			echo '<meta name="twitter:image" content="' . esc_url( $img ) . '">' . "\n";
+		}
 		echo '<meta property="og:locale" content="en_GB">' . "\n";
 		echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 		echo '<meta name="theme-color" content="#0A1530">' . "\n";
