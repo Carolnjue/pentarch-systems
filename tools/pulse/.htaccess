@@ -1,0 +1,10 @@
+Options -Indexes
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+<Files "p.js">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=3600"
+    Header set Access-Control-Allow-Origin "*"
+  </IfModule>
+</Files>
