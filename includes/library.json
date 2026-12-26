@@ -381,7 +381,7 @@
        "name": "Does it connect to my accounting?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pentarch CRM works on its own. On the Field sales plan, accepted quotes become invoices in Pentarch One and stock levels show on the quote."
+        "text": "Pentarch CRM works on its own. Connected to Pentarch One, accepted quotes become invoices and stock levels show on the quote."
        }
       },
       {
@@ -419,7 +419,7 @@
    "title": "Pentarch ISP",
    "doc_title": "Pentarch ISP: run a fibre or fixed-wireless ISP from one place",
    "description": "Run a fibre or fixed-wireless ISP from one place: map, billing, field jobs and support. Pentarch ISP is the operating system for a growing Kenyan internet…",
-   "og": "assets/img/pss-shot-lib-isp-automation-c09f60.jpg",
+   "og": "assets/img/pss-shot-lib-isp-automation-27dbf1.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -429,7 +429,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch ISP is the operating system for a growing Kenyan internet provider. Every subscriber sits on a map at their GPS position with their phones, WhatsApp, address landmarks, equipment serials, PPPoE login and plan. Leads move through site survey and installation, and the finished job creates…",
      "url": "https://pentarchsystemssolutions.co.ke/products/isp/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-isp-automation-c09f60.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-isp-automation-27dbf1.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -544,7 +544,7 @@
    "title": "Pentarch Hotspot",
    "doc_title": "Pentarch Hotspot: pay-to-browse Wi-Fi from KES 5",
    "description": "Pay-to-browse Wi-Fi from KES 5, paid by M-Pesa, run from one screen. Pentarch Hotspot turns a MikroTik router into a Wi-Fi business. Buyers join your…",
-   "og": "assets/img/pss-shot-lib-hotspot-agent-commission-e1ce8c.jpg",
+   "og": "assets/img/pss-shot-lib-hotspot-agent-1366-5b70a1.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -554,7 +554,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Hotspot turns a MikroTik router into a Wi-Fi business. Buyers join your network, pick a package from KES 5 for 30 minutes up to a monthly pass, pay with an M-Pesa prompt and are online in seconds, with an SMS receipt and a reconnect code. You see every site, router and online device live…",
      "url": "https://pentarchsystemssolutions.co.ke/products/hotspot/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-hotspot-agent-commission-e1ce8c.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-hotspot-agent-1366-5b70a1.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -669,7 +669,7 @@
    "title": "Pentarch Contact Centre",
    "doc_title": "Pentarch Contact Centre: system for ISPs and professional services in Kenya",
    "description": "One public number, answered by your whole team. Pentarch Contact Centre gives a Kenyan business one number customers can remember, and routes every call to…",
-   "og": "assets/img/pss-shot-lib-contact-agents-bbf2d0.jpg",
+   "og": "assets/img/pss-shot-lib-contact-agents-496adc.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -679,7 +679,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Contact Centre gives a Kenyan business one number customers can remember, and routes every call to the right person. An IVR greets callers in English or Kiswahili and sends them to ring groups that ring everyone at once, in turn, or whoever has been idle longest. Agents answer in a browser…",
      "url": "https://pentarchsystemssolutions.co.ke/products/contact/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-contact-agents-bbf2d0.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-contact-agents-496adc.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -772,7 +772,7 @@
        "name": "Can a support company run several clients?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On the Centre plan each client gets its own number, IVR, ring groups and reports."
+        "text": "Yes. Each client gets its own number, IVR, ring groups and reports."
        }
       }
      ]
@@ -786,7 +786,7 @@
    "title": "Pentarch Courier",
    "doc_title": "Pentarch Courier: book it, route it, prove it",
    "description": "Book it, route it, prove it. Courier software built for Nairobi roads and M-Pesa. Pentarch Courier runs a parcel business from the counter to the doorstep.…",
-   "og": "assets/img/pss-shot-lib-logistics-accounts-eb9d7c.jpg",
+   "og": "assets/img/pss-shot-lib-logistics-accounts-916a11.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -796,7 +796,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Courier runs a parcel business from the counter to the doorstep. Staff book parcels with a price worked out from zone, road distance and weight, and print a barcoded waybill and a 100 × 150 mm label. Dispatchers assign riders on a live board, and auto-dispatch picks the nearest rider by…",
      "url": "https://pentarchsystemssolutions.co.ke/products/logistics/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-logistics-accounts-eb9d7c.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-logistics-accounts-916a11.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -857,7 +857,7 @@
        "name": "Can our merchants book from their own online shop?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on the Network plan through the booking API. Smaller merchants can book in the app on their business account and are invoiced monthly."
+        "text": "Yes, through the booking API. Smaller merchants can book in the app on their business account and are invoiced monthly."
        }
       },
       {
@@ -881,7 +881,7 @@
        "name": "Does it work with KRA eTIMS?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Invoices carry your KRA PIN and VAT, and the Network plan submits them to eTIMS through your integrator. The demo shows a simulated control-unit number."
+        "text": "Invoices carry your KRA PIN and VAT, and can be submitted to eTIMS through your integrator. The demo shows a simulated control-unit number."
        }
       },
       {
@@ -905,7 +905,7 @@
        "name": "Can we try it before paying?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Every plan includes a one-month free trial, and we set it up on your own computers at no charge."
+        "text": "Yes. Yes, there is a one-month free trial, and we set it up on your own computers."
        }
       },
       {
@@ -927,7 +927,7 @@
    "title": "Pentarch Maintain",
    "doc_title": "Pentarch Maintain: system for professional services and energy in Kenya",
    "description": "Every breakdown timed, every service on schedule, every instrument in tolerance. Pentarch Maintain is maintenance software for plants, workshops and fleets…",
-   "og": "assets/img/pss-shot-lib-maintenance-alerts-11d5f6.jpg",
+   "og": "assets/img/pss-shot-lib-maintenance-alerts-46e8ba.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -937,7 +937,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Maintain is maintenance software for plants, workshops and fleets in Kenya. Each asset carries a QR tag. An operator scans the tag, describes the fault and adds a photo, and the on-shift technician with the right skills is alerted by WhatsApp or SMS straight away. If nobody accepts, the…",
      "url": "https://pentarchsystemssolutions.co.ke/products/maintenance/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-maintenance-alerts-11d5f6.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-maintenance-alerts-46e8ba.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1014,7 +1014,7 @@
        "name": "Can PM run on engine hours or kilometres?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Plans can trigger on hours, kilometres or cycles. The work order is raised when a meter reading comes within the lead you set. Readings come from technicians, operators or, on Enterprise, a PLC or telematics feed."
+        "text": "Yes. Plans can trigger on hours, kilometres or cycles. The work order is raised when a meter reading comes within the lead you set. Readings come from technicians, operators, or a PLC or telematics feed."
        }
       },
       {
@@ -1038,7 +1038,7 @@
        "name": "Is there a free trial?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Every plan includes a one-month free trial."
+        "text": "Yes, there is a one-month free trial."
        }
       },
       {
@@ -1054,7 +1054,7 @@
        "name": "Can meters come from our PLCs or vehicle trackers?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. On Enterprise, run hours, km or cycles come from an IoT gateway or telematics feed, and meter-based PM triggers automatically. Condition sensors can raise work orders when a value stays beyond its alarm limit. The demo simulates the feeds."
+        "text": "Yes. Run hours, km or cycles come from an IoT gateway or telematics feed, and meter-based PM triggers automatically. Condition sensors can raise work orders when a value stays beyond its alarm limit. The demo simulates the feeds."
        }
       }
      ]
@@ -1068,7 +1068,7 @@
    "title": "Pentarch Solar Design",
    "doc_title": "Pentarch Solar Design: tool for energy and professional services in Kenya",
    "description": "From appliance list to signed quote in one sitting. Pentarch Solar Design is the sizing and quoting desk for Kenyan solar installers. A sales engineer lists…",
-   "og": "assets/img/pss-shot-lib-solar-design-overview-996853.jpg",
+   "og": "assets/img/pss-shot-lib-solar-design-overview-1a9ce4.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1078,7 +1078,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Solar Design is the sizing and quoting desk for Kenyan solar installers. A sales engineer lists the appliances at a home, school, clinic or shop, and the system sizes the panels, inverter, lithium battery bank, cables, breakers and fuses for off-grid, hybrid or grid-tie, using the sun…",
      "url": "https://pentarchsystemssolutions.co.ke/products/solar-design/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-design-overview-996853.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-design-overview-1a9ce4.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1147,7 +1147,7 @@
        "name": "How is VAT handled on solar equipment?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each line carries its own VAT class: standard 16%, exempt or zero-rated. Set it in the catalogue to match the current VAT schedule and your tax adviser's guidance."
+        "text": "Each line carries a VAT class. The catalogue starts from the VAT Act as consolidated by KRA in 2026: photovoltaic modules and deep-cycle solar batteries are exempt under the First Schedule, Part I item 113 (specialised solar equipment, on the energy Cabinet Secretary's recommendation); solar and lithium-ion batteries of tariff heading 8507.60.00 are zero-rated under the Second Schedule; inverters, cable, mounting, protection and labour carry 16%. The quote prints the basis whenever a line is exempt or zero-rated. Confirm your own position with your tax adviser."
        }
       },
       {
@@ -1185,7 +1185,7 @@
    "title": "Pentarch Solar Field",
    "doc_title": "Pentarch Solar Field: system for energy and professional services in Kenya",
    "description": "Every installation, from site survey to signed handover. Pentarch Solar Field runs the installation side of a solar business. Surveyors capture the roof…",
-   "og": "assets/img/pss-shot-lib-solar-field-jobs-58ea0c.jpg",
+   "og": "assets/img/pss-shot-lib-solar-field-jobs-ed9564.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1195,7 +1195,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Solar Field runs the installation side of a solar business. Surveyors capture the roof, meter, earthing and cable runs with photos and GPS on a phone. Jobs move across a board from survey to handover, crews are booked on a weekly schedule, and materials are issued from the store against…",
      "url": "https://pentarchsystemssolutions.co.ke/products/solar-field/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-field-jobs-58ea0c.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-field-jobs-ed9564.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1256,7 +1256,7 @@
        "name": "Can we change the checklist?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Enterprise tier lets you add or remove tests and rename sections for your own procedures."
+        "text": "Yes. You can add or remove tests and rename sections to match your own procedures."
        }
       },
       {
@@ -1280,7 +1280,7 @@
        "name": "Can it take jobs from won quotes?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "That link is on the roadmap: a won quote in Pentarch Solar Design will open a job with its bill of materials ready to issue. Today a job is created in two clicks from the client's details."
+        "text": "Yes. When a quote is marked Won in Pentarch Solar Design, the job appears here at the Survey stage with a survey visit booked, and its bill of materials becomes a materials list you can issue from the store in one tap. Alarms and tickets sent from Pentarch Solar Monitor arrive as service calls."
        }
       }
      ]
@@ -1294,7 +1294,7 @@
    "title": "Pentarch Solar Monitor",
    "doc_title": "Pentarch Solar Monitor: know about a fault before your client calls",
    "description": "Know about a fault before your client calls. Pentarch Solar Monitor puts every system an installer has commissioned on one live map. Loggers on each inverter…",
-   "og": "assets/img/pss-shot-lib-solar-monitor-fleet-c965e2.jpg",
+   "og": "assets/img/pss-shot-lib-solar-monitor-fleet-a91c33.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1304,7 +1304,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Solar Monitor puts every system an installer has commissioned on one live map. Loggers on each inverter send solar output, battery level, load and grid status every minute, and the platform raises alarms for offline loggers, low batteries, battery faults, grid outages and arrays that…",
      "url": "https://pentarchsystemssolutions.co.ke/products/solar-monitor/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-monitor-fleet-c965e2.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-monitor-fleet-a91c33.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1403,7 +1403,7 @@
    "title": "Pentarch PayGo",
    "doc_title": "Pentarch PayGo: system for energy and finance in Kenya",
    "description": "Sell solar for a daily payment and stay in control of every device. Pentarch PayGo is the back office for selling solar on pay-as-you-go. Agents sign…",
-   "og": "assets/img/pss-shot-lib-solar-payg-portfolio-4042a1.jpg",
+   "og": "assets/img/pss-shot-lib-solar-payg-portfolio-c982be.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1413,7 +1413,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch PayGo is the back office for selling solar on pay-as-you-go. Agents sign customers up with their national ID, an ID photo and a quick credit check. Each kit is tied to a device with its own secret key. When a customer pays by M-Pesa, the platform works out the days bought, makes a one-time…",
      "url": "https://pentarchsystemssolutions.co.ke/products/solar-payg/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-payg-portfolio-4042a1.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-payg-portfolio-c982be.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1512,7 +1512,7 @@
    "title": "Pentarch FarmFlow",
    "doc_title": "Pentarch FarmFlow: system for energy and agriculture in Kenya",
    "description": "Solar pumping and drip irrigation that runs itself, and answers by SMS. Pentarch FarmFlow is the controller dashboard for a solar-pumped farm. It shows what…",
-   "og": "assets/img/pss-shot-lib-solar-irrigation-farm-791bdb.jpg",
+   "og": "assets/img/pss-shot-lib-solar-irrigation-farm-0656ab.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1522,7 +1522,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch FarmFlow is the controller dashboard for a solar-pumped farm. It shows what the sun is giving the borehole pump, the flow, the tank level and the soil moisture in every drip zone, live. The pump starts on its own when there is enough sun and stops when the tank is full, with dry-run…",
      "url": "https://pentarchsystemssolutions.co.ke/products/solar-irrigation/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-irrigation-farm-791bdb.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-irrigation-farm-0656ab.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",

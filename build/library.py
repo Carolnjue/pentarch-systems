@@ -498,14 +498,14 @@ def _script(raw):
         sc = [x for x in sc.split("\n") if x.strip()]
     for k, s in enumerate(_list(sc)):
         if isinstance(s, dict):
-            t = _txt(_get(s, "time", "t", "timecode", "at", "start", default=""))
+            t = _txt(_get(s, "time", "t", "timecode", "at", "start", "seconds", default=""))
             say = _txt(_get(s, "voiceover", "voice", "vo", "narration", "say", "audio", "line", "caption", "text", default=""))
             vis = _txt(_get(s, "on_screen", "screen", "visual", "shot", "action", "description", "scene", default=""))
             ttl = _txt(_get(s, "title", "name", "heading", default=""))
             if not ttl and s.get("screen") and s.get("action") and len(_txt(s["screen"])) <= 48:
                 ttl, vis = _txt(s["screen"]), _txt(s["action"])
             ref = _get(s, "screenshot", "image", "shot_file", "file", "frame", default=None)
-            dur = _num(_get(s, "duration", "seconds", "secs", default=None))
+            dur = _num(_get(s, "duration", "secs", "length", default=None))
         else:
             t, say, vis, ttl, ref, dur = "", _txt(s), "", "", None, None
             m = re.match(r"\s*\[?(\d{1,2}:\d{2}(?:\s*[–-]\s*\d{1,2}:\d{2})?)\]?\s*[-:]?\s*(.*)", say)
@@ -515,7 +515,7 @@ def _script(raw):
             vis, ref = vis or ref, None  # a description, not a file name
         if not (say or vis):
             continue
-        m = re.match(r"\s*(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*s", t or "")
+        m = re.match(r"\s*(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*(?:s|sec|secs|seconds)?\s*$", t or "")
         if m:  # "6-14s" or "6–18 s": a start time and a length
             a_, b_ = float(m.group(1)), float(m.group(2))
             t, dur = f"{int(a_) // 60}:{int(a_) % 60:02d}", dur or (b_ - a_)

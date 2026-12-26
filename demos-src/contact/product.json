@@ -113,7 +113,7 @@
     },
     {
       "q": "Can a support company run several clients?",
-      "a": "On the Centre plan each client gets its own number, IVR, ring groups and reports."
+      "a": "Yes. Each client gets its own number, IVR, ring groups and reports."
     }
   ],
   "video_script": [

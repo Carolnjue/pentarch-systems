@@ -112,7 +112,7 @@
     },
     {
       "q": "Does it connect to my accounting?",
-      "a": "Pentarch CRM works on its own. On the Field sales plan, accepted quotes become invoices in Pentarch One and stock levels show on the quote."
+      "a": "Pentarch CRM works on its own. Connected to Pentarch One, accepted quotes become invoices and stock levels show on the quote."
     },
     {
       "q": "Will it work on my phone?",
