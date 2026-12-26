@@ -39,7 +39,7 @@
         "Shelf-life margin per crop at its storage temperature",
         "Cold-chain risk score and mixed-load temperature warnings",
         "CO2 per kg from UK Government freight factors",
-        "Five priority presets and one-click dispatch",
+        "Five priority presets, then dispatch: book the forwarder, airline, shipping line or haulier (demo booking)",
         "Road legs from the shared Pentarch Route Engine on OpenStreetMap roads"
       ]
     },
@@ -50,7 +50,11 @@
         "Leaflet map with route, numbered drops and a moving van (demo GPS)",
         "Proof of delivery and SMS to customers (demo)",
         "Export shipments tracked leg by leg on a world map",
-        "Temperature logger chart with excursions flagged (demo logger)"
+        "Temperature logger chart with excursions flagged (demo logger)",
+        "Document pack at dispatch: pro-forma, packing list, phyto request checklist and AWB or B/L placeholder",
+        "Five-stop timeline per shipment: farm, pack-house, JKIA or Mombasa, in transit, destination",
+        "Reefer alerts above the band and buyer notifications shared with the buyer portal (demo logger)",
+        "Shipments board by stage with exceptions: temperature, late against the required date, documents outstanding"
       ]
     },
     {
@@ -154,6 +158,8 @@
     "shots/analyser-avocado-1440.png",
     "shots/rounds-1440.png",
     "shots/tracking-1440.png",
+    "shots/board-1440.png",
+    "shots/dispatch-1440.png",
     "shots/docs-1440.png",
     "shots/coldroom-1440.png",
     "shots/harvest-1440.png",
@@ -161,6 +167,7 @@
     "shots/invoices-1440.png",
     "shots/dashboard-390.png",
     "shots/analyser-390.png",
-    "shots/rounds-390.png"
+    "shots/rounds-390.png",
+    "shots/board-390.png"
   ]
 }

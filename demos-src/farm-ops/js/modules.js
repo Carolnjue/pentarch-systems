@@ -187,9 +187,9 @@
   // ---------- DISPATCH ----------
   function dispatch(v, p) {
     const tab = p.get('tab') || 'local';
-    v.innerHTML = '<div class="ph"><div><h2>Dispatch and tracking</h2><p>Nairobi delivery rounds with drivers, proof of delivery and a live van position, and export shipments tracked leg by leg with temperature logs. <span class="tag-demo">demo GPS</span></p></div><div class="seg" id="dp-t"><button data-t="local">Delivery rounds</button><button data-t="export">Export shipments</button></div></div><div id="dp"></div>';
+    v.innerHTML = '<div class="ph"><div><h2>Dispatch and tracking</h2><p>Nairobi delivery rounds with drivers, proof of delivery and a live van position, and export shipments tracked leg by leg with temperature logs. <span class="tag-demo">demo GPS</span></p></div><div class="seg" id="dp-t"><button data-t="local">Delivery rounds</button><button data-t="export">Export shipments</button><button data-t="board">Shipments board</button></div></div><div id="dp"></div>';
     $$('#dp-t button').forEach((b) => { b.classList.toggle('on', b.dataset.t === tab); b.onclick = () => (location.hash = '#dispatch?tab=' + b.dataset.t); });
-    if (tab === 'export') exportTrack($('#dp'), p); else rounds($('#dp'), p);
+    if (tab === 'export') exportTrack($('#dp'), p); else if (tab === 'board') shipBoard($('#dp'), p); else rounds($('#dp'), p);
   }
   function rounds(v, p) {
     const opts = [today0()].concat(SJ.nextDeliveryDays(4).map((x) => x.date)).filter((d, i, a) => a.findIndex((x) => sameDay(x, d)) === i);
@@ -242,7 +242,7 @@
         if (!r.startedAt) return;
         const km = kmOf(path); const mins = km / 32 * 60 + order.length * 8; const f = Math.min(1, (Date.now() - new Date(r.startedAt)) / (mins * 60e3));
         const pos = along(path, f); const vh = db().vehicles.find((x) => x.id === r.vehicle); const dr = db().drivers.find((x) => x.id === r.driver);
-        van = window.L.marker(pos, { icon: divI('van-ico', UI.ico('truck'), 30), zIndexOffset: 1000 }).bindTooltip(dr.name + ' \u00b7 ' + vh.plate + ' \u00b7 ' + (f >= 1 ? 'round finished' : Math.round(f * 100) + '% of route'), { permanent: false }).addTo(layer);
+        van = window.L.marker(pos, { icon: divI('van-ico', UI.ico('truck'), 30), zIndexOffset: 1000, title: 'Van position', alt: 'Van position', keyboard: false }).bindTooltip(dr.name + ' \u00b7 ' + vh.plate + ' \u00b7 ' + (f >= 1 ? 'round finished' : Math.round(f * 100) + '% of route'), { permanent: false }).addTo(layer);
       };
       tick(); timers.push(setInterval(tick, 3000));
     };
@@ -280,6 +280,20 @@
     if (l.from === 'port') { const d = FL.DESTS[s.dest]; return [[d.lat - 0.3, d.lng - 0.3], [d.lat, d.lng]]; }
     const a = P(l.from), b = P(l.to); return a && b ? [a, b] : [];
   }
+  // Every export shipment by stage, with its exceptions.
+  function shipBoard(v, p) {
+    const list = db().shipments.slice().sort((a, b) => new Date(XD.eta(a)) - new Date(XD.eta(b)));
+    if (!list.length) { v.innerHTML = '<div class="card"><div class="empty">No shipments yet. Use the logistics analyser to choose a route and dispatch.<br><a class="btn pri" style="margin-top:12px" href="#analyser">Open the analyser</a></div></div>'; return; }
+    const only = p.get('x') === '1';
+    const rows = list.map((s) => { const o = s.orderId ? db().orders.find((x) => x.id === s.orderId) : null; return { s, o, st: XD.stage(s), ex: XD.exceptions(s, o) }; });
+    const nEx = rows.filter((r) => r.ex.length).length;
+    const cols = ['Farm', 'Pack-house', 'JKIA or Mombasa', 'In transit', 'Delivered'];
+    const when = (t) => new Date(t).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const XB = { temp: ['r', 'Temperature'], late: ['a', 'Late'], docs: ['a', 'Documents'], booking: ['a', 'Booking'] };
+    v.innerHTML = '<div class="bar"><span class="muted">' + list.length + ' shipments \u00b7 ' + rows.filter((r) => !r.st.done).length + ' open \u00b7 <b style="color:' + (nEx ? 'var(--red, #b42318)' : 'inherit') + '">' + nEx + ' with exceptions</b></span><label class="ck" style="margin-left:auto"><input type="checkbox" id="sb-x"' + (only ? ' checked' : '') + '> Exceptions only</label></div>'
+      + '<div class="sboard">' + cols.map((c, i) => { const rs = rows.filter((r) => r.st.i === i && (!only || r.ex.length)); return '<section class="sbc' + (rs.length ? '' : ' empty') + '" aria-label="' + c + '"><h3>' + c + ' <span class="n">' + rs.length + '</span></h3>' + (rs.length ? rs.map((r) => '<a class="sbk' + (r.ex.length ? ' ex' : '') + '" href="#dispatch?tab=export&s=' + r.s.id + '"><span class="mono muted">' + r.s.id + (r.s.orderId ? ' \u00b7 ' + r.s.orderId : '') + '</span><b>' + E(r.s.destName) + '</b><small>' + E(r.o ? r.o.customer : 'No order linked') + '</small><small>' + r.s.label + ' \u00b7 ' + r.s.kg.toLocaleString('en-GB') + ' kg</small><small>' + (r.st.done ? 'Delivered ' : 'ETA ') + when(XD.eta(r.s)) + '</small>' + (r.s.booking ? '<small>' + E(r.s.booking.carrier) + ' \u00b7 ' + r.s.booking.ref + '</small>' : '') + (r.ex.length ? '<span class="xb">' + r.ex.map((x) => '<span class="b ' + XB[x.kind][0] + '" title="' + E(x.text) + '">' + XB[x.kind][1] + '</span>').join('') + '</span><small class="xt">' + E(r.ex[0].text) + '</small>' : '') + '</a>').join('') : '<p class="muted sbe">None</p>') + '</section>'; }).join('') + '</div>';
+    $('#sb-x').onchange = (e) => (location.hash = '#dispatch?tab=board' + (e.target.checked ? '&x=1' : ''));
+  }
   function exportTrack(v, p) {
     const list = db().shipments.slice().sort((a, b) => new Date(b.created) - new Date(a.created));
     if (!list.length) { v.innerHTML = '<div class="card"><div class="empty">No shipments yet. Use the logistics analyser to choose a route and dispatch.<br><a class="btn pri" style="margin-top:12px" href="#analyser">Open the analyser</a></div></div>'; return; }
@@ -290,8 +304,14 @@
     const y = (c) => H - 10 - (c - mn) / (mx - mn) * (H - 20);
     const tchart = tel.length > 1 ? '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="width:100%;height:' + H + 'px"><rect x="0" y="' + y(g.max) + '" width="' + W + '" height="' + (y(g.min) - y(g.max)) + '" fill="var(--pri-soft)"/><polyline fill="none" stroke="#1d6a3a" stroke-width="1.8" points="' + tel.map((t, i) => (i / (tel.length - 1) * W).toFixed(1) + ',' + y(t.c).toFixed(1)).join(' ') + '"/>' + tel.filter((t) => t.c > g.max + 2).map((t) => '<circle cx="' + (tel.indexOf(t) / (tel.length - 1) * W).toFixed(1) + '" cy="' + y(t.c).toFixed(1) + '" r="3" fill="var(--red)"/>').join('') + '</svg><div style="display:flex;justify-content:space-between;font-size:.76rem" class="muted"><span>Band: ' + g.label + '</span><span>' + (exc ? exc + ' readings outside band (+2 \u00b0C)' : 'No excursions') + '</span></div>' : '<div class="empty">Logger starts when the shipment leaves the farm.</div>';
     const now = Date.now();
-    v.innerHTML = '<div class="cols c2"><div><div class="map" id="ex-map"></div><div class="card" style="margin-top:16px"><div class="hd"><h3>Temperature log</h3><span class="btns"><span class="muted">' + tel.length + ' readings</span> <span class="tag-demo">demo logger</span>' + (ord && tel.length ? '<button class="btn s" id="ex-tpdf">' + ico('doc') + 'PDF report</button>' : '') + '</span></div><div class="bd">' + tchart + '</div></div></div>'
-      + '<div style="display:grid;gap:12px;align-content:start"><div class="card"><div class="hd"><div><span class="mono muted">' + s.id + (s.orderId ? ' \u00b7 ' + s.orderId : '') + '</span><h3>' + E(s.destName) + '</h3></div>' + (pr.done ? '<span class="b g">Delivered</span>' : '<span class="b bl">In transit</span>') + '</div><div class="bd"><dl class="kv"><dt>Mode</dt><dd>' + s.label + ' \u00b7 ' + s.units + '</dd><dt>Load</dt><dd>' + s.kg.toLocaleString('en-GB') + ' kg \u00b7 ' + s.crops.map((c) => FL.CROPS[c.id].name).join(', ') + '</dd><dt>Cost</dt><dd>' + M(s.costKES) + '</dd><dt>Now</dt><dd>' + pr.now + '</dd><dt>ETA</dt><dd>' + new Date(s.legs[s.legs.length - 1].end).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</dd></dl><div class="meter" style="margin-top:12px"><i style="width:' + pr.pct + '%"></i></div></div></div>'
+    const sg = XD.stage(s), al = XD.alerts(s), ups = XD.feed(s), exs = XD.exceptions(s, ord);
+    const when = (t) => new Date(t).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const stageBar = '<div class="card stg" aria-label="Shipment stages"><ol>' + sg.steps.map((x, i) => '<li class="' + (i < sg.i || sg.done ? 'done' : i === sg.i ? 'now' : '') + '"><i>' + (i < sg.i || sg.done ? ico('check') : i + 1) + '</i><b>' + E(x.label) + '</b><small>' + E(x.note) + '</small><small class="muted">' + when(x.at) + (i > sg.i && !sg.done ? ' (planned)' : '') + '</small></li>').join('') + '</ol></div>';
+    const alertCard = '<div class="card"><div class="hd"><h3>Reefer alerts</h3><span class="muted">above ' + (g.max + 2) + ' \u00b0C</span></div><div class="bd">' + (al.length ? '<ul class="alerts">' + al.map((x) => '<li><b>' + x.peak.toFixed(1) + ' \u00b0C</b> for about ' + x.minutes + ' min on the ' + E(x.mode) + ' leg<small>' + when(x.start) + '</small></li>').join('') + '</ul>' : '<p class="muted" style="margin:0">No readings above the alert line so far.</p>') + '</div></div>';
+    const upCard = '<div class="card"><div class="hd"><h3>Buyer notifications</h3><span class="muted">sent to the buyer portal</span></div><div class="bd"><ul class="feed">' + (ups.length ? ups.slice(0, 6).map((u) => '<li class="' + u.kind + '"><small>' + when(u.at) + '</small>' + E(u.text) + '</li>').join('') : '<li>Nothing sent yet.</li>') + '</ul></div></div>';
+    v.innerHTML = stageBar + '<div class="cols c2"><div><div class="map" id="ex-map"></div><div class="card" style="margin-top:16px"><div class="hd"><h3>Temperature log</h3><span class="btns"><span class="muted">' + tel.length + ' readings</span> <span class="tag-demo">demo logger</span>' + (ord && tel.length ? '<button class="btn s" id="ex-tpdf">' + ico('doc') + 'PDF report</button>' : '') + '</span></div><div class="bd">' + tchart + '</div></div></div>'
+      + '<div style="display:grid;gap:12px;align-content:start"><div class="card"><div class="hd"><div><span class="mono muted">' + s.id + (s.orderId ? ' \u00b7 ' + s.orderId : '') + '</span><h3>' + E(s.destName) + '</h3></div>' + (sg.done ? '<span class="b g">Delivered</span>' : '<span class="b ' + (sg.i >= 2 ? 'bl' : 'a') + '">' + ['Booked', 'At the pack-house', (sg.steps[2].label === 'On the road' ? 'On the road' : 'At ' + sg.steps[2].label), 'In transit'][sg.i] + '</span>') + '</div><div class="bd"><dl class="kv"><dt>Mode</dt><dd>' + s.label + ' \u00b7 ' + s.units + '</dd>' + (s.booking ? '<dt>Booking</dt><dd>' + E(s.booking.carrier) + ' \u00b7 <span class="mono">' + s.booking.ref + '</span> <span class="tag-demo">demo</span></dd>' : '') + '<dt>Load</dt><dd>' + s.kg.toLocaleString('en-GB') + ' kg \u00b7 ' + s.crops.map((c) => FL.CROPS[c.id].name).join(', ') + '</dd><dt>Cost</dt><dd>' + M(s.costKES) + '</dd><dt>Now</dt><dd>' + pr.now + '</dd><dt>ETA</dt><dd>' + new Date(s.legs[s.legs.length - 1].end).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</dd></dl><div class="meter" style="margin-top:12px"><i style="width:' + pr.pct + '%"></i></div></div></div>'
+      + (exs.length ? '<div class="card exc"><div class="hd"><h3>Exceptions</h3><span class="b r">' + exs.length + '</span></div><div class="bd"><ul class="alerts">' + exs.map((x) => '<li>' + E(x.text) + '</li>').join('') + '</ul></div></div>' : '') + alertCard + upCard
       + '<div class="card"><div class="hd"><h3>Milestones</h3><span class="muted">shared with the buyer portal</span></div><div class="bd"><ol class="tl">' + XD.milestones(s).map((m) => '<li class="' + (m.done ? 'done' : m.next ? 'now' : '') + '"><i></i><b>' + E(m.label) + '</b><small>' + new Date(m.at).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + (m.done ? '' : ' (planned)') + (m.where ? ' \u00b7 ' + E(m.where) : '') + '</small></li>').join('') + '</ol></div></div>' + '<div class="card"><div class="hd"><h3>Legs</h3></div><div class="bd"><ol class="tl">' + s.legs.map((l) => { const st = now > new Date(l.end) ? 'done' : now >= new Date(l.start) ? 'now' : ''; const nm = (k) => (FL.HUBS[k] ? FL.HUBS[k].name : FL.DESTS[k] ? FL.DESTS[k].name : k === 'port' ? 'Destination port' : k); return '<li class="' + st + '"><i></i><b>' + ({ reefer: 'Refrigerated truck', air: 'Flight', sea: 'Sea reefer', rail: 'SGR reefer wagon', handling: 'Cold-store handling', port: 'Port handling', van: 'Van', moto: 'Courier' })[l.mode] + '</b><small>' + nm(l.from) + (l.from !== l.to ? ' \u2192 ' + nm(l.to) : '') + ' \u00b7 ' + new Date(l.start).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + (l.note ? '<br>' + E(l.note) : '') + '</small></li>'; }).join('') + '</ol></div></div>'
       + '<div class="card"><div class="hd"><h3>All shipments</h3></div><div class="alist">' + list.map((x) => '<a href="#dispatch?tab=export&s=' + x.id + '" style="' + (x === s ? 'background:var(--pri-soft)' : '') + '"><span style="flex:1"><b>' + x.id + ' \u00b7 ' + E(x.destName) + '</b><small>' + x.label + ' \u00b7 ' + progress(x).now + '</small></span></a>').join('') + '</div></div></div></div>';
     if ($('#ex-tpdf')) $('#ex-tpdf').onclick = () => XD.download('temp', ord).then((n) => toast(ico('check') + 'Downloaded ' + n));
@@ -300,7 +320,7 @@
     window.L.marker(farmLL(), { icon: divI('farm-ico', UI.ico('leaf'), 28), title: 'Farm packhouse', alt: 'Farm packhouse', keyboard: false }).bindTooltip('Farm packhouse').addTo(map);
     const d = FL.DESTS[s.dest]; window.L.marker([d.lat, d.lng], { icon: divI('pin-ico done', '\u2691', 24) }).bindTooltip(d.name).addTo(map);
     if (all.length) map.fitBounds(window.L.latLngBounds(all).pad(0.1));
-    let mk = null; const tick = () => { const p2 = progress(s); if (mk) map.removeLayer(mk); const w = XD.where(s); const leg = w.leg; mk = window.L.marker(w.pos, { icon: divI('van-ico', UI.ico(leg.mode === 'air' ? 'plane' : leg.mode === 'sea' ? 'ship' : 'truck'), 30), zIndexOffset: 1000 }).bindTooltip(p2.now).addTo(map); };
+    let mk = null; const tick = () => { const p2 = progress(s); if (mk) map.removeLayer(mk); const w = XD.where(s); const leg = w.leg; mk = window.L.marker(w.pos, { icon: divI('van-ico', UI.ico(leg.mode === 'air' ? 'plane' : leg.mode === 'sea' ? 'ship' : 'truck'), 30), zIndexOffset: 1000, title: 'Shipment position: ' + p2.now, alt: 'Shipment position', keyboard: false }).bindTooltip(p2.now).addTo(map); };
     tick(); timers.push(setInterval(tick, 5000));
   }
 
@@ -328,6 +348,8 @@
     mixEl.onclick = (e) => { const b = e.target.closest('[data-rm]'); if (b && mix.length > 1) { mix.splice(+b.dataset.rm, 1); drawMix(); } };
     $('#an-add').onclick = () => { mix.push({ id: 'cabbage', kg: 200 }); drawMix(); };
     $('#an').onsubmit = (e) => { e.preventDefault(); run(); };
+    // Linking an order loads its destination, crops and deadline.
+    $('#an [name=ord]').onchange = (e) => (location.hash = '#analyser' + (e.target.value ? '?order=' + e.target.value : ''));
     const run = () => {
       const f = $('#an'); const kg = mix.reduce((s, m) => s + (+m.kg || 0), 0);
       if (!kg) { toast('Enter at least one crop with a weight'); return; }
@@ -360,15 +382,29 @@
   function dispatchOpt(opt) {
     const { res, orderId } = aLast;
     const start = new Date(Date.now() + 2 * 3600e3); start.setMinutes(0, 0, 0);
-    modal('Dispatch: ' + opt.label, '<dl class="kv"><dt>Destination</dt><dd>' + E(res.dest.name) + '</dd><dt>Load</dt><dd>' + res.input.weightKg.toLocaleString('en-GB') + ' kg, ' + opt.units + '</dd><dt>Cost</dt><dd>' + M(opt.costKES) + '</dd><dt>Transit</dt><dd>' + opt.transitDays.toFixed(1) + ' days</dd></dl><div class="fg" style="margin-top:14px"><div class="f"><label>Leaves the farm</label><input class="in" type="datetime-local" id="dp-start" value="' + new Date(start.getTime() - start.getTimezoneOffset() * 6e4).toISOString().slice(0, 16) + '"></div><div class="f"><label>Order</label><input class="in" value="' + (orderId || 'Not linked') + '" disabled></div></div><p class="muted" style="font-size:.84rem">Creates a tracked shipment with a leg-by-leg plan and a temperature logger. The forwarder or transporter booking is sent from here in the live system <span class="tag-demo">demo</span>.</p>', '<button class="btn" data-mx>Cancel</button><button class="btn pri" id="dp-go">Create shipment</button>');
-    $$('#mdl [data-mx]').forEach((b) => (b.onclick = closeModal));
+    const legs0 = FL.plan(opt, start.toISOString()); const main = legs0.find((l) => l.mode === 'air' || l.mode === 'sea'); const kind = main ? main.mode : 'road';
+    const local = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+    // Step 1: book the carrier or forwarder
+    modal('Dispatch: ' + opt.label, '<ol class="steps"><li class="on">1. Book</li><li>2. Documents</li></ol><dl class="kv"><dt>Destination</dt><dd>' + E(res.dest.name) + '</dd><dt>Load</dt><dd>' + res.input.weightKg.toLocaleString('en-GB') + ' kg, ' + opt.units + '</dd><dt>Freight cost</dt><dd>' + M(opt.costKES) + '</dd><dt>Transit</dt><dd>' + opt.transitDays.toFixed(1) + ' days</dd></dl>'
+      + '<div class="fg" style="margin-top:14px"><div class="f"><label for="dp-car">' + (kind === 'air' ? 'Air forwarder or airline' : kind === 'sea' ? 'Sea forwarder or shipping line' : 'Haulier') + '</label><select class="in" id="dp-car">' + SJ.CARRIERS[kind].map((c) => '<option>' + c + '</option>').join('') + '</select></div><div class="f"><label for="dp-start">Leaves the farm</label><input class="in" type="datetime-local" id="dp-start" value="' + local(start) + '"></div><div class="f"><label>Order</label><input class="in" value="' + (orderId || 'Not linked') + '" disabled aria-label="Order"></div></div>'
+      + '<p class="muted" style="font-size:.84rem">Sends the booking request and creates a tracked shipment with a leg-by-leg plan and a reefer logger. <span class="tag-demo">demo booking</span></p>', '<button class="btn" data-mx>Cancel</button><button class="btn pri" id="dp-go">Book and create shipment</button>');
     $('#dp-go').onclick = () => {
       const st = new Date($('#dp-start').value).toISOString();
-      const s = O.makeShipment(opt, res, orderId, st); db().shipments.unshift(s);
+      const s = O.makeShipment(opt, res, orderId, st, $('#dp-car').value); db().shipments.unshift(s);
       const o = orderId && db().orders.find((x) => x.id === orderId); if (o) { o.shipment = s.id; if (o.channel === 'export' && ['confirmed', 'documents', 'quoted', 'enquiry'].includes(o.stage)) o.stage = 'documents'; }
-      SJ.save(); closeModal(); toast(ico('check') + s.id + ' created'); location.hash = '#dispatch?tab=export&s=' + s.id;
+      SJ.save(); toast(ico('check') + 'Booked with ' + s.booking.carrier + ', ' + s.booking.ref);
+      // Step 2: the document pack
+      const sea = s.booking.kind === 'sea';
+      const docs = [['proforma', 'Pro-forma invoice', 'Prices, Incoterm and payment terms for the buyer'], ['packing', 'Packing list', 'Cartons, net and gross weights, lot codes'], ['phytocheck', 'Phyto request checklist', 'What KEPHIS needs before the inspection'], ['awb', sea ? 'Bill of lading (placeholder)' : 'Airway bill (placeholder)', 'Filled in until the ' + (sea ? 'shipping line' : 'airline') + ' issues it']];
+      modal('Documents for ' + s.id, '<ol class="steps"><li class="done">1. Booked</li><li class="on">2. Documents</li></ol><div class="bk"><span><b>' + E(s.booking.carrier) + '</b> \u00b7 ref <span class="mono">' + s.booking.ref + '</span></span><small>Cut-off ' + new Date(s.booking.cutoff).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' \u00b7 leaves the farm ' + new Date(s.legs[0].start).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</small></div>'
+        + (o ? '<div class="dlist">' + docs.map(([k, t, h]) => '<div class="doc"><span class="di">' + ico('doc') + '</span><div style="flex:1"><b>' + t + '</b><small>' + h + '</small></div><button class="btn s" data-dl="' + k + '">PDF</button></div>').join('') + '</div>'
+          : '<p class="muted">This shipment is not linked to an export order, so there is no buyer or price list for the documents. Link it from the order to generate the pack.</p>'),
+        '<button class="btn" data-mx>Close</button><a class="btn pri" href="#dispatch?tab=export&s=' + s.id + '" id="dp-track">Open tracking</a>');
+      $$('#mdl [data-dl]').forEach((b) => (b.onclick = () => { b.disabled = true; XD.download(b.dataset.dl, o).then((n) => toast(ico('check') + 'Downloaded ' + n)).finally(() => { b.disabled = false; }); }));
+      $('#dp-track').onclick = () => closeModal();
     };
   }
+
 
   Object.assign(O.mods, { harvest, packhouse, coldroom, docs, dispatch, analyser });
   O.start();

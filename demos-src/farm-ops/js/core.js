@@ -47,7 +47,7 @@
     d.invoices.unshift(inv); o.invoice = id; return inv;
   }
   function invStatus(inv) { return inv.status === 'paid' ? 'paid' : new Date(inv.due) < today0() ? 'overdue' : inv.status; }
-  function makeShipment(opt, res, orderId, startISO) { return SJ.makeShipment(opt, res, orderId, startISO); }
+  function makeShipment(opt, res, orderId, startISO, carrier) { return SJ.makeShipment(opt, res, orderId, startISO, null, carrier); }
 
 
   // ---------- shared ui ----------

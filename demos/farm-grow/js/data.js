@@ -214,8 +214,20 @@
   }
 
   // A tracked shipment from an analyser option (shared by the back office and the buyer portal).
-  function makeShipment(opt, res, orderId, startISO, id) {
+  // Carriers and forwarders offered at dispatch. Bookings are simulated in the demo.
+  const CARRIERS = { air: ['Air forwarder at JKIA', 'Airline direct booking'], sea: ['Sea forwarder, Mombasa', 'Shipping line direct booking'], road: ['Reefer haulier', 'Own reefer truck'] };
+  function mainLeg(legs) { return legs.find((l) => l.mode === 'air' || l.mode === 'sea') || null; }
+  function makeBooking(legs, carrier, seed) {
+    const m = mainLeg(legs); const kind = m ? m.mode : 'road';
+    const cut = new Date(new Date((m || legs[0]).start).getTime() - (kind === 'sea' ? 24 : kind === 'air' ? 5 : 1) * 3600e3).toISOString();
+    return { kind, carrier: carrier || CARRIERS[kind][0], ref: 'BK-' + String(100000 + ((seed || 7) * 7919) % 899999), cutoff: cut, at: new Date(Math.min(Date.now(), new Date(legs[0].start).getTime() - 30 * 3600e3)).toISOString() };
+  }
+  function makeShipment(opt, res, orderId, startISO, id, carrier) {
     const FL = window.FarmLogistics; const legs = FL.plan(opt, startISO);
+    const sh = makeShipmentRaw(opt, res, orderId, legs, id); sh.booking = makeBooking(legs, carrier, sh.seed); return sh;
+  }
+  function makeShipmentRaw(opt, res, orderId, legs, id) {
+    const FL = window.FarmLogistics;
     return { id: id || 'SHP-' + nextId('shp'), orderId: orderId || null, dest: res.input.destination, destName: res.dest.name, region: res.dest.region, mode: opt.mode, label: opt.label, units: opt.units, kg: res.input.weightKg, crops: res.input.crops, group: res.crops.groups[0] || 'A', costKES: opt.costKES, transitDays: opt.transitDays, legs, created: new Date().toISOString(), seed: (orderId || 'x').split('').reduce((a, c) => a + c.charCodeAt(0), 7) };
   }
 
@@ -232,6 +244,7 @@
     try { db = JSON.parse(scrubPhones(localStorage.getItem(KEY))); } catch (e) { db = null; }
     if (!db || db.v !== 2) { db = seed(); save(); }
     else if (db.rooms3 !== 2) { db.batches.forEach((b) => { const p = (db.products || PRODUCTS).find((x) => x.id === b.product); if (p) b.roomTemp = roomTempFor(p.crop); }); db.rooms3 = 2; save(); }
+    if (db.shipments && db.shipments.some((x) => !x.booking)) { db.shipments.forEach((x) => { if (!x.booking) x.booking = makeBooking(x.legs, null, x.seed); }); save(); }
     return db;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* storage full or blocked */ } }
@@ -269,5 +282,5 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
   window.SJ = { KEY, CONFIG, CATS, PRODUCTS, BOXES, ZONES, SLOTS, LANES, INCOTERMS, FX, SYM, FREE_DELIVERY_OVER, MIN_DELIVERY_ORDER, DELIVERY_DAYS,
-    load, save, reset, nextId, isHoliday, nextWorkDays, makeShipment, roadOpts, money, convert, fmtDate, fmtDay, daysSince, product, box, latestBatch, batch, nextDeliveryDays, esc, iso, ago, ymd, get db() { return load(); } };
+    load, save, reset, nextId, isHoliday, nextWorkDays, makeShipment, makeBooking, CARRIERS, roadOpts, money, convert, fmtDate, fmtDay, daysSince, product, box, latestBatch, batch, nextDeliveryDays, esc, iso, ago, ymd, get db() { return load(); } };
 })();

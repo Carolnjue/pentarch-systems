@@ -668,3 +668,19 @@ h3 > a { display: inline-block; padding: 9px 0; margin: -9px 0; }
 .pdocs td.c-img { width: 56px; }
 .zone-hint { display: block; color: var(--muted); font-size: .82rem; margin-top: 6px; line-height: 1.4; }
 .tier-note { font-size: .84rem; color: var(--muted); margin: 8px 0 14px; }
+/* Buyer portal: where the shipment is, and updates */
+.pstg { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 0; }
+.pstg li { position: relative; display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; padding: 0 0 12px; font-size: .88rem; }
+.pstg li::before { content: ''; position: absolute; left: 16px; top: 30px; bottom: 0; width: 2px; background: var(--line); }
+.pstg li:last-child::before { display: none; }
+.pstg li.done::before { background: var(--leaf-2); }
+.pstg li i { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: .78rem; border: 2px solid var(--line-2); background: var(--paper); color: var(--muted); }
+.pstg li.done i { background: var(--leaf-2); border-color: var(--leaf-2); color: #fff; }
+.pstg li.now i { border-color: var(--leaf-2); color: var(--leaf); box-shadow: 0 0 0 4px var(--sprout-2); }
+.pstg li i .ico { width: 14px; height: 14px; }
+.pstg li small { color: var(--muted); }
+.pfeed { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; font-size: .88rem; }
+.pfeed li { border-left: 3px solid var(--line-2); padding-left: 10px; }
+.pfeed li.alert { border-left-color: #b42318; }
+.pfeed li.booking { border-left-color: var(--leaf-2); }
+.pfeed time { display: block; color: var(--muted); font-size: .76rem; }

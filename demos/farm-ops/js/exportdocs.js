@@ -9,7 +9,8 @@
   const HS = { cabbage: '0704.90', capsicum: '0709.60', cucumber: '0707.00', courgette: '0709.93', beans: '0708.20', snowpeas: '0708.10', carrots: '0706.10', onion: '0703.10', avocado: '0804.40' };
   const CTN = { cabbage: 20, capsicum: 5, cucumber: 6, courgette: 5, beans: 4, snowpeas: 3, carrots: 10, onion: 25, avocado: 4 };
   const PACK = { cabbage: '20 kg mesh bag', capsicum: '5 kg carton', cucumber: '6 kg carton', courgette: '5 kg carton', beans: '4 kg carton', snowpeas: '3 kg carton', carrots: '10 kg carton', onion: '25 kg mesh bag', avocado: '4 kg carton' };
-  const isSea = (o) => ['FOB', 'CIF'].includes(o.incoterm);
+  // Sea or air: the booked shipment decides once there is one; before that, the Incoterm.
+  const isSea = (o) => { const s = o && o.shipment && window.SJ ? SJ.db.shipments.find((x) => x.id === o.shipment) : null; if (s) return s.legs.some((l) => l.mode === 'sea'); return ['FOB', 'CIF'].includes(o.incoterm); };
   const place = (k, s) => { const L = FL(); if (k === 'port' && s) { const d = L.DESTS[s.dest]; return d ? d.port : 'Destination port'; } return L.HUBS[k] ? L.HUBS[k].name : L.DESTS[k] ? L.DESTS[k].name : k; };
 
   // ---------- milestones ----------
@@ -38,6 +39,50 @@
     return out;
   }
   function eta(s) { return s.legs[s.legs.length - 1].end; }
+
+  // ---------- stage, alerts, updates and exceptions (shared by FarmGate and the buyer portal) ----------
+  // Five stops on the map timeline: farm, pack-house, JKIA or Mombasa, in transit, destination.
+  function stage(s, now) {
+    now = now || Date.now(); const L = s.legs; const t0 = +new Date(L[0].start), tEnd = +new Date(L[L.length - 1].end);
+    const m = L.find((l) => l.mode === 'air' || l.mode === 'sea'); const tMain = m ? +new Date(m.start) : t0;
+    const d = FL().DESTS[s.dest] || {};
+    const hub = m ? (m.mode === 'air' ? 'JKIA' : 'Mombasa port') : 'On the road';
+    const steps = [
+      { key: 'farm', label: 'Farm', note: 'Harvested and graded', at: t0 - 10 * 3600e3 },
+      { key: 'pack', label: 'Pack-house', note: 'Pre-cooled and packed', at: t0 - 3 * 3600e3 },
+      { key: 'hub', label: hub, note: m ? (m.mode === 'air' ? 'Cold store, airline acceptance' : 'Gated in, reefer plugged in') : 'Reefer truck', at: t0 },
+      { key: 'transit', label: 'In transit', note: m ? (m.mode === 'air' ? 'On the flight' : 'On the vessel') : 'On the road', at: tMain },
+      { key: 'dest', label: d.name ? d.name.split(',')[0] : 'Destination', note: 'Buyer\u2019s cold store', at: tEnd },
+    ];
+    let i = now >= tEnd ? 4 : (m && now >= tMain) ? 3 : now >= t0 ? 2 : now >= t0 - 3 * 3600e3 ? 1 : 0;
+    return { i, steps, done: i === 4 };
+  }
+  // Reefer alerts: runs of readings more than 2 degrees above the top of the crop's band (the same rule as the temperature report).
+  function alerts(s, upTo) {
+    const t = temps(s, upTo); if (!t.series.length) return [];
+    const lim = t.g.max + 2; const out = []; let cur = null;
+    // Readings back in range for under 40 minutes do not close an alert: one ramp exposure is one alert.
+    t.series.forEach((x) => { if (x.c > lim) { if (cur && new Date(x.t) - new Date(cur.end) <= 40 * 6e4) { cur.end = x.t; cur.peak = Math.max(cur.peak, x.c); } else { cur = { start: x.t, end: x.t, peak: x.c, leg: x.leg }; out.push(cur); } } });
+    return out.map((a) => Object.assign(a, { limit: t.g.max, minutes: Math.max(10, Math.round((new Date(a.end) - new Date(a.start)) / 6e4) + 10), mode: (s.legs[a.leg - 1] || {}).mode || '' }));
+  }
+  // What the buyer is told: booking, each milestone as it happens, and every temperature alert.
+  function updates(s, now) {
+    now = now || Date.now(); const out = [];
+    if (s.booking) out.push({ at: s.booking.at || s.created, kind: 'booking', text: 'Space booked with ' + s.booking.carrier + ', ref ' + s.booking.ref + '. Cut-off ' + new Date(s.booking.cutoff).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '.' });
+    milestones(s).filter((m) => m.done).forEach((m) => out.push({ at: m.at, kind: 'milestone', text: m.label + (m.where ? ', ' + m.where : '') + '.' }));
+    alerts(s, now).forEach((a) => out.push({ at: a.start, kind: 'alert', text: 'Temperature reached ' + a.peak.toFixed(1) + ' \u00b0C on the ' + ({ air: 'flight', sea: 'voyage', reefer: 'reefer truck', handling: 'handling', rail: 'rail', port: 'port' }[a.mode] || a.mode) + ' leg (band up to ' + a.limit + ' \u00b0C) for about ' + a.minutes + ' min, then came back into range.' }));
+    return out.filter((u) => new Date(u.at) <= now).sort((a, b) => new Date(b.at) - new Date(a.at));
+  }
+  // The notification log without repeating the milestone timeline: booking, alerts and the latest milestone.
+  function feed(s, now) { const u = updates(s, now); const last = u.find((x) => x.kind === 'milestone'); return u.filter((x) => x.kind !== 'milestone' || x === last); }
+  function exceptions(s, o, now) {
+    now = now || Date.now(); const out = []; const st = stage(s, now);
+    const al = alerts(s, now); if (al.length) out.push({ kind: 'temp', text: al.length + ' temperature alert' + (al.length > 1 ? 's' : '') + ', peak ' + Math.max(...al.map((a) => a.peak)).toFixed(1) + ' \u00b0C' });
+    if (o && o.ship && o.ship.by && new Date(eta(s)) > new Date(new Date(o.ship.by).setHours(23, 59, 0, 0))) out.push({ kind: 'late', text: 'Arrives after the buyer\u2019s required date (' + new Date(o.ship.by).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ')' });
+    if (o && st.i < 3) { const miss = docList(o).filter((d) => ['invoice', 'packing', 'phyto', 'origin'].includes(d.id) && !d.ok); if (miss.length && now > new Date(s.legs[0].start) - 24 * 3600e3) out.push({ kind: 'docs', text: 'Documents outstanding: ' + miss.map((d) => d.name.replace(/ (record|details)$/, '').toLowerCase()).join(', ') }); }
+    if (!s.booking) out.push({ kind: 'booking', text: 'No carrier booked' });
+    return out;
+  }
 
   // ---------- temperatures ----------
   function temps(s, upTo) {
@@ -196,10 +241,23 @@
       y = head(doc, 'Certificate of origin: details', 'CO-' + o.id);
       table(doc, y, ['Field', 'Detail'], [['Exporter', SJ.db.config.brand], ['Consignee', o.customer], ['Country of origin', 'Kenya'], ['Destination', (FL().DESTS[o.dest] || {}).name || o.area], ['Goods', R.map((r) => r.l.name + ' (HS ' + (HS[r.l.id] || '') + '), ' + r.net + ' kg').join('; ')], ['Invoice', 'CI-' + o.id], ['Issued by', 'Kenya National Chamber of Commerce and Industry']], { columnStyles: { 0: { cellWidth: 50, fontStyle: 'bold' } } });
     }
+    if (kind === 'phytocheck') {
+      y = head(doc, 'Phytosanitary request checklist', 'PC-' + o.id, 'For the KEPHIS inspection request');
+      y = table(doc, y, ['Check', 'Detail', 'Done'], [
+        ['Exporter registered', 'AFA\u2013HCD export licence and KEPHIS exporter registration current', st.licence ? 'Yes' : 'To do'],
+        ['Pack-house', 'Packed at the registered pack-house; lot codes on every carton', 'Yes'],
+        ['Pre-harvest intervals', 'Spray log shows every interval met for the lots in this order', st.phi ? 'Yes' : 'To do'],
+        ['Residue test', 'Lab sample per lot taken at harvest', st.mrl ? 'Yes' : 'To do'],
+        ['Importing country rules', ((FL().DESTS[o.dest] || {}).region === 'europe' ? 'EU: plant health certificate; check the pest list for each crop' : 'Check the importing country\u2019s plant health requirements'), 'Check'],
+        ['Inspection booked', 'Request through KenTrade at least 24 hours before dispatch; ePhyto where accepted', typeof st.phyto === 'string' ? 'Yes' : 'To do'],
+        ['Goods', R.map((r) => r.l.name + ' (HS ' + (HS[r.l.id] || '') + '), ' + r.net + ' kg').join('; '), ''],
+      ]);
+      F(doc); doc.setFontSize(8.5); doc.setTextColor(60, 69, 64); doc.text(doc.splitTextToSize('Working checklist for the inspection request. The certificate itself is issued by KEPHIS. Demo data.', 180), 15, y);
+    }
     if (kind === 'awb') {
       const d = FL().DESTS[o.dest] || {};
       y = head(doc, isSea(o) ? 'Bill of lading details' : 'Airway bill details', (isSea(o) ? 'BL-' : 'AWB ') + (s ? s.id.replace('SHP-', '706-') + '4' + o.id.slice(-3) : o.id));
-      table(doc, y, ['Field', 'Detail'], [['Shipper', SJ.db.config.brand + ', ' + SJ.db.config.collection], ['Consignee', o.customer + ', ' + o.area], ['Routing', isSea(o) ? 'Mombasa \u2192 ' + (d.port || '') : 'NBO \u2192 ' + (d.airport || '')], ['Departure', s ? new Date((s.legs.find((l) => l.mode === 'air' || l.mode === 'sea') || s.legs[0]).start).toLocaleString('en-GB') : 'To be confirmed'], ['Goods', 'Fresh vegetables, perishable (PER). ' + R.reduce((a, r) => a + r.ctn, 0) + ' pieces, gross ' + R.reduce((a, r) => a + r.gross, 0).toLocaleString('en-GB') + ' kg'], ['Handling', 'Keep at ' + [...new Set(o.lines.map((l) => FL().CROPS[SJ.product(l.id).crop].t))].join(' / ') + '. Do not freeze.'], ['Freight', ['CPT', 'CIF'].includes(o.incoterm) ? 'Prepaid' : 'Collect']], { columnStyles: { 0: { cellWidth: 50, fontStyle: 'bold' } } });
+      table(doc, y, ['Field', 'Detail'], [['Status', 'Placeholder until the ' + (isSea(o) ? 'shipping line' : 'airline') + ' issues the document'], ['Booking', s && s.booking ? s.booking.carrier + ', ref ' + s.booking.ref + ' (demo)' : 'Not booked yet'], ['Shipper', SJ.db.config.brand + ', ' + SJ.db.config.collection], ['Consignee', o.customer + ', ' + o.area], ['Routing', isSea(o) ? 'Mombasa \u2192 ' + (d.port || '') : 'NBO \u2192 ' + (d.airport || '')], ['Departure', s ? new Date((s.legs.find((l) => l.mode === 'air' || l.mode === 'sea') || s.legs[0]).start).toLocaleString('en-GB') : 'To be confirmed'], ['Goods', 'Fresh vegetables, perishable (PER). ' + R.reduce((a, r) => a + r.ctn, 0) + ' pieces, gross ' + R.reduce((a, r) => a + r.gross, 0).toLocaleString('en-GB') + ' kg'], ['Handling', 'Keep at ' + [...new Set(o.lines.map((l) => FL().CROPS[SJ.product(l.id).crop].t))].join(' / ') + '. Do not freeze.'], ['Freight', ['CPT', 'CIF'].includes(o.incoterm) ? 'Prepaid' : 'Collect']], { columnStyles: { 0: { cellWidth: 50, fontStyle: 'bold' } } });
     }
     if (kind === 'spray') {
       y = head(doc, 'Spray and harvest-interval record', 'SR-' + o.id, 'Lots in this order');
@@ -238,5 +296,5 @@
   function download(kind, o) { return ensureLibs().then(() => { const r = pdf(kind, o); r.doc.save(r.name); return r.name; }); }
   function tempCSV(s) { const t = temps(s); return 'time_eat,leg,mode,temp_c\n' + t.series.map((p) => new Date(p.t).toISOString() + ',' + p.leg + ',' + ((s.legs[p.leg - 1] || {}).mode || '') + ',' + p.c).join('\n'); }
 
-  window.XD = { ensureLibs, HS, CTN, PACK, SEA, legPath, along, where, farmLL, milestones, eta, temps, tempSVG, docList, lotFor, pdf, download, tempCSV, place };
+  window.XD = { stage, alerts, updates, feed, exceptions, ensureLibs, HS, CTN, PACK, SEA, legPath, along, where, farmLL, milestones, eta, temps, tempSVG, docList, lotFor, pdf, download, tempCSV, place };
 })();
