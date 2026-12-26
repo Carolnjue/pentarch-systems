@@ -27,7 +27,8 @@
         "Site survey results: feasibility, nearest FAT, drop length, expected signal",
         "Installation jobs by technician with en route / on site / complete steps",
         "Completing a job creates the account, PPPoE login, first invoice and welcome message",
-        "Daily run sheet for the field team; directions and call buttons per job"
+        "Daily run sheet for the field team; directions and call buttons per job",
+        "Jobs map with numbered stops and a route per technician"
       ]
     },
     {
@@ -46,7 +47,7 @@
         "Tickets with P1–P3 SLA clocks for response and resolution",
         "Assignment, replies by WhatsApp or SMS, internal notes and CSAT on resolve",
         "Send a technician from a ticket in one click",
-        "Declare an outage by zone, notify every affected customer, post updates and credit them on resolution"
+        "Declare an outage by zone, OLT/POP or estate, preview who is affected, notify by SMS and WhatsApp, post updates and credit them on resolution"
       ]
     },
     {
@@ -56,6 +57,16 @@
         "WhatsApp zone groups with auto-add for new customers and scheduled broadcasts (demo)",
         "Automated reminder-call campaigns with text-to-speech and press-1-to-pay (demo)",
         "IVR designer with a live tester that reads balances and outages"
+      ]
+    },
+    {
+      "name": "Network (MikroTik and RADIUS)",
+      "features": [
+        "Router (NAS) list with status, sessions, CPU and RouterOS scripts",
+        "Live PPPoE sessions with CoA disconnect",
+        "Plans pushed to RADIUS as rate limits with burst and fair-use (FUP) downgrade",
+        "Wireless CPE signal and CCQ with one-click re-align job",
+        "Simulated today and labelled; live connector on the roadmap"
       ]
     },
     {
@@ -250,6 +261,9 @@
     "ivr-1440.png",
     "jobs-1440.png",
     "jobs-390.png",
+    "jobs-map-1440.png",
+    "jobs-map-390.png",
+    "jobs-map-tomorrow-1440.png",
     "lead-drawer-1440.png",
     "leads-1440.png",
     "leads-390.png",
@@ -260,7 +274,14 @@
     "map-filtered-1440.png",
     "map-popup-1440.png",
     "message-log-1440.png",
+    "network-1440.png",
+    "network-390.png",
+    "network-cpe-1440.png",
+    "network-pppoe-1440.png",
+    "network-radius-1440.png",
+    "network-test-1440.png",
     "offers-1440.png",
+    "outage-area-1440.png",
     "outages-1440.png",
     "outages-390.png",
     "plans-1440.png",

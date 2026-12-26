@@ -36,7 +36,8 @@
         "Calls waiting with longest wait and who rings next",
         "Agents' live status and handle time",
         "Service level against target, abandonment and answered today",
-        "Ring-group performance and calls by hour; TV mode for an office screen"
+        "Ring-group performance and calls by hour; TV mode for an office screen",
+        "Supervisor alerts plus listen, whisper and barge on live calls (demo)"
       ]
     },
     {
@@ -54,7 +55,8 @@
         "Call log with filters, recordings and voicemail with transcript (demo playback)",
         "Missed, abandoned and voicemail calls create call-back tasks automatically",
         "CSAT by SMS after calls and chats, comments and daily trend",
-        "Data-protection settings for recording retention and access"
+        "Data-protection settings for recording retention and access",
+        "QA scoring on a weighted scorecard with a compliance cap, coaching notes, agent acknowledgement and Excel export"
       ]
     },
     {
@@ -239,6 +241,9 @@
     "ivr-390.png",
     "numbers-1440.png",
     "numbers-390.png",
+    "qa-1440.png",
+    "qa-390.png",
+    "qa-score-1440.png",
     "recording-1440.png",
     "settings-1440.png",
     "settings-390.png",
@@ -248,6 +253,7 @@
     "softphone-incall-390.png",
     "softphone-ringing-1440.png",
     "softphone-wrap-1440.png",
+    "supervisor-listen-1440.png",
     "ticket-drawer-1440.png",
     "tickets-1440.png",
     "tickets-390.png",

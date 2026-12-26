@@ -18,13 +18,13 @@
     ];
     const pops = zones.map((z, i) => ({ id: 'pop' + (i + 1), zone: z.id, name: `${z.name.toUpperCase().replace(/\s/g, '-')}-OLT-01`, type: i === 2 || i === 5 ? 'OLT + PtMP sector' : 'GPON OLT', lat: z.lat + 0.002, lng: z.lng - 0.002, ports: 16, used: 0 }));
     const plans = [
-      { id: 'pl1', name: 'Home Lite', speed: 10, price: 1500, type: 'Fibre', kind: 'Home' },
-      { id: 'pl2', name: 'Home Plus', speed: 20, price: 2500, type: 'Fibre', kind: 'Home' },
-      { id: 'pl3', name: 'Home Max', speed: 40, price: 3500, type: 'Fibre', kind: 'Home' },
-      { id: 'pl4', name: 'Home Ultra', speed: 80, price: 5000, type: 'Fibre', kind: 'Home' },
-      { id: 'pl5', name: 'Air 6', speed: 6, price: 1200, type: 'Fixed wireless', kind: 'Home' },
-      { id: 'pl6', name: 'Biashara 50', speed: 50, price: 7500, type: 'Fibre', kind: 'Business' },
-      { id: 'pl7', name: 'Biashara 100 Dedicated', speed: 100, price: 14000, type: 'Fibre', kind: 'Business' },
+      { id: 'pl1', name: 'Home Lite', speed: 10, price: 1500, type: 'Fibre', kind: 'Home', burst: 15, fup: 150, fupSpeed: 3, nightFree: true },
+      { id: 'pl2', name: 'Home Plus', speed: 20, price: 2500, type: 'Fibre', kind: 'Home', burst: 30, fup: 400, fupSpeed: 6, nightFree: true },
+      { id: 'pl3', name: 'Home Max', speed: 40, price: 3500, type: 'Fibre', kind: 'Home', burst: 60, fup: 0, fupSpeed: 10 },
+      { id: 'pl4', name: 'Home Ultra', speed: 80, price: 5000, type: 'Fibre', kind: 'Home', burst: 120, fup: 0, fupSpeed: 20 },
+      { id: 'pl5', name: 'Air 6', speed: 6, price: 1200, type: 'Fixed wireless', kind: 'Home', burst: 8, fup: 80, fupSpeed: 2, nightFree: false },
+      { id: 'pl6', name: 'Biashara 50', speed: 50, price: 7500, type: 'Fibre', kind: 'Business', burst: 75, fup: 0, fupSpeed: 10 },
+      { id: 'pl7', name: 'Biashara 100 Dedicated', speed: 100, price: 14000, type: 'Fibre', kind: 'Business', burst: 100, fup: 0, fupSpeed: 20 },
     ];
     const techs = [
       { id: 'tc1', name: 'Kelvin Otieno', phone: '0723554108', zones: ['z1', 'z7'] },

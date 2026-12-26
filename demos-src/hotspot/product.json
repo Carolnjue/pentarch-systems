@@ -36,9 +36,9 @@
       "name": "Vouchers and resellers",
       "features": [
         "Generate batches of up to 500 codes per package, site and reseller",
-        "Print voucher cards with QR codes, cut-ready, 12 per A4 page",
+        "Print an A4 sheet of 40 QR voucher slips per page, or large counter cards (12 per page)",
         "Void lost batches; search any code and see who used it",
-        "Reseller commission rates, sales, balance due and M-Pesa B2C payout (demo)",
+        "Reseller commission with an optional bonus tier above a monthly sales target, balance due and M-Pesa B2C payout (demo)",
         "Commission statement in Excel with COUNTIFS/SUMIFS formulas",
         "Agent phone app: sell codes for cash, see commission, request stock and withdraw to M-Pesa, with admin approval"
       ]
@@ -231,6 +231,7 @@
     "agent-home-1440.png",
     "agent-home-390.png",
     "agent-login-1440.png",
+    "agent-mysales-1440.png",
     "agent-sold-1440.png",
     "agent-stock-1440.png",
     "buyer-drawer-1440.png",
@@ -252,6 +253,7 @@
     "portal-online-390.png",
     "portal-points-1440.png",
     "portal-stk-1440.png",
+    "print-chooser-1440.png",
     "reports-1440.png",
     "reports-390.png",
     "resellers-1440.png",
@@ -267,6 +269,7 @@
     "sms-390.png",
     "sms-log-1440.png",
     "tour-step1-1440.png",
+    "voucher-a4-sheet.png",
     "voucher-cards-print.png",
     "voucher-codes-1440.png",
     "vouchers-1440.png",

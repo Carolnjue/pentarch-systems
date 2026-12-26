@@ -34,8 +34,8 @@
       { id: 'p8', name: '1 GB Data', price: 35, mins: 4320, mb: 1024, down: 10, up: 3, devices: 1, visible: true, tag: 'Data' },
     ];
     const resellers = [
-      { id: 'g1', name: 'Joseph Mwaura', phone: '0722418093', area: 'Githurai 45 Stage', commission: 12, active: true, payouts: [{ t: now - 8 * D, amount: 980, ref: 'SLK4R2T9QA' }] },
-      { id: 'g2', name: 'Esther Akinyi', phone: '0711903264', area: 'Juja Hostels Gate C', commission: 10, active: true, payouts: [{ t: now - 15 * D, amount: 410, ref: 'SLB7H1X0PD' }] },
+      { id: 'g1', name: 'Joseph Mwaura', phone: '0722418093', area: 'Githurai 45 Stage', commission: 12, tierOver: 12000, tierRate: 15, active: true, payouts: [{ t: now - 8 * D, amount: 980, ref: 'SLK4R2T9QA' }] },
+      { id: 'g2', name: 'Esther Akinyi', phone: '0711903264', area: 'Juja Hostels Gate C', commission: 10, tierOver: 8000, tierRate: 12, active: true, payouts: [{ t: now - 15 * D, amount: 410, ref: 'SLB7H1X0PD' }] },
       { id: 'g3', name: 'Daniel Kiplagat', phone: '0790235117', area: 'Rongai Terminus', commission: 10, active: true, payouts: [] },
       { id: 'g4', name: 'Grace Wairimu', phone: '0748120556', area: 'Utawala Greens Estate', commission: 8, active: false, payouts: [] },
     ];
