@@ -1,5 +1,6 @@
 /* Shared reference data for the Pentarch solar product line.
-   Irradiance: indicative long-term peak sun hours (kWh/m²/day on a tilted plane), rounded from public solar atlases. Verify on site.
+   Irradiance: indicative long-term peak sun hours (kWh/m²/day), rounded. They sit inside the national 4–6 kWh/m²/day range of the
+   Ministry of Energy SWERA assessment, with up to 7 in Turkana, and below profileSOLAR's per-kWp yield estimates for Nairobi, Mombasa and Kisumu. Verify on site.
    Prices: indicative Nairobi trade prices in KES, December 2026. Editable in every product. */
 window.SOLAR = (function () {
   const counties = [
@@ -14,7 +15,7 @@ window.SOLAR = (function () {
     ['Bungoma', 0.564, 34.56, 5.3], ['Busia', 0.46, 34.11, 5.4], ['Mombasa', -4.043, 39.668, 5.6], ['Kilifi', -3.63, 39.85, 5.7],
     ['Kwale', -4.174, 39.452, 5.5], ['Lamu', -2.27, 40.9, 5.8], ['Tana River', -1.5, 40.03, 6.0], ['Taita-Taveta', -3.396, 38.556, 5.7],
     ['Garissa', -0.453, 39.646, 6.2], ['Wajir', 1.747, 40.057, 6.3], ['Mandera', 3.937, 41.856, 6.3], ['Isiolo', 0.354, 37.582, 6.1],
-    ['Marsabit', 2.335, 37.99, 6.4], ['Samburu', 1.1, 36.7, 6.2], ['Turkana', 3.12, 35.6, 6.4]
+    ['Marsabit', 2.335, 37.99, 6.5], ['Samburu', 1.1, 36.7, 6.2], ['Turkana', 3.12, 35.6, 6.6]
   ].map(([name, lat, lng, psh]) => ({ name, lat, lng, psh }));
 
   /* KPLC all-in cost per kWh (energy charge + fuel 3.51 + forex 0.89 + levies + VAT), Dec 2026 */
@@ -27,6 +28,12 @@ window.SOLAR = (function () {
     { code: 'GEN', label: 'Diesel generator (approx. KES 62/kWh)', energy: 0, allin: 62 }
   ];
 
+  /* VAT defaults under the VAT Act (KRA consolidated edition, 2026):
+     - PV modules: First Schedule Part I item 113, specialised solar equipment (exempt; the item applies on the energy CS's recommendation).
+     - Lithium-ion and solar batteries of tariff heading 8507.60.00: Second Schedule item 32 (zero-rated, wording clarified by the Finance Act 2026).
+     - Deep-cycle batteries that store solar power: item 113 (exempt).
+     - Everything else (inverters with AC output, cable, mounting, protection, pumps, labour): 16% unless the client holds an exemption. */
+  const vatDefault = (cat, sku) => (cat === 'Panel' ? 'Exempt' : sku === 'BAT-GEL200' ? 'Exempt' : cat === 'Battery' ? 'Zero-rated' : 'Standard');
   /* catalogue: cat, sku, name, unit, cost, price, spec */
   const cat = [
     ['Panel', 'PV-JA550', 'JA Solar 550 W mono PERC module', 'pc', 10800, 12800, { w: 550, voc: 49.9, isc: 13.9, vmp: 41.96, imp: 13.11 }],
@@ -68,7 +75,7 @@ window.SOLAR = (function () {
     ['Pump', 'PMP-DC750', 'DC solar surface pump 750 W with controller', 'pc', 38000, 48000, { w: 750 }],
     ['Pump', 'PMP-SUB11', 'Solar submersible pump 1.1 kW, 4-inch, with MPPT drive', 'pc', 98000, 125000, { w: 1100 }],
     ['Pump', 'PMP-SUB22', 'Solar submersible pump 2.2 kW, 4-inch, with VFD', 'pc', 165000, 205000, { w: 2200 }]
-  ].map(([cat, sku, name, unit, cost, price, spec]) => ({ id: sku, cat, sku, name, unit, cost, price, vat: 'Standard', spec }));
+  ].map(([cat, sku, name, unit, cost, price, spec]) => ({ id: sku, cat, sku, name, unit, cost, price, vat: vatDefault(cat, sku), spec }));
 
   const appliances = [
     ['LED bulb 9 W', 9, 6, 0.4, 1], ['LED tube 18 W', 18, 8, 0.5, 1], ['Television 43" LED', 85, 5, 0.6, 1], ['Satellite decoder', 15, 5, 0.6, 1],
@@ -100,5 +107,5 @@ window.SOLAR = (function () {
     contractor: [['C1', 'Solar PV contractor (design and installation; needs a T3 technician)'], ['V1', 'Vendor / manufacturer, class 1'], ['V2', 'Vendor / manufacturer, class 2']],
     netMeter: { domestic1: 4, domestic3: 10, ciMaxMW: 1, credit: 0.5 }
   };
-  return { counties, tariffs, catalogue: cat, appliances, names, places, phone, person, epra, county: (n) => counties.find((c) => c.name === n) || counties[0] };
+  return { vatDefault, counties, tariffs, catalogue: cat, appliances, names, places, phone, person, epra, county: (n) => counties.find((c) => c.name === n) || counties[0] };
 })();

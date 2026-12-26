@@ -371,6 +371,18 @@
     show();
   };
 
+  /* ---------- DSS workspace: one shared key across the solar apps (same origin) ---------- */
+  K.WS_KEY = 'pss:dss-workspace';
+  K.SUITE = [['solar-design', 'Solar Design', 'calculator'], ['solar-field', 'Solar Field', 'hard-hat'], ['solar-monitor', 'Solar Monitor', 'map'], ['solar-payg', 'PayGo', 'wallet'], ['solar-irrigation', 'FarmFlow', 'sprout']];
+  K.wsRead = () => { try { return Object.assign({ jobs: [], calls: [], feed: [] }, JSON.parse(localStorage.getItem(K.WS_KEY)) || {}); } catch (e) { return { jobs: [], calls: [], feed: [] }; } };
+  K.wsWrite = (w) => { try { localStorage.setItem(K.WS_KEY, JSON.stringify(w)); } catch (e) {} };
+  /* push an item for another app; status 'new' until that app takes it */
+  K.wsPush = (box, item, feedText) => { const w = K.wsRead(); const it = Object.assign({ wid: K.uid('W'), at: Date.now(), from: K.cfg.key, status: 'new' }, item); w[box].unshift(it); if (feedText) w.feed.unshift({ at: Date.now(), app: K.cfg.short, text: feedText }); w.feed = w.feed.slice(0, 60); K.wsWrite(w); return it; };
+  /* take new items of a box: fn(item) returns a result note; items are marked taken */
+  K.wsTake = (box, fn) => { const w = K.wsRead(); let n = 0; w[box].forEach((it) => { if (it.status === 'new') { const r = fn(it); if (r !== false) { it.status = 'taken'; it.takenAt = Date.now(); it.result = r || ''; n++; } } }); if (n) K.wsWrite(w); return n; };
+  K.wsFind = (box, pred) => K.wsRead()[box].find(pred);
+  window.addEventListener('storage', (e) => { if (e.key === K.WS_KEY && K.cfg && K.cfg.onWorkspace) { K.cfg.onWorkspace(); } });
+
   /* ---------- app shell ---------- */
   /* cfg: {key, name, short, tagline, tenant:{name,sub}, nav:[{grp, items:[{id,label,icon,count()}]}], routes:{id:fn(el,params)}, seed, tour:[], home, topActions()} */
   K.app = function (cfg) {
@@ -381,6 +393,7 @@
     <div class="app"><aside class="side" id="side"><div class="wm"><span class="k">PENTARCH</span><span class="n">${K.esc(cfg.short)}<i></i></span></div>
       <div class="tenant"><span class="av">DSS</span><div><b>${K.esc((K.db.company && K.db.company.name) || 'Dynamic Smart Systems')}</b><span>${K.esc(cfg.tenantSub || 'Utawala, Nairobi')}</span></div></div>
       <nav class="nav" id="nav"></nav>
+      <div class="suite" aria-label="DSS workspace"><div class="grp">DSS workspace</div>${K.SUITE.map(([slug, label, ic]) => `<a href="../${slug}/" class="${slug === cfg.key ? 'on' : ''}" ${slug === cfg.key ? 'aria-current="page"' : ''}>${K.icon(ic)}<span>${label}</span></a>`).join('')}</div>
       <div class="side-foot"><span>by <b>Pentarch Systems</b></span><span class="row" style="gap:2px"><button class="btn ghost sm icon" id="k-help" title="Help and tour" aria-label="Help">${K.icon('circle-help')}</button><button class="btn ghost sm icon" id="k-theme" title="Switch theme" aria-label="Switch theme">${K.icon(K.theme() === 'dark' ? 'sun' : 'moon')}</button></span></div></aside>
       <div class="main"><header class="top"><button class="btn ghost icon menu-btn" id="k-menu" aria-label="Open menu">${K.icon('menu')}</button><div class="crumb" id="crumb"></div><div class="sp"></div><div class="row" id="topacts" style="flex-wrap:nowrap"></div></header><main class="page" id="main" tabindex="-1"></main></div></div>`;
     $('#k-menu').onclick = () => document.body.classList.toggle('nav-open');
@@ -388,6 +401,7 @@
     $('#k-theme').onclick = () => { K.setTheme(K.theme() === 'dark' ? 'light' : 'dark'); $('#k-theme').innerHTML = K.icon(K.theme() === 'dark' ? 'sun' : 'moon'); K.route(); };
     $('#k-help').onclick = () => K.help();
     window.addEventListener('hashchange', () => K.route());
+    if (cfg.onWorkspace) cfg.onWorkspace(true);
     K.route();
     if (cfg.tour) setTimeout(() => K.tour(cfg.tour), 700);
     if (cfg.tick) setInterval(() => { try { cfg.tick(); } catch (e) { console.error(e); } }, cfg.tickMs || 3000);

@@ -7,7 +7,8 @@ Eight device concepts for Dynamic Smart Systems (Genesis House, Utawala, Nairobi
 - **Retail parts** means single units bought in Nairobi in December 2026, with the shop named and linked in the source list at the end. Several Nerokas lines showed "out of stock" on the day; Jumia and Jiji carry the same modules.
 - **Estimate** means no Kenyan listing was found for that exact part, so the figure is a typical Nairobi trade price. Confirm it before quoting.
 - **Volume cost** is the expected cost per unit at 100+ units. It assumes a custom PCB with a bare ESP32-WROOM module and imported modules (LCSC or AliExpress). It is usually 40–55% of the retail-parts total.
-- **Sell price** is a proposed DSS price to the client, excluding VAT. Installation is quoted separately unless stated.
+- **Sell price** is a proposed DSS price to the client, excluding VAT. Installation is quoted separately unless stated. "+ plan" means a DSS service plan the client pays DSS; Pentarch software costs are not shown.
+- **VAT.** These devices are monitoring and control electronics, so they carry VAT at 16%. The exemption in the VAT Act (First Schedule Part I item 113) covers specialised solar generation equipment such as photovoltaic modules, and the zero rate (Second Schedule item 32) covers solar and lithium-ion batteries of tariff heading 8507.60.00 (KRA consolidated VAT Act, 2026: https://www.kra.go.ke/images/publications/Value-Added-Tax-Act-2026.pdf).
 
 | # | Device | BOM at retail parts (KES) | Volume cost (KES) | Proposed sell price (KES) | Feeds |
 |---|---|---|---|---|---|
@@ -40,7 +41,7 @@ Eight device concepts for Dynamic Smart Systems (Genesis House, Utawala, Nairobi
 
 **Build notes.** Use one Modbus register map per inverter brand and pick it during commissioning. The SIM800L is a 2G module, which works on Safaricom today; version 2 should move to a 4G Cat-1 module such as the SIMCom A7670, at an estimated KES 3,500–4,500 in Nairobi, before 2G is switched off. Budget KES 100–250 a month for M2M data (estimate).
 
-**Dashboard.** Pentarch Solar Monitor: the fleet map, site power flow, alarms and the client savings app.
+**Dashboard.** Pentarch Solar Monitor: the fleet map, site power flow, alarms and the client savings app. An alarm can be sent straight to Pentarch Solar Field as a service call for the crew.
 
 **Pitch.** Every DSS system with a SolarLink logger tells you it has a problem before the client calls you. A battery running low, an inverter fault, a Kenya Power outage or panels losing a fifth of their output to dust all show on one map for every brand you install. The client gets a phone view of what the sun saved them this month. You get a reason to sell a yearly service plan instead of waiting for a breakdown call.
 

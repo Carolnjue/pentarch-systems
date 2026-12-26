@@ -25,7 +25,8 @@
         "Animated power flow: solar, battery, loads and grid",
         "Today's solar and load curve, last 30 days of yield",
         "Equipment register: inverter model and serial, battery, logger",
-        "Inverter temperature and battery state of charge"
+        "Inverter temperature and battery state of charge",
+        "Expected against actual daily yield, and a CSV of today's readings"
       ]
     },
     {
@@ -35,7 +36,8 @@
         "Acknowledge, clear or turn an alarm into a ticket",
         "Tickets with priority, technician, due date and activity log",
         "SMS to technicians and clients (demo)",
-        "Late tickets highlighted"
+        "Late tickets highlighted",
+        "Send an alarm or ticket to Pentarch Solar Field as a service call"
       ]
     },
     {

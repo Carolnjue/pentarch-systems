@@ -37,7 +37,8 @@
         "Record used and returned per line",
         "Variance in quantity and shillings",
         "Post returns back to stock",
-        "Reorder alerts and stock sheet in Excel with formulas"
+        "Reorder alerts and stock sheet in Excel with formulas",
+        "Materials list from the won quote, issued in one tap with shortages flagged"
       ]
     },
     {
@@ -47,7 +48,8 @@
         "Pass, Fail or N/A per test",
         "Technician and client signatures on screen",
         "Equipment serial numbers",
-        "Printable completion certificate"
+        "Printable completion certificate",
+        "Handover blocked unless a T3 technician with a valid licence commissions hybrid and grid-tie systems"
       ]
     },
     {
@@ -90,7 +92,7 @@
     },
     {
       "q": "Can it take jobs from won quotes?",
-      "a": "That link is on the roadmap: a won quote in Pentarch Solar Design will open a job with its bill of materials ready to issue. Today a job is created in two clicks from the client's details."
+      "a": "Yes. When a quote is marked Won in Pentarch Solar Design, the job appears here at the Survey stage with a survey visit booked, and its bill of materials becomes a materials list you can issue from the store in one tap. Alarms and tickets sent from Pentarch Solar Monitor arrive as service calls."
     }
   ],
   "video_script": [

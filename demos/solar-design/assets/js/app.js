@@ -26,15 +26,21 @@
     const surgeW = peakW + Math.max(0, ...loads.map((l) => l.w * (l.surge - 1)));
     const county = S.county(p.county);
     const psh = (K.db.psh && K.db.psh[county.name]) || county.psh;
-    const pr = d.pr;
+    const OF = { north: 1, south: 1, flat: 0.97, east: 0.9, west: 0.9 };
+    const orientF = OF[d.orient || 'north'] || 1, shade = K.clamp(d.shade || 0, 0, 0.5);
+    const pr = +(d.pr * orientF * (1 - shade)).toFixed(3);
     const pan = item(d.panel) || item('PV-JA550');
     // inverter
     const needKW = Math.max(peakW * 1.25, surgeW / 2) / 1000;
     const kinds = d.type === 'grid' ? ['grid'] : d.type === 'hybrid' ? ['hybrid'] : ['off', 'hybrid'];
-    const invs = K.db.catalogue.filter((c) => c.cat === 'Inverter' && kinds.includes(c.spec.kind)).sort((a, b) => a.spec.kw - b.spec.kw);
+    const all = K.db.catalogue.filter((c) => c.cat === 'Inverter' && kinds.includes(c.spec.kind)).sort((a, b) => a.spec.kw - b.spec.kw);
+    const phased = all.filter((c) => (d.phase === 3 ? c.spec.phase === 3 : c.spec.phase !== 3));
+    const invs = phased.length ? phased : all;
+    if (!phased.length && d.phase === 3) w.warn.push('No three-phase inverter of this type in the catalogue: a single-phase unit is used. Add a three-phase model or balance loads across phases.');
     let inv = d.inverter !== 'auto' ? item(d.inverter) : null, invN = 1;
     if (!inv) { inv = invs.find((x) => x.spec.kw >= needKW); if (!inv) { inv = invs[invs.length - 1]; invN = Math.ceil(needKW / inv.spec.kw); } }
     else invN = Math.max(1, Math.ceil(needKW / inv.spec.kw));
+    if (d.phase === 3 && inv.spec.phase !== 3 && phased.length) w.warn.push(`${inv.name} is single-phase but the site is three-phase. Choose a three-phase inverter or confirm a single-phase backup circuit.`);
     const invKW = inv.spec.kw * invN;
     // PV
     const pvWh = dayWh * d.coverage;
@@ -97,7 +103,8 @@
       bat ? `Battery cable     = ${K.n(iBat)} A at ${vBus} V, ${d.lenBat} m, ≤1% drop → ${mmBat} mm²; fuse ${batFuse} A` : '',
       `AC output         = ${K.n(iAC, 1)} A, ${d.lenAC} m, ≤3% drop → ${mmAC} mm²; breaker ${acBrk} A`,
       `PV breaker        = 1.25 × Isc ${pan.spec.isc} A × strings per MPPT → ${dcBrk} A DC`,
-      `Expected yield    = ${K.n(kwp, 2)} kWp × ${psh} × ${pr} = ${K.n(genDay, 1)} kWh/day (${K.n(genMonth)} kWh/month)`
+      `Expected yield    = ${K.n(kwp, 2)} kWp × ${psh} × ${pr} = ${K.n(genDay, 1)} kWh/day (${K.n(genMonth)} kWh/month)`,
+      `Effective PR      = ${d.pr} base × ${orientF} facing ${d.orient || 'north'} × (1 − ${K.pct(shade, 0)} shading) = ${pr}`
     );
     if (d.type === 'grid' || d.type === 'hybrid') {
       const cap = d.phase === 3 ? S.epra.netMeter.domestic3 : S.epra.netMeter.domestic1;
@@ -139,6 +146,7 @@
   }
   const sig = (r) => [r.pan.sku, r.nPanels, r.inv.sku, r.invN, r.bat ? r.bat.sku : '-', r.batN].join('|');
   const stale = (p) => p.bom.length && p.bomSig && p.bomSig !== sig(calc(p)) ? `<div class="note warn" style="margin-bottom:12px"><b>The design has changed since this bill of materials was built.</b> <button class="btn sm" data-do="regen2" style="margin-left:8px">${I('refresh-cw')}Rebuild from design</button></div>` : '';
+  const SCOPE = 'Supply, installation, testing and commissioning of the system listed, including mounting, cabling, protection and earthing. Excludes civil works, trenching beyond 10 m, changes to the client’s wiring beyond the distribution board, and Kenya Power fees for net metering.';
   const vatRate = (v) => (v === 'Standard' ? 0.16 : 0);
   function totals(p) {
     const lines = p.bom || [];
@@ -181,34 +189,39 @@
     K.db = db;
     const A = (n, qty) => { const a = S.appliances.find((x) => x.name === n); return { id: K.uid('R'), name: a.name, qty, w: a.w, h: a.h, night: a.night, surge: a.surge }; };
     const P = [
-      ['Wanjiru Kamau', 'Home', 'Utawala', 'Nairobi', 'hybrid', 'Won', 'DC3', [['LED bulb 9 W', 14], ['Television 43" LED', 2], ['Fridge 300 L', 1], ['Wi-Fi router', 1], ['Laptop', 2], ['Water pump 0.5 hp', 1], ['Microwave', 1], ['CCTV DVR with 4 cameras', 1], ['Iron box', 1]], 18],
-      ['Greenleaf Academy, Ruai', 'School', 'Ruai', 'Nairobi', 'hybrid', 'Sent', 'SC3', [['LED tube 18 W', 48], ['Desktop PC with monitor', 20], ['Printer (laser)', 2], ['Wi-Fi router', 2], ['Water pump 1 hp', 1], ['Fridge 300 L', 1], ['CCTV DVR with 4 cameras', 2]], 12],
-      ['Utawala Family Clinic', 'Clinic', 'Utawala', 'Nairobi', 'hybrid', 'Draft', 'SC3', [['LED tube 18 W', 22], ['Fridge 200 L (inverter)', 2], ['Desktop PC with monitor', 4], ['Wi-Fi router', 1], ['Water dispenser', 1], ['Ceiling fan', 6], ['CCTV DVR with 4 cameras', 1]], 6],
-      ['Otieno Odhiambo', 'Home', 'Kitengela', 'Kajiado', 'off', 'Won', 'DC2', [['LED bulb 9 W', 10], ['Television 43" LED', 1], ['Satellite decoder', 1], ['Fridge 200 L (inverter)', 1], ['Phone charging', 4], ['Laptop', 1]], 3],
-      ['Kangundo Road Cold Store', 'Business', 'Kangundo', 'Machakos', 'hybrid', 'Sent', 'SC3', [['Chest freezer 300 L', 4], ['LED tube 18 W', 10], ['Desktop PC with monitor', 1], ['CCTV DVR with 4 cameras', 1]], 9],
-      ['Mutua Musyoka farm', 'Farm', 'Wote', 'Makueni', 'off', 'Draft', 'GEN', [['Water pump 1 hp', 1], ['LED bulb 9 W', 6], ['Phone charging', 3], ['Television 43" LED', 1]], 1],
+      ['Wanjiru Kamau', 'Home', 'Utawala', 'Nairobi', 'hybrid', 'Won', 'DC3', [['LED bulb 9 W', 14], ['Television 43" LED', 2], ['Fridge 300 L', 1], ['Wi-Fi router', 1], ['Laptop', 2], ['Water pump 0.5 hp', 1], ['Microwave', 1], ['CCTV DVR with 4 cameras', 1], ['Iron box', 1]], 60],
+      ['Greenleaf Academy, Ruai', 'School', 'Ruai', 'Nairobi', 'hybrid', 'Won', 'SC3', [['LED tube 18 W', 48], ['Desktop PC with monitor', 20], ['Printer (laser)', 2], ['Wi-Fi router', 2], ['Water pump 1 hp', 1], ['Fridge 300 L', 1], ['CCTV DVR with 4 cameras', 2]], 34],
+      ['Ruai Family Hospital', 'Clinic', 'Ruai', 'Nairobi', 'hybrid', 'Won', 'SC3', [['LED tube 18 W', 22], ['Fridge 200 L (inverter)', 2], ['Desktop PC with monitor', 4], ['Wi-Fi router', 1], ['Water dispenser', 1], ['Ceiling fan', 6], ['CCTV DVR with 4 cameras', 1]], 20],
+      ['Otieno Odhiambo', 'Home', 'Kitengela', 'Kajiado', 'off', 'Won', 'DC2', [['LED bulb 9 W', 10], ['Television 43" LED', 1], ['Satellite decoder', 1], ['Fridge 200 L (inverter)', 1], ['Phone charging', 4], ['Laptop', 1]], 110],
+      ['Kangundo Road Cold Store', 'Business', 'Kangundo', 'Machakos', 'hybrid', 'Won', 'SC3', [['Chest freezer 300 L', 4], ['LED tube 18 W', 10], ['Desktop PC with monitor', 1], ['CCTV DVR with 4 cameras', 1]], 9],
+      ['Mutua Musyoka farm', 'Farm', 'Wote', 'Makueni', 'off', 'Won', 'GEN', [['Water pump 1 hp', 1], ['LED bulb 9 W', 6], ['Phone charging', 3], ['Television 43" LED', 1]], 8],
       ['Chebet Koech', 'Home', 'Eldoret', 'Uasin Gishu', 'grid', 'Lost', 'DC3', [['LED bulb 9 W', 18], ['Television 43" LED', 2], ['Fridge 300 L', 1], ['Washing machine', 1], ['Air conditioner 12,000 BTU (inverter)', 1], ['Electric kettle', 1]], 25],
-      ['Joska Barber and Salon', 'Business', 'Joska', 'Machakos', 'hybrid', 'Won', 'SC2', [['LED tube 18 W', 6], ['Hair dryer (salon)', 2], ['Barber clipper', 4], ['Television 43" LED', 1], ['Water dispenser', 1]], 30],
-      ['St. Monica Church, Syokimau', 'Church', 'Syokimau', 'Machakos', 'grid', 'Sent', 'SC3', [['LED tube 18 W', 30], ['Ceiling fan', 10], ['Desktop PC with monitor', 1], ['CCTV DVR with 4 cameras', 1]], 40]
+      ['Joska Barber and Salon', 'Business', 'Joska', 'Machakos', 'hybrid', 'Won', 'SC2', [['LED tube 18 W', 6], ['Hair dryer (salon)', 2], ['Barber clipper', 4], ['Television 43" LED', 1], ['Water dispenser', 1]], 220],
+      ['St. Monica Church, Syokimau', 'Church', 'Syokimau', 'Machakos', 'grid', 'Won', 'SC3', [['LED tube 18 W', 30], ['Ceiling fan', 10], ['Desktop PC with monitor', 1], ['CCTV DVR with 4 cameras', 1]], 12],
+      ['Kitengela Agrovet', 'Business', 'Kitengela', 'Kajiado', 'hybrid', 'Won', 'SC2', [['LED tube 18 W', 8], ['Chest freezer 300 L', 1], ['Desktop PC with monitor', 1], ['Wi-Fi router', 1]], 10],
+      ['Kamulu Day Secondary School', 'School', 'Kamulu', 'Nairobi', 'hybrid', 'Sent', 'SC3', [['LED tube 18 W', 64], ['Desktop PC with monitor', 30], ['Printer (laser)', 2], ['Wi-Fi router', 2], ['Water pump 1 hp', 1], ['CCTV DVR with 4 cameras', 2], ['Fridge 300 L', 1]], 3],
+      ['Mama Njeri Supermarket, Joska', 'Business', 'Joska', 'Machakos', 'hybrid', 'Sent', 'SC3', [['LED tube 18 W', 24], ['Chest freezer 300 L', 3], ['Desktop PC with monitor', 2], ['CCTV DVR with 4 cameras', 1], ['Water dispenser', 1]], 5],
+      ['Syokimau Dental Clinic', 'Clinic', 'Syokimau', 'Machakos', 'hybrid', 'Draft', 'SC3', [['LED tube 18 W', 12], ['Air conditioner 12,000 BTU (inverter)', 1], ['Desktop PC with monitor', 2], ['Fridge 200 L (inverter)', 1], ['Wi-Fi router', 1]], 1],
+      ['Wambui Ndungu', 'Home', 'Ruai', 'Nairobi', 'hybrid', 'Draft', 'DC3', [['LED bulb 9 W', 12], ['Television 43" LED', 1], ['Fridge 300 L', 1], ['Wi-Fi router', 1], ['Laptop', 1], ['Iron box', 1], ['Phone charging', 4]], 2]
     ];
     P.forEach(([name, seg, area, county, type, status, tariff, loads, daysAgo], i) => {
       const p = newProject({ client: name, segment: seg, area, county, status, tariff, phone: S.phone() });
-      p.design.type = type; p.design.autonomy = type === 'off' ? 1.5 : 1; p.design.netMeter = type !== 'off' && seg !== 'Farm';
+      p.design.type = type; p.design.autonomy = type === 'off' ? 1.5 : 1; p.design.netMeter = type !== 'off' && seg !== 'Farm'; if (seg === 'School') p.design.phase = 3;
       if (seg === 'Farm') p.design.mount = 'ground';
       p.loads = loads.map(([n, q]) => A(n, q));
       p.created = Date.now() - daysAgo * 864e5; p.updated = p.created + 864e5;
       const r = calc(p); p.bom = bomFrom(p, r);
-      if (status === 'Won') p.discount = 0.03;
+      if (status === 'Won') { p.discount = 0.03; p.fieldSent = 'seed'; }
       db.projects.push(p);
     });
-    db.activity = [{ id: 'a1', at: Date.now() - 3600e3, text: 'Quote DSS-Q-0002 sent to Greenleaf Academy, Ruai', kind: 'info' }, { id: 'a2', at: Date.now() - 86400e3, text: 'Quote DSS-Q-0001 accepted by Wanjiru Kamau', kind: 'good' }];
+    db.activity = [{ id: 'a1', at: Date.now() - 3 * 3600e3, text: 'Quote DSS-Q-0011 sent to Kamulu Day Secondary School', kind: 'info' }, { id: 'a2', at: Date.now() - 2 * 86400e3, text: 'Quote DSS-Q-0010 accepted by Kitengela Agrovet', kind: 'good' }];
     return db;
   }
   function newProject(o = {}) {
     return Object.assign({
       id: K.uid('P'), ref: K.seq('q', (K.db.company && K.db.company.prefix) || 'DSS-Q-'), client: '', phone: '', email: '', segment: 'Home', area: '', county: 'Nairobi', status: 'Draft', tariff: 'DC3', discount: 0, escalation: 0.06,
-      created: Date.now(), updated: Date.now(), loads: [], bom: [], notes: '',
-      design: { type: 'hybrid', diversity: 0.6, pr: 0.75, coverage: 1, autonomy: 1, backup: 1, panel: 'PV-JA550', inverter: 'auto', battery: 'BAT-LF48', lenPV: 15, lenBat: 2, lenAC: 10, mount: 'roof', phase: 1, netMeter: true }
+      created: Date.now(), updated: Date.now(), loads: [], bom: [], notes: '', terms: '', scope: SCOPE,
+      design: { type: 'hybrid', diversity: 0.6, pr: 0.75, coverage: 1, autonomy: 1, backup: 1, panel: 'PV-JA550', inverter: 'auto', battery: 'BAT-LF48', lenPV: 15, lenBat: 2, lenAC: 10, mount: 'roof', orient: 'north', shade: 0, phase: 1, netMeter: true }
     }, o);
   }
 
@@ -249,7 +262,7 @@
       onAction: (a, p, btn) => K.menu(btn, [
         { label: 'Open design', icon: 'pencil', run: () => K.go('project/' + p.id) },
         { label: 'Duplicate', icon: 'copy', run: () => { const c = JSON.parse(JSON.stringify(p)); c.id = K.uid('P'); c.ref = K.seq('q', K.db.company.prefix); c.client += ' (copy)'; c.status = 'Draft'; c.created = c.updated = Date.now(); K.upsert('projects', c); K.toast('Duplicated as ' + c.ref); K.route(); } },
-        ...STATUS.filter((s) => s !== p.status).map((s) => ({ label: 'Mark as ' + s, icon: 'check', run: () => { p.status = s; p.updated = Date.now(); K.log(`${p.ref} marked ${s}`, s === 'Won' ? 'good' : 'info'); K.save(); K.route(); } })),
+        ...STATUS.filter((s) => s !== p.status).map((s) => ({ label: 'Mark as ' + s, icon: 'check', run: () => { p.status = s; p.updated = Date.now(); K.log(`${p.ref} marked ${s}`, s === 'Won' ? 'good' : 'info'); K.save(); K.route(); if (s === 'Won' && !p.fieldSent) offerField(p); } })),
         '-',
         { label: 'Delete', icon: 'trash-2', danger: true, run: async () => { if (await K.confirm(`Delete ${p.ref} for ${esc(p.client)}?`, { ok: 'Delete', danger: true })) { K.remove('projects', p.id); K.toast('Project deleted'); K.route(); } } }
       ])
@@ -292,16 +305,17 @@
     const draw = () => {
       const r = calc(p), t2 = totals(p);
       el.innerHTML = `<div class="ph"><div><div class="row" style="gap:10px"><h1>${esc(p.client)}</h1>${K.badge(p.status, STC[p.status])}</div><p>${esc(p.ref)} · ${esc(p.segment)} · ${esc(p.area || '—')}, ${esc(p.county)} · ${TYPES[p.design.type]}</p></div>
-        <div class="acts"><button class="btn" data-do="edit">${I('pencil')}Client details</button><select class="inp" style="width:auto" id="st" aria-label="Status">${STATUS.map((s) => `<option ${s === p.status ? 'selected' : ''}>${s}</option>`).join('')}</select><button class="btn" data-do="xlsx">${I('file-spreadsheet')}Excel</button><button class="btn pri" data-do="print">${I('printer')}Print quote</button></div></div>
+        <div class="acts"><button class="btn" data-do="edit">${I('pencil')}Client details</button><select class="inp" style="width:auto" id="st" aria-label="Status">${STATUS.map((s) => `<option ${s === p.status ? 'selected' : ''}>${s}</option>`).join('')}</select><button class="btn" data-do="xlsx">${I('file-spreadsheet')}Excel</button>${fieldBtn(p)}<button class="btn pri" data-do="print">${I('printer')}Print quote</button></div></div>
         <div class="kpis" id="sum">${K.kpis([{ l: 'Daily energy', v: K.n(r.dayWh / 1000, 2) + '<small>kWh</small>' }, { l: 'PV array', v: K.n(r.kwp, 2) + '<small>kWp</small>', d: `${r.nPanels} × ${r.pan.spec.w} W` }, { l: 'Inverter', v: K.n(r.invKW, 1) + '<small>kW</small>', d: r.invN > 1 ? r.invN + ' in parallel' : r.inv.sku }, { l: 'Battery', v: r.bat ? K.n(r.batKWh, 1) + '<small>kWh</small>' : 'None', d: r.bat ? `${r.batN} × ${r.bat.spec.kwh} kWh` : 'grid-tie' }, { l: 'Quote total', v: K.kes(t2.total), d: 'margin ' + K.pct(t2.margin, 0) }]).replace(/^<div class="kpis">|<\/div>$/g, '')}</div>
         <div class="tabs" role="tablist" id="t-tabs">${[['loads', 'Load audit', 'list'], ['design', 'System design', 'calculator'], ['bom', 'Bill of materials', 'package'], ['quote', 'Quote', 'file-text'], ['roi', 'Savings', 'trending-up']].map(([k, l, ic]) => `<button role="tab" class="${tab === k ? 'on' : ''}" data-do="tab" data-arg="${k}">${I(ic)}${l}</button>`).join('')}</div><div id="tabbody"></div>`;
-      $('#st', el).onchange = (e) => { p.status = e.target.value; touch(); K.log(`${p.ref} marked ${p.status}`, p.status === 'Won' ? 'good' : 'info'); K.toast('Status: ' + p.status); draw(); };
+      $('#st', el).onchange = (e) => { p.status = e.target.value; touch(); K.log(`${p.ref} marked ${p.status}`, p.status === 'Won' ? 'good' : 'info'); K.toast('Status: ' + p.status); draw(); if (p.status === 'Won' && !p.fieldSent) offerField(p); };
       const b = $('#tabbody', el);
       ({ loads: tabLoads, design: tabDesign, bom: tabBom, quote: tabQuote, roi: tabRoi })[tab](b, p, r, t2, draw, touch);
     };
     const refreshSum = () => { const r = calc(p), t2 = totals(p); const k = $('#sum', el); if (k) k.innerHTML = K.kpis([{ l: 'Daily energy', v: K.n(r.dayWh / 1000, 2) + '<small>kWh</small>' }, { l: 'PV array', v: K.n(r.kwp, 2) + '<small>kWp</small>', d: `${r.nPanels} × ${r.pan.spec.w} W` }, { l: 'Inverter', v: K.n(r.invKW, 1) + '<small>kW</small>', d: r.invN > 1 ? r.invN + ' in parallel' : r.inv.sku }, { l: 'Battery', v: r.bat ? K.n(r.batKWh, 1) + '<small>kWh</small>' : 'None', d: r.bat ? `${r.batN} × ${r.bat.spec.kwh} kWh` : 'grid-tie' }, { l: 'Quote total', v: K.kes(t2.total), d: 'margin ' + K.pct(t2.margin, 0) }]).replace(/^<div class="kpis">|<\/div>$/g, ''); };
     p._refresh = refreshSum;
     K.bind(el, {
+      field: () => offerField(p, true),
       tab: (k) => { tab = k; draw(); },
       print: () => printQuote(p),
       xlsx: () => exportXlsx(p),
@@ -352,6 +366,8 @@
       { k: 'diversity', l: 'Diversity factor', type: 'number', step: 0.05, min: 0.3, max: 1, hint: 'share of loads on at once' },
       { k: 'pr', l: 'Performance ratio', type: 'number', step: 0.01, min: 0.6, max: 0.9, hint: 'losses: heat, dust, wiring, inverter' },
       { k: 'mount', l: 'Mounting', type: 'select', opts: [['roof', 'Roof (iron sheet / tile)'], ['ground', 'Ground frame']] },
+      { k: 'orient', l: 'Array faces', type: 'select', opts: [['north', 'North (or south): no loss near the equator'], ['flat', 'Flat or under 5°: −3%'], ['east', 'East: −10%'], ['west', 'West: −10%']] },
+      { k: 'shade', l: 'Shading loss (0–0.5)', type: 'number', step: 0.01, min: 0, max: 0.5, hint: 'From the site survey, e.g. 0.05 for a tree in the late afternoon' },
       { k: 'lenPV', l: 'PV cable run (m, one way)', type: 'number', min: 1 }, { k: 'lenBat', l: 'Battery cable run (m)', type: 'number', min: 0.5, step: 0.5 },
       { k: 'lenAC', l: 'AC run to DB (m)', type: 'number', min: 1 }, { k: 'phase', l: 'Supply', type: 'select', opts: [[1, 'Single-phase'], [3, 'Three-phase']] },
       { k: 'netMeter', l: 'Apply for net metering (KPLC)', type: 'checkbox', full: 1 }
@@ -417,27 +433,47 @@
       <div class="box"><div style="font-size:10px;color:#6c7686;text-transform:uppercase;letter-spacing:.06em">Proposed system</div><b style="font-size:14px">${K.n(r.kwp, 2)} kWp ${TYPES[p.design.type].toLowerCase()}</b><div>${r.nPanels} × ${r.pan.spec.w} W panels · ${K.n(r.invKW, 1)} kW inverter${r.bat ? ` · ${K.n(r.batKWh, 1)} kWh lithium storage` : ''}</div><div>Expected output about ${K.n(r.genMonth)} kWh a month</div></div></div>
       <table><thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Unit price</th><th class="r">Amount (KES)</th></tr></thead><tbody>${groups.map((g) => `<tr><td colspan="4" style="background:#f1f3f7;font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em">${esc(g)}</td></tr>` + p.bom.filter((l) => l.cat === g).map((l) => `<tr><td>${esc(l.name)}${l.vat !== 'Standard' ? ` <span style="color:#6c7686">(VAT ${esc(l.vat)})</span>` : ''}</td><td class="r">${K.n(l.qty, l.qty % 1 ? 1 : 0)} ${esc(l.unit)}</td><td class="r">${K.n(l.price)}</td><td class="r">${K.n(l.qty * l.price)}</td></tr>`).join('')).join('')}</tbody>
       <tbody class="tot"><tr><td colspan="3" class="r">Subtotal</td><td class="r">${K.n(T.sub)}</td></tr>${T.disc ? `<tr><td colspan="3" class="r">Discount (${K.pct(p.discount, 1)})</td><td class="r">−${K.n(T.disc)}</td></tr>` : ''}<tr><td colspan="3" class="r">VAT 16%</td><td class="r">${K.n(T.vat)}</td></tr><tr><td colspan="3" class="r" style="font-size:14px;color:#0f2554">Total (KES)</td><td class="r" style="font-size:14px;color:#0f2554">${K.n(T.total)}</td></tr></tbody></table>
-      <div class="two"><div class="box"><b>Payment terms</b><div>${esc(c.terms)}</div><table style="margin:6px 0 0"><tbody>${paySchedule(p, T).map((x) => `<tr><td>${esc(x[0])}</td><td class="r">${K.kes(x[1])}</td></tr>`).join('')}</tbody></table></div>
+      <div class="box" style="margin-bottom:12px"><b>Scope of works</b><div>${esc(p.scope || '')}</div></div>
+      <div class="two"><div class="box"><b>Payment terms</b><div>${esc(p.terms || c.terms)}</div><table style="margin:6px 0 0"><tbody>${paySchedule(p, T).map((x) => `<tr><td>${esc(x[0])}</td><td class="r">${K.kes(x[1])}</td></tr>`).join('')}</tbody></table></div>
       <div class="box"><b>Estimated savings</b><div>Against ${esc(R.tf.label.split(' (')[0])} at about KES ${K.n(R.rate, 2)} per kWh: around <b>${K.kes(R.saveMonth)}</b> a month in the first year${R.payback ? `, paying back in about <b>${K.n(R.payback, 1)} years</b>` : ''}. Estimates depend on weather and use.</div></div></div>
+      ${p.bom.some((l) => l.vat !== 'Standard') ? `<div style="font-size:10px;color:#6c7686;margin-top:8px">VAT: photovoltaic modules and deep-cycle solar batteries are exempt under the VAT Act, First Schedule Part I item 113; solar and lithium-ion batteries of tariff heading 8507.60.00 are zero-rated under the Second Schedule. Other items carry VAT at 16%.</div>` : ''}
       <div class="box" style="margin-top:12px"><b>Warranty</b><div>${esc(c.warranty)}</div><div style="margin-top:6px">Installation by an EPRA-licensed solar PV technician. A commissioning test report and completion certificate are issued at handover.</div></div>
       <div class="two" style="margin-top:26px"><div>Accepted for ${esc(p.client)}<br><br>Signature ____________________ Date __________</div><div>For ${esc(c.name)}<br><br>Signature ____________________ Date __________</div></div>
       <div class="foot"><span>${esc(c.name)} · ${esc(c.address)} · ${esc(c.phone)}</span><span>${esc(p.ref)}</span></div></div>`;
   }
   function paySchedule(p, T) {
-    const m = /(\d+)%[^\d]+(\d+)%/.exec(K.db.company.terms || '');
+    const m = /(\d+)%[^\d]+(\d+)%/.exec(p.terms || K.db.company.terms || '');
     if (m) return [[`Deposit (${m[1]}%) on acceptance`, (T.total * m[1]) / 100], [`Balance (${m[2]}%) on commissioning`, (T.total * m[2]) / 100]];
     return [['Full amount on acceptance', T.total]];
   }
   function tabQuote(b, p) {
-    b.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="btn pri" data-do="print">${I('printer')}Print or save as PDF</button><button class="btn" data-do="send">${I('message-square')}Send by WhatsApp ${K.demo}</button><button class="btn" data-do="sent">${I('send')}Mark as sent</button></div>${stale(p)}<div class="doc-preview">${quoteHTML(p)}</div>`;
+    b.innerHTML = K.card('Wording for this quote', `<form class="fgrid" id="qf"><label class="f full">Scope of works<textarea class="inp" name="scope" rows="3">${esc(p.scope || '')}</textarea></label><label class="f full">Payment terms<textarea class="inp" name="terms" rows="2" placeholder="${esc(K.db.company.terms)}">${esc(p.terms || '')}</textarea><span class="hint">Leave empty to use the company default. Write the split as two percentages to show a schedule.</span></label></form>`, { foot: '<button class="btn" data-do="qsave">Update quote</button>' }) + `<div class="row" style="margin:16px 0 12px"><button class="btn pri" data-do="print">${I('printer')}Print or save as PDF</button><button class="btn" data-do="send">${I('message-square')}Send by WhatsApp ${K.demo}</button><button class="btn" data-do="sent">${I('send')}Mark as sent</button></div>${stale(p)}<div class="doc-preview">${quoteHTML(p)}</div>`;
     K.bind(b, {
       regen2: () => { p.bom = bomFrom(p, calc(p)); p.updated = Date.now(); K.save(); K.toast('Bill of materials rebuilt'); K.route(); },
+      qsave: () => { const f = $('#qf', b); p.scope = f.scope.value.trim(); p.terms = f.terms.value.trim(); p.updated = Date.now(); K.save(); K.toast('Quote wording updated'); tabQuote(b, p); },
       print: () => printQuote(p),
       sent: () => { p.status = 'Sent'; p.updated = Date.now(); K.log(`Quote ${p.ref} sent to ${p.client}`); K.save(); K.toast('Marked as sent'); K.route(); },
       send: () => { const T = totals(p); const msg = `Hello, here is quotation ${p.ref} from ${K.db.company.name} for a ${K.n(calc(p).kwp, 2)} kWp solar system: total ${K.kes(T.total)}. Valid ${K.db.company.validity} days. Call or WhatsApp ${K.db.company.phone}.`; const d = K.dialog({ title: 'WhatsApp message', body: `<div class="muted small" style="margin-bottom:8px">To ${esc(K.phone(p.phone) || 'client')} ${K.demo}</div><textarea class="inp" id="m" rows="5">${esc(msg)}</textarea><p class="small muted" style="margin-top:8px">The PDF quote is attached when sent from a connected WhatsApp Business number.</p>`, foot: '<button class="btn" data-n>Cancel</button><button class="btn pri" data-y>Send</button>' }); $('[data-n]', d.el).onclick = () => d.close(); $('[data-y]', d.el).onclick = () => { K.sms(p.phone || '0700000000', $('#m', d.el).value, { channel: 'WhatsApp' }); p.status = p.status === 'Draft' ? 'Sent' : p.status; p.updated = Date.now(); K.log(`Quote ${p.ref} sent by WhatsApp`); K.save(); d.close(); K.route(); }; }
     });
   }
   const printQuote = (p) => K.print(quoteHTML(p), `${p.ref} ${p.client}`);
+  /* ---------- link: won quote -> Solar Field job ---------- */
+  function fieldBtn(p) {
+    if (p.status !== 'Won') return '';
+    if (!p.fieldSent) return `<button class="btn" data-do="field">${I('hard-hat')}Send to Solar Field</button>`;
+    const it = K.wsFind('jobs', (x) => x.ref === p.ref);
+    const href = it && it.result ? `../solar-field/#job/${it.result}` : '../solar-field/#jobs';
+    return `<a class="btn" href="${href}">${I('hard-hat')}${it && it.status === 'new' ? 'Waiting in Solar Field' : 'Open job in Solar Field'}</a>`;
+  }
+  async function offerField(p, direct) {
+    if (!direct && !(await K.confirm(`${esc(p.client)} accepted ${esc(p.ref)}. Create the installation job in Solar Field now, with this bill of materials as the materials list?`, { title: 'Quote won', ok: 'Create job' }))) return;
+    const r = calc(p);
+    const T = { off: 'Off-grid', hybrid: 'Hybrid', grid: 'Grid-tie' };
+    K.wsPush('jobs', { ref: p.ref, client: p.client, phone: p.phone, area: p.area, county: p.county, type: T[p.design.type], kwp: +r.kwp.toFixed(2), bat: +r.batKWh.toFixed(2), value: Math.round(totals(p).total), bom: p.bom.filter((l) => l.cat !== 'Labour' && l.sku).map((l) => ({ sku: l.sku, name: l.name, qty: l.qty, unit: l.unit })), notes: p.notes || '' }, `Quote ${p.ref} won: job requested for ${p.client}`);
+    p.fieldSent = Date.now(); p.updated = Date.now(); K.save(); K.log(`${p.ref} sent to Solar Field`, 'good');
+    K.toast(`Job created for Solar Field. <a href="../solar-field/#jobs" style="color:#9cc3ff">Open Solar Field</a>`, 'good', 6000);
+    K.route();
+  }
 
   function tabRoi(b, p, r, T) {
     const R = roi(p, r, T);
@@ -527,8 +563,14 @@
     });
   }
 
+  function migrate(db) {
+    if (db.meta.v2) return;
+    db.catalogue.forEach((c) => { if (c.vat === 'Standard') c.vat = S.vatDefault(c.cat, c.sku); });
+    db.projects.forEach((p) => { (p.bom || []).forEach((l) => { if (l.vat === 'Standard' && l.sku) l.vat = S.vatDefault(l.cat, l.sku); }); if (p.scope == null) p.scope = SCOPE; if (p.terms == null) p.terms = ''; p.design.orient = p.design.orient || 'north'; p.design.shade = p.design.shade || 0; if (p.status === 'Won' && !p.fieldSent) p.fieldSent = 'seed'; });
+    db.meta.v2 = true; K.saveNow();
+  }
   K.app({
-    key: 'solar-design', name: 'Pentarch Solar Design', short: 'Solar Design', tagline: 'sizes solar systems from a load audit and turns them into priced quotes.', seed, home: 'overview',
+    key: 'solar-design', migrate, name: 'Pentarch Solar Design', short: 'Solar Design', tagline: 'sizes solar systems from a load audit and turns them into priced quotes.', seed, home: 'overview',
     nav: [{ grp: '', items: [{ id: 'overview', label: 'Overview', icon: 'layout-dashboard' }, { id: 'projects', label: 'Projects and quotes', icon: 'file-text' }] }, { grp: 'Library', items: [{ id: 'catalogue', label: 'Catalogue', icon: 'package' }, { id: 'sun', label: 'Sun hours', icon: 'sun' }] }, { grp: 'Account', items: [{ id: 'settings', label: 'Settings', icon: 'settings' }] }],
     navOf: { project: 'projects' },
     routes: { overview: dash, projects, project, catalogue, sun, settings },

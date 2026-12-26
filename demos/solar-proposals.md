@@ -2,7 +2,7 @@
 
 Five ways DSS can turn the Pentarch solar tools and devices into new income. Each proposal gives the revenue model, what it costs to start, the first-year numbers and the main risks with how to handle them.
 
-The figures are planning assumptions, not DSS's own data. They use December 2026 Nairobi prices: KPLC domestic DC3 at about KES 27.46 per kWh all-in, small commercial SC3 at about KES 27.98, a 5 kW hybrid kit selling from about KES 250,000, and the device bills of materials in `solar-devices.md`. Replace them with DSS's real installed base, prices and margins before any decision.
+The figures are planning assumptions, not DSS's own data. They use December 2026 Nairobi prices: KPLC domestic DC3 at about KES 27.46 per kWh all-in, small commercial SC3 at about KES 27.98, a 5 kW hybrid kit selling from about KES 250,000, and the device bills of materials in `solar-devices.md`. Replace them with DSS's real installed base, prices and margins before any decision. Software costs for the Pentarch tools are left out of every table; they are set in the DSS–Pentarch agreement.
 
 ---
 
@@ -29,9 +29,8 @@ The figures are planning assumptions, not DSS's own data. They use December 2026
 | **Revenue** | **1,792,500** |
 | Logger cost: 75 × 3,200 | (240,000) |
 | SIM data: 75 × KES 200 × 12 | (180,000) |
-| Solar Monitor at KES 110 per site per month | (99,000) |
 | One technician on service, with transport | (720,000) |
-| **Contribution** | **553,500** |
+| **Contribution before software** | **652,500** |
 
 **Start-up cost.** About KES 250,000: prototype and first batch of 50 loggers, enclosures and SIMs, plus printed plan leaflets.
 
@@ -67,7 +66,6 @@ The PAYG price carries a mark-up of about 23–26% over cash, which pays for fin
 | Lender cost of funds at 18% a year on the average balance (paid from the finance mark-up) | about 1,100,000 |
 | **DSS product margin on day one (cash price less stock cost)** | **4,812,000** |
 | PAYG locks: 160 × 1,800 | 288,000 |
-| Pentarch PayGo at KES 35 per account per month | 67,200 |
 | Agent commission at 4% of collections | 391,600 |
 
 **Start-up cost.** About KES 600,000 before lender money arrives: lock modules, a demonstration stock of 20 kits, agent training and the PayGo set-up. The lender then funds stock in tranches.
@@ -92,7 +90,7 @@ The PAYG price carries a mark-up of about 23–26% over cash, which pays for fin
 | Shamba Starter | 750 W DC surface pump, 1 kWp array, FarmFlow controller, 2 drip zones | KES 145,000 |
 | Borehole Pro | 1.1 kW submersible with MPPT drive, 1.65 kWp array, controller, 4 zones | KES 295,000 |
 | Controller retrofit | FarmFlow controller for an existing solar pump, 2 valves | KES 26,000 |
-| FarmFlow Farm plan | SMS, records, remote support | KES 1,200 a month |
+| DSS farm support plan | SMS bundle, water records, remote support by DSS | KES 1,200 a month |
 
 **First-year example.** 25 Starter, 10 Pro and 30 retrofits.
 
@@ -100,7 +98,7 @@ The PAYG price carries a mark-up of about 23–26% over cash, which pays for fin
 |---|---|
 | Package sales: 25 × 145,000 + 10 × 295,000 + 30 × 26,000 | 7,355,000 |
 | Equipment and installation cost (about 72% of package price) | (5,295,600) |
-| Farm plans: 65 × 1,200 × 8 months average | 624,000 |
+| DSS farm support plans: 65 × 1,200 × 8 months average | 624,000 |
 | **Gross contribution** | **2,683,400** |
 
 **Start-up cost.** About KES 400,000 on top of the farm's own system: demonstration signage, a farmer visit day each month, FarmFlow controller prototypes and drip stock.
@@ -181,3 +179,14 @@ The PAYG price carries a mark-up of about 23–26% over cash, which pays for fin
 3. **GridWatch audits** in parallel, because they are cheap and bring in larger commercial jobs.
 4. **Lipa Polepole** once a lending partner is signed; do not fund stock from DSS's own cash.
 5. **PlotMeter** as a two-plot pilot only, until EPRA's position is known.
+
+---
+
+## Sources checked for this paper (December 2026)
+
+- **Kenya Power tariffs.** Energy charges from 1 July 2025 (DC2 KES 16.50, DC3 KES 18.57, SC3 KES 19.00 per kWh) and December 2026 pass-through charges (fuel energy cost KES 3.51, forex KES 0.8871 per kWh), giving all-in costs of about KES 24.95 (DC2), 27.46 (DC3) and 27.98 (SC3) with levies and 16% VAT: Business Radar, *Electricity tariffs in Kenya, December 2026*, https://businessradar.co.ke/electricity-tariffs-kenya/ ; EPRA's December pass-through of about KES 4.39 per kWh: Kenyans.co.ke, https://kenyans.co.ke/news/130271-epra-announces-ksh439-additional-charge-unit-electricity-december
+- **Net metering.** Energy (Net-Metering) Regulations, 2024 (LN 104 of 2024): domestic caps of 4 kW single-phase and 10 kW three-phase, 50% credit on exports: https://www.epra.go.ke/sites/default/files/2024-11/LN104_2024.%20Net%20Metering%20Regulations.pdf
+- **VAT on solar goods.** VAT Act as consolidated by KRA (2026): First Schedule Part I item 113, *specialised equipment for the development and generation of solar and wind energy, including photovoltaic modules* … *deep cycle batteries* that store solar power (exempt); Second Schedule item 32, *the supply of solar and lithium ion batteries of tariff heading 8507.60.00* (zero-rated): https://www.kra.go.ke/images/publications/Value-Added-Tax-Act-2026.pdf . The Finance Act 2025 dropped the proposal to make solar and lithium-ion batteries standard-rated (KPMG, Finance Act 2025 analysis, https://assets.kpmg.com/content/dam/kpmg/ke/pdf/tax/2025/Finance_Act%202025_KPMG_Analysis.pdf ), and the Finance Act 2026 limited the zero rate to tariff heading 8507.60.00 from 1 July 2026 (EY, https://www.ey.com/en_gl/technical/tax-alerts/kenya-enacts-finance-act-2026 ). A proposal to cut import VAT on green energy equipment to 8% in the Business Laws (Amendment) Bill 2026 was not yet law when this was checked (The Kenya Times, https://thekenyatimes.com/latest-kenya-times-news/govt-lowers-vat-on-green-energy-imports/ ).
+- **Sun hours.** The county values used in Solar Design (5.0–6.6 kWh/m²/day) sit inside the Ministry of Energy's Solar and Wind Energy Resource Assessment range of 4–6 kWh/m²/day nationally and up to 7 in Turkana (cited by Turkana County, https://energy.turkana.go.ke/assessment-of-solar-resources/ ), and below profileSOLAR's per-kWp yield estimates for Nairobi, Mombasa and Kisumu (about 6.2–6.5 kWh/day per kWp, https://profilesolar.com/countries/KE/ ), so sizing errs on the safe side.
+- **System prices.** A 5 kW hybrid with 5.12 kWh lithium and about 3.3 kWp of panels, installed, is advertised in Nairobi at KES 250,000 (Jiji, https://jiji.co.ke/nairobi-central/power-equipments/5kw-6-2kva-5-12kwh-lithium-kit-4-610w-solar-full-installation-6oY26gIIpnFDX9a2Ys4MzMzm.html ); Sun King lists a 3.3 kW / 5 kWh PowerHub Plus at KES 268,000 (https://ke.sunking.com/blog/how-much-do-solar-panels-cost-in-kenya/ ).
+- **Licensing.** EPRA's 2026 notice on solar PV technician classes T1–T3, contractor C1 and vendor V1–V2: The Star, https://www.the-star.co.ke/news/2026-06-22-epra-issues-fresh-notice-for-renewable-energy-contractors-and-manufacturers

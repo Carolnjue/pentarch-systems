@@ -27,7 +27,8 @@
         "String design against inverter Voc limit and MPPT start voltage",
         "Battery bank in series and parallel to match the 24 V or 48 V bus",
         "Cable sizes from voltage drop and ampacity; breaker and fuse ratings",
-        "Full workings for the engineer's file and net-metering cap warnings"
+        "Full workings for the engineer's file and net-metering cap warnings",
+        "Array orientation and shading loss from the site survey feed the performance ratio"
       ]
     },
     {
@@ -46,7 +47,9 @@
         "Branded A4 quotation with deposit and balance schedule",
         "Savings and payback against Kenya Power DC/SC bands or a generator",
         "15-year cash position with tariff rise, panel ageing and battery replacement",
-        "Send by WhatsApp (demo) and track Draft, Sent, Won and Lost"
+        "Send by WhatsApp (demo) and track Draft, Sent, Won and Lost",
+        "Won quote becomes an installation job in Pentarch Solar Field, with the bill of materials as the materials list",
+        "Per-quote scope of works and payment terms"
       ]
     },
     {
@@ -80,7 +83,7 @@
     },
     {
       "q": "How is VAT handled on solar equipment?",
-      "a": "Each line carries its own VAT class: standard 16%, exempt or zero-rated. Set it in the catalogue to match the current VAT schedule and your tax adviser's guidance."
+      "a": "Each line carries a VAT class. The catalogue starts from the VAT Act as consolidated by KRA in 2026: photovoltaic modules and deep-cycle solar batteries are exempt under the First Schedule, Part I item 113 (specialised solar equipment, on the energy Cabinet Secretary's recommendation); solar and lithium-ion batteries of tariff heading 8507.60.00 are zero-rated under the Second Schedule; inverters, cable, mounting, protection and labour carry 16%. The quote prints the basis whenever a line is exempt or zero-rated. Confirm your own position with your tax adviser."
     },
     {
       "q": "Is the savings figure a guarantee?",
