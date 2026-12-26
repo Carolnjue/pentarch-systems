@@ -66,7 +66,8 @@
   function printHTML(html) { let p = $('#print-area'); if (!p) { p = document.createElement('div'); p.id = 'print-area'; document.body.appendChild(p); } p.innerHTML = html; setTimeout(() => { window.print(); }, 60); }
   function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
   function csv(rows, name) { download(new Blob([rows.map((r) => r.map((v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n')], { type: 'text/csv' }), name); }
-  async function xlsx(build, name) { const wb = new ExcelJS.Workbook(); wb.creator = 'Pentarch FarmGate'; wb.created = new Date(); build(wb); const buf = await wb.xlsx.writeBuffer(); download(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name); toast(ico('check') + 'Downloaded ' + name); }
+  const loadScript = (src) => new Promise((ok, no) => { if (window.ExcelJS) return ok(); const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); });
+  async function xlsx(build, name) { await loadScript('vendor/exceljs.min.js'); const wb = new ExcelJS.Workbook(); wb.creator = 'Pentarch FarmGate'; wb.created = new Date(); build(wb); const buf = await wb.xlsx.writeBuffer(); download(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name); toast(ico('check') + 'Downloaded ' + name); }
   function headerRow(ws, cols) { ws.columns = cols; const r = ws.getRow(1); r.font = { bold: true, color: { argb: 'FF134A28' } }; r.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE6F2EA' } }; ws.views = [{ state: 'frozen', ySplit: 1 }]; }
   function docHead(title, num, extra) {
     const c = db().config;
@@ -87,14 +88,15 @@
   const TITLES = Object.fromEntries(NAV.flatMap(([, it]) => it.map((x) => [x[0], x[2]])));
   function shell() {
     const c = db().config;
-    document.body.innerHTML = '<div class="app"><aside class="side" id="side"><a class="brand" href="#dashboard"><span class="wm-badge">FG</span><span><span class="wm">Pentarch <b>FarmGate</b></span></span></a>'
+    document.body.innerHTML = '<a class="skip" href="#view" onclick="event.preventDefault();document.getElementById(\'view\').focus()">Skip to content</a><div class="app"><aside class="side" id="side"><a class="brand" href="#dashboard"><span class="wm-badge">FG</span><span><span class="wm">Pentarch <b>FarmGate</b></span></span></a>'
       + '<div class="farm-switch">' + ico('leaf') + '<div><b>' + E(c.brand) + '</b><small>' + E(c.farmLocation) + '</small></div></div>'
       + '<nav class="nav" id="nav">' + NAV.map(([g, items]) => '<div class="grp">' + g + '</div>' + items.map(([id, ic, t]) => '<a href="#' + id + '" data-r="' + id + '">' + ico(ic) + '<span>' + t + '</span><span class="n" data-n="' + id + '" hidden></span></a>').join('')).join('') + '</nav>'
       + '<div class="foot"><b>by Pentarch Systems</b><br>Demo data. <a href="#settings">Reset or export</a> \u00b7 <a href="#" data-help>Guided tour</a><br><a href="../farm-shop/index.html" target="_blank" rel="noopener">Open the shop</a></div></aside>'
       + '<div class="main"><header class="topbar"><button class="ib menu-t" id="menu-t" aria-label="Menu">' + ico('menu') + '</button><h1 id="ttl"></h1><span class="crumb" id="crumb"></span><span class="sp"></span>'
       + '<div class="gsearch"><svg class="ico" viewBox="0 0 24 24">' + UI.P.search + '</svg><input id="gs" placeholder="Search orders, customers, batches" aria-label="Search"><kbd>/</kbd><div class="gres" id="gres"></div></div>'
-      + '<button class="ib" id="theme" title="Dark mode" aria-label="Toggle dark mode">' + ico('moon') + '</button><button class="ib" data-help title="Guided tour" aria-label="Guided tour">' + ico('help') + '</button></header><div class="content" id="view"></div></div></div><div class="drw" id="drw"></div><div class="mdl" id="mdl"></div>';
+      + '<button class="ib" id="theme" title="Dark mode" aria-label="Toggle dark mode">' + ico('moon') + '</button><button class="ib" data-help title="Guided tour" aria-label="Guided tour">' + ico('help') + '</button></header><main class="content" id="view" tabindex="-1"></main></div></div><div class="drw" id="drw"></div><div class="mdl" id="mdl"></div>';
     $('#menu-t').onclick = () => $('#side').classList.toggle('on');
+    UI.linkLabels(); if (!window.__fgObs) { window.__fgObs = new MutationObserver(() => UI.linkLabels()); window.__fgObs.observe(document.body, { childList: true, subtree: true }); }
     $('#theme').onclick = () => { const dk = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = dk ? 'dark' : ''; localStorage.setItem('fg.theme', dk ? 'dark' : 'light'); };
     $$('[data-help]').forEach((b) => (b.onclick = (e) => { e.preventDefault(); localStorage.removeItem('sj.tour.ops'); location.hash = '#dashboard'; setTimeout(tour, 300); }));
     const gs = $('#gs'), gr = $('#gres');
@@ -122,6 +124,7 @@
     const fn = OPS.mods[r] || OPS.mods.dashboard;
     $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.r === r));
     $('#ttl').textContent = TITLES[r] || 'Dashboard';
+    document.title = (TITLES[r] || 'Dashboard') + ' \u00b7 Pentarch FarmGate';
     $('#crumb').textContent = '\u00b7 ' + db().config.brand;
     $('#side').classList.remove('on'); closeDrawer(); closeModal();
     const params = new URLSearchParams(q || '');
@@ -201,7 +204,7 @@
       const view = boardOK ? oState.view : 'table';
       let body;
       if (view === 'board') {
-        body = '<div class="kan">' + STAGES[ch].map((s) => { const it = list.filter((o) => o.stage === s); return '<div class="lane"><div class="lh">' + cap(s) + ' <span>' + it.length + '</span></div><div class="lb">' + it.map((o) => '<div class="oc" data-o="' + o.id + '"><div class="r1"><span class="id">' + o.id + '</span>' + (o.pay && o.pay.status === 'paid' ? '<span class="b g nodot">Paid</span>' : o.pay && o.pay.status === 'overdue' ? '<span class="b r nodot">Overdue</span>' : '') + '</div><b>' + E(o.customer) + '</b><span class="muted" style="font-size:.8rem">' + E(o.area || '') + '</span><div class="r3"><span>' + (orderDate(o) ? SJ.fmtDay(orderDate(o)) : '') + (o.slot ? ' \u00b7 ' + o.slot.window.split(' ')[0] : o.incoterm ? ' \u00b7 ' + o.incoterm : '') + '</span><b style="margin:0;color:var(--ink)">' + M(o.total) + '</b></div></div>').join('') + '</div></div>'; }).join('') + '</div>';
+        body = '<div class="kan" tabindex="0" role="region" aria-label="Order board">' + STAGES[ch].map((s) => { const it = list.filter((o) => o.stage === s); return '<div class="lane"><div class="lh">' + cap(s) + ' <span>' + it.length + '</span></div><div class="lb">' + it.map((o) => '<div class="oc" data-o="' + o.id + '"><div class="r1"><span class="id">' + o.id + '</span>' + (o.pay && o.pay.status === 'paid' ? '<span class="b g nodot">Paid</span>' : o.pay && o.pay.status === 'overdue' ? '<span class="b r nodot">Overdue</span>' : '') + '</div><b>' + E(o.customer) + '</b><span class="muted" style="font-size:.8rem">' + E(o.area || '') + '</span><div class="r3"><span>' + (orderDate(o) ? SJ.fmtDay(orderDate(o)) : '') + (o.slot ? ' \u00b7 ' + o.slot.window.split(' ')[0] : o.incoterm ? ' \u00b7 ' + o.incoterm : '') + '</span><b style="margin:0;color:var(--ink)">' + M(o.total) + '</b></div></div>').join('') + '</div></div>'; }).join('') + '</div>';
       } else {
         body = '<div class="card"><div class="tbl-wrap"><table class="t stack"><thead><tr><th>Order</th><th>Channel</th><th>Customer</th><th>Date</th><th class="num">Weight</th><th class="num">Total</th><th>Payment</th><th>Stage</th></tr></thead><tbody>' + list.map((o) => '<tr class="click" data-o="' + o.id + '"><td data-l="Order" class="mono">' + o.id + '</td><td data-l="Channel"><span class="chan">' + CHAN[o.channel] + '</span></td><td data-l="Customer"><b>' + E(o.customer) + '</b><span class="sub">' + E(o.area || '') + '</span></td><td data-l="Date">' + (orderDate(o) ? SJ.fmtDay(orderDate(o)) : '') + '</td><td data-l="Weight" class="num">' + Math.round(orderKg(o)).toLocaleString('en-GB') + ' kg</td><td data-l="Total" class="num">' + M(o.total) + '</td><td data-l="Payment">' + E(o.pay ? o.pay.method : '') + '<span class="sub">' + E(o.pay ? o.pay.status : '') + '</span></td><td data-l="Stage">' + badge(o.stage) + '</td></tr>').join('') + '</tbody></table></div>' + (list.length ? '' : '<div class="empty">No orders match.</div>') + '</div>';
       }

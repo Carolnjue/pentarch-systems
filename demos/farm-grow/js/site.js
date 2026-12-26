@@ -43,7 +43,16 @@
     chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     house: '<path d="M3 10.5 12 4l9 6.5V20H3zM9 20v-6h6v6"/>',
+    pause: '<path d="M9 5v14M15 5v14"/>', play: '<path d="M7 5l12 7-12 7z"/>',
   };
+  // Tie every visible label to its field (forms are built in several places).
+  let lid = 0;
+  function linkLabels(root) {
+    (root || document).querySelectorAll('.field > label:not([for]), .f > label:not([for])').forEach((l) => {
+      const c = l.parentElement.querySelector('input, select, textarea'); if (!c) return;
+      if (!c.id) c.id = 'fld-' + (++lid); l.htmlFor = c.id;
+    });
+  }
   function ico(name, cls) { return '<svg class="ico ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[name] || '') + '</svg>'; }
 
   const C = () => SJ.db.config;
@@ -64,8 +73,8 @@
   function megaShop() {
     const links = SJ.CATS.map((c) => {
       const p = SJ.PRODUCTS.find((x) => x.cat === c.id);
-      return '<a class="mega-link" href="' + B + 'shop.html#' + c.id + '"><img src="img/' + p.img + '" alt="" loading="lazy"><div><b>' + c.name + '</b><span>' + c.blurb + '</span></div></a>';
-    }).join('') + '<a class="mega-link" href="' + B + 'boxes.html"><img src="img/p-box.jpg" alt="" loading="lazy"><div><b>Weekly veg boxes</b><span>Three sizes, skip or pause any week</span></div></a>';
+      return '<a class="mega-link" href="' + B + 'shop.html#' + c.id + '"><img src="img/t-' + p.img + '" alt="" width="64" height="64" loading="lazy"><div><b>' + c.name + '</b><span>' + c.blurb + '</span></div></a>';
+    }).join('') + '<a class="mega-link" href="' + B + 'boxes.html"><img src="img/t-p-box.webp" alt="" width="64" height="64" loading="lazy"><div><b>Weekly veg boxes</b><span>Three sizes, skip or pause any week</span></div></a>';
     return '<div class="mega"><div class="wrap"><div class="mega-intro"><span class="kicker">This week</span><h4>Harvested to order</h4><p>We cut on the morning of delivery and move everything through the cold room. Every bag carries its batch code.</p><a class="link" href="' + B + 'shop.html">See everything ' + ico('arrow') + '</a></div><div class="mega-links">' + links + '</div></div></div>';
   }
   function megaFarm() {
@@ -81,9 +90,9 @@
   }
   function megaTrade() {
     return '<div class="mega"><div class="wrap"><div class="mega-intro"><span class="kicker">Trade</span><h4>Supply for kitchens, shops and importers</h4><p>Price lists by the kilo, standing orders and invoices on account. Export by air or sea reefer.</p></div><div class="mega-links">'
-      + '<a class="mega-link" href="' + B + 'wholesale.html"><img src="img/chef.jpg" alt="" loading="lazy"><div><b>Hotels, restaurants and schools</b><span>6am dock deliveries, 14 or 30-day terms</span></div></a>'
+      + '<a class="mega-link" href="' + B + 'wholesale.html"><img src="img/t-chef.webp" alt="" width="64" height="64" loading="lazy"><div><b>Hotels, restaurants and schools</b><span>6am dock deliveries, 14 or 30-day terms</span></div></a>'
       + '<a class="mega-link" href="' + B + 'wholesale.html#apply"><span class="ic">' + ico('building') + '</span><div><b>Open a trade account</b><span>Approved within one working day</span></div></a>'
-      + '<a class="mega-link" href="' + B + 'export.html"><img src="img/port.jpg" alt="" loading="lazy"><div><b>Export orders</b><span>Europe, the Middle East and Asia</span></div></a>'
+      + '<a class="mega-link" href="' + B + 'export.html"><img src="img/t-port.webp" alt="" width="64" height="64" loading="lazy"><div><b>Export orders</b><span>Europe, the Middle East and Asia</span></div></a>'
       + '<a class="mega-link" href="' + B + 'export.html#quote"><span class="ic">' + ico('doc') + '</span><div><b>Get a pro-forma invoice</b><span>FCA, CPT, FOB or CIF in your currency</span></div></a>'
       + '</div></div></div>';
   }
@@ -92,7 +101,7 @@
     return '<div class="mega"><div class="wrap"><div class="mega-intro"><span class="kicker">Export</span><h4>For importers in Europe, the Gulf and Asia</h4><p>Prices in your currency, Incoterm-correct pro-formas, and a portal that tracks every shipment to your cold store.</p></div><div class="mega-links">'
       + '<a class="mega-link" href="' + B + 'export.html#quote"><span class="ic">' + ico('doc') + '</span><div><b>Build a pro-forma</b><span>FCA, CPT, FOB or CIF, in EUR, USD, AED or GBP</span></div></a>'
       + '<a class="mega-link" href="' + B + 'buyer.html"><span class="ic">' + ico('pin') + '</span><div><b>Buyer portal</b><span>Milestones, temperature log and documents</span></div></a>'
-      + '<a class="mega-link" href="' + B + 'export.html#lanes"><img src="img/port.jpg" alt="" loading="lazy"><div><b>Lanes and transit times</b><span>Air from JKIA, sea reefer from Mombasa</span></div></a>'
+      + '<a class="mega-link" href="' + B + 'export.html#lanes"><img src="img/t-port.webp" alt="" width="64" height="64" loading="lazy"><div><b>Lanes and transit times</b><span>Air from JKIA, sea reefer from Mombasa</span></div></a>'
       + '<a class="mega-link" href="' + B + 'export.html#compliance"><span class="ic">' + ico('shield') + '</span><div><b>Compliance</b><span>Phyto, spray log, MRL testing, certification status</span></div></a>'
       + '</div></div></div>';
   }
@@ -117,7 +126,7 @@
 
   function mobileNav() {
     const c = C();
-    return '<div class="drawer" id="m-drawer" aria-hidden="true"><div class="scrim" data-close></div><div class="panel"><div class="panel-head"><span class="brand-word">Sheejec <i>Ventures</i></span><button class="icon-btn" data-close aria-label="Close menu">' + ico('x') + '</button></div>'
+    return '<div class="drawer" id="m-drawer" aria-hidden="true" inert><div class="scrim" data-close></div><div class="panel"><div class="panel-head"><span class="brand-word">Sheejec <i>Ventures</i></span><button class="icon-btn" data-close aria-label="Close menu">' + ico('x') + '</button></div>'
       + '<nav class="m-nav"><details><summary>Shop ' + ico('chev') + '</summary><a href="' + B + 'shop.html">Everything</a>' + SJ.CATS.map((x) => '<a href="' + B + 'shop.html#' + x.id + '">' + x.name + '</a>').join('') + '</details>'
       + '<a href="' + B + 'boxes.html">Veg boxes ' + ico('right') + '</a>'
       + '<details><summary>How we grow ' + ico('chev') + '</summary><a href="' + B + 'farm.html">Solar-powered irrigation</a><a href="' + B + 'farm.html#sprays">What we spray</a><a href="' + B + 'farm.html#cold">Cold chain</a><a href="' + B + 'trace.html">Trace your batch</a><a href="../farm-grow/index.html">Start a farm like ours</a></details>'
@@ -128,7 +137,7 @@
   }
 
   function cartDrawer() {
-    return '<div class="drawer" id="c-drawer" aria-hidden="true"><div class="scrim" data-close></div><div class="panel"><div class="panel-head"><h3>Your basket</h3><button class="icon-btn" data-close aria-label="Close basket">' + ico('x') + '</button></div><div class="cart-list" id="cart-list"></div><div class="cart-foot" id="cart-foot"></div></div></div>';
+    return '<div class="drawer" id="c-drawer" aria-hidden="true" inert><div class="scrim" data-close></div><div class="panel"><div class="panel-head"><h3>Your basket</h3><button class="icon-btn" data-close aria-label="Close basket">' + ico('x') + '</button></div><div class="cart-list" id="cart-list"></div><div class="cart-foot" id="cart-foot"></div></div></div>';
   }
 
   function footer() {
@@ -160,7 +169,7 @@
     const list = document.getElementById('cart-list'); const foot = document.getElementById('cart-foot');
     if (!list) return;
     if (!cart().length) { list.innerHTML = '<div class="empty">' + ico('cart') + '<p style="margin-top:10px">Your basket is empty.</p><a class="btn btn-primary btn-s" href="' + B + 'shop.html">Shop this week\u2019s harvest</a></div>'; foot.innerHTML = ''; return; }
-    list.innerHTML = cart().map((l) => { const it = itemOf(l.id); if (!it) return ''; return '<div class="cart-line"><img src="img/' + (it.img || 'p-box.jpg') + '" alt=""><div><b>' + SJ.esc(it.name) + '</b><small>' + SJ.esc(it.unit || it.who) + (l.sub ? ' \u00b7 ' + l.sub : '') + '</small><div style="margin-top:6px">' + stepper(l.id, l.qty) + '</div></div><b>' + SJ.money(it.price * l.qty) + '</b></div>'; }).join('');
+    list.innerHTML = cart().map((l) => { const it = itemOf(l.id); if (!it) return ''; return '<div class="cart-line"><img src="img/t-' + (it.img || 'p-box.webp') + '" alt="" width="64" height="64"><div><b>' + SJ.esc(it.name) + '</b><small>' + SJ.esc(it.unit || it.who) + (l.sub ? ' \u00b7 ' + l.sub : '') + '</small><div style="margin-top:6px">' + stepper(l.id, l.qty) + '</div></div><b>' + SJ.money(it.price * l.qty) + '</b></div>'; }).join('');
     const tot = cartTotal(); const left = Math.max(0, SJ.FREE_DELIVERY_OVER - tot);
     foot.innerHTML = '<div class="row"><span>Subtotal</span><b>' + SJ.money(tot) + '</b></div>'
       + '<div class="free-bar"><i style="width:' + Math.min(100, tot / SJ.FREE_DELIVERY_OVER * 100) + '%"></i></div><small class="muted">' + (tot < SJ.MIN_DELIVERY_ORDER ? 'Delivery orders start at ' + SJ.money(SJ.MIN_DELIVERY_ORDER) + '; collection has no minimum' : left ? 'Add ' + SJ.money(left) + ' for free delivery' : 'Free delivery unlocked') + '</small>'
@@ -171,8 +180,8 @@
   // ---------- ui helpers ----------
   let toastT;
   function toast(html) { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.innerHTML = html; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
-  function openDrawer(id) { const d = document.getElementById(id); d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
-  function closeDrawers() { document.querySelectorAll('.drawer.open').forEach((d) => { d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }); document.body.style.overflow = ''; }
+  function openDrawer(id) { const d = document.getElementById(id); d.removeAttribute('inert'); d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); setTimeout(() => { const f = d.querySelector('.panel button, .panel a'); if (f) f.focus(); }, 50); document.body.style.overflow = 'hidden'; }
+  function closeDrawers() { document.querySelectorAll('.drawer.open').forEach((d) => { d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); d.setAttribute('inert', ''); }); document.body.style.overflow = ''; }
   function modal(html, wide) {
     let m = document.getElementById('sj-modal');
     if (!m) { m = document.createElement('div'); m.id = 'sj-modal'; m.className = 'modal'; document.body.appendChild(m); }
@@ -186,7 +195,7 @@
   function freshLabel(d) { const n = SJ.daysSince(d); return n <= 0 ? 'Harvested today' : n === 1 ? 'Harvested yesterday' : 'Harvested ' + n + ' days ago'; }
   function productCard(p) {
     const b = SJ.latestBatch(p.id); const n = b ? SJ.daysSince(b.harvested) : 9;
-    return '<article class="card"><a class="ph" href="' + B + 'product.html?id=' + p.id + '"><img src="img/' + p.img + '" alt="' + SJ.esc(p.name) + '" loading="lazy"><span class="fresh' + (n >= 2 ? ' d2' : '') + '"><i></i>' + (b ? freshLabel(b.harvested) : '') + '</span></a>'
+    return '<article class="card"><a class="ph" href="' + B + 'product.html?id=' + p.id + '"><img src="img/' + p.img.replace('.webp', '-400.webp') + '" srcset="img/' + p.img.replace('.webp', '-400.webp') + ' 400w, img/' + p.img + ' 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 290px" width="400" height="400" alt="' + SJ.esc(p.name) + '" loading="lazy"><span class="fresh' + (n >= 2 ? ' d2' : '') + '"><i></i>' + (b ? freshLabel(b.harvested) : '') + '</span></a>'
       + '<div class="body"><h3><a href="' + B + 'product.html?id=' + p.id + '">' + SJ.esc(p.name) + '</a></h3><span class="unit">' + SJ.esc(p.unit) + '</span>'
       + '<div class="buy"><span class="price">' + SJ.money(p.price) + '</span><button class="add-btn" data-add="' + p.id + '">' + ico('plus') + 'Add</button></div></div></article>';
   }
@@ -227,7 +236,7 @@
     SJ.load();
     if (localStorage.getItem('sj.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     document.querySelectorAll('svg[data-i]').forEach((e) => { e.innerHTML = P[e.dataset.i] || ''; });
-    document.body.insertAdjacentHTML('afterbegin', topbar() + header());
+    document.body.insertAdjacentHTML('afterbegin', '<a class="skip" href="#main">Skip to content</a>' + topbar() + header());
     document.body.insertAdjacentHTML('beforeend', footer() + mobileNav() + cartDrawer());
     renderCart();
     document.addEventListener('click', (e) => {
@@ -246,7 +255,9 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDrawers(); closeModal(); } });
     const tt = document.querySelector('[data-theme-toggle]'); if (tt && document.documentElement.dataset.theme === 'dark') tt.textContent = 'Light mode';
     setTimeout(reveal, 30);
+    linkLabels(); new MutationObserver(() => linkLabels()).observe(document.body, { childList: true, subtree: true });
+    const mn = document.getElementById('main'); if (mn) mn.setAttribute('tabindex', '-1');
   }
 
-  window.UI = { ico, P, mount, addToCart, setQty, renderCart, cart, cartTotal, itemOf, toast, modal, closeModal, qrSvg, freshLabel, productCard, stepper, tour, here, reveal };
+  window.UI = { linkLabels, ico, P, mount, addToCart, setQty, renderCart, cart, cartTotal, itemOf, toast, modal, closeModal, qrSvg, freshLabel, productCard, stepper, tour, here, reveal };
 })();

@@ -8,7 +8,7 @@ HEAD = '''<!doctype html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#12301c">
-<link rel="preload" href="fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+{meta}<link rel="preload" href="fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 {xhead}</head>
 <body data-page="{page}">
@@ -46,7 +46,7 @@ pages['index'] = ('Sheejec Ventures | Solar-grown vegetables, delivered in Nairo
 <section class="sec">
   <div class="wrap">
     <div class="story rv">
-      <div class="img"><img src="img/solar-field.jpg" alt="Solar panels on open ground beside green hills" loading="lazy"></div>
+      <div class="img"><img src="img/solar-field.webp" srcset="img/solar-field-960.webp 960w, img/solar-field.webp 1440w" sizes="(max-width: 900px) 100vw, 50vw" alt="Solar panels on open ground beside green hills" loading="lazy"></div>
       <div class="txt"><span class="kicker">Grown with the sun</span><h2>No diesel pump. No flood irrigation.</h2><p>A solar array drives our borehole pump during daylight. Water is filtered and pushed down drip lines to each plant, so leaves stay dry, disease pressure drops and nothing is wasted on the paths.</p>
         <div class="stats"><div><b id="st-water">0</b><span>litres to the roots this week</span></div><div><b id="st-kwh">0</b><span>kWh of solar pumping</span></div><div><b>0</b><span>litres of diesel</span></div></div>
         <div><a class="btn btn-light" href="farm.html">How we grow</a></div>
@@ -74,8 +74,8 @@ pages['index'] = ('Sheejec Ventures | Solar-grown vegetables, delivered in Nairo
 
 <section class="sec-tight" id="trade" style="padding-bottom:88px">
   <div class="wrap trade">
-    <a class="trade-card rv" href="wholesale.html"><img src="img/chef.jpg" alt="Chef plating food in a restaurant kitchen" loading="lazy"><div class="t"><span class="kicker" style="color:#f4cf77">Hotels, restaurants and schools</span><h3>Your dock at 6am, invoiced on account</h3><p>Price lists by the kilo, standing orders and 14 or 30-day terms.</p><span class="link">Open a trade account ''' + I('arrow') + '''</span></div></a>
-    <a class="trade-card rv" href="export.html"><img src="img/port.jpg" alt="Container port with cranes and reefer boxes" loading="lazy"><div class="t"><span class="kicker" style="color:#f4cf77">Importers</span><h3>Europe, the Middle East and Asia</h3><p>FCA, CPT, FOB or CIF, priced in your currency with a pro-forma in minutes.</p><span class="link">Request a pro-forma ''' + I('arrow') + '''</span></div></a>
+    <a class="trade-card rv" href="wholesale.html"><img src="img/chef.webp" srcset="img/chef-960.webp 960w, img/chef.webp 1000w" sizes="(max-width: 900px) 100vw, 50vw" alt="Chef plating food in a restaurant kitchen" loading="lazy"><div class="t"><span class="kicker" style="color:#f4cf77">Hotels, restaurants and schools</span><h3>Your dock at 6am, invoiced on account</h3><p>Price lists by the kilo, standing orders and 14 or 30-day terms.</p><span class="link">Open a trade account ''' + I('arrow') + '''</span></div></a>
+    <a class="trade-card rv" href="export.html"><img src="img/port.webp" srcset="img/port-960.webp 960w, img/port.webp 1440w" sizes="(max-width: 900px) 100vw, 50vw" alt="Container port with cranes and reefer boxes" loading="lazy"><div class="t"><span class="kicker" style="color:#f4cf77">Importers</span><h3>Europe, the Middle East and Asia</h3><p>FCA, CPT, FOB or CIF, priced in your currency with a pro-forma in minutes.</p><span class="link">Request a pro-forma ''' + I('arrow') + '''</span></div></a>
   </div>
 </section>
 ''')
@@ -84,7 +84,7 @@ pages['shop'] = ('Shop this week\u2019s harvest | Sheejec Ventures', 'Leafy gree
 <section class="hero-band">
   <div class="wrap">
     <div><div class="crumbs"><a href="index.html">Home</a> / Shop</div><h1>This week&rsquo;s harvest</h1><p class="muted" style="max-width:460px">Thirteen crops from our beds, greenhouses and one partner orchard. Prices include washing, grading and the cold chain.</p><div class="pill-row"><span class="pill">''' + I('leaf') + '''Harvest date on every item</span><span class="pill sun">''' + I('sun') + '''Solar drip irrigated</span></div></div>
-    <div class="mosaic"><img src="img/p-tomato.jpg" alt=""><img src="img/p-sukuma.jpg" alt=""><img src="img/p-capsicum.jpg" alt=""></div>
+    <div class="mosaic"><img src="img/p-tomato-400.webp" alt="" width="400" height="400"><img src="img/p-sukuma-400.webp" alt="" width="400" height="400"><img src="img/p-capsicum-400.webp" alt="" width="400" height="400"></div>
   </div>
 </section>
 <section class="sec" style="padding-top:40px">
@@ -102,7 +102,7 @@ pages['product'] = ('Product | Sheejec Ventures', 'Product details, batch record
 ''')
 
 pages['boxes'] = ('Veg boxes | Sheejec Ventures', 'Weekly or fortnightly vegetable boxes in three sizes, delivered across Nairobi.', '''
-<section class="hero-photo"><img src="img/hero-box.jpg" alt="Cardboard box packed with greens, peppers and a pineapple"><div class="wrap"><div class="in"><span class="kicker">Veg boxes</span><h1>Seasonal, sized by meals, yours to change</h1><p>Pick a size and a day. We fill it with what&rsquo;s best in the beds that week, minus anything you&rsquo;d rather not get. Subscribers save 5% on every box.</p><a class="btn btn-light" href="#builder">Build your box</a></div></div></section>
+<section class="hero-photo"><img src="img/hero-box.webp" srcset="img/hero-box-960.webp 960w, img/hero-box.webp 1440w" sizes="100vw" alt="Cardboard box packed with greens, peppers and a pineapple"><div class="wrap"><div class="in"><span class="kicker">Veg boxes</span><h1>Seasonal, sized by meals, yours to change</h1><p>Pick a size and a day. We fill it with what&rsquo;s best in the beds that week, minus anything you&rsquo;d rather not get. Subscribers save 5% on every box.</p><a class="btn btn-light" href="#builder">Build your box</a></div></div></section>
 <section class="sec" id="builder-sec">
   <div class="wrap two-col">
     <form class="panel" id="builder" onsubmit="return false">
@@ -121,7 +121,7 @@ pages['boxes'] = ('Veg boxes | Sheejec Ventures', 'Weekly or fortnightly vegetab
 ''')
 
 pages['farm'] = ('How we grow | Sheejec Ventures', 'Solar-powered drip irrigation, a logged spray programme and a cold chain from the first hour.', '''
-<section class="hero-split"><div class="l"><div><span class="kicker">How we grow</span><h1>Sun on the panels. <em>Water at the root.</em></h1><p>Our pumps, drip lines and cold room are built around solar power. It keeps running costs steady, uses less water and leaves no diesel smell on your spinach.</p><div class="pill-row" style="margin-top:20px"><a class="btn btn-light" href="#sprays">See our spray log</a><a class="btn btn-line-light" href="trace.html">Trace a batch</a></div></div></div><div class="r"><img src="img/greenhouse-walk.jpg" alt="Grower walking between rows of plants in a greenhouse"></div></section>
+<section class="hero-split"><div class="l"><div><span class="kicker">How we grow</span><h1>Sun on the panels. <em>Water at the root.</em></h1><p>Our pumps, drip lines and cold room are built around solar power. It keeps running costs steady, uses less water and leaves no diesel smell on your spinach.</p><div class="pill-row" style="margin-top:20px"><a class="btn btn-light" href="#sprays">See our spray log</a><a class="btn btn-line-light" href="trace.html">Trace a batch</a></div></div></div><div class="r"><img src="img/greenhouse-walk.webp" srcset="img/greenhouse-walk-960.webp 960w, img/greenhouse-walk.webp 1000w" sizes="(max-width: 900px) 100vw, 50vw" alt="Grower walking between rows of plants in a greenhouse"></div></section>
 
 <section class="sec">
   <div class="wrap">
@@ -138,7 +138,7 @@ pages['farm'] = ('How we grow | Sheejec Ventures', 'Solar-powered drip irrigatio
 <section class="sec sec-mist" id="sprays">
   <div class="wrap two-col">
     <div class="rv"><span class="kicker">What we spray, and when</span><h2>Every application logged, every interval respected</h2><p class="muted">We start with biological and botanical controls and reach for a conventional product only when scouting shows we must. Each spray is logged with its pre-harvest interval, and nothing is cut until that interval has passed. The same log travels with export shipments, because European buyers test for residues on every lot.</p><p class="muted">Sample entries from current batches:</p></div>
-    <div class="panel rv" style="padding:8px 18px;overflow-x:auto"><table class="table"><thead><tr><th>Crop</th><th>Product</th><th>Applied</th><th class="num">Interval</th><th class="num">Gap to harvest</th></tr></thead><tbody id="spray-rows"></tbody></table></div>
+    <div class="panel rv" style="padding:8px 18px;overflow-x:auto" tabindex="0" role="region" aria-label="Spray log"><table class="table"><thead><tr><th>Crop</th><th>Product</th><th>Applied</th><th class="num">Interval</th><th class="num">Gap to harvest</th></tr></thead><tbody id="spray-rows"></tbody></table></div>
   </div>
 </section>
 
@@ -156,18 +156,18 @@ pages['farm'] = ('How we grow | Sheejec Ventures', 'Solar-powered drip irrigatio
 
 <section class="sec-tight sec-mist" style="padding-bottom:80px">
   <div class="wrap"><div class="sec-head"><div><span class="kicker">On the farm</span><h2>Where your vegetables start</h2><p>Drip lines in the net-house, the open field and scouting in the greenhouse.</p></div></div>
-  <div class="grid g3"><figure style="margin:0"><img src="img/drip-pots.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Drip lines in the net-house</figcaption></figure><figure style="margin:0"><img src="img/farmer-field.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">The open field</figcaption></figure><figure style="margin:0"><img src="img/greenhouse-tablet.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Scouting in the greenhouse</figcaption></figure></div></div>
+  <div class="grid g3"><figure style="margin:0"><img src="img/drip-pots.webp" srcset="img/drip-pots-960.webp 960w, img/drip-pots.webp 1000w" sizes="(max-width: 640px) 100vw, 33vw" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Drip lines in the net-house</figcaption></figure><figure style="margin:0"><img src="img/farmer-field.webp" srcset="img/farmer-field-960.webp 960w, img/farmer-field.webp 1440w" sizes="(max-width: 640px) 100vw, 33vw" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">The open field</figcaption></figure><figure style="margin:0"><img src="img/greenhouse-tablet.webp" srcset="img/greenhouse-tablet-960.webp 960w, img/greenhouse-tablet.webp 1440w" sizes="(max-width: 640px) 100vw, 33vw" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Scouting in the greenhouse</figcaption></figure></div></div>
 </section>
 ''')
 
 pages['trace'] = ('Trace a batch | Sheejec Ventures', 'Type or scan the code on your bag to see where and how it was grown.', '''
-<section class="hero-search"><img src="img/drip-pots.jpg" alt=""><div class="wrap"><span class="kicker" style="color:#f4cf77">Traceability</span><h1>Where did this come from?</h1><p>Type the code printed under the QR on your bag, or scan the QR with your phone camera.</p><form class="code-form" id="trace-form"><input id="trace-in" placeholder="SJ-YYMMDD-CROP" aria-label="Batch code" autocomplete="off"><button class="btn btn-light">Trace it</button></form><div class="examples" id="examples"></div></div></section>
+<section class="hero-search"><img src="img/drip-pots.webp" srcset="img/drip-pots-960.webp 960w, img/drip-pots.webp 1000w" sizes="100vw" alt=""><div class="wrap"><span class="kicker" style="color:#f4cf77">Traceability</span><h1>Where did this come from?</h1><p>Type the code printed under the QR on your bag, or scan the QR with your phone camera.</p><form class="code-form" id="trace-form"><input id="trace-in" placeholder="SJ-YYMMDD-CROP" aria-label="Batch code" autocomplete="off"><button class="btn btn-light">Trace it</button></form><div class="examples" id="examples"></div></div></section>
 <div id="trace-out"></div>
 ''')
 
 pages['wholesale'] = ('Wholesale for hotels, restaurants and schools | Sheejec Ventures', 'Trade prices by the kilo, dock deliveries from 6am and invoices on 14 or 30-day terms.', '''
 <section class="hero-frame"><div class="wrap"><div><span class="kicker">Trade accounts</span><h1>Produce your kitchen can plan around</h1><p style="color:#d4e2d6;max-width:520px">Graded to spec, cut the morning you receive it, and on your dock between 6am and 8am, Monday to Saturday. One invoice a week on account.</p><ul class="ticks"><li>''' + I('check') + '''Price list by the kilo, with volume tiers</li><li>''' + I('check') + '''Standing orders, changed by WhatsApp up to noon the day before</li><li>''' + I('check') + '''Delivery note with batch codes on every crate</li><li>''' + I('check') + '''14 or 30-day terms once your account is approved</li></ul><a class="btn btn-light" href="#order">Place a trade order</a> <a class="btn btn-line-light" href="#apply">Open an account</a></div>
-<div class="frame"><img src="img/chef.jpg" alt="Chef plating a dish"><div class="card-f"><small class="muted">Minimum trade order</small><b>20 kg</b><small class="muted">Mixed crops allowed</small></div></div></div></section>
+<div class="frame"><img src="img/chef.webp" srcset="img/chef-960.webp 960w, img/chef.webp 1000w" sizes="(max-width: 900px) 100vw, 40vw" alt="Chef plating a dish"><div class="card-f"><small class="muted">Minimum trade order</small><b>20 kg</b><small class="muted">Mixed crops allowed</small></div></div></div></section>
 
 <section class="sec" id="order">
   <div class="wrap two-col">
@@ -189,7 +189,7 @@ pages['wholesale'] = ('Wholesale for hotels, restaurants and schools | Sheejec V
 ''')
 
 pages['export'] = ('Export orders | Sheejec Ventures', 'Kenyan vegetables for importers in Europe, the Middle East and Asia. FCA, CPT, FOB and CIF pro-formas in your currency.', '''
-<section class="hero-photo has-facts"><img src="img/port.jpg" alt="Container port with cranes"><div class="wrap"><div class="in"><span class="kicker">Export</span><h1>Kenyan vegetables, landed on your terms</h1><p>Air from JKIA for beans, peas and peppers; sea reefer from Mombasa for avocados, onions and cabbage. Priced in euros, dirhams, dollars or pounds, with the paperwork done before the truck leaves the farm.</p><a class="btn btn-light" href="#quote">Build a pro-forma</a></div></div>
+<section class="hero-photo has-facts"><img src="img/port.webp" srcset="img/port-960.webp 960w, img/port.webp 1440w" sizes="100vw" alt="Container port with cranes"><div class="wrap"><div class="in"><span class="kicker">Export</span><h1>Kenyan vegetables, landed on your terms</h1><p>Air from JKIA for beans, peas and peppers; sea reefer from Mombasa for avocados, onions and cabbage. Priced in euros, dirhams, dollars or pounds, with the paperwork done before the truck leaves the farm.</p><a class="btn btn-light" href="#quote">Build a pro-forma</a></div></div>
 <div class="facts"><div class="wrap"><div><b>3 lanes</b><span>Europe, the Middle East, Asia</span></div><div><b>300&ndash;500 kg</b><span>Minimum air shipment</span></div><div><b>1&ndash;2 days</b><span>JKIA to Europe door to door</span></div><div><b>Phyto + origin</b><span>Certificates with every shipment</span></div></div></div></section>
 
 <section class="sec" id="lanes">
@@ -255,16 +255,22 @@ pages['buyer'] = ('Buyer portal | Sheejec Ventures', 'Order tracking, shipment m
 <section class="hero-portal"><div class="wrap"><div><span class="kicker">For importers</span><h1 id="portal-hero-title">Buyer portal</h1><p id="portal-hero-sub"></p><div class="btns-row" id="portal-hero-actions"></div></div><div class="hp-facts"><div>''' + I('pin') + '''<span><b>Live milestones</b><small>Farm to your cold store</small></span></div><div>''' + I('therm') + '''<span><b>Temperature log</b><small>Readings all the way</small></span></div><div>''' + I('doc') + '''<span><b>Documents as PDF</b><small>Invoice, packing list, phyto, origin, AWB</small></span></div></div></div></section>
 <section class="sec" style="padding-top:36px"><div class="wrap" id="portal"></div></section>
 ''')
-ROADS = '<script src="vendor/pc-routes.js"></script>\n<script src="js/route-engine.js"></script>\n<script src="js/roads.js"></script>\n'
+ROADS = '<script defer src="vendor/pc-routes.js"></script>\n<script defer src="js/route-engine.js"></script>\n<script defer src="js/roads.js"></script>\n'
 EXTRA = {
   'export': ('', '', ROADS),
-  'buyer': ('<link rel="stylesheet" href="vendor/leaflet.css">\n', '<script src="vendor/leaflet.js"></script>\n<script src="vendor/jspdf.umd.min.js"></script>\n<script src="vendor/jspdf.plugin.autotable.min.js"></script>\n<script src="vendor/onest-pdf.js"></script>\n<script src="js/exportdocs.js"></script>\n<script src="js/portal.js"></script>\n', ROADS),
+  'buyer': ('<link rel="stylesheet" href="vendor/leaflet.css">\n', '<script src="vendor/leaflet.js"></script>\n<script src="js/exportdocs.js"></script>\n<script src="js/portal.js"></script>\n', ''),
 }
+def META(name, title, desc):
+    base = 'https://pentarchsystemssolutions.co.ke/demo/farm-shop/'
+    url = base + ('' if name == 'index' else name + '.html')
+    img = 'og-export' if name in ('export', 'buyer') else 'og-shop'
+    e = lambda t: t.replace('&', '&amp;').replace('"', '&quot;')
+    return ('<link rel="canonical" href="%s">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Sheejec Ventures">\n<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n<meta property="og:url" content="%s">\n<meta property="og:image" content="%simg/%s.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:locale" content="en_GB">\n<meta name="twitter:card" content="summary_large_image">\n' % (url, e(title), e(desc), url, base, img)).replace('{', '{{').replace('}', '}}')
 def fill_icons(html):
     import re
     return html
 for name, (title, desc, body) in pages.items():
     xh, xf, xp = EXTRA.get(name, ('', '', ''))
-    html = HEAD.replace('{xhead}', xh).format(title=title, desc=desc, page=name if name != 'index' else 'home') + body + FOOT.replace('{xfoot}', xf).replace('{xpre}', xp)
+    html = HEAD.replace('{xhead}', xh).replace('{meta}', META(name, title, desc)).format(title=title, desc=desc, page=name if name != 'index' else 'home') + body + FOOT.replace('{xfoot}', xf).replace('{xpre}', xp)
     open(os.path.join(OUT, name + '.html'), 'w').write(html)
 print('ok', list(pages))

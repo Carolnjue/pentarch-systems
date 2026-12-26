@@ -15,28 +15,38 @@
   function home() {
     const crops = new Set(SJ.db.batches.filter((b) => SJ.daysSince(b.harvested) <= 1).map((b) => b.product)).size;
     const slides = [
-      { img: 'hero-greens.jpg', pos: '78% 40%', k: 'Picked to order', h: 'Cut this morning. <br><em>On your table tonight.</em>', p: 'Sukuma, spinach, tomatoes and more from our farm, cooled within hours of cutting and delivered across Nairobi on Tuesdays and Fridays.', c: '<a class="btn btn-light" href="shop.html">Shop this week\u2019s harvest</a><a class="btn btn-line-light" href="boxes.html">See veg boxes</a>' },
-      { img: 'hero-drip.jpg', k: 'Solar-powered drip', h: 'The sun pumps <br><em>every drop.</em>', p: 'Our borehole pump and drip lines run on solar panels. Water goes to the roots, not the paths, and no diesel is burnt to grow your greens.', c: '<a class="btn btn-light" href="farm.html">How we grow</a><a class="btn btn-line-light" href="trace.html">Trace a batch</a>' },
-      { img: 'hero-box.jpg', k: 'Veg boxes', h: 'One box. <br><em>A week of cooking.</em>', p: 'Small, medium or large, every week or every other week. Swap what you don\u2019t eat and skip a week when you travel.', c: '<a class="btn btn-light" href="boxes.html">Choose your box</a>', right: true },
-      { img: 'port.jpg', k: 'For importers', h: 'From our farm <br><em>to your market.</em>', p: 'Europe, the Middle East and Asia, by air from JKIA or sea reefer from Mombasa. Phytosanitary certificate and full batch records with every shipment.', c: '<a class="btn btn-light" href="export.html#quote">Request a pro-forma</a><a class="btn btn-line-light" href="wholesale.html">Local trade accounts</a>' },
+      { img: 'hero-greens.webp', alt: 'A grower smiling with an armful of freshly cut greens', pos: '78% 40%', k: 'Picked to order', h: 'Cut this morning. <br><em>On your table tonight.</em>', p: 'Sukuma, spinach, tomatoes and more from our farm, cooled within hours of cutting and delivered across Nairobi on Tuesdays and Fridays.', c: '<a class="btn btn-light" href="shop.html">Shop this week\u2019s harvest</a><a class="btn btn-line-light" href="boxes.html">See veg boxes</a>' },
+      { img: 'hero-drip.webp', alt: 'Young seedlings in rows with drip lines between them', k: 'Solar-powered drip', h: 'The sun pumps <br><em>every drop.</em>', p: 'Our borehole pump and drip lines run on solar panels. Water goes to the roots, not the paths, and no diesel is burnt to grow your greens.', c: '<a class="btn btn-light" href="farm.html">How we grow</a><a class="btn btn-line-light" href="trace.html">Trace a batch</a>' },
+      { img: 'hero-box.webp', alt: 'A delivery box packed with greens, peppers and fruit', k: 'Veg boxes', h: 'One box. <br><em>A week of cooking.</em>', p: 'Small, medium or large, every week or every other week. Swap what you don\u2019t eat and skip a week when you travel.', c: '<a class="btn btn-light" href="boxes.html">Choose your box</a>', right: true },
+      { img: 'port.webp', alt: 'A container port with cranes and reefer boxes', k: 'For importers', h: 'From our farm <br><em>to your market.</em>', p: 'Europe, the Middle East and Asia, by air from JKIA or sea reefer from Mombasa. Phytosanitary certificate and full batch records with every shipment.', c: '<a class="btn btn-light" href="export.html#quote">Request a pro-forma</a><a class="btn btn-line-light" href="wholesale.html">Local trade accounts</a>' },
     ];
     const hero = $('#hero');
-    hero.innerHTML = slides.map((s, i) => '<div class="slide' + (i === 0 ? ' on' : '') + (s.right ? ' right' : '') + '" aria-hidden="' + (i ? 'true' : 'false') + '"><img src="img/' + s.img + '" alt="" style="object-position:' + (s.pos || '50% 50%') + '" ' + (i ? 'loading="lazy"' : 'fetchpriority="high"') + '><div class="wrap copy"><div class="copy-in"><span class="kicker">' + s.k + '</span><h1>' + s.h + '</h1><p>' + s.p + '</p><div class="ctas">' + s.c + '</div></div></div></div>').join('')
+    hero.innerHTML = slides.map((s, i) => '<div class="slide' + (i === 0 ? ' on' : '') + (s.right ? ' right' : '') + '" aria-hidden="' + (i ? 'true' : 'false') + '"><img ' + (i ? 'data-' : '') + 'src="img/' + s.img + '" ' + (i ? 'data-' : '') + 'srcset="img/' + s.img.replace('.webp', '-960.webp') + ' 960w, img/' + s.img + ' 1440w" sizes="100vw" alt="' + s.alt + '" style="object-position:' + (s.pos || '50% 50%') + '" ' + (i ? 'loading="lazy"' : 'fetchpriority="high"') + '><div class="wrap copy"><div class="copy-in"><span class="kicker">' + s.k + '</span>' + (i ? '<p class="h1" role="heading" aria-level="2">' : '<h1>') + s.h + (i ? '</p>' : '</h1>') + '<p>' + s.p + '</p><div class="ctas">' + s.c + '</div></div></div></div>').join('')
       + '<div class="harvest-chip"><span class="pulse"></span>Harvesting ' + crops + ' crops today</div>'
-      + '<div class="ctrl"><div class="wrap"><div class="dots">' + slides.map((_, i) => '<button aria-label="Slide ' + (i + 1) + '" class="' + (i === 0 ? 'on' : '') + '"><i></i></button>').join('') + '</div><div class="arrows"><button data-dir="-1" aria-label="Previous">' + ico('left') + '</button><button data-dir="1" aria-label="Next">' + ico('right') + '</button></div></div></div>';
+      + '<div class="ctrl"><div class="wrap"><div class="dots">' + slides.map((_, i) => '<button aria-label="Slide ' + (i + 1) + '" class="' + (i === 0 ? 'on' : '') + '"><i></i></button>').join('') + '<button class="pause" aria-label="Pause slideshow" data-pause>' + ico('pause') + '</button></div><div class="arrows"><button data-dir="-1" aria-label="Previous">' + ico('left') + '</button><button data-dir="1" aria-label="Next">' + ico('right') + '</button></div></div></div>';
+    // later slides load once the page has finished, so the first paint only fetches slide one
+    const wake = () => $$('img[data-src]', hero).forEach((im) => { im.srcset = im.dataset.srcset; im.src = im.dataset.src; im.removeAttribute('data-src'); });
+    if (document.readyState === 'complete') setTimeout(wake, 800); else window.addEventListener('load', () => setTimeout(wake, 800));
     let cur = 0, timer;
     const go = (n) => {
+      wake();
       const ss = $$('.slide', hero), ds = $$('.dots button', hero);
       ss[cur].classList.remove('on'); ss[cur].setAttribute('aria-hidden', 'true'); ds[cur].classList.remove('on');
       cur = (n + ss.length) % ss.length;
       ss[cur].classList.add('on'); ss[cur].setAttribute('aria-hidden', 'false'); void ds[cur].offsetWidth; ds[cur].classList.add('on');
-      clearTimeout(timer); timer = setTimeout(() => go(cur + 1), 6500);
+      clearTimeout(timer); if (!paused) timer = setTimeout(() => go(cur + 1), 6500);
     };
-    timer = setTimeout(() => go(1), 6500);
+    const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = false;
+    const pb = hero.querySelector('[data-pause]');
+    const setPause = (v) => { paused = v; hero.classList.toggle('paused', v); pb.innerHTML = ico(v ? 'play' : 'pause'); pb.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow'); clearTimeout(timer); if (!v) timer = setTimeout(() => go(cur + 1), 4000); };
+    pb.onclick = () => setPause(!paused);
+    if (still) setPause(true); else timer = setTimeout(() => go(1), 6500);
+    hero.addEventListener('focusin', () => { clearTimeout(timer); hero.classList.add('paused'); });
     $$('.dots button', hero).forEach((b, i) => b.onclick = () => go(i));
     $$('.arrows button', hero).forEach((b) => b.onclick = () => go(cur + +b.dataset.dir));
     hero.addEventListener('mouseenter', () => { clearTimeout(timer); hero.classList.add('paused'); });
-    hero.addEventListener('mouseleave', () => { hero.classList.remove('paused'); timer = setTimeout(() => go(cur + 1), 4000); });
+    hero.addEventListener('mouseleave', () => { if (paused) return; hero.classList.remove('paused'); clearTimeout(timer); timer = setTimeout(() => go(cur + 1), 4000); });
     let sx = null; hero.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
     hero.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
 
@@ -107,6 +117,8 @@
     const p = SJ.product(qs.get('id')) || SJ.PRODUCTS[0];
     const b = SJ.latestBatch(p.id); const c = L.CROPS[p.crop];
     document.title = p.name + ' \u00b7 Sheejec Ventures';
+    const md = document.querySelector('meta[name=description]'); if (md) md.content = p.name + ' (' + p.unit + ') from Sheejec Ventures, ' + UI.freshLabel(b.harvested).toLowerCase() + ', grown with solar-powered drip irrigation. Delivered across Nairobi.';
+    const cn = document.querySelector('link[rel=canonical]'); if (cn) cn.href = cn.href.replace(/product\.html.*$/, 'product.html?id=' + p.id);
     const trace = location.href.replace(/[^/]*$/, '') + 'trace.html?b=' + b.code;
     const cat = SJ.CATS.find((x) => x.id === p.cat);
     $('#pdp').innerHTML = '<div class="gal"><div class="main"><img src="img/' + p.img + '" alt="' + E(p.name) + '"></div><div class="slot">' + ico('leaf') + E(p.grown) + ' \u00b7 batch ' + b.code + '</div></div>'
@@ -161,7 +173,7 @@
       const b = SJ.box(s.box); const next = SJ.nextDeliveryDays(6).find((d) => d.date.getDay() === s.day && !s.skip.includes(d.date.toISOString()));
       return '<tr><td><b>' + E(s.customer) + '</b><br><small class="muted">' + s.id + (s.sample ? ' \u00b7 sample' : '') + '</small></td><td>' + b.name + '<br><small class="muted">' + (s.freq === 'weekly' ? 'Weekly' : 'Fortnightly') + ', ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][s.day] + ' ' + s.slot + '</small></td>'
         + '<td>' + (s.status === 'active' ? '<span class="pill">' + ico('check') + 'Active</span>' : '<span class="pill sun">Paused</span>') + '<br><small class="muted">' + (s.status === 'active' && next ? 'Next: ' + SJ.fmtDay(next.date) : '') + '</small></td>'
-        + '<td class="num"><button class="btn btn-ghost btn-s" data-sub="skip" data-id="' + s.id + '"' + (s.status !== 'active' ? ' disabled' : '') + '>Skip next</button> <button class="btn btn-ghost btn-s" data-sub="toggle" data-id="' + s.id + '">' + (s.status === 'active' ? 'Pause' : 'Resume') + '</button> <select class="input" style="width:auto;height:38px;display:inline-block" data-sub="size" data-id="' + s.id + '">' + SJ.BOXES.map((x) => '<option value="' + x.id + '"' + (x.id === s.box ? ' selected' : '') + '>' + x.name + '</option>').join('') + '</select></td></tr>';
+        + '<td class="num"><button class="btn btn-ghost btn-s" data-sub="skip" data-id="' + s.id + '"' + (s.status !== 'active' ? ' disabled' : '') + '>Skip next</button> <button class="btn btn-ghost btn-s" data-sub="toggle" data-id="' + s.id + '">' + (s.status === 'active' ? 'Pause' : 'Resume') + '</button> <select class="input" style="width:auto;height:38px;display:inline-block" data-sub="size" data-id="' + s.id + '" aria-label="Box size for ' + E(s.customer) + '">' + SJ.BOXES.map((x) => '<option value="' + x.id + '"' + (x.id === s.box ? ' selected' : '') + '>' + x.name + '</option>').join('') + '</select></td></tr>';
     }).join('') : '<tr><td colspan="4" class="muted">No subscriptions yet.</td></tr>';
     el.onclick = (e) => {
       const b = e.target.closest('button[data-sub]'); if (!b) return; const s = SJ.db.subs.find((x) => x.id === b.dataset.id);
@@ -197,7 +209,7 @@
       const max = Math.max(...temps), min = Math.min(...temps);
       const pts = temps.map((t, i) => (i / 47 * 300).toFixed(1) + ',' + (70 - (t - min) / (max - min || 1) * 56).toFixed(1)).join(' ');
       const step = (icon, h, t, body) => '<li><span class="dot">' + ico(icon) + '</span><h4>' + h + '</h4><time>' + t + '</time>' + (body ? '<p>' + body + '</p>' : '') + '</li>';
-      const sprayT = '<table class="spray-table"><thead><tr><th>Product</th><th>Applied</th><th>Interval needed</th><th>Gap to harvest</th></tr></thead><tbody>' + b.sprays.map((s) => { const g = Math.round((new Date(b.harvested) - new Date(s.date)) / 864e5); return '<tr><td>' + E(s.product) + '</td><td>' + SJ.fmtDate(s.date, { day: 'numeric', month: 'short' }) + '</td><td>' + s.phiDays + ' days</td><td>' + g + ' days ' + (g >= s.phiDays ? '\u2713' : '') + '</td></tr>'; }).join('') + '</tbody></table>';
+      const sprayT = '<div class="spray-scroll" role="region" tabindex="0" aria-label="Spray record"><table class="spray-table"><thead><tr><th>Product</th><th>Applied</th><th>Interval needed</th><th>Gap to harvest</th></tr></thead><tbody>' + b.sprays.map((s) => { const g = Math.round((new Date(b.harvested) - new Date(s.date)) / 864e5); return '<tr><td>' + E(s.product) + '</td><td>' + SJ.fmtDate(s.date, { day: 'numeric', month: 'short' }) + '</td><td>' + s.phiDays + ' days</td><td>' + g + ' days ' + (g >= s.phiDays ? '\u2713' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
       out.innerHTML = '<div class="wrap trace-wrap"><div><span class="kicker">Batch record</span><h2 class="mono" style="font-family:\'IBM Plex Mono\',monospace;font-size:1.6rem">' + b.code + '</h2><p class="muted">' + p.name + ' from ' + E(b.plot) + '. Records follow the fields of the national horticulture traceability system.</p><ol class="timeline" style="margin-top:28px">'
         + step('seed', 'Planted', SJ.fmtDate(b.planted), E(b.plot) + ', ' + E(p.grown) + '.')
         + step('spray', 'Crop protection', b.sprays.length + ' applications logged', sprayT)
@@ -205,7 +217,7 @@
         + step('scissors', 'Harvested', new Date(b.harvested).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), b.kgHarvested + ' kg cut. ' + Math.round(b.gradeA * 100) + '% packed as grade A, the rest sold to processors and staff.')
         + step('snow', 'Into the cold room', new Date(b.coldIn).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), 'Held at ' + b.roomTemp + ' \u00b0C (' + c.t + ' is ideal for this crop). <svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none"><polyline fill="none" stroke="#2c6340" stroke-width="2" points="' + pts + '"/></svg><small class="muted">Logged every 30 minutes: ' + min.toFixed(1) + '\u2013' + max.toFixed(1) + ' \u00b0C</small>')
         + step('truck', 'Out for delivery', 'On your delivery day', 'Leaves the farm in a refrigerated van on the Tuesday or Friday round.')
-        + '</ol></div><aside class="side-card"><img src="img/' + p.img + '" alt=""><h3>' + p.name + '</h3><span class="muted">' + p.alt + '</span><dl><dt>Batch</dt><dd class="mono">' + b.code + '</dd><dt>Harvested</dt><dd>' + SJ.fmtDate(b.harvested) + '</dd><dt>Best before</dt><dd>' + SJ.fmtDate(new Date(b.harvested).getTime() + c.shelf[0] * 864e5) + '</dd><dt>Grade A</dt><dd>' + Math.round(b.gradeA * 100) + '%</dd><dt>Store at</dt><dd>' + c.t + '</dd></dl><a class="btn btn-primary btn-block" style="margin-top:18px" href="product.html?id=' + p.id + '">Buy ' + p.name.toLowerCase() + '</a></aside></div>';
+        + '</ol></div><aside class="side-card"><img src="img/' + p.img.replace('.webp', '-400.webp') + '" alt="' + p.name + '"><h3>' + p.name + '</h3><span class="muted">' + p.alt + '</span><dl><dt>Batch</dt><dd class="mono">' + b.code + '</dd><dt>Harvested</dt><dd>' + SJ.fmtDate(b.harvested) + '</dd><dt>Best before</dt><dd>' + SJ.fmtDate(new Date(b.harvested).getTime() + c.shelf[0] * 864e5) + '</dd><dt>Grade A</dt><dd>' + Math.round(b.gradeA * 100) + '%</dd><dt>Store at</dt><dd>' + c.t + '</dd></dl><a class="btn btn-primary btn-block" style="margin-top:18px" href="product.html?id=' + p.id + '">Buy ' + p.name.toLowerCase() + '</a></aside></div>';
       out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     if (qs.get('b')) { $('#trace-in').value = qs.get('b'); setTimeout(() => show(qs.get('b')), 50); }
@@ -219,7 +231,7 @@
     $('#acct').innerHTML = accts.map((a) => '<option value="' + a.id + '">' + E(a.name) + ' (' + a.kind + ', ' + a.terms + ' days)</option>').join('');
     const setTier = () => { const a = SJ.db.customers.find((c) => c.id === $('#acct').value); tier = a ? a.tier : 1; $$('#tiers .chip').forEach((c) => c.classList.toggle('on', +c.dataset.t === tier)); render(); };
     const render = () => {
-      $('#pl').innerHTML = SJ.PRODUCTS.map((p) => { const pr = Math.round(p.ws * mult()); return '<tr data-id="' + p.id + '"><td class="c-img"><img src="img/' + p.img + '" alt=""></td><td><b>' + p.name + '</b><br><small class="muted">' + p.alt + '</small></td><td class="c-hide">' + UI.freshLabel(SJ.latestBatch(p.id).harvested) + '</td><td class="num">' + SJ.money(pr) + '<small class="muted"> /kg</small></td><td class="num"><input class="input" type="number" min="0" step="1" value="" placeholder="0" aria-label="kg of ' + E(p.name) + '"></td></tr>'; }).join('');
+      $('#pl').innerHTML = SJ.PRODUCTS.map((p) => { const pr = Math.round(p.ws * mult()); return '<tr data-id="' + p.id + '"><td class="c-img"><img src="img/t-' + p.img + '" alt="" width="44" height="44"></td><td><b>' + p.name + '</b><br><small class="muted">' + p.alt + '</small></td><td class="c-hide">' + UI.freshLabel(SJ.latestBatch(p.id).harvested) + '</td><td class="num">' + SJ.money(pr) + '<small class="muted"> /kg</small></td><td class="num"><input class="input" type="number" min="0" step="1" value="" placeholder="0" aria-label="kg of ' + E(p.name) + '"></td></tr>'; }).join('');
       tally();
     };
     const tally = () => {
@@ -261,7 +273,7 @@
     $('#x-inc').innerHTML = SJ.INCOTERMS.map((i) => '<label class="choice"><input type="radio" name="inc" value="' + i.id + '"' + (i.id === 'FCA' ? ' checked' : '') + '><span><b>' + i.name + '</b><small>' + i.desc + '</small></span></label>').join('');
     const expP = SJ.PRODUCTS.filter((p) => p.exp);
     const pre = qs.get('p');
-    $('#x-lines').innerHTML = expP.map((p) => '<tr data-id="' + p.id + '"><td class="c-img"><img src="img/' + p.img + '" alt=""></td><td><b>' + p.name + '</b><br><small class="muted">' + HS[p.id] + ' \u00b7 ' + PACK[p.id] + '</small></td><td class="num c-hide" data-pr></td><td class="num"><input class="input" type="number" min="0" step="10" placeholder="0" value="' + (pre ? (pre === p.id ? 500 : '') : ({ beans: 600, capsicum: 200 })[p.id] || '') + '" aria-label="kg of ' + E(p.name) + '"></td></tr>').join('');
+    $('#x-lines').innerHTML = expP.map((p) => '<tr data-id="' + p.id + '"><td class="c-img"><img src="img/t-' + p.img + '" alt="" width="44" height="44"></td><td><b>' + p.name + '</b><br><small class="muted">' + HS[p.id] + ' \u00b7 ' + PACK[p.id] + '</small></td><td class="num c-hide" data-pr></td><td class="num"><input class="input" type="number" min="0" step="10" placeholder="0" value="' + (pre ? (pre === p.id ? 500 : '') : ({ beans: 600, capsicum: 200 })[p.id] || '') + '" aria-label="kg of ' + E(p.name) + '"></td></tr>').join('');
     const arrive = new Date(Date.now() + 10 * 864e5); $('#x-date').value = arrive.toISOString().slice(0, 10);
     const lanePick = () => { const d = L.DESTS[$('#x-dest').value]; const lane = SJ.LANES.find((l) => l.id === d.region); if (!$('#x-cur').dataset.touched) $('#x-cur').value = lane.currency; return { d, lane }; };
     $('#x-cur').addEventListener('change', () => ($('#x-cur').dataset.touched = 1));
@@ -311,6 +323,8 @@
     const priceField = (e) => !['company', 'contact', 'email'].includes(e.target.name);
     $('#x-form').addEventListener('input', (e) => priceField(e) && calc()); $('#x-form').addEventListener('change', (e) => priceField(e) && calc());
     calc();
+    // real road legs arrive with the deferred route scripts; price again once they are in
+    window.addEventListener('load', () => { if (window.FarmRoads) calc(); });
   }
   const HS = { cabbage: 'HS 0704.90', capsicum: 'HS 0709.60', cucumber: 'HS 0707.00', courgette: 'HS 0709.93', beans: 'HS 0708.20', snowpeas: 'HS 0708.10', carrots: 'HS 0706.10', onion: 'HS 0703.10', avocado: 'HS 0804.40' };
   const PACK = { cabbage: '20 kg mesh bag', capsicum: '5 kg carton', cucumber: '6 kg carton', courgette: '5 kg carton', beans: '4 kg carton, 250 g punnets on request', snowpeas: '3 kg carton', carrots: '10 kg carton', onion: '25 kg mesh bag', avocado: '4 kg carton, counts 12\u201024' };
@@ -346,7 +360,7 @@
     if (sub) { $('#co-zone').value = sub.subCfg.zone; $('#co-slot').value = sub.subCfg.slot; }
     const render = () => {
       const c = UI.cart();
-      $('#cart-page').innerHTML = c.length ? '<table class="table stack"><thead><tr><th></th><th>Item</th><th class="c-hide">Price</th><th>Quantity</th><th class="num">Total</th></tr></thead><tbody>' + c.map((l) => { const it = UI.itemOf(l.id); return '<tr><td class="c-img"><img src="img/' + (it.img || 'p-box.jpg') + '" alt=""></td><td><b>' + E(it.name) + '</b><br><small class="muted">' + E(it.unit || it.who) + (l.sub ? ' \u00b7 <span class="pill sun">' + l.sub + '</span>' : '') + '</small></td><td class="c-hide">' + SJ.money(it.price) + '</td><td>' + UI.stepper(l.id, l.qty) + '</td><td class="num"><b>' + SJ.money(it.price * l.qty) + '</b></td></tr>'; }).join('') + '</tbody></table>'
+      $('#cart-page').innerHTML = c.length ? '<table class="table stack"><thead><tr><th></th><th>Item</th><th class="c-hide">Price</th><th>Quantity</th><th class="num">Total</th></tr></thead><tbody>' + c.map((l) => { const it = UI.itemOf(l.id); return '<tr><td class="c-img"><img src="img/t-' + (it.img || 'p-box.webp') + '" alt="" width="44" height="44"></td><td><b>' + E(it.name) + '</b><br><small class="muted">' + E(it.unit || it.who) + (l.sub ? ' \u00b7 <span class="pill sun">' + l.sub + '</span>' : '') + '</small></td><td class="c-hide">' + SJ.money(it.price) + '</td><td>' + UI.stepper(l.id, l.qty) + '</td><td class="num"><b>' + SJ.money(it.price * l.qty) + '</b></td></tr>'; }).join('') + '</tbody></table>'
         : '<div class="empty"><p>Your basket is empty.</p><a class="btn btn-primary" href="shop.html">Shop this week\u2019s harvest</a></div>';
       $('#co-form').style.display = c.length ? '' : 'none';
       totals();

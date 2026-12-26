@@ -7,16 +7,16 @@
 
   // Indicative ranges in KES. lo/hi build up from published list prices plus our install and training.
   const PKGS = [
-    { id: 'gh-start', name: 'Greenhouse starter', size: 'One 8 \u00d7 15 m steel greenhouse', lo: 250000, hi: 340000, img: 'greenhouse-walk.jpg', plants: 450,
+    { id: 'gh-start', name: 'Greenhouse starter', size: 'One 8 \u00d7 15 m steel greenhouse', lo: 250000, hi: 340000, img: 'greenhouse-walk.webp', plants: 450,
       items: ['Steel structure, 200-micron UV cover, insect net', 'Drip kit with filter, 1,000 L tank and stand', 'Solar pump for up to 1 acre, sun-only controller', 'Seedlings and a first-crop plan', 'Four agronomist visits to first harvest'],
       basis: 'Greenhouse kit KES 180,000\u2013270,000 at Kenyan list prices + solar pump from KES 44,999 + install and training (estimate)' },
-    { id: 'nh-leafy', name: 'Net-house for greens', size: '8 \u00d7 30 m shade-net house, 55% net', lo: 190000, hi: 260000, img: 'drip-pots.jpg', plants: 1400,
+    { id: 'nh-leafy', name: 'Net-house for greens', size: '8 \u00d7 30 m shade-net house, 55% net', lo: 190000, hi: 260000, img: 'drip-pots.webp', plants: 1400,
       items: ['Galvanised poles and 55% shade net, the density suited to vegetables', 'Drip lines every 30 cm', '2,000 L tank and solar pump', 'Planting plan for sukuma, spinach and dhania', 'Two agronomist visits'],
       basis: 'Shade net KES 15,000 per 4 \u00d7 50 m roll + structure and drip (estimate) + solar pump from KES 44,999' },
-    { id: 'unit-2', name: 'Two-house production unit', size: 'Two 8 \u00d7 30 m greenhouses', lo: 1050000, hi: 1250000, img: 'p-tomato-vine.jpg', plants: 1800, pop: true,
+    { id: 'unit-2', name: 'Two-house production unit', size: 'Two 8 \u00d7 30 m greenhouses', lo: 1050000, hi: 1250000, img: 'p-tomato-vine.webp', plants: 1800, pop: true,
       items: ['Two 8 \u00d7 30 m greenhouses with drip fertigation', 'Solar pump with battery for cloudy days', '10,000 L raised tank', 'A trained farm hand for the first 90 days', 'Weekly agronomist visits and an offtake option'],
       basis: '8 \u00d7 30 m greenhouse about KES 400,000 each + solar pump with battery about KES 105,000 + tank, labour and training (estimate)' },
-    { id: 'field-1ac', name: 'Open-field solar drip', size: 'One acre of drip-irrigated beds', lo: 320000, hi: 420000, img: 'hero-drip.jpg', plants: 9000,
+    { id: 'field-1ac', name: 'Open-field solar drip', size: 'One acre of drip-irrigated beds', lo: 320000, hi: 420000, img: 'hero-drip.webp', plants: 9000,
       items: ['Drip lines and sub-mains for one acre', 'Solar pump for up to 2 acres', '10,000 L tank and filter station', 'Bed layout for beans, cabbage or onions', 'Soil test and fertiliser plan'],
       basis: 'Two-acre solar pump about KES 65,000 + one-acre drip and tank (estimate)' },
   ];
@@ -36,7 +36,7 @@
 
   function packages() {
     $('#from-price').textContent = M(Math.min(...PKGS.map((p) => p.lo)));
-    $('#pkgs').innerHTML = PKGS.map((p) => '<article class="pkg"><div class="pi"><img src="img/' + p.img + '" alt="" loading="lazy"></div><div class="pb">' + (p.pop ? '<span class="pill sun" style="width:max-content">Full production unit</span>' : '') + '<h3>' + p.name + '</h3><span class="size">' + p.size + '</span><div class="pp">' + M(p.lo) + ' \u2013 ' + M(p.hi).replace('KES ', '') + '</div><ul>' + p.items.map((x) => '<li>' + ico('check') + x + '</li>').join('') + '</ul><small class="muted" style="font-size:.78rem">' + E(p.basis) + '</small><div class="btns"><a class="btn btn-primary btn-s" href="#assess" data-pk="' + p.id + '">Book assessment</a><a class="btn btn-ghost btn-s" href="#roi" data-roi="' + p.id + '">See the return</a></div></div></article>').join('');
+    $('#pkgs').innerHTML = PKGS.map((p) => '<article class="pkg"><div class="pi"><img src="img/' + (p.img.startsWith('p-') ? p.img.replace('.webp', '-400.webp') : p.img.replace('.webp', '-960.webp')) + '" alt="' + p.name + '" width="480" height="300" loading="lazy"></div><div class="pb">' + (p.pop ? '<span class="pill sun" style="width:max-content">Full production unit</span>' : '') + '<h3>' + p.name + '</h3><span class="size">' + p.size + '</span><div class="pp">' + M(p.lo) + ' \u2013 ' + M(p.hi).replace('KES ', '') + '</div><ul>' + p.items.map((x) => '<li>' + ico('check') + x + '</li>').join('') + '</ul><small class="muted" style="font-size:.78rem">' + E(p.basis) + '</small><div class="btns"><a class="btn btn-primary btn-s" href="#assess" data-pk="' + p.id + '">Book assessment</a><a class="btn btn-ghost btn-s" href="#roi" data-roi="' + p.id + '">See the return</a></div></div></article>').join('');
     $('#pkgs').addEventListener('click', (e) => { const r = e.target.closest('[data-roi]'); if (r) { $('#r-pkg').value = r.dataset.roi; setDefaults(); calc(); } const a = e.target.closest('[data-pk]'); if (a) { const f = $('#assess-form'); f.dataset.pkg = a.dataset.pk; } });
   }
 

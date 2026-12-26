@@ -12,7 +12,6 @@ for (const slug of ['farm-shop', 'farm-ops', 'farm-grow']) {
   const s = src(slug);
   for (const f of fs.readdirSync(s)) { if (['pages', 'engine', 'README.md'].includes(f)) continue; cp(path.join(s, f), path.join(o, f)); }
   cp(path.join(shared, 'fonts'), path.join(o, 'fonts'));
-  cp(path.join(shared, 'img'), path.join(o, 'img'));
   cp(path.join(shared, 'js', 'data.js'), path.join(o, 'js', 'data.js'));
   cp(src('farm-ops', 'engine', 'logistics.js'), path.join(o, 'js', 'logistics.js'));
   cp(path.join(shared, 'vendor', 'qrcode.js'), path.join(o, 'vendor', 'qrcode.js'));
@@ -27,5 +26,14 @@ for (const slug of ['farm-shop', 'farm-ops', 'farm-grow']) {
   }
   if (slug !== 'farm-ops') cp(path.join(shared, 'css', 'site.css'), path.join(o, 'css', 'site.css'));
   else { for (const v of ['leaflet.js', 'leaflet.css', 'exceljs.min.js', 'images']) cp(path.join(shared, 'vendor', v), path.join(o, 'vendor', v)); }
-  console.log('built', slug);
+  // Images: only those this demo's files reference (farm-ops shows none, apart from its share image).
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'vendor' || e.name === 'shots' ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]);
+  const used = new Set();
+  if (slug !== 'farm-ops') for (const f of walk(o).filter((f) => /\.(html|js|css)$/.test(f))) for (const m of fs.readFileSync(f, 'utf8').matchAll(/([a-z0-9-]+)\.(webp|jpg)\b/g)) used.add(m[0]);
+  fs.mkdirSync(path.join(o, 'img'), { recursive: true });
+  for (const f of fs.readdirSync(path.join(shared, 'img'))) if (used.has(f) || used.has(f.replace(/^t-/, '').replace(/-(400|960)\.webp$/, '.webp')) && slug !== 'farm-ops' || f === 'SOURCES.txt' || ({ 'farm-shop': ['og-shop.jpg', 'og-export.jpg'], 'farm-ops': ['og-ops.jpg'], 'farm-grow': ['og-grow.jpg'] })[slug].includes(f)) cp(path.join(shared, 'img', f), path.join(o, 'img', f));
+  // Fonts: keep only the files this demo's CSS loads.
+  const css = walk(o).filter((f) => /\.(css|html)$/.test(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+  for (const f of fs.readdirSync(path.join(o, 'fonts'))) if (!css.includes(f)) fs.rmSync(path.join(o, 'fonts', f));
+  console.log('built', slug, fs.readdirSync(path.join(o, 'img')).length, 'images');
 }

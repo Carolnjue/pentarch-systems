@@ -198,8 +198,12 @@
     foot(doc, kind === 'temp' ? 'Logger readings every ' + Math.round((new Date(s.legs[s.legs.length - 1].end) - new Date(s.legs[0].start)) / 160 / 6e4) + ' minutes or more. Demo logger data.' : '');
     return { doc, name };
   }
-  function download(kind, o) { const r = pdf(kind, o); r.doc.save(r.name); return r.name; }
+  // jsPDF, autoTable and the Onest font load on first use, so pages stay light.
+  const loadScript = (src) => new Promise((ok, no) => { if (document.querySelector('script[src="' + src + '"]')) return ok(); const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); });
+  let libs = null;
+  function ensureLibs() { if (window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable && window.ONEST_TTF) return Promise.resolve(); libs = libs || loadScript('vendor/jspdf.umd.min.js').then(() => Promise.all([loadScript('vendor/jspdf.plugin.autotable.min.js'), loadScript('vendor/onest-pdf.js')])); return libs; }
+  function download(kind, o) { return ensureLibs().then(() => { const r = pdf(kind, o); r.doc.save(r.name); return r.name; }); }
   function tempCSV(s) { const t = temps(s); return 'time_eat,leg,mode,temp_c\n' + t.series.map((p) => new Date(p.t).toISOString() + ',' + p.leg + ',' + ((s.legs[p.leg - 1] || {}).mode || '') + ',' + p.c).join('\n'); }
 
-  window.XD = { HS, CTN, PACK, SEA, legPath, along, where, farmLL, milestones, eta, temps, tempSVG, docList, pdf, download, tempCSV, place };
+  window.XD = { ensureLibs, HS, CTN, PACK, SEA, legPath, along, where, farmLL, milestones, eta, temps, tempSVG, docList, pdf, download, tempCSV, place };
 })();
