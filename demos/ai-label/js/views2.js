@@ -9,6 +9,7 @@ function payFor(uid){
   return {piece,hours,floor,payable,topup:payable-piece,tasks,acc,rej,pend,items};
 }
 PL.payFor=payFor;
+function goldScoreOf(uid){const sc=[];S().tasks.forEach(t=>{const p=PL.project(t.projectId);if(!p)return;t.annotations.forEach(a=>{if(a.userId!==uid)return;const g=M.goldScore(p.type,a.answer,t.gold);if(g!=null)sc.push(g)})});return sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null}
 function excelLib(){return window.ExcelJS}
 async function payrollXlsx(){
   const wb=new (excelLib().Workbook)(); wb.creator='Pentarch Label';
@@ -37,18 +38,18 @@ async function payrollXlsx(){
 V.workforce=function(el){
   PL.crumb('Workforce & pay'); const fl=S().settings.hourlyFloor;
   const people=S().users.filter(u=>u.role==='annotator'||u.role==='reviewer');
-  const rows=people.map(u=>({u,x:payFor(u.id)}));
+  const rows=people.map(u=>({u,x:payFor(u.id)})).filter(r=>r.u.role==='annotator'||r.x.tasks>0);
   const tot=rows.reduce((o,{x})=>{o.pay+=x.payable;o.top+=x.topup;o.h+=x.hours;return o},{pay:0,top:0,h:0});
   const paidTotal=S().payouts.reduce((s,p)=>s+p.amount,0);
-  el.innerHTML=`<div class="page-h"><div class="t"><h1>Workforce and pay</h1><p>Piece rates with a guaranteed floor of ${PL.kes(fl)} for every hour worked, paid ${esc(S().settings.payoutDay.toLowerCase())} by M-Pesa.</p></div>
+  el.innerHTML=`<div class="page-h"><div class="t"><h1>Workforce and pay</h1><p>Piece rates with a guaranteed floor of ${PL.kes(fl)} for every hour worked, paid ${esc(S().settings.payoutDay.charAt(0).toLowerCase()+S().settings.payoutDay.slice(1))} by M-Pesa.</p></div>
    <div class="row"><button class="btn" id="addW">${PL.icon('plus')}Add worker</button><button class="btn" id="xls">${PL.icon('export')}Payroll to Excel</button><button class="btn primary" id="run" ${tot.pay?'':'disabled'}>Run payout <span class="demo-tag" style="background:rgba(255,255,255,.2);color:inherit;border-color:transparent">demo</span></button></div></div>
   <div class="kpis k4"><div class="kpi"><div class="k">Payable now</div><div class="v">${PL.kes(tot.pay)}</div><div class="d">Unpaid work since last payout</div></div>
    <div class="kpi"><div class="k">Floor top-ups</div><div class="v">${PL.kes(tot.top)}</div><div class="d">Paid where piece rates fall short</div></div>
    <div class="kpi"><div class="k">Effective hourly pay</div><div class="v">${PL.kes(tot.h?tot.pay/tot.h:0)}</div><div class="d">${(tot.pay&&tot.h?tot.pay/tot.h/fl:0).toFixed(1)}× the floor</div></div>
    <div class="kpi"><div class="k">Paid out to date</div><div class="v">${PL.kes(paidTotal)}</div><div class="d">${S().payouts.length} M-Pesa payments</div></div></div>
   <div class="panel" style="margin-top:16px"><div class="panel-h"><h3>Unpaid work by person</h3><span class="small muted">Rejected tasks earn no piece rate, but their time still counts towards the floor.</span></div>
-  <table class="tbl"><thead><tr><th>Worker</th><th>Languages</th><th class="num">Tasks</th><th class="num">Hours</th><th class="num">Piece</th><th class="num">Floor</th><th class="num">Payable</th><th class="num">Acceptance</th><th></th></tr></thead><tbody>
-  ${rows.map(({u,x})=>`<tr class="${u.inactive?'muted':''}">${PL.td('Worker',`<b>${esc(u.name)}</b>${u.inactive?' <span class="pill">Inactive</span>':''}<div class="small muted">${u.role==='reviewer'?'Reviewer':'Annotator'} · ${esc(u.county)} · ${esc(u.phone)}</div>`,'first')}${PL.td('Languages',`<span class="small">${esc((u.langs||[]).join(', '))}</span>`)}${PL.td('Tasks',x.tasks,'num')}${PL.td('Hours',x.hours.toFixed(1),'num')}${PL.td('Piece',PL.kes(x.piece),'num')}${PL.td('Floor',PL.kes(x.floor),'num')}${PL.td('Payable',`<b>${PL.kes(x.payable)}</b>${x.topup>0.5?`<div class="small" style="color:var(--warn)">incl. ${PL.kes(x.topup)} top-up</div>`:''}`,'num')}${PL.td('Acceptance',PL.pct(PL.acceptRate(u.id)),'num')}${PL.td('',`<div class="row" style="justify-content:flex-end;gap:6px"><button class="btn sm" data-stmt="${u.id}">Statement</button><button class="btn sm ghost" data-edit="${u.id}" aria-label="Edit">${PL.icon('edit')}</button></div>`,'num')}</tr>`).join('')}
+  <table class="tbl"><thead><tr><th>Worker</th><th class="num">Tasks</th><th class="num">Hours</th><th class="num">Piece</th><th class="num">Floor</th><th class="num">Payable</th><th class="num">Acceptance</th><th class="num">Gold score</th><th class="num">Tasks / hour</th><th></th></tr></thead><tbody>
+  ${rows.map(({u,x})=>`<tr class="${u.inactive?'muted':''}">${PL.td('Worker',`<b>${esc(u.name)}</b>${u.inactive?' <span class="pill">Inactive</span>':''}<div class="small muted">${u.role==='reviewer'?'Reviewer':'Annotator'} · ${esc(u.county)} · <span style="white-space:nowrap">${esc(u.phone)}</span></div><div class="small muted">${esc((u.langs||[]).join(', '))}</div>`,'first')}${PL.td('Tasks',x.tasks,'num')}${PL.td('Hours',x.hours.toFixed(1),'num')}${PL.td('Piece',PL.kes(x.piece),'num')}${PL.td('Floor',PL.kes(x.floor),'num')}${PL.td('Payable',`<b>${PL.kes(x.payable)}</b>${x.topup>0.5?`<div class="small" style="color:var(--warn)">incl. ${PL.kes(x.topup)} top-up</div>`:''}`,'num')}${PL.td('Acceptance',PL.pct(PL.acceptRate(u.id)),'num')}${PL.td('Gold score',PL.pct(goldScoreOf(u.id)),'num')}${PL.td('Tasks / hour',x.hours?(x.tasks/x.hours).toFixed(0):'—','num')}${PL.td('',`<div class="row" style="justify-content:flex-end;gap:6px;flex-wrap:nowrap"><button class="btn sm" data-stmt="${u.id}">Statement</button><button class="btn sm ghost" data-edit="${u.id}" aria-label="Edit">${PL.icon('edit')}</button></div>`,'num')}</tr>`).join('')}
   </tbody></table></div>
   <div class="panel" style="margin-top:16px"><div class="panel-h"><h3>Payout history</h3></div>${S().payouts.length?`<table class="tbl"><thead><tr><th>Date</th><th>Worker</th><th>Period</th><th class="num">Hours</th><th class="num">Amount</th><th>M-Pesa ref</th><th>Status</th></tr></thead><tbody>${S().payouts.slice().sort((a,b)=>b.date-a.date).map(p=>`<tr>${PL.td('Date',PL.date(p.date),'first')}${PL.td('Worker',esc(PL.user(p.userId).name))}${PL.td('Period',esc(p.period))}${PL.td('Hours',p.hours,'num')}${PL.td('Amount',PL.kes(p.amount),'num')}${PL.td('M-Pesa ref',`<span class="mono">${p.ref}</span>`)}${PL.td('Status','<span class="pill good">Paid</span> <span class="demo-tag">demo</span>')}</tr>`).join('')}</tbody></table>`:'<div class="empty">No payouts yet.</div>'}</div>`;
   PL.$('#xls').onclick=()=>payrollXlsx().then(()=>PL.toast('Payroll workbook downloaded.'));
@@ -95,7 +96,7 @@ function workerForm(u){
 V.earnings=function(el){
   const u=PL.me(); PL.crumb('My earnings'); const x=payFor(u.id); const fl=S().settings.hourlyFloor;
   const mine=S().payouts.filter(p=>p.userId===u.id).sort((a,b)=>b.date-a.date);
-  el.innerHTML=`<div class="page-h"><div class="t"><h1>My earnings</h1><p>You earn the piece rate for each task, and never less than ${PL.kes(fl)} for each hour you work. Pay goes to ${esc(u.phone)} by M-Pesa ${esc(S().settings.payoutDay.toLowerCase())}.</p></div><button class="btn" id="st">View statement</button></div>
+  el.innerHTML=`<div class="page-h"><div class="t"><h1>My earnings</h1><p>You earn the piece rate for each task, and never less than ${PL.kes(fl)} for each hour you work. Pay goes to ${esc(u.phone)} by M-Pesa ${esc(S().settings.payoutDay.charAt(0).toLowerCase()+S().settings.payoutDay.slice(1))}.</p></div><button class="btn" id="st">View statement</button></div>
   <div class="kpis k4"><div class="kpi"><div class="k">Due at next payout</div><div class="v">${PL.kes(x.payable)}</div><div class="d">${x.topup>0.5?'Includes '+PL.kes(x.topup)+' floor top-up':'From piece rates'}</div></div>
   <div class="kpi"><div class="k">Hours this period</div><div class="v">${x.hours.toFixed(1)}</div><div class="d">${x.tasks} tasks</div></div>
   <div class="kpi"><div class="k">Acceptance rate</div><div class="v">${PL.pct(PL.acceptRate(u.id))}</div><div class="d">${x.rej} returned this period</div></div>

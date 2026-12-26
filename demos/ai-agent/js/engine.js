@@ -84,6 +84,8 @@ function reply(biz,conv,text){
   const n=norm(text); const L=conv.lang=lang(text)==='sw'||conv.lang==='sw'&&text.length<14?'sw':'en';
   const st=conv.state=conv.state||{stage:'idle',cart:[],fallbacks:0};
   const out=[]; const say=(t,extra)=>out.push(Object.assign({text:t},extra||{}));
+  if(/^\s*(jiunge|join|subscribe)\s*$/i.test(text)){say(L==='sw'?`Asante! Umejiunga na ujumbe wa ofa kutoka ${biz.name}. Tuma STOP wakati wowote kuacha.`:`Thanks! You're on the ${biz.name} offers list. Send STOP any time to leave.`);return {replies:out,intent:'optin'}}
+  if(/^\s*(stop|acha|unsubscribe)\s*$/i.test(text)){say(L==='sw'?'Sawa, hutapokea ujumbe wa ofa tena. Bado unaweza kutuandikia hapa wakati wowote.':'Done. You will not get offer messages again. You can still message us here any time.');return {replies:out,intent:'optout'}}
   if(conv.status==='human'){return {replies:[],intent:'with-agent'}}
   // handover
   if(has(n,biz.handover.keywords)||n.includes('talk to a person')||n.includes('ongea na mtu')){

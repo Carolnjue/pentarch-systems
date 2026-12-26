@@ -48,6 +48,16 @@
     "WhatsApp reply charges estimate",
     "Orders export to Excel with formulas and CSV"
    ]
+  },
+  {
+   "name": "Broadcasts and M-Pesa insights",
+   "features": [
+    "Opt-in list: customers join by replying JIUNGE or at the counter, and leave with STOP",
+    "Marketing broadcasts only to opted-in contacts, with the stop line added automatically",
+    "Cost estimate at Meta's Kenyan marketing rate (about KES 3.25 per message)",
+    "M-Pesa till statement insights: busiest days and hours, top and repeat customers, share via chat, fees",
+    "Upload the till statement CSV, export insights to Excel with formulas"
+   ]
   }
  ],
  "pricing": [
@@ -102,6 +112,10 @@
   {
    "q": "Is customer data safe?",
    "a": "Each business's data is kept separately, under a data processing agreement, and deleted on request."
+  },
+  {
+   "q": "Can I message all my customers with offers?",
+   "a": "Only those who opted in. Customers join by replying JIUNGE or signing up at the counter, every broadcast includes a STOP option, and anyone who opts out is never messaged again."
   }
  ],
  "video_script": [
@@ -149,6 +163,12 @@
   "analytics-dark-390.png",
   "assistant-1440.png",
   "assistant-390.png",
+  "broadcast-contacts-1440.png",
+  "broadcast-contacts-390.png",
+  "broadcast-history-1440.png",
+  "broadcast-history-390.png",
+  "broadcast-new-1440.png",
+  "broadcast-new-390.png",
   "catalogue-1440.png",
   "catalogue-390.png",
   "chat-order-paid-1440.png",
@@ -158,6 +178,8 @@
   "inbox-thread-390.png",
   "knowledge-1440.png",
   "knowledge-390.png",
+  "mpesa-insights-1440.png",
+  "mpesa-insights-390.png",
   "orders-1440.png",
   "orders-390.png",
   "salon-booking-1440.png",

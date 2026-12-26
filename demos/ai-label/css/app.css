@@ -109,7 +109,7 @@ label.f small{font-weight:400;color:var(--ink-3)}
 .tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 .tbl tr:last-child td{border-bottom:0}
 .tbl tbody tr:hover td{background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
-.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl .clip{max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbl a.rowlink{color:var(--ink);font-weight:500;text-decoration:none}
 .tbl a.rowlink:hover{color:var(--accent);text-decoration:underline}
