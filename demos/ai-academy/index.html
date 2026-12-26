@@ -22,13 +22,13 @@ a{color:inherit}h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;lette
 .topbar{background:var(--accent-2);color:#f3efe6;font-size:13px}
 .topbar .wrap{display:flex;gap:18px;align-items:center;min-height:36px;flex-wrap:wrap}
 .topbar .grow{flex:1}
-.topbar button{background:none;border:1px solid rgba(255,255,255,.35);color:inherit;border-radius:4px;font:inherit;font-size:12px;padding:2px 8px;cursor:pointer}
+.topbar button{background:none;border:1px solid rgba(255,255,255,.35);color:inherit;border-radius:4px;font:inherit;font-size:12px;min-height:34px;padding:4px 10px;cursor:pointer}
 header.site{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 header.site .wrap{display:flex;align-items:center;gap:26px;height:66px}
 .mark{font-family:var(--serif);font-size:21px;font-weight:600;text-decoration:none;line-height:1.1}
 .mark small{display:block;font-family:var(--sans);font-size:11.5px;font-weight:500;color:var(--ink-3);letter-spacing:.01em}
 nav.menu{display:flex;gap:22px;flex:1;justify-content:flex-end;font-weight:500;font-size:14.5px}
-nav.menu a{text-decoration:none;color:var(--ink-2)}nav.menu a:hover{color:var(--accent)}
+nav.menu a{text-decoration:none;color:var(--ink-2);display:inline-flex;align-items:center;min-height:40px}nav.menu a:hover{color:var(--accent)}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:11px 18px;font:600 14.5px var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap}
 .cta:hover{filter:brightness(1.08)}.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
 .hero{min-height:calc(100svh - 104px);max-height:860px;display:grid;align-items:center;border-bottom:1px solid var(--line)}
@@ -78,7 +78,7 @@ ol.mods .wk{font-size:13px;color:var(--ink-3);text-align:right}
 .cal th{font:600 12.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .seats{font-size:13px;color:var(--accent-2);font-weight:600}
 .faq details{border-bottom:1px solid var(--line);padding:18px 0}
-.faq summary{cursor:pointer;font-family:var(--serif);font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary{cursor:pointer;font-family:var(--serif);font-size:20px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:40px}
 .faq summary::after{content:"+";font-family:var(--sans);color:var(--accent);font-size:22px;line-height:1}
 .faq details[open] summary::after{content:"−"}
 .faq details p{margin:10px 0 0;color:var(--ink-2);max-width:760px}
@@ -92,6 +92,8 @@ form.e input:focus,form.e select:focus,form.e textarea:focus{outline:2px solid c
 .ok{grid-column:1/-1;padding:16px;border:1px solid var(--accent-2);background:var(--soft-2);font-size:15px}
 .demo-tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a5600;background:#fbefda;border:1px solid #e9c98d;border-radius:3px;padding:1px 5px}
 footer{padding:40px 0;font-size:14px;color:var(--ink-3)}
+footer a{display:inline-flex;align-items:center;min-height:34px}
+.note a{display:inline-block;padding:7px 0}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 .mfacts{display:none;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
 .mb{display:none;background:none;border:1px solid var(--line-2);border-radius:5px;padding:7px 10px;font:inherit;cursor:pointer;color:var(--ink)}

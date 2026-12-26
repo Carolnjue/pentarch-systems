@@ -12,7 +12,7 @@
    "title": "Pentarch One",
    "doc_title": "Pentarch One: run the whole business on one set of books",
    "description": "Run the whole business on one set of books. Pentarch One is a modular ERP for Kenyan SMEs that sell goods, deliver jobs and employ staff. CRM, sales, a…",
-   "og": "assets/img/pss-shot-lib-erp-accounting-overview-388631.jpg",
+   "og": "assets/img/pss-shot-lib-erp-accounting-overview-1366-9d341f.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -22,7 +22,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch One is a modular ERP for Kenyan SMEs that sell goods, deliver jobs and employ staff. CRM, sales, a showroom till, accounting, inventory with light manufacturing, purchasing, projects, HR, payroll, expenses and helpdesk share one database, so a confirmed order becomes a delivery, an…",
      "url": "https://pentarchsystemssolutions.co.ke/products/erp/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-erp-accounting-overview-388631.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-erp-accounting-overview-1366-9d341f.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -153,7 +153,7 @@
    "title": "Pentarch Books",
    "doc_title": "Pentarch Books: simple books for shops, NGOs and chamas",
    "description": "Simple books for shops, NGOs and chamas. Pentarch Books keeps proper double-entry accounts without asking anyone to learn accounting. Record money in and…",
-   "og": "assets/img/pss-shot-lib-books-aged-ap-bdf841.jpg",
+   "og": "assets/img/pss-shot-lib-books-aged-ap-1366-e63c05.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -163,7 +163,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Books keeps proper double-entry accounts without asking anyone to learn accounting. Record money in and money out from bank, M-Pesa and cash, send invoices and receipts, pay bills, reconcile the M-Pesa statement and produce a profit and loss (or income and expenditure), balance sheet and…",
      "url": "https://pentarchsystemssolutions.co.ke/products/books/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-books-aged-ap-bdf841.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-books-aged-ap-1366-e63c05.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -294,7 +294,7 @@
    "title": "Pentarch CRM",
    "doc_title": "Pentarch CRM: every lead followed up. Every deal on the board",
    "description": "Every lead followed up. Every deal on the board. Pentarch CRM is a sales pipeline for Kenyan teams that sell by phone, WhatsApp and site visits. Leads from…",
-   "og": "assets/img/pss-shot-lib-crm-activities-645970.jpg",
+   "og": "assets/img/pss-shot-lib-crm-activities-1366-cac02c.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -304,7 +304,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch CRM is a sales pipeline for Kenyan teams that sell by phone, WhatsApp and site visits. Leads from the website, WhatsApp click-to-chat and referrals land with the right agent, deals move across a drag-and-drop pipeline with weighted forecasts, and every call, WhatsApp, SMS and email is…",
      "url": "https://pentarchsystemssolutions.co.ke/products/crm/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-crm-activities-645970.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-crm-activities-1366-cac02c.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -381,7 +381,7 @@
        "name": "Does it connect to my accounting?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pentarch CRM works on its own. Connected to Pentarch One, accepted quotes become invoices and stock levels show on the quote."
+        "text": "Yes, with Pentarch One and Pentarch Books. In the sample, every deal won is a sales order in Pentarch One with the same customer, value and order number, and its invoice is received and reconciled in Pentarch Books. Open a won deal and follow the links. In this demo the three apps are seeded from the same records; live syncing between them is simulated."
        }
       },
       {
@@ -397,7 +397,7 @@
        "name": "Is the sample data real?",
        "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The company, agents and clients are fictional and the data stays in your browser. Reset it from Settings."
+        "text": "No. Mvule Interiors & Supplies, its sales team and its clients are fictional. The same company appears in the Pentarch One and Pentarch Books demos. The data stays in your browser; reset it from Settings."
        }
       },
       {
@@ -419,7 +419,7 @@
    "title": "Pentarch ISP",
    "doc_title": "Pentarch ISP: run a fibre or fixed-wireless ISP from one place",
    "description": "Run a fibre or fixed-wireless ISP from one place: map, billing, field jobs and support. Pentarch ISP is the operating system for a growing Kenyan internet…",
-   "og": "assets/img/pss-shot-lib-isp-automation-27dbf1.jpg",
+   "og": "assets/img/pss-shot-lib-isp-automation-c1ec26.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -429,7 +429,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch ISP is the operating system for a growing Kenyan internet provider. Every subscriber sits on a map at their GPS position with their phones, WhatsApp, address landmarks, equipment serials, PPPoE login and plan. Leads move through site survey and installation, and the finished job creates…",
      "url": "https://pentarchsystemssolutions.co.ke/products/isp/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-isp-automation-27dbf1.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-isp-automation-c1ec26.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -544,7 +544,7 @@
    "title": "Pentarch Hotspot",
    "doc_title": "Pentarch Hotspot: pay-to-browse Wi-Fi from KES 5",
    "description": "Pay-to-browse Wi-Fi from KES 5, paid by M-Pesa, run from one screen. Pentarch Hotspot turns a MikroTik router into a Wi-Fi business. Buyers join your…",
-   "og": "assets/img/pss-shot-lib-hotspot-agent-1366-5b70a1.jpg",
+   "og": "assets/img/pss-shot-lib-hotspot-agent-1366-50c0c8.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -554,7 +554,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Hotspot turns a MikroTik router into a Wi-Fi business. Buyers join your network, pick a package from KES 5 for 30 minutes up to a monthly pass, pay with an M-Pesa prompt and are online in seconds, with an SMS receipt and a reconnect code. You see every site, router and online device live…",
      "url": "https://pentarchsystemssolutions.co.ke/products/hotspot/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-hotspot-agent-1366-5b70a1.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-hotspot-agent-1366-50c0c8.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -669,7 +669,7 @@
    "title": "Pentarch Contact Centre",
    "doc_title": "Pentarch Contact Centre: system for ISPs and professional services in Kenya",
    "description": "One public number, answered by your whole team. Pentarch Contact Centre gives a Kenyan business one number customers can remember, and routes every call to…",
-   "og": "assets/img/pss-shot-lib-contact-agents-496adc.jpg",
+   "og": "assets/img/pss-shot-lib-contact-agents-ffd251.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -679,7 +679,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Contact Centre gives a Kenyan business one number customers can remember, and routes every call to the right person. An IVR greets callers in English or Kiswahili and sends them to ring groups that ring everyone at once, in turn, or whoever has been idle longest. Agents answer in a browser…",
      "url": "https://pentarchsystemssolutions.co.ke/products/contact/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-contact-agents-496adc.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-contact-agents-ffd251.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -786,7 +786,7 @@
    "title": "Pentarch Courier",
    "doc_title": "Pentarch Courier: book it, route it, prove it",
    "description": "Book it, route it, prove it. Courier software built for Nairobi roads and M-Pesa. Pentarch Courier runs a parcel business from the counter to the doorstep.…",
-   "og": "assets/img/pss-shot-lib-logistics-accounts-916a11.jpg",
+   "og": "assets/img/pss-shot-lib-logistics-accounts-97fc36.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -796,7 +796,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Courier runs a parcel business from the counter to the doorstep. Staff book parcels with a price worked out from zone, road distance and weight, and print a barcoded waybill and a 100 × 150 mm label. Dispatchers assign riders on a live board, and auto-dispatch picks the nearest rider by…",
      "url": "https://pentarchsystemssolutions.co.ke/products/logistics/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-logistics-accounts-916a11.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-logistics-accounts-97fc36.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -927,7 +927,7 @@
    "title": "Pentarch Maintain",
    "doc_title": "Pentarch Maintain: system for professional services and energy in Kenya",
    "description": "Every breakdown timed, every service on schedule, every instrument in tolerance. Pentarch Maintain is maintenance software for plants, workshops and fleets…",
-   "og": "assets/img/pss-shot-lib-maintenance-alerts-46e8ba.jpg",
+   "og": "assets/img/pss-shot-lib-maintenance-alerts-d754ac.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -937,7 +937,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Maintain is maintenance software for plants, workshops and fleets in Kenya. Each asset carries a QR tag. An operator scans the tag, describes the fault and adds a photo, and the on-shift technician with the right skills is alerted by WhatsApp or SMS straight away. If nobody accepts, the…",
      "url": "https://pentarchsystemssolutions.co.ke/products/maintenance/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-maintenance-alerts-46e8ba.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-maintenance-alerts-d754ac.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1294,7 +1294,7 @@
    "title": "Pentarch Solar Monitor",
    "doc_title": "Pentarch Solar Monitor: know about a fault before your client calls",
    "description": "Know about a fault before your client calls. Pentarch Solar Monitor puts every system an installer has commissioned on one live map. Loggers on each inverter…",
-   "og": "assets/img/pss-shot-lib-solar-monitor-fleet-a91c33.jpg",
+   "og": "assets/img/pss-shot-lib-solar-monitor-fleet-10ea0c.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1304,7 +1304,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Solar Monitor puts every system an installer has commissioned on one live map. Loggers on each inverter send solar output, battery level, load and grid status every minute, and the platform raises alarms for offline loggers, low batteries, battery faults, grid outages and arrays that…",
      "url": "https://pentarchsystemssolutions.co.ke/products/solar-monitor/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-monitor-fleet-a91c33.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-monitor-fleet-10ea0c.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1403,7 +1403,7 @@
    "title": "Pentarch PayGo",
    "doc_title": "Pentarch PayGo: system for energy and finance in Kenya",
    "description": "Sell solar for a daily payment and stay in control of every device. Pentarch PayGo is the back office for selling solar on pay-as-you-go. Agents sign…",
-   "og": "assets/img/pss-shot-lib-solar-payg-portfolio-c982be.jpg",
+   "og": "assets/img/pss-shot-lib-solar-payg-portfolio-04d0a4.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1413,7 +1413,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch PayGo is the back office for selling solar on pay-as-you-go. Agents sign customers up with their national ID, an ID photo and a quick credit check. Each kit is tied to a device with its own secret key. When a customer pays by M-Pesa, the platform works out the days bought, makes a one-time…",
      "url": "https://pentarchsystemssolutions.co.ke/products/solar-payg/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-payg-portfolio-c982be.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-payg-portfolio-04d0a4.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1512,7 +1512,7 @@
    "title": "Pentarch FarmFlow",
    "doc_title": "Pentarch FarmFlow: system for energy and agriculture in Kenya",
    "description": "Solar pumping and drip irrigation that runs itself, and answers by SMS. Pentarch FarmFlow is the controller dashboard for a solar-pumped farm. It shows what…",
-   "og": "assets/img/pss-shot-lib-solar-irrigation-farm-0656ab.jpg",
+   "og": "assets/img/pss-shot-lib-solar-irrigation-farm-3d71e8.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1522,7 +1522,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch FarmFlow is the controller dashboard for a solar-pumped farm. It shows what the sun is giving the borehole pump, the flow, the tank level and the soil moisture in every drip zone, live. The pump starts on its own when there is enough sun and stops when the tank is full, with dry-run…",
      "url": "https://pentarchsystemssolutions.co.ke/products/solar-irrigation/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-irrigation-farm-0656ab.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-irrigation-farm-3d71e8.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1621,7 +1621,7 @@
    "title": "Pentarch FarmGate Storefront",
    "doc_title": "Pentarch FarmGate Storefront: a farm shop that sells by the harvest",
    "description": "A farm shop that sells by the harvest, not by the shelf. A storefront built for a single farm or a small group of growers. Every product carries its harvest…",
-   "og": "assets/img/pss-shot-lib-farm-shop-boxes-8ced5a.jpg",
+   "og": "assets/img/pss-shot-lib-farm-shop-boxes-708251.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1631,7 +1631,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "A storefront built for a single farm or a small group of growers. Every product carries its harvest date and batch code, customers pick a Nairobi delivery slot and pay with M-Pesa, and weekly veg boxes can be skipped, paused or resized without a phone call. The same site takes trade orders from…",
      "url": "https://pentarchsystemssolutions.co.ke/products/farm-shop/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-shop-boxes-8ced5a.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-shop-boxes-708251.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1746,7 +1746,7 @@
    "title": "Pentarch FarmGate",
    "doc_title": "Pentarch FarmGate: the back office for a farm that sells fresh",
    "description": "The back office for a farm that sells fresh, at home and abroad. FarmGate runs everything behind a fresh-produce shop: one order pipeline for shop, trade and…",
-   "og": "assets/img/pss-shot-lib-farm-ops-dashboard-b9b396.jpg",
+   "og": "assets/img/pss-shot-lib-farm-ops-dashboard-97abfb.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1756,7 +1756,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "FarmGate runs everything behind a fresh-produce shop: one order pipeline for shop, trade and export customers; a harvest plan checked against orders and box subscriptions; packhouse pick lists, grading and crate labels; cold-room stock with shelf-life countdowns; invoices with VAT handled as…",
      "url": "https://pentarchsystemssolutions.co.ke/products/farm-ops/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-ops-dashboard-b9b396.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-ops-dashboard-97abfb.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1863,7 +1863,7 @@
    "title": "Pentarch FarmGate Grow",
    "doc_title": "Pentarch FarmGate Grow: sell the set-up, not just the vegetables",
    "description": "Sell the set-up, not just the vegetables. A small offer page for farms that want to help others start: greenhouse, net-house and open-field solar-drip…",
-   "og": "assets/img/pss-shot-lib-farm-grow-grow-99d827.jpg",
+   "og": "assets/img/pss-shot-lib-farm-grow-grow-a2b330.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1873,7 +1873,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "A small offer page for farms that want to help others start: greenhouse, net-house and open-field solar-drip packages with sourced indicative prices, day-rate booking for agronomists, technicians and trained farm hands, a site-assessment request, and a return calculator that shows sales, profit and…",
      "url": "https://pentarchsystemssolutions.co.ke/products/farm-grow/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-grow-grow-99d827.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-grow-grow-a2b330.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1972,7 +1972,7 @@
    "title": "Pentarch Assist",
    "doc_title": "Pentarch Assist: a WhatsApp assistant that answers in Swahili",
    "description": "A WhatsApp assistant that answers in Swahili, Sheng and English, takes orders with M-Pesa and knows when to call your team. Pentarch Assist answers customers…",
-   "og": "assets/img/pss-shot-lib-ai-agent-analytics-1191c4.jpg",
+   "og": "assets/img/pss-shot-lib-ai-agent-analytics-2c326e.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1982,7 +1982,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Assist answers customers on WhatsApp from the business's own knowledge base and catalogue, so it never invents prices. It takes orders and bookings, sends an M-Pesa payment request, confirms payment and logs the order. When a customer asks for a person, complains, or the assistant is…",
      "url": "https://pentarchsystemssolutions.co.ke/products/ai-agent/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-ai-agent-analytics-1191c4.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-ai-agent-analytics-2c326e.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -2214,7 +2214,7 @@
    "title": "Pentarch AI Academy",
    "doc_title": "Pentarch AI Academy: practical AI skills for Kenyan teams",
    "description": "Practical AI skills for Kenyan teams, run with Pentarch Training Institute. Short, hands-on AI courses in Nairobi and live online: AI at Work (6 weeks)…",
-   "og": "assets/img/pss-shot-lib-ai-academy-curriculum-1acf33.jpg",
+   "og": "assets/img/pss-shot-lib-ai-academy-curriculum-8a2693.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -2224,7 +2224,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Short, hands-on AI courses in Nairobi and live online: AI at Work (6 weeks), in-house corporate workshops, AI for Managers, and the sponsored Data Work Ready youth programme that feeds trained people into paid data work. Learners use their own documents and Kenyan examples, and are assessed on a…",
      "url": "https://pentarchsystemssolutions.co.ke/products/ai-academy/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-ai-academy-curriculum-1acf33.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-ai-academy-curriculum-8a2693.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",

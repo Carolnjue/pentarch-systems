@@ -72,8 +72,9 @@ function faqMatch(biz,n){
   return {faq:best,score};
 }
 const kes=n=>'KES '+Math.round(n).toLocaleString('en-KE');
+const maskP=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('254'))d='0'+d.slice(3);return d.length===10?d.slice(0,2)+'•• ••• '+d.slice(-3):p};
 function cartText(biz,cart,L){
-  const lines=cart.map(c=>{const p=biz.catalogue.find(x=>x.id===c.pid);return `• ${c.qty} × ${p.name} — ${kes(p.price*c.qty)}`});
+  const lines=cart.map(c=>{const p=biz.catalogue.find(x=>x.id===c.pid);return `• ${c.qty} × ${p.name}: ${kes(p.price*c.qty)}`});
   const sub=cart.reduce((s,c)=>s+biz.catalogue.find(x=>x.id===c.pid).price*c.qty,0);
   return {text:lines.join('\n')+`\n${L==='sw'?'Jumla ndogo':'Subtotal'}: ${kes(sub)}`,sub};
 }
@@ -104,7 +105,7 @@ function reply(biz,conv,text){
     return {replies:out,intent:'order-confirm'};
   }
   if(st.stage==='confirm'){
-    if(has(n,YES_W)||n.includes('pay now')||n.includes('lipa sasa')){st.stage='paying';say(L==='sw'?`Nimekutumia ombi la M-Pesa la ${kes(st.pay)} kwenye ${conv.phone}. Weka PIN yako kukamilisha.`:`I've sent an M-Pesa request for ${kes(st.pay)} to ${conv.phone}. Enter your PIN to complete it.`,{pay:{amount:st.pay,phone:conv.phone,till:biz.till}});return {replies:out,intent:'payment',startPayment:true}}
+    if(has(n,YES_W)||n.includes('pay now')||n.includes('lipa sasa')){st.stage='paying';say(L==='sw'?`Nimekutumia ombi la M-Pesa la ${kes(st.pay)} kwenye ${maskP(conv.phone)}. Weka PIN yako kukamilisha.`:`I've sent an M-Pesa request for ${kes(st.pay)} to ${maskP(conv.phone)}. Enter your PIN to complete it.`,{pay:{amount:st.pay,phone:conv.phone,till:biz.till}});return {replies:out,intent:'payment',startPayment:true}}
     if(has(n,NO_W)||n.includes('change order')){st.stage='idle';st.cart=[];say(L==='sw'?'Sawa, nimefuta order hiyo. Andika unachotaka upya, mfano "nataka cement 5".':'No problem, I have cleared that order. Tell me what you would like, for example "5 bags of cement".');return {replies:out,intent:'order-cancel'}}
   }
   if(st.stage==='cart'&&(has(n,DONE_W)||n.includes('checkout'))){

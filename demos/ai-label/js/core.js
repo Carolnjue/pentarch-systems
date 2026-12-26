@@ -25,6 +25,7 @@ PL.user=id=>S.users.find(u=>u.id===id)||{name:'Unknown',role:'—'};
 PL.project=id=>S.projects.find(p=>p.id===id);
 PL.me=()=>PL.user(S.currentUser);
 PL.role=()=>PL.me().role;
+PL.mask=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('254'))d='0'+d.slice(3);return d.length===10?d.slice(0,2)+'•• ••• '+d.slice(-3):p};
 PL.initials=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('');
 PL.typeName={classify:'Text classification',ner:'Named entities',bbox:'Image boxes',transcribe:'Audio transcription',preference:'Preference ranking'};
 PL.labelColour=(p,label)=>{const i=Math.max(0,p.labels.indexOf(label));return `var(--c${(i%6)+1})`};

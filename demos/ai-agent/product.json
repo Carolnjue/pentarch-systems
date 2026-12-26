@@ -1,174 +1,181 @@
 {
-  "name": "Pentarch Assist",
-  "slug": "ai-agent",
-  "tagline": "A WhatsApp assistant that answers in Swahili, Sheng and English, takes orders with M-Pesa and knows when to call your team.",
-  "summary": "Pentarch Assist answers customers on WhatsApp from the business's own knowledge base and catalogue, so it never invents prices. It takes orders and bookings, sends an M-Pesa payment request, confirms payment and logs the order. When a customer asks for a person, complains, or the assistant is unsure, the chat moves to a shared inbox for staff. Owners see what customers ask, what sold and which questions still need answers. The public demo runs on local simulated logic: no WhatsApp messages or M-Pesa payments are sent.",
-  "target_buyers": [
-    "Hardware shops, agrovets and wholesalers",
-    "Salons, spas and clinics taking bookings",
-    "Pharmacies and restaurants with delivery",
-    "Schools and colleges answering fee and admission questions",
-    "Existing Pentarch POS and Pentarch MediCore clients"
-  ],
-  "feature_groups": [
-    {
-      "name": "Answers customers trust",
-      "features": [
-        "Knowledge base with Swahili, Sheng and English ways of asking",
-        "Answers only from approved content",
-        "Test any question and see the match",
-        "Unanswered questions turned into new answers in one click"
-      ]
-    },
-    {
-      "name": "Orders and M-Pesa",
-      "features": [
-        "Catalogue with prices, stock and the words customers use",
-        "Multi-item orders from one message, e.g. 'cement 5 na mabati 12'",
-        "Delivery zones and fees",
-        "M-Pesa payment request and confirmation (simulated in the demo)",
-        "Bookings with deposits for salons and clinics"
-      ]
-    },
-    {
-      "name": "Handover to people",
-      "features": [
-        "Trigger words such as 'mtu', 'agent', 'refund'",
-        "Hands over after repeated unclear messages",
-        "Shared inbox with take over, hand back and close",
-        "Customer panel with orders and language"
-      ]
-    },
-    {
-      "name": "Owner insight",
-      "features": [
-        "Conversations per day and share resolved by the assistant",
-        "Top questions and handover reasons",
-        "Revenue collected through chat",
-        "WhatsApp reply charges estimate",
-        "Orders export to Excel with formulas and CSV"
-      ]
-    },
-    {
-      "name": "Broadcasts and M-Pesa insights",
-      "features": [
-        "Opt-in list: customers join by replying JIUNGE or at the counter, and leave with STOP",
-        "Marketing broadcasts only to opted-in contacts, with the stop line added automatically",
-        "Cost estimate at Meta's Kenyan marketing rate (about KES 3.25 per message)",
-        "M-Pesa till statement insights: busiest days and hours, top and repeat customers, share via chat, fees",
-        "Upload the till statement CSV, export insights to Excel with formulas"
-      ]
-    }
-  ],
-  "emulates": {
-    "company": "Wati and Respond.io (WhatsApp inboxes with AI agents)",
-    "simplified": "One channel (WhatsApp) and one inbox per business in the demo.",
-    "added": "Swahili and Sheng understanding, M-Pesa payment requests, delivery zones in KES, bookings with deposits, eTIMS receipt messages.",
-    "improved_for_kenya": "Meta charges passed through without mark-up, set-up done by Pentarch staff, local support."
+ "name": "Pentarch Assist",
+ "slug": "ai-agent",
+ "tagline": "A WhatsApp assistant that answers in Swahili, Sheng and English, takes orders with M-Pesa and knows when to call your team.",
+ "summary": "Pentarch Assist answers customers on WhatsApp from the business's own knowledge base and catalogue, so it never invents prices. It takes orders and bookings, sends an M-Pesa payment request, confirms payment and logs the order. When a customer asks for a person, complains, or the assistant is unsure, the chat moves to a shared inbox for staff. Owners see what customers ask, what sold and which questions still need answers. The public demo runs on local simulated logic: no WhatsApp messages or M-Pesa payments are sent.",
+ "target_buyers": [
+  "Hardware shops, agrovets and wholesalers",
+  "Salons, spas and clinics taking bookings",
+  "Pharmacies and restaurants with delivery",
+  "Schools and colleges answering fee and admission questions",
+  "Existing Pentarch POS and Pentarch MediCore clients"
+ ],
+ "feature_groups": [
+  {
+   "name": "Answers customers trust",
+   "features": [
+    "Knowledge base with Swahili, Sheng and English ways of asking",
+    "Answers only from approved content",
+    "Test any question and see the match",
+    "Unanswered questions turned into new answers in one click"
+   ]
   },
-  "faqs": [
-    {
-      "q": "Does the demo send real WhatsApp messages?",
-      "a": "No. The demo runs on local simulated logic in your browser. Nothing is sent and no payment is taken."
-    },
-    {
-      "q": "Will the assistant make up prices?",
-      "a": "No. It only quotes prices and answers from your catalogue and knowledge base. If it is unsure, it hands the chat to your team."
-    },
-    {
-      "q": "Does it understand Sheng?",
-      "a": "Yes, for the phrases you add. The knowledge base lets you add the ways your customers really write, and the live product is tuned on Kenyan customer chats."
-    },
-    {
-      "q": "How does payment work?",
-      "a": "The live product sends an M-Pesa payment request to the customer's phone through Safaricom Daraja and confirms the order when payment arrives."
-    },
-    {
-      "q": "What does WhatsApp itself charge?",
-      "a": "From October 2026 Meta bills each business reply (reported at about KES 0.52). Pentarch passes this through at cost."
-    },
-    {
-      "q": "Can my staff reply themselves?",
-      "a": "Yes. Any chat can be taken over from the inbox and handed back to the assistant when done."
-    },
-    {
-      "q": "Is customer data safe?",
-      "a": "Each business's data is kept separately, under a data processing agreement, and deleted on request."
-    },
-    {
-      "q": "Can I message all my customers with offers?",
-      "a": "Only those who opted in. Customers join by replying JIUNGE or signing up at the counter, every broadcast includes a STOP option, and anyone who opts out is never messaged again."
-    }
-  ],
-  "video_script": [
-    {
-      "shot": 1,
-      "seconds": "0–8",
-      "visual": "Kilele Hardware assistant screen, cursor on the chat preview",
-      "voiceover": "Your customers already message you on WhatsApp. Pentarch Assist answers them for you."
-    },
-    {
-      "shot": 2,
-      "seconds": "8–22",
-      "visual": "Customer types 'Nataka cement 5 na mabati 12'; cart appears with totals",
-      "voiceover": "It understands Swahili, Sheng and English, and builds the order from one message."
-    },
-    {
-      "shot": 3,
-      "seconds": "22–34",
-      "visual": "Delivery to Juja, total with fee, M-Pesa request card, payment received",
-      "voiceover": "It adds delivery, sends the M-Pesa request and confirms payment."
-    },
-    {
-      "shot": 4,
-      "seconds": "34–46",
-      "visual": "Customer writes 'Nataka kuongea na mtu'; inbox shows the chat waiting; staff replies",
-      "voiceover": "When a customer wants a person, the chat goes straight to your team."
-    },
-    {
-      "shot": 5,
-      "seconds": "46–58",
-      "visual": "Knowledge base: unanswered 'water tank' question added as an answer",
-      "voiceover": "Questions it can't answer become new answers in one click."
-    },
-    {
-      "shot": 6,
-      "seconds": "58–72",
-      "visual": "Analytics then Orders export to Excel",
-      "voiceover": "See what customers ask and what sold. Pentarch Assist, by Pentarch Systems."
-    }
-  ],
-  "screenshots": [
-    "analytics-1440.png",
-    "analytics-390.png",
-    "analytics-dark-1440.png",
-    "analytics-dark-390.png",
-    "assistant-1440.png",
-    "assistant-390.png",
-    "broadcast-contacts-1440.png",
-    "broadcast-contacts-390.png",
-    "broadcast-history-1440.png",
-    "broadcast-history-390.png",
-    "broadcast-new-1440.png",
-    "broadcast-new-390.png",
-    "catalogue-1440.png",
-    "catalogue-390.png",
-    "chat-order-paid-1440.png",
-    "inbox-1440.png",
-    "inbox-390.png",
-    "inbox-thread-1440.png",
-    "inbox-thread-390.png",
-    "knowledge-1440.png",
-    "knowledge-390.png",
-    "mpesa-insights-1440.png",
-    "mpesa-insights-390.png",
-    "orders-1440.png",
-    "orders-390.png",
-    "salon-booking-1440.png",
-    "salon-booking-390.png",
-    "settings-1440.png",
-    "settings-390.png",
-    "tour-1440.png",
-    "tour-390.png"
-  ]
+  {
+   "name": "Orders and M-Pesa",
+   "features": [
+    "Catalogue with prices, stock and the words customers use",
+    "Multi-item orders from one message, e.g. 'cement 5 na mabati 12'",
+    "Delivery zones and fees",
+    "M-Pesa payment request and confirmation (simulated in the demo)",
+    "Bookings with deposits for salons and clinics"
+   ]
+  },
+  {
+   "name": "Handover to people",
+   "features": [
+    "Trigger words such as 'mtu', 'agent', 'refund'",
+    "Hands over after repeated unclear messages",
+    "Shared inbox with take over, hand back and close",
+    "Customer panel with orders and language"
+   ]
+  },
+  {
+   "name": "Owner insight",
+   "features": [
+    "Conversations per day and share resolved by the assistant",
+    "Top questions and handover reasons",
+    "Revenue collected through chat",
+    "WhatsApp reply charges estimate",
+    "Orders export to Excel with formulas and CSV"
+   ]
+  },
+  {
+   "name": "Broadcasts and M-Pesa insights",
+   "features": [
+    "Opt-in list: customers join by replying JIUNGE or at the counter, and leave with STOP",
+    "Marketing broadcasts only to opted-in contacts, with the stop line added automatically",
+    "Cost estimate at Meta's Kenyan marketing rate (about KES 3.25 per message)",
+    "M-Pesa till statement insights: busiest days and hours, top and repeat customers, share via chat, fees",
+    "Upload the till statement CSV, export insights to Excel with formulas"
+   ]
+  }
+ ],
+ "emulates": {
+  "company": "Wati and Respond.io (WhatsApp inboxes with AI agents)",
+  "simplified": "One channel (WhatsApp) and one inbox per business in the demo.",
+  "added": "Swahili and Sheng understanding, M-Pesa payment requests, delivery zones in KES, bookings with deposits, eTIMS receipt messages.",
+  "improved_for_kenya": "Meta charges passed through without mark-up, set-up done by Pentarch staff, local support."
+ },
+ "faqs": [
+  {
+   "q": "Does the demo send real WhatsApp messages?",
+   "a": "No. The demo runs on local simulated logic in your browser. Nothing is sent and no payment is taken."
+  },
+  {
+   "q": "Will the assistant make up prices?",
+   "a": "No. It only quotes prices and answers from your catalogue and knowledge base. If it is unsure, it hands the chat to your team."
+  },
+  {
+   "q": "Does it understand Sheng?",
+   "a": "Yes, for the phrases you add. The knowledge base lets you add the ways your customers really write, and the live product is tuned on Kenyan customer chats."
+  },
+  {
+   "q": "How does payment work?",
+   "a": "The live product sends an M-Pesa payment request to the customer's phone through Safaricom Daraja and confirms the order when payment arrives."
+  },
+  {
+   "q": "What does WhatsApp itself charge?",
+   "a": "From October 2026 Meta bills each business reply (reported at about KES 0.52). Pentarch passes this through at cost."
+  },
+  {
+   "q": "Can my staff reply themselves?",
+   "a": "Yes. Any chat can be taken over from the inbox and handed back to the assistant when done."
+  },
+  {
+   "q": "Is customer data safe?",
+   "a": "Each business's data is kept separately, under a data processing agreement, and deleted on request."
+  },
+  {
+   "q": "Can I message all my customers with offers?",
+   "a": "Only those who opted in. Customers join by replying JIUNGE or signing up at the counter, every broadcast includes a STOP option, and anyone who opts out is never messaged again."
+  }
+ ],
+ "video_script": [
+  {
+   "shot": 1,
+   "seconds": "0–8",
+   "visual": "Kilele Hardware assistant screen, cursor on the chat preview",
+   "voiceover": "Your customers already message you on WhatsApp. Pentarch Assist answers them for you."
+  },
+  {
+   "shot": 2,
+   "seconds": "8–22",
+   "visual": "Customer types 'Nataka cement 5 na mabati 12'; cart appears with totals",
+   "voiceover": "It understands Swahili, Sheng and English, and builds the order from one message."
+  },
+  {
+   "shot": 3,
+   "seconds": "22–34",
+   "visual": "Delivery to Juja, total with fee, M-Pesa request card, payment received",
+   "voiceover": "It adds delivery, sends the M-Pesa request and confirms payment."
+  },
+  {
+   "shot": 4,
+   "seconds": "34–46",
+   "visual": "Customer writes 'Nataka kuongea na mtu'; inbox shows the chat waiting; staff replies",
+   "voiceover": "When a customer wants a person, the chat goes straight to your team."
+  },
+  {
+   "shot": 5,
+   "seconds": "46–58",
+   "visual": "Knowledge base: unanswered 'water tank' question added as an answer",
+   "voiceover": "Questions it can't answer become new answers in one click."
+  },
+  {
+   "shot": 6,
+   "seconds": "58–72",
+   "visual": "Analytics then Orders export to Excel",
+   "voiceover": "See what customers ask and what sold. Pentarch Assist, by Pentarch Systems."
+  }
+ ],
+ "screenshots": [
+  "analytics-1440.png",
+  "analytics-390.png",
+  "analytics-dark-1440.png",
+  "analytics-dark-390.png",
+  "analytics-main-1366.png",
+  "assistant-1440.png",
+  "assistant-390.png",
+  "assistant-b-zuri-main-1366.png",
+  "assistant-main-1366.png",
+  "broadcast-contacts-1440.png",
+  "broadcast-contacts-390.png",
+  "broadcast-history-1440.png",
+  "broadcast-history-390.png",
+  "broadcast-new-1440.png",
+  "broadcast-new-390.png",
+  "broadcasts-new-1366.png",
+  "catalogue-1440.png",
+  "catalogue-390.png",
+  "chat-order-paid-1440.png",
+  "inbox-1440.png",
+  "inbox-390.png",
+  "inbox-cv-9-1366.png",
+  "inbox-thread-1440.png",
+  "inbox-thread-390.png",
+  "knowledge-1440.png",
+  "knowledge-390.png",
+  "mpesa-insights-1440.png",
+  "mpesa-insights-390.png",
+  "mpesa-main-1366.png",
+  "orders-1440.png",
+  "orders-390.png",
+  "orders-main-1366.png",
+  "salon-booking-1440.png",
+  "salon-booking-390.png",
+  "settings-1440.png",
+  "settings-390.png",
+  "tour-1440.png",
+  "tour-390.png"
+ ]
 }
