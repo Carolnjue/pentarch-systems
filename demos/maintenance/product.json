@@ -30,7 +30,8 @@
         "Arrival is proven by scanning the asset tag; repair time is clocked automatically per technician",
         "Failure report with problem, root cause, remedy, and notes on damage, after ISO 14224 classes",
         "Downtime starts when the asset is marked down and stops when it is fixed; asset status updates itself",
-        "List and board views, CSV export, and a printable job card for signatures"
+        "List and board views, CSV export, and a printable job card for signatures",
+        "Comments between the desk and the technician, which also work offline"
       ]
     },
     {
@@ -50,7 +51,11 @@
         "As-found and as-left readings per test point, with pass, fail or adjusted worked out automatically",
         "Certificate content follows ISO/IEC 17025:2017 clause 7.8: traceability, method, environment, decision rule and U at k = 2",
         "Reference standards tracked; an expired standard is blocked",
-        "Overdue and due-soon alerts; a failed calibration raises a corrective work order"
+        "Overdue and due-soon alerts; a failed calibration raises a corrective work order",
+        "Uncertainty budget per calibration (GUM method): reference standard, resolution, repeatability and temperature; combined and expanded U (k = 2) and the test uncertainty ratio",
+        "Conditional pass flagged when an error is within U of the limit (ILAC-G8)",
+        "Reverse traceability: every instrument calibrated with a reference standard, with one-click recall work orders",
+        "Printable calibration status labels (CALIBRATED, OVERDUE, DO NOT USE) with due date and certificate number"
       ]
     },
     {
@@ -66,6 +71,7 @@
     {
       "name": "KPIs and reporting",
       "features": [
+        "MTTR and MTBF trend charts by month, against a target, plus MTBF by critical asset to find bad actors",
         "MTTR, MTBF of critical assets, mean time to respond, PM compliance, downtime and cost",
         "Backlog in crew-weeks at a set wrench time, and the share of labour spent on planned work",
         "Root causes, cost by asset, and the reliability of each critical asset",
@@ -140,7 +146,7 @@
     },
     {
       "q": "Can PM run on engine hours or kilometres?",
-      "a": "Yes. Plans can trigger on hours, kilometres or cycles. The work order is raised when a meter reading comes within the lead you set. Readings come from technicians, operators or, on Enterprise, a PLC or telematics feed."
+      "a": "Yes. Plans can trigger on hours, kilometres or cycles. The work order is raised when a meter reading comes within the lead you set. Readings come from technicians, operators, or a PLC or telematics feed."
     },
     {
       "q": "Does it work without internet?",
@@ -152,7 +158,7 @@
     },
     {
       "q": "Is there a free trial?",
-      "a": "Yes. Every plan includes a one-month free trial."
+      "a": "Yes, there is a one-month free trial."
     },
     {
       "q": "Does the technician app work in the plant basement with no signal?",
@@ -160,7 +166,7 @@
     },
     {
       "q": "Can meters come from our PLCs or vehicle trackers?",
-      "a": "Yes. On Enterprise, run hours, km or cycles come from an IoT gateway or telematics feed, and meter-based PM triggers automatically. Condition sensors can raise work orders when a value stays beyond its alarm limit. The demo simulates the feeds."
+      "a": "Yes. Run hours, km or cycles come from an IoT gateway or telematics feed, and meter-based PM triggers automatically. Condition sensors can raise work orders when a value stays beyond its alarm limit. The demo simulates the feeds."
     }
   ],
   "video_script": {
@@ -224,7 +230,10 @@
     "shots/assets-hierarchy-1440.png",
     "shots/calibration-1440.png",
     "shots/calibration-390.png",
+    "shots/calibration-budget-1440.png",
+    "shots/calibration-certificate-tt101.png",
     "shots/calibration-certificate.png",
+    "shots/calibration-labels.png",
     "shots/calibration-record-1440.png",
     "shots/complete-failure-report-1440.png",
     "shots/feeds-1440.png",
@@ -232,6 +241,7 @@
     "shots/feeds-iot-1440.png",
     "shots/feeds-sensor-alarm-1440.png",
     "shots/menu-390.png",
+    "shots/orders-1440.png",
     "shots/orders-390.png",
     "shots/overview-1440.png",
     "shots/overview-390.png",
@@ -247,13 +257,16 @@
     "shots/qr-asset-tags.png",
     "shots/qr-report-1440.png",
     "shots/qr-report-sent-1440.png",
+    "shots/report-SD-FIL-001-1440.png",
     "shots/report-SD-FIL-001-390.png",
     "shots/reports-1440.png",
     "shots/reports-390.png",
+    "shots/reverse-traceability-1440.png",
     "shots/settings-1440.png",
     "shots/settings-390.png",
     "shots/team-1440.png",
     "shots/team-390.png",
+    "shots/tech-T-03-1440.png",
     "shots/tech-T-03-390.png",
     "shots/tech-T-07-390.png",
     "shots/tech-alert-1440.png",
@@ -262,13 +275,20 @@
     "shots/tech-offline-queued-1440.png",
     "shots/tech-repairing-1440.png",
     "shots/tour-1440.png",
+    "shots/work-1440.png",
     "shots/work-390.png",
     "shots/work-board-1440.png",
     "shots/work-list-1440.png",
+    "shots/work-order-comments-1440.png",
     "shots/work-order-offline-synced-1440.png",
     "shots/work-order-print.png",
     "shots/work-order-procedure-photos-1440.png",
     "shots/work-order-time-log-1440.png"
   ],
-  "demo_notes": "Sample data is a fictional plant, Savanna Dairies Ltd, stored in the browser. Reset it from Settings and help. WhatsApp, SMS, voice and supplier email are simulated and labelled demo. The escalation clock runs 30× faster."
+  "demo_notes": "Sample data is a fictional plant, Savanna Dairies Ltd, stored in the browser. Reset it from Settings and help. WhatsApp, SMS, voice and supplier email are simulated and labelled demo. The escalation clock runs 30× faster.",
+  "commercial": {
+    "trial": "One-month free trial",
+    "setup": "Set up on the client's own devices, or with a Pentarch-supplied hardware bundle",
+    "pricing": "Not published. Pentarch Systems quotes each client directly."
+  }
 }

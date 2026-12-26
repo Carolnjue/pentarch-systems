@@ -119,7 +119,12 @@
      * Falls back to a straight line × circuity when the graph has no path.
      * Returns { from, to, km, minutes, coords, keys:[edge keys], source:'road'|'estimate' }
      */
+    const routeMemo = new Map();
     function roadRoute(from, to, modeKey = 'van') {
+      const mk = from + '>' + to + '>' + modeKey; const hit = routeMemo.get(mk); if (hit) return hit;
+      const r = roadRoute0(from, to, modeKey); routeMemo.set(mk, r); return r;
+    }
+    function roadRoute0(from, to, modeKey) {
       const m = modes[modeKey] || modes.van;
       if (from === to) { const p = pt(from); return { from, to, km: 0, minutes: 0, coords: [p], keys: [], source: 'road' }; }
       if (edges[from + '>' + to]) { const e = edges[from + '>' + to]; return { from, to, km: e.d / 1000, minutes: scaleMinutes(e.t / 60, m), coords: e.c, keys: [from + '>' + to], source: 'road' }; }
@@ -237,7 +242,7 @@
     /* ---------------------------------------------- courier rate card pricing */
     /**
      * quote(req) — customer price for a parcel using the rate card (zone + distance + weight).
-     * req: { from, to, parcel:{weightKg,dims,pieces}, service, codAmount, declaredValue, insure, fragile, discountPct }
+     * req: { from, to, parcel:{weightKg,dims,pieces}, service, codAmount, declaredValue, insure, fragile, discountPct, surge? {multiplier,label} }
      * rateCard: { zoneOf:(nodeId)=>zone, matrix:{zoneA:{zoneB:KES}}, includedKm, perKm, includedKg, perKg,
      *             services:{key:{name, multiplier, minutes}}, insurancePct, insuranceMin, codPct, codMin,
      *             fragileFee, fuelPct, vatPct, upcountry:{nodeId:{base, perKg, hours}} }
@@ -267,6 +272,7 @@
       }
       let freight = lines.reduce((s, l) => s + l.amount, 0);
       if (svc.multiplier !== 1) { const add = Math.round(freight * (svc.multiplier - 1)); lines.push({ key: 'service', label: `${svc.name} service × ${svc.multiplier}`, amount: add }); freight += add; }
+      if (req.surge && req.surge.multiplier > 1) { const add = Math.round(freight * (req.surge.multiplier - 1)); lines.push({ key: 'surge', label: req.surge.label || `Surge × ${req.surge.multiplier}`, amount: add }); freight += add; }
       if (card.fuelPct) lines.push({ key: 'fuel', label: `Fuel surcharge ${card.fuelPct}%`, amount: Math.round((freight * card.fuelPct) / 100) });
       if (req.fragile && card.fragileFee) lines.push({ key: 'fragile', label: 'Fragile handling', amount: card.fragileFee });
       if (req.insure && req.declaredValue > 0) lines.push({ key: 'insurance', label: `Insurance ${card.insurancePct}% of KES ${Number(req.declaredValue).toLocaleString('en-KE')}`, amount: Math.max(card.insuranceMin, Math.round((req.declaredValue * card.insurancePct) / 100)) });
@@ -307,8 +313,8 @@
 
     return {
       nodes, edges, modes, links,
-      addNode(id, n) { nodes[id] = n; }, removeNode(id) { delete nodes[id]; },
-      addEdges(obj) { Object.assign(edges, obj); buildAdj(); },
+      addNode(id, n) { nodes[id] = n; routeMemo.clear(); }, removeNode(id) { delete nodes[id]; routeMemo.clear(); },
+      addEdges(obj) { Object.assign(edges, obj); buildAdj(); routeMemo.clear(); },
       addLink(l) { links.push(l); },
       setRateCard(c) { rateCard = c; }, get rateCard() { return rateCard; },
       roadRoute, distance, nearest, legCost, plan, compare, quote, assign, sequence, position,

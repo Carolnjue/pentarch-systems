@@ -30,7 +30,7 @@
   Object.assign(PM, { $, $$, esc, icon, uid, kes, num, fmtDate, fmtTime, fmtDT, fmtWhen, ago, dur, startOfDay, debounce, phoneFmt, isToday, MONTHS, pad });
 
   /* ---------- store (localStorage, versioned) ---------- */
-  const KEY = 'pentarch-maintain-v2';
+  const KEY = 'pentarch-maintain-v3';
   const DB = {
     data: null,
     load() {

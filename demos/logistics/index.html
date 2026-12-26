@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#15171c">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
 </head>
 <body>
 <div class="shell">
@@ -20,6 +22,7 @@
       <a href="#/parcels" data-route="parcels"><svg class="ic"><use href="#i-package"/></svg>Parcels<span class="count" id="cntParcels">0</span></a>
       <div class="grp">Operations</div>
       <a href="#/dispatch" data-route="dispatch" id="navDispatch"><svg class="ic"><use href="#i-route"/></svg>Dispatch board<span class="count" id="cntDispatch">0</span></a>
+      <a href="#/routes" data-route="routes" id="navRoutes"><svg class="ic"><use href="#i-navigation"/></svg>Route planner</a>
       <a href="#/map" data-route="map" id="navMap"><svg class="ic"><use href="#i-map"/></svg>Live map</a>
       <a href="#/riders" data-route="riders"><svg class="ic"><use href="#i-bike"/></svg>Riders</a>
       <a href="#/branches" data-route="branches"><svg class="ic"><use href="#i-warehouse"/></svg>Branches &amp; hubs</a>
@@ -27,6 +30,7 @@
       <a href="#/cod" data-route="cod" id="navCod"><svg class="ic"><use href="#i-hand-coins"/></svg>COD reconciliation</a>
       <a href="#/pay" data-route="pay" id="navPay"><svg class="ic"><use href="#i-wallet"/></svg>Rider pay</a>
       <a href="#/accounts" data-route="accounts"><svg class="ic"><use href="#i-building-2"/></svg>Business accounts</a>
+      <a href="#/zones" data-route="zones"><svg class="ic"><use href="#i-layers"/></svg>Zones and surge</a>
       <a href="#/rates" data-route="rates"><svg class="ic"><use href="#i-scale"/></svg>Rates &amp; zones</a>
       <div class="grp">Insight</div>
       <a href="#/messages" data-route="messages"><svg class="ic"><use href="#i-message-circle"/></svg>Notifications</a>
@@ -70,6 +74,7 @@
 <script src="js/screens-field.js"></script>
 <script src="js/screens-money.js"></script>
 <script src="js/screens-merchant.js"></script>
+<script src="js/screens-routes.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

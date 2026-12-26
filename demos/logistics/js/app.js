@@ -38,6 +38,7 @@
   };
 
   PC.startSim();
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
   counts();
   PC.render();
   if (!/^#\/(track|rider)/.test(location.hash)) PC.startTour(false);

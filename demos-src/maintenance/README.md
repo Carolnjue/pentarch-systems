@@ -17,4 +17,4 @@ Other files:
 - `build-icons.mjs` builds the icon sprite.
 - `qa/` holds the Playwright scripts. Serve `demos/` on port 8765 first.
 
-Offline: `sw.js` caches the app shell, and `manifest.webmanifest` with `img/icon-*.png` makes the technician app installable. After adding or renaming files, run `sh demos-src/maintenance/build-sw.sh` to refresh the cached file list.
+Offline: `sw.js` caches the app shell, and `manifest.webmanifest` with `img/icon-*.png` makes the technician app installable. After adding or renaming files, run `sh demos-src/build-sw.sh maintenance` to refresh the cached file list.

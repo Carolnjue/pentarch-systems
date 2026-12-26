@@ -17,6 +17,9 @@ Runtime files in `demos/logistics/js`:
 - `map.js`: Leaflet.
 - `pay.js`: rider earnings, M-Pesa B2C payouts and customer ratings. It also adds ratings and pay history to the seed.
 - `screens-merchant.js`: the business portal (`#/merchant/<account>/<tab>`).
+- `screens-routes.js`: the route planner (`#/routes`) and zones with surge pricing (`#/zones`).
 - `docs.js`: labels, waybills, invoices and Excel.
 - `screens-*.js`: the screens.
 - `app.js`: boot.
+
+Offline shell: `sw.js`, `manifest.webmanifest` and `img/icon-*.png`. After adding or renaming files, run `sh demos-src/build-sw.sh logistics`.

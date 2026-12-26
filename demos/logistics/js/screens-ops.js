@@ -132,7 +132,7 @@
       b.service = f.service.value;
       const acc = d.accounts.find((a) => a.id === b.accountId);
       if (!b.receiver.area) { $('#qLines', main).innerHTML = '<p class="muted">Choose the delivery area to see the price.</p>'; $('#qZone', main).textContent = ''; last = null; return; }
-      const qq = PC.eng.quote({ from: b.sender.area, to: b.receiver.area, parcel: { weightKg: b.weightKg, dims: b.dims, pieces: b.pieces }, service: b.service, codAmount: b.codAmount, declaredValue: b.declaredValue, insure: b.insure, fragile: b.fragile, discountPct: acc ? acc.discountPct : 0 });
+      const qq = PC.quote({ from: b.sender.area, to: b.receiver.area, parcel: { weightKg: b.weightKg, dims: b.dims, pieces: b.pieces }, service: b.service, codAmount: b.codAmount, declaredValue: b.declaredValue, insure: b.insure, fragile: b.fragile, discountPct: acc ? acc.discountPct : 0 });
       last = qq;
       $('#qZone', main).textContent = up ? 'Upcountry' : `${qq.zoneFrom} → ${qq.zoneTo}`;
       $('#qLines', main).innerHTML = qq.lines.map((l) => `<div class="l"><span>${esc(l.label)}</span><span>${l.amount < 0 ? '−' : ''}${num(Math.abs(l.amount))}</span></div>`).join('') +

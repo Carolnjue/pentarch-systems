@@ -48,7 +48,7 @@ To connect them in a farm product:
 
 ### Routing
 
-- `engine.roadRoute(from, to, mode = 'van')` returns `{ km, minutes, coords, keys, source }`.
+- `engine.roadRoute(from, to, mode = 'van')` returns `{ km, minutes, coords, keys, source }`. Results are memoised per from, to and mode; adding nodes or edges clears the memo.
   - It finds the fastest path over the edge graph with Dijkstra, joining several edges where needed (e.g. Karen → CBD → Ruiru).
   - With no graph path, it returns a straight line × `mode.circuity`, and `source` is `'estimate'`.
   - Minutes are scaled per mode: OSRM free-flow × 1.05 for bikes, × 1.45 for vans in Nairobi traffic, and × 1.15 otherwise.
@@ -74,13 +74,13 @@ To connect them in a farm product:
   - **Air:** `fixed + chargeable kg × perKg`.
   - **Sea reefer:** per 40 ft container.
 - `engine.quote(req)` prices a courier parcel from the rate card.
-  - `req` is `{ from, to, parcel, service, codAmount, declaredValue, insure, fragile, discountPct }`.
+  - `req` is `{ from, to, parcel, service, codAmount, declaredValue, insure, fragile, discountPct, surge }`. `surge` is optional, `{ multiplier, label }`, and the app works it out from its zone and time rules.
   - It returns `{ lines, subtotal, vat, total, km, chargeableKg, etaMinutes, zoneFrom, zoneTo, service }`.
   - The price is built in this order:
     1. zone matrix base;
     2. km over `includedKm` × `perKm`;
     3. chargeable kg over `includedKg` × `perKg`;
-    4. service multiplier;
+    4. service multiplier, then surge multiplier (if any);
     5. fuel surcharge %, fragile fee, insurance % (with a minimum), COD fee % (with a minimum) and account discount;
     6. VAT.
   - Destinations listed in `rateCard.upcountry[nodeId]` use `{ base, perKg, hours }` instead.

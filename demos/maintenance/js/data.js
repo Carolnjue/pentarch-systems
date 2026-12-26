@@ -148,6 +148,19 @@
     Water: [['Low permeate flow', 'Low output or pressure', 'Contamination or blockage', 'Cleaned and flushed', null], ['Blower tripping', 'Electrical trip', 'Electrical fault (cable, contactor, motor)', 'Replaced part', 'ELC-CT32']],
   };
 
+  const CAL_EXTRA = { 'TT-101': { res: 0.01, stdU: 0.06, rep: 0.04 }, 'PG-201': { res: 0.05, stdU: 0.02, rep: 0.015 }, 'PG-202': { res: 0.05, stdU: 0.02, rep: 0.02 }, 'WB-001': { res: 10, stdU: 2, rep: 3 }, 'BAL-301': { res: 0.0001, stdU: 0.00005, rep: 0.00004 }, 'PH-302': { res: 0.01, stdU: 0.01, rep: 0.006 }, 'TH-303': { res: 0.01, stdU: 0.03, rep: 0.01 }, 'FLW-401': { res: 0.01, stdU: 0.1, rep: 0.06 }, 'TW-501': { res: 1, stdU: 0.6, rep: 0.8 }, 'THR-102': { res: 0.1, stdU: 0.06, rep: 0.05 }, 'SC-303': { res: 1, stdU: 0.6, rep: 0.6 } };
+  /* GUM-style uncertainty budget: reference standard (normal, k = 2), resolution (rectangular), repeatability (normal, 1 s), temperature effect (rectangular) */
+  PM.budget = function (c, repOverride) {
+    const rd = (v) => Math.round(v * 1e6) / 1e6; const rep = repOverride != null ? repOverride : c.rep || 0;
+    const comps = [
+      { name: 'Reference standard (from its certificate)', source: 'U = ' + c.stdU + ', k = 2', dist: 'Normal', div: 2, value: c.stdU || 0 },
+      { name: 'Resolution of the instrument', source: 'd = ' + c.res, dist: 'Rectangular', div: Math.sqrt(12), value: c.res || 0 },
+      { name: 'Repeatability (standard deviation of 3 readings)', source: 's = ' + rep, dist: 'Normal', div: 1, value: rep },
+      { name: 'Temperature effect over ±2 °C', source: 'a = ' + rd((c.tol || 0) * 0.04), dist: 'Rectangular', div: Math.sqrt(3), value: (c.tol || 0) * 0.04 },
+    ].map((x) => Object.assign(x, { u: rd(x.value / x.div) }));
+    const uc = Math.sqrt(comps.reduce((s, x) => s + x.u * x.u, 0)); const U = rd(2 * uc);
+    return { comps, uc: rd(uc), k: 2, U, tur: U ? Math.round(((c.tol || 0) / U) * 10) / 10 : null };
+  };
   PM.defaultSettings = () => ({ speed: 30, escalation: { 1: { ack: 10, l1: 10, l2: 25 }, 2: { ack: 30, l1: 30, l2: 90 }, 3: { ack: 240, l1: 240, l2: 720 }, 4: { ack: 1440, l1: 1440, l2: 2880 } }, channel: 'whatsapp', voiceOnL2: true, autoPM: true, calWarnDays: 14, approvalLimit: 50000, wrench: 0.6, feedHoursPerTick: 1 });
 
   PM.seed = function () {
@@ -164,12 +177,12 @@
     d.techs = TECHS.map(([id, name, role, skills, rate, phone]) => ({ id, name, role, skills, rate, phone, onShift: id !== 'T-08', site: id === 'T-09' ? 'S-NKR' : 'S-RUI' }));
     d.suppliers = SUPPLIERS.map(([id, name, address, phone, email, leadDays]) => ({ id, name, address, phone, email, leadDays }));
     d.parts = PARTS.map(([partNo, name, category, bin, onHand, reorderLevel, reorderQty, unitCost, supplierId]) => ({ id: 'P-' + partNo, partNo, name, category, bin, onHand, reorderLevel, reorderQty, unitCost, supplierId, moves: [] }));
-    d.standards = STANDARDS.map(([id, name, certNo, issuer, interval, unit], i) => ({ id, name, certNo, issuer, calibrated: now - (40 + i * 25) * DAY, due: now - (40 + i * 25) * DAY + interval * DAY, unit }));
+    d.standards = STANDARDS.map(([id, name, certNo, issuer, interval, unit], i) => ({ id, name, certNo, issuer, chain: 'Calibrated by an accredited laboratory against its working standards, which are traceable to national measurement standards and the SI (sample chain).', calibrated: now - (40 + i * 25) * DAY, due: now - (40 + i * 25) * DAY + interval * DAY, unit }));
     ASSETS.forEach(([tag, name, category, model, site, location, crit, meterUnit, perDay, opts], i) => {
       const installed = now - (400 + Math.floor(r() * 2600)) * DAY;
       const a = { id: 'A-' + tag, tag: 'SD-' + tag, name, category, model, siteId: site, location, criticality: crit, status: 'running', installed, serial: 'SN' + (102300 + Math.floor(r() * 899000)), costCentre: { Processing: 'CC-PROC', Packing: 'CC-PACK', Boiler: 'CC-UTIL', Utilities: 'CC-UTIL', Refrigeration: 'CC-UTIL', Electrical: 'CC-UTIL', Vehicles: 'CC-LOG', Water: 'CC-UTIL', Instrument: 'CC-QA' }[category], notes: '' };
       if (meterUnit) { const age = (now - installed) / DAY; const v = Math.round(perDay * age * (0.85 + r() * 0.1)); a.meter = { unit: meterUnit, value: v, perDay, readings: [] }; for (let k = 12; k >= 0; k--) a.meter.readings.push({ t: now - k * 7 * DAY - 6 * H, v: Math.round(v - perDay * k * 7 * (0.9 + r() * 0.2)), by: 'Shift operator' }); a.meter.value = a.meter.readings[a.meter.readings.length - 1].v; }
-      if (opts && opts.cal) a.cal = Object.assign({ last: null, due: null, status: 'pass' }, opts.cal);
+      if (opts && opts.cal) { a.cal = Object.assign({ last: null, due: null, status: 'pass' }, opts.cal, CAL_EXTRA[tag] || {}); a.cal.unc = PM.budget(a.cal).U; }
       d.assets.push(a);
     });
     const SYS = [['PROC', 'Milk processing line 1', 'Processing hall', 'A', ['PAS-001', 'HOM-001', 'SEP-001', 'CIP-001']], ['RCV', 'Milk reception', 'Milk reception', 'A', ['WB-001', 'FLW-401']], ['PACK', 'Packing lines', 'Packing hall', 'A', ['FIL-001', 'FIL-002', 'YOG-001', 'SC-303']], ['STEAM', 'Steam system', 'Boiler house', 'A', ['BLR-001', 'BLR-002', 'PG-202']], ['AIR', 'Compressed air system', 'Utilities', 'A', ['CMP-001', 'CMP-002']], ['COOL', 'Refrigeration plant', 'Utilities', 'A', ['CHL-001', 'CHL-002', 'CRM-001']], ['PWR', 'Standby power', 'Utilities', 'A', ['GEN-001']], ['FLEET', 'Vehicles and handling', 'Dispatch yard', 'B', ['FLT-001', 'FLT-002', 'TRK-001', 'TRK-002']], ['WTR', 'Water and effluent', 'Water and effluent', 'B', ['WTP-001', 'ETP-001']], ['LAB', 'QC laboratory instruments', 'QC laboratory', 'B', ['BAL-301', 'PH-302', 'TH-303']], ['WSH', 'Workshop tools', 'Workshop', 'C', ['TW-501']], ['NKR', 'Nakuru collection centre', 'Collection centre', 'A', ['BMC-501', 'GEN-002']]];
@@ -305,7 +318,8 @@
   PM.makeCalRecord = function (a, t, r = Math.random, forceAdjust) {
     const c = a.cal; const std = { '°C': 'STD-01', bar: 'STD-02', g: c.unit === 'g' && c.tol < 0.01 ? 'STD-03' : 'STD-06', pH: 'STD-04', 'N·m': 'STD-05', kg: 'STD-06', '%': 'STD-01' }[c.unit] || 'STD-01';
     const pts = c.points.map((n) => { const drift = (r() - 0.45) * c.tol * (forceAdjust ? 2.6 : 1.3); const found = round(n + drift, dp(c)); const left = Math.abs(found - n) > c.tol * 0.6 ? round(n + (r() - 0.5) * c.tol * 0.3, dp(c)) : found; return { nominal: n, asFound: found, asLeft: left }; });
-    const rec = { id: PM.uid('cal'), no: 'CAL-' + new Date(t).getFullYear().toString().slice(2) + String(++PM.DB.data.seq.cal).padStart(4, '0'), assetId: a.id, t, techId: c.provider === 'External lab' ? null : 'T-05', provider: c.provider, lab: c.provider === 'External lab' ? 'External accredited laboratory (sample)' : 'Savanna Dairies in-house metrology', standardId: std, env: { temp: round(20 + r() * 4, 1), rh: Math.round(45 + r() * 15) }, points: pts, tol: c.tol, unc: c.unc, unit: c.unit, method: methodFor(c.unit), approvedBy: 'Peter Mwangi' };
+    const bud = PM.budget(c);
+    const rec = { budget: bud, id: PM.uid('cal'), no: 'CAL-' + new Date(t).getFullYear().toString().slice(2) + String(++PM.DB.data.seq.cal).padStart(4, '0'), assetId: a.id, t, techId: c.provider === 'External lab' ? null : 'T-05', provider: c.provider, lab: c.provider === 'External lab' ? 'External accredited laboratory (sample)' : 'Savanna Dairies in-house metrology', standardId: std, env: { temp: round(20 + r() * 4, 1), rh: Math.round(45 + r() * 15) }, points: pts, tol: c.tol, unc: bud.U, unit: c.unit, method: methodFor(c.unit), approvedBy: 'Peter Mwangi', standardCert: (PM.DB.data.standards.find((s) => s.id === std) || {}).certNo };
     PM.evalCal(rec); return rec;
   };
   function methodFor(u) { return { '°C': 'Comparison against reference PRT in a dry-block calibrator (internal method MT-01)', bar: 'Comparison against dead-weight tester, rising and falling (MT-02)', g: 'Direct loading with certified weights (MT-03, after OIML R 76)', kg: 'Direct loading with certified weights and build-up (MT-03)', pH: 'Two-point slope and offset check with certified buffers (MT-04)', 'N·m': 'Torque transducer comparison, 5 clicks per point (MT-05, after ISO 6789)', '%': 'Master meter comparison at three flow rates (MT-06)' }[u] || 'Comparison method'; }

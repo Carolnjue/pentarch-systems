@@ -85,6 +85,8 @@
   PC.needsPickup = needsPickup; PC.needsDelivery = needsDelivery;
 
   /* ---------- rider actions (rider app or autopilot) ---------- */
+  /* all pickups this rider has at the same sender address (one stop, many parcels) */
+  PC.batchAt = (r, p0) => { const first = p0 || PC.parcel((r.waiting && r.waiting.parcelId) || (r.jobs.find((j) => j.type === 'pickup') || {}).parcelId); if (!first) return []; return r.jobs.filter((j) => j.type === 'pickup').map((j) => PC.parcel(j.parcelId)).filter((q) => q && q.status === 'booked' && q.from === first.from && q.sender.name === first.sender.name); };
   PC.confirmPickup = function (riderId, parcelId) {
     const r = PC.rider(riderId); const p = PC.parcel(parcelId);
     event(p, 'picked', 'Collected by ' + r.name, p.from);
@@ -125,7 +127,7 @@
     if (t.kind === 'to-pickup') {
       const p = PC.parcel(t.parcels[0]);
       if (!p || p.status !== 'booked') return;
-      if (r.auto) PC.confirmPickup(r.id, p.id); else r.waiting = { type: 'pickup', parcelId: p.id, since: Date.now() };
+      if (r.auto) PC.batchAt(r).forEach((q) => PC.confirmPickup(r.id, q.id)); else r.waiting = { type: 'pickup', parcelId: p.id, since: Date.now() };
     } else if (t.kind === 'to-hub') {
       (r.carrying || []).forEach((id) => { const p = PC.parcel(id); if (!p) return; event(p, 'hub', 'Received at ' + PC.nodeName(t.to) + ' · scanned in', t.to); p.hubId = t.to; p.hubAt = Date.now(); });
       r.carrying = [];
@@ -140,10 +142,11 @@
 
   function runRider(r) {
     if (!r.online && !r.jobs.length) return;
-    if (PC.tripOf(r.id) || r.waiting) return;
+    if (PC.tripOf(r.id) || r.waiting || r.hold) return;
     r.carrying = r.carrying || [];
     const job = r.jobs[0];
     if (!job) {
+      r.planLocked = false;
       if (r.carrying.length) startTrip('to-hub', { riderId: r.id, from: r.node, to: r.branchId });
       else if (r.node !== r.branchId && Date.now() - (r.lastMove || 0) > 6e3) startTrip('return', { riderId: r.id, from: r.node, to: r.branchId });
       return;
@@ -152,6 +155,7 @@
     if (!p || ['delivered', 'cancelled', 'returned'].includes(p.status)) { r.jobs.shift(); return; }
     if (job.type === 'pickup') {
       if (p.status !== 'booked') { r.jobs.shift(); return; }
+      if (r.node === p.from && PC.batchAt(r, p).length > 1 && r.auto) { PC.batchAt(r, p).forEach((q) => PC.confirmPickup(r.id, q.id)); return; }
       startTrip('to-pickup', { riderId: r.id, from: r.node, to: p.from, parcels: [p.id] });
     } else {
       if (r.carrying.length && r.node !== r.branchId) { startTrip('to-hub', { riderId: r.id, from: r.node, to: r.branchId }); return; }
@@ -161,7 +165,7 @@
         r.jobs.filter((j) => j.type === 'deliver' && !j.loaded).forEach((j) => { const q = PC.parcel(j.parcelId); if (q && q.hubId === r.node && q.ready) { j.loaded = true; event(q, 'out', 'Out for delivery with ' + r.name + ' (' + r.plate + ')', r.node); PC.notify(q, 'out'); } });
         // re-sequence loaded drops by road time
         const loaded = r.jobs.filter((j) => j.loaded); const rest = r.jobs.filter((j) => !j.loaded);
-        if (loaded.length > 1) { const seq = PC.eng.sequence(r.node, loaded.map((j) => PC.parcel(j.parcelId).to), r.mode); const ordered = []; seq.order.forEach((node) => { const i = loaded.findIndex((j) => PC.parcel(j.parcelId).to === node); if (i > -1) ordered.push(loaded.splice(i, 1)[0]); }); r.jobs = ordered.concat(loaded, rest); }
+        if (loaded.length > 1 && !r.planLocked) { const seq = PC.eng.sequence(r.node, loaded.map((j) => PC.parcel(j.parcelId).to), r.mode); const ordered = []; seq.order.forEach((node) => { const i = loaded.findIndex((j) => PC.parcel(j.parcelId).to === node); if (i > -1) ordered.push(loaded.splice(i, 1)[0]); }); r.jobs = ordered.concat(loaded, rest); }
         if (!r.jobs[0].loaded) return;
       }
       const q = PC.parcel(r.jobs[0].parcelId);
@@ -199,7 +203,7 @@
     const s = D().settings; const wait = (s.autoAssignSec || 45) * 1000; if (!s.autoAssignSec) return;
     D().parcels.forEach((p) => {
       const since = Math.max(p.queuedAt || 0, p.createdAt, sessionStart);
-      if (needsPickup(p) && now - since > wait) { const c = PC.candidates(p, 'pickup').find((v) => v.jobs < 4); if (c) PC.assign(p.id, c.id, 'pickup', 'Auto-dispatch'); }
+      if (needsPickup(p) && now - since > wait) { const same = D().riders.find((r) => r.online && r.jobs.some((j) => { const q = j.type === 'pickup' && PC.parcel(j.parcelId); return q && q.status === 'booked' && q.from === p.from && q.sender.name === p.sender.name; })); const c = same ? { id: same.id } : PC.candidates(p, 'pickup').find((v) => v.jobs < 4); if (c) PC.assign(p.id, c.id, 'pickup', same ? 'Auto-dispatch (same pickup stop)' : 'Auto-dispatch'); }
       const since2 = Math.max(p.queuedAt || 0, p.readyAt || 0, sessionStart);
       if (needsDelivery(p) && now - since2 > wait) { const c = PC.candidates(p, 'deliver').find((v) => v.jobs < 5); if (c) PC.assign(p.id, c.id, 'deliver', 'Auto-dispatch'); }
     });
@@ -220,7 +224,7 @@
   /* ---------- booking ---------- */
   PC.createBooking = function (b) {
     const d = D(); const acc = b.accountId ? d.accounts.find((a) => a.id === b.accountId) : null;
-    const price = PC.eng.quote({ from: b.sender.area, to: b.receiver.area, parcel: { weightKg: b.weightKg, dims: b.dims, pieces: b.pieces || 1 }, service: b.service, codAmount: b.codAmount, declaredValue: b.declaredValue, insure: b.insure, fragile: b.fragile, discountPct: acc ? acc.discountPct : 0 });
+    const price = PC.quote({ from: b.sender.area, to: b.receiver.area, parcel: { weightKg: b.weightKg, dims: b.dims, pieces: b.pieces || 1 }, service: b.service, codAmount: b.codAmount, declaredValue: b.declaredValue, insure: b.insure, fragile: b.fragile, discountPct: acc ? acc.discountPct : 0 });
     d.seq++;
     const now = Date.now();
     const p = {

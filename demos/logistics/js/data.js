@@ -66,7 +66,26 @@
     },
     upcountry: { NKR: { base: 450, perKg: 60, hours: 24 }, NYR: { base: 450, perKg: 60, hours: 24 }, KSM: { base: 600, perKg: 75, hours: 30 }, ELD: { base: 600, perKg: 75, hours: 30 }, MSA: { base: 650, perKg: 80, hours: 36 } },
     insurancePct: 1, insuranceMin: 100, codPct: 2, codMin: 50, fragileFee: 100, fuelPct: 3, vatPct: 16,
+    surge: { cap: 1.5, rain: { on: false, mult: 1.25 }, rules: [
+      { id: 'S1', name: 'Evening peak', zones: ['East', 'South'], days: [1, 2, 3, 4, 5], from: '16:30', to: '19:30', mult: 1.2, on: true },
+      { id: 'S2', name: 'Morning peak', zones: ['West', 'CBD'], days: [1, 2, 3, 4, 5], from: '07:00', to: '09:30', mult: 1.15, on: true },
+      { id: 'S3', name: 'Saturday Westlands', zones: ['West'], days: [6], from: '12:00', to: '20:00', mult: 1.1, on: true },
+      { id: 'S4', name: 'December peak season', zones: ['CBD', 'West', 'East', 'South'], days: [0, 1, 2, 3, 4, 5, 6], from: '00:00', to: '23:59', mult: 1.1, on: false, months: [11] },
+    ] },
   });
+  const hm = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+  PC.zoneOf = (n) => (AREAS[n] ? AREAS[n][3] : (PC.DB.get('branches', n) || {}).zone || 'CBD');
+  /* surge for a trip at time t: highest matching rule × rain, capped */
+  PC.surgeFor = function (from, to, t = Date.now(), d = PC.DB.data) {
+    const sg = d.rates.surge; if (!sg || PC.isUp(to)) return null; const dt = new Date(t); const mins = dt.getHours() * 60 + dt.getMinutes();
+    const zs = [PC.zoneOf(from), PC.zoneOf(to)];
+    const hits = sg.rules.filter((r) => r.on && r.days.includes(dt.getDay()) && (!r.months || r.months.includes(dt.getMonth())) && mins >= hm(r.from) && mins <= hm(r.to) && r.zones.some((z) => zs.includes(z)));
+    let mult = hits.reduce((m, r) => Math.max(m, r.mult), 1); const why = hits.filter((r) => r.mult === mult).map((r) => r.name);
+    if (sg.rain && sg.rain.on) { mult *= sg.rain.mult; why.push('heavy rain'); }
+    mult = Math.min(sg.cap || 2, Math.round(mult * 100) / 100); if (mult <= 1) return null;
+    return { multiplier: mult, label: `Surge × ${mult.toFixed(2)} · ${why.join(', ')}`, reasons: why };
+  };
+  PC.quote = (req, t) => PC.eng.quote(Object.assign({ surge: PC.surgeFor(req.from, req.to, t) }, req));
 
   PC.STAGES = ['booked', 'picked', 'hub', 'transit', 'out', 'delivered'];
   PC.STAGE_LABEL = { booked: 'Booked', picked: 'Picked up', hub: 'At hub', transit: 'In transit', out: 'Out for delivery', delivered: 'Delivered', failed: 'Delivery failed', returned: 'Returned to sender', cancelled: 'Cancelled' };
@@ -96,7 +115,7 @@
     const data = {
       version: 1, seededAt: now, seq: 4800,
       tenant: { name: 'Kasi Couriers Ltd', short: 'Kasi', kra: 'P052XXXXXXA', phone: '+254711402100', email: 'ops@kasicouriers.co.ke', paybill: '522522', till: '5098812', note: 'Fictional courier used as sample data' },
-      settings: { autoAssignSec: 45, traffic: true, speed: 10, channel: 'whatsapp', smsSender: 'KASI_COURIER', failRate: 0.06 },
+      settings: { autoAssignSec: 45, traffic: true, speed: 10, channel: 'whatsapp', smsSender: 'KASI_COURIER', failRate: 0.06, pod: { photoCod: true, photoAlways: false, otpAbove: 10000 } },
       branches: HUBS.map((h) => Object.assign({}, h)),
       rates: PC.defaultRates(),
       templates: PC.templates(),
@@ -209,7 +228,7 @@
       const declared = r() < 0.3 ? Math.round((2000 + r() * 40000) / 100) * 100 : 0;
       const sender = acc ? { name: acc.name, contact: acc.contact, phone: acc.phone, area: acc.area, address: acc.street } : { name: person(), phone: phone(), area: from, address: pick(STREETS[from]) };
       const receiver = { name: person(), phone: phone(), area: to, address: PC.isUp(to) ? 'Collect at ' + PC.nodeName(to) + ' or deliver in town' : pick(STREETS[to]) + ', ' + ['Apt ', 'House ', 'Shop ', 'Office '][Math.floor(r() * 4)] + (1 + Math.floor(r() * 40)) };
-      const price = PC.eng.quote({ from: sender.area, to, parcel: { weightKg: weight, dims, pieces: 1 }, service, codAmount: cod, declaredValue: declared, insure: declared > 0, discountPct: acc ? acc.discountPct : 0 });
+      const price = PC.quote({ from: sender.area, to, parcel: { weightKg: weight, dims, pieces: 1 }, service, codAmount: cod, declaredValue: declared, insure: declared > 0, discountPct: acc ? acc.discountPct : 0 }, t0);
       data.seq++;
       const p = {
         id: PC.uid('p'), waybill: PC.makeWaybill(data.seq, t0), createdAt: t0, updatedAt: t0, accountId: acc ? acc.id : null, sender, receiver, from: sender.area, to,

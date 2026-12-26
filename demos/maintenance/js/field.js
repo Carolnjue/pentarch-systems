@@ -29,6 +29,7 @@
   const APPLY = {
     ack: (a) => PM.ackWO(a.woId, a.techId), arrive: (a) => PM.arriveWO(a.woId, a.techId, 'scan'), start: (a) => PM.startWO(a.woId, a.techId),
     parts: (a) => PM.needParts(a.woId, a.techId, a.items), complete: (a) => PM.completeWO(a.woId, a.techId, a.f),
+    comment: (a) => { const w = PM.wo(a.woId); (w.comments = w.comments || []).push({ t: Date.now(), by: a.by, text: a.text, offline: PM._offline || undefined }); PM.DB.save(); },
     step: (a) => { const w = PM.wo(a.woId); Object.assign(w.checklist[a.i], a.patch); PM.DB.save(); },
   };
   PM.act = function (kind, args) { if (PM.net.online) { APPLY[kind](args); return 'done'; } PM.queue(kind, args); return 'queued'; };

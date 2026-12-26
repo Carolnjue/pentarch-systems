@@ -20,7 +20,8 @@
         "Express 3 h, same-day, next-day and upcountry services, each with its own promised time",
         "Cash on delivery, declared value with insurance, fragile handling and a fuel surcharge on the quote",
         "Walk-in payment by M-Pesa STK push or cash, with the M-Pesa reference saved on the waybill",
-        "Prints a barcoded consignment note (sender and POD copies) and 100 × 150 mm thermal labels, one at a time or in bulk"
+        "Prints a barcoded consignment note (sender and POD copies) and 100 × 150 mm thermal labels, one at a time or in bulk",
+        "Zones with surge pricing: rules by zone, day and time (peaks, Saturdays, December), a heavy-rain switch and a cap; customers see the surge line on every quote"
       ]
     },
     {
@@ -30,7 +31,7 @@
         "Rider suggestions ranked by road ETA and current load; auto-dispatch takes over after a set wait",
         "Live map of riders, shuttle vans and linehaul trucks following real road geometry, with the selected route drawn",
         "Hub sorting with shuttle runs between branches and linehaul to Nakuru, Mombasa, Kisumu, Eldoret and Nyeri",
-        "Delivery drops re-ordered by road time so each rider takes the shortest round"
+        "Route planner: a delivery run is re-ordered by real road time (nearest neighbour, then 2-opt), shown before and after on a numbered map with minutes and km saved; runs can be held, reviewed and dispatched"
       ]
     },
     {
@@ -40,7 +41,8 @@
         "Scan the waybill barcode or QR code to collect, with a typed fallback",
         "At the door: the receiver's 4-digit one-time code, a photo stamped with time and GPS, and a finger signature",
         "COD collected by an M-Pesa prompt to the receiver or as cash, with a rider cash wallet and remittance",
-        "Failed attempts recorded with a reason, then rescheduled or returned to the sender"
+        "Failed attempts recorded with a reason, then rescheduled or returned to the sender",
+        "Proof-of-delivery policy: a photo can be required for COD parcels, and an OTP above a set value; one stop collects every parcel from the same merchant"
       ]
     },
     {
@@ -69,7 +71,8 @@
         "Weekly payouts by M-Pesa B2C, with unremitted COD cash deducted, an earnings statement per rider, and an Excel pay sheet with formulas",
         "The rider app shows earnings this week, money due, the last payout and the rider's rating",
         "After delivery, customers rate 1–5 stars with tags and a comment, and riders are ranked by real ratings",
-        "Business portal for merchants: book one parcel or bulk-paste orders, track every parcel, download a COD statement in Excel, and view and pay invoices by M-Pesa"
+        "Business portal for merchants: book one parcel or bulk-paste orders, track every parcel, download a COD statement in Excel, and view and pay invoices by M-Pesa",
+        "Merchant CSV upload with a template, and an API and webhooks page for shops connecting WooCommerce or Shopify"
       ]
     }
   ],
@@ -122,7 +125,7 @@
     },
     {
       "q": "Can our merchants book from their own online shop?",
-      "a": "Yes, on the Network plan through the booking API. Smaller merchants can book in the app on their business account and are invoiced monthly."
+      "a": "Yes, through the booking API. Smaller merchants can book in the app on their business account and are invoiced monthly."
     },
     {
       "q": "Is the map live GPS?",
@@ -134,7 +137,7 @@
     },
     {
       "q": "Does it work with KRA eTIMS?",
-      "a": "Invoices carry your KRA PIN and VAT, and the Network plan submits them to eTIMS through your integrator. The demo shows a simulated control-unit number."
+      "a": "Invoices carry your KRA PIN and VAT, and can be submitted to eTIMS through your integrator. The demo shows a simulated control-unit number."
     },
     {
       "q": "Can we use our own rates?",
@@ -146,7 +149,7 @@
     },
     {
       "q": "Can we try it before paying?",
-      "a": "Yes. Every plan includes a one-month free trial, and we set it up on your own computers at no charge."
+      "a": "Yes. Yes, there is a one-month free trial, and we set it up on your own computers."
     },
     {
       "q": "How are riders paid?",
@@ -211,9 +214,11 @@
     "shots/accounts-1440.png",
     "shots/accounts-390.png",
     "shots/assign-rider-1440.png",
+    "shots/book-1440.png",
     "shots/book-390.png",
     "shots/booked-waybill-1440.png",
     "shots/booking-1440.png",
+    "shots/booking-surge-1440.png",
     "shots/branches-1440.png",
     "shots/branches-390.png",
     "shots/cod-1440.png",
@@ -225,11 +230,15 @@
     "shots/invoice-print.png",
     "shots/label-print.png",
     "shots/live-map-1440.png",
+    "shots/map-1440.png",
     "shots/map-390.png",
     "shots/menu-390.png",
+    "shots/merchant-AC-ZURI-api-390.png",
     "shots/merchant-AC-ZURI-book-390.png",
     "shots/merchant-AC-ZURI-cod-390.png",
+    "shots/merchant-AC-ZURI-home-1440.png",
     "shots/merchant-AC-ZURI-home-390.png",
+    "shots/merchant-api-1440.png",
     "shots/merchant-bulk-1440.png",
     "shots/merchant-cod-statement-1440.png",
     "shots/merchant-home-1440.png",
@@ -242,6 +251,7 @@
     "shots/parcel-detail-1440.png",
     "shots/parcels-1440.png",
     "shots/parcels-390.png",
+    "shots/pay-1440.png",
     "shots/pay-390.png",
     "shots/rates-1440.png",
     "shots/rates-390.png",
@@ -255,15 +265,29 @@
     "shots/rider-pay-mpesa-1440.png",
     "shots/rider-payouts-1440.png",
     "shots/rider-proof-of-delivery-1440.png",
+    "shots/rider-stop-numbers-1440.png",
     "shots/riders-1440.png",
     "shots/riders-390.png",
+    "shots/route-as-booked-1440.png",
+    "shots/route-optimised-1440.png",
+    "shots/routes-1440.png",
+    "shots/routes-390.png",
+    "shots/settings-1440.png",
     "shots/settings-390.png",
     "shots/tour-1440.png",
     "shots/track-KSC2612053805-390.png",
     "shots/tracking-delivered-1440.png",
     "shots/tracking-live-1440.png",
     "shots/tracking-rate-1440.png",
-    "shots/waybill-print.png"
+    "shots/waybill-print.png",
+    "shots/zones-1440.png",
+    "shots/zones-390.png",
+    "shots/zones-surge-1440.png"
   ],
-  "demo_notes": "Sample data is for a fictional company, Kasi Couriers Ltd, and is stored in the browser. Reset it from Settings and help. M-Pesa, SMS, WhatsApp, eTIMS and GPS are simulated and labelled demo."
+  "demo_notes": "Sample data is for a fictional company, Kasi Couriers Ltd, and is stored in the browser. Reset it from Settings and help. M-Pesa, SMS, WhatsApp, eTIMS and GPS are simulated and labelled demo.",
+  "commercial": {
+    "trial": "One-month free trial",
+    "setup": "Set up on the client's own devices, or with a Pentarch-supplied hardware bundle",
+    "pricing": "Not published. Pentarch Systems quotes each client directly."
+  }
 }
