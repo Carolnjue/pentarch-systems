@@ -4,7 +4,7 @@
   "tagline": "Every lead followed up. Every deal on the board.",
   "summary": "Pentarch CRM is a sales pipeline for Kenyan teams that sell by phone, WhatsApp and site visits. Leads from the website, WhatsApp click-to-chat and referrals land with the right agent, deals move across a drag-and-drop pipeline with weighted forecasts, and every call, WhatsApp, SMS and email is logged on the deal timeline. Reminders keep next steps from slipping, quotes with VAT go out as PDFs by WhatsApp or email, and monthly targets and a leaderboard show who is on pace. Agents see and change only their own deals, managers see the team, and every change is in an audit log.",
   "targetBuyers": [
-    "B2B sales teams of 3 to 50 people: office equipment, solar, insurance, real estate, logistics, training",
+    "B2B sales teams of 3 to 50 people: building and interiors suppliers, solar, insurance, real estate, logistics, training",
     "Sales managers who need to see every agent's pipeline and activity",
     "Businesses that sell over WhatsApp and need a record of conversations",
     "Companies moving from Excel trackers or a personal phone book"
@@ -72,12 +72,21 @@
         "Targets and settings are for the manager",
         "Audit log of every stage change, value change and quote, with old and new values"
       ]
+    },
+    {
+      "name": "With Pentarch One and Books",
+      "features": [
+        "A deal won in CRM is a sales order in Pentarch One with the same number, customer and value",
+        "Quotations raised in Pentarch One show as open deals at the quote stage",
+        "Each won deal links to its order in One and to its invoices in Pentarch Books",
+        "Same sample company across the three demos: Mvule Interiors & Supplies, its sales team and its customers"
+      ]
     }
   ],
   "emulates": {
     "company": "Zoho CRM and Pipedrive",
     "simplified": [
-      "One pipeline in the demo (more in Growth)",
+      "One pipeline in the demo",
       "No marketing automation or email campaigns",
       "No custom modules or workflow builder"
     ],
@@ -112,7 +121,7 @@
     },
     {
       "q": "Does it connect to my accounting?",
-      "a": "Pentarch CRM works on its own. Connected to Pentarch One, accepted quotes become invoices and stock levels show on the quote."
+      "a": "Yes, with Pentarch One and Pentarch Books. In the sample, every deal won is a sales order in Pentarch One with the same customer, value and order number, and its invoice is received and reconciled in Pentarch Books. Open a won deal and follow the links. In this demo the three apps are seeded from the same records; live syncing between them is simulated."
     },
     {
       "q": "Will it work on my phone?",
@@ -120,7 +129,7 @@
     },
     {
       "q": "Is the sample data real?",
-      "a": "No. The company, agents and clients are fictional and the data stays in your browser. Reset it from Settings."
+      "a": "No. Mvule Interiors & Supplies, its sales team and its clients are fictional. The same company appears in the Pentarch One and Pentarch Books demos. The data stays in your browser; reset it from Settings."
     },
     {
       "q": "Can agents see each other's deals?",
@@ -151,13 +160,13 @@
       {
         "t": "32–44 s",
         "screen": "Pipeline board",
-        "action": "Drag a deal from Qualified to Demo; weighted totals update.",
+        "action": "Drag a deal from Qualified to Site visit; weighted totals update.",
         "voice": "Drag deals along the pipeline and see a forecast you can believe."
       },
       {
         "t": "44–56 s",
         "screen": "Quote",
-        "action": "Add laptops, send the quote by WhatsApp, mark it accepted; deal shows Won.",
+        "action": "Add gypsum boards and metal studs, send the quote by WhatsApp, mark it accepted; deal shows Won.",
         "voice": "Quotes with VAT go out as a PDF, and an accepted quote wins the deal."
       },
       {
@@ -170,37 +179,57 @@
         "t": "68–75 s",
         "screen": "Reports",
         "action": "Funnel and won-versus-forecast bars.",
-        "voice": "Pentarch CRM, by Pentarch Systems. Try it free for a month."
+        "voice": "Pentarch CRM, by Pentarch Systems."
       }
     ]
   },
   "screenshots": [
+    "activities-1366.png",
     "activities-1440.png",
     "activities-390.png",
+    "agent-pipeline-1366.png",
     "agent-pipeline-1440.png",
     "agent-pipeline-390.png",
+    "agent-refused-1366.png",
     "agent-refused-1440.png",
     "agent-refused-390.png",
+    "audit-log-1366.png",
     "audit-log-1440.png",
     "audit-log-390.png",
+    "contacts-1366.png",
+    "contacts-1440.png",
+    "contacts-390.png",
     "dark-mode-1440.png",
+    "deal-1366.png",
     "deal-1440.png",
     "deal-390.png",
+    "home-1366.png",
     "home-1440.png",
     "home-390.png",
+    "inbox-1366.png",
     "inbox-1440.png",
     "inbox-390.png",
+    "leaderboard-1366.png",
     "leaderboard-1440.png",
     "leaderboard-390.png",
+    "leads-1366.png",
     "leads-1440.png",
     "leads-390.png",
+    "pipeline-1366.png",
     "pipeline-1440.png",
     "pipeline-390.png",
+    "quote-1366.png",
     "quote-1440.png",
     "quote-390.png",
+    "quote-sent-1366.png",
     "quote-sent-1440.png",
+    "reports-1366.png",
     "reports-1440.png",
     "reports-390.png",
+    "story-deal-1366.png",
+    "story-deal-1440.png",
+    "story-deal-390.png",
+    "targets-1366.png",
     "targets-1440.png",
     "targets-390.png"
   ],

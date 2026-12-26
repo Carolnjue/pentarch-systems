@@ -89,3 +89,15 @@ ul.checks li { align-items: flex-start; } ul.checks .ic { margin-top: 3px; }
   .dropdown.user-menu { position: fixed; left: 8px; right: 8px; top: 54px; width: auto; }
 }
 .ml-sub .cr-act { justify-content: flex-start !important; margin-top: 6px; width: 100%; }
+/* touch targets in the One shell */
+.navmenu a, .navmore { min-height: 36px; display: inline-flex; align-items: center; }
+.wordmark { min-height: 36px; align-items: center; }
+.home-btn { flex-shrink: 0; width: 36px; height: 36px; }
+.smart { min-height: 36px; }
+.user-chip { min-height: 36px; }
+@media (max-width: 480px) {
+  .topbar-right { gap: 0; } .user-chip { padding: 2px; gap: 0; background: none; } .user-chip > svg, .user-chip .uc-name { display: none; }
+  .wordmark { font-size: 15px; margin-right: 2px; } .app-name { padding: 0 6px; white-space: nowrap; }
+}
+.dt.wrap td { white-space: normal; overflow-wrap: anywhere; } .dt.wrap tr.on td { font-weight: 600; }
+@media (max-width: 480px) { .user-chip { min-width: 36px; justify-content: center; } }

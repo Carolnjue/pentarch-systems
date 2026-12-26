@@ -1,8 +1,9 @@
 // Sales (quotation → order → invoice) and Purchase (RFQ → order → receipt → bill), plus customers and vendors.
 import { html, Icon, useState, useMemo, PageHead, Field, Select, Input, Textarea, StatusBar, Badge, DataTable, Bars, Tabs, Stat, go, toast, tryAct, confirmBox, editRecord, openModal, ModalHead, num, fdate, Demo, printDoc, downloadCSV } from '../shared/ui.js';
 import { ListPage, exportXlsx } from './list.js';
-import { S, pName, prod, userName, projName, today, cur, LinesEditor, printSalesDoc, StateBadge, partnerOptions, projectOptions, invBadge, STATE_LABEL } from './common.js';
+import { S, company, pName, prod, userName, projName, today, cur, LinesEditor, printSalesDoc, StateBadge, partnerOptions, projectOptions, invBadge, STATE_LABEL } from './common.js';
 import * as op from '../core/erp-ops.js';
+import { isCrmDeal, LINK, COMPANY as STORY_CO } from '../core/story.js';
 import { r2, sum, addDays, ym, monthLabel, MON, isKraPin } from '../core/util.js';
 import { WHT_RATES } from '../core/kenya.js';
 
@@ -86,7 +87,7 @@ export function SaleForm({ id, screen }) {
     <div class="row"><${StatusBar} steps=${[{ k: 'draft', label: 'Quotation' }, { k: 'sent', label: 'Quotation sent' }, { k: 'sale', label: 'Sales order' }]} current=${doc.state === 'cancel' ? '' : doc.state} />${doc.state === 'cancel' && html`<${Badge} tone="red">Cancelled<//>`}<span class="grow"></span>
       ${pickings.length > 0 && smart('i-truck', pickings.length === 1 ? 'Delivery' : 'Deliveries', pickings.length, `#/inventory/transfers/${pickings[0].id}`)}
       ${invs.length > 0 && smart('i-file-text', invs.length === 1 ? 'Invoice' : 'Invoices', invs.length, `#/accounting/invoices/${invs[0].id}`)}
-      ${doc.leadId && smart('i-handshake', 'Opportunity', 1, `#/crm/leads/${doc.leadId}`)}</div><//>
+      ${doc.leadId && smart('i-handshake', 'Opportunity', 1, `#/crm/leads/${doc.leadId}`)}${rec && company().pin === STORY_CO.pin && isCrmDeal(rec, today()) && smart('i-kanban', 'Deal in Pentarch CRM', 1, LINK.crmDealForOrder(rec.name))}</div><//>
   ${rec?.creditRequest && editable && html`<div class="note warn" style="margin-bottom:12px"><${Icon} n="i-hourglass" /><span>Waiting for credit approval, asked by ${rec.creditRequest.by} on ${fdate(rec.creditRequest.at)}. ${rec.creditRequest.reason}. Accounts approve it under Accounting › Credit approvals.</span></div>`}
   ${rec?.creditDeclined && editable && !rec.creditRequest && html`<div class="note err" style="margin-bottom:12px"><${Icon} n="i-circle-x" /><span>Credit declined by ${rec.creditDeclined.by}${rec.creditDeclined.note ? `: ${rec.creditDeclined.note}` : ''}. Take a deposit or reduce the order.</span></div>`}
   <div class="panel"><div class="panel-b"><div class="grid-form" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">

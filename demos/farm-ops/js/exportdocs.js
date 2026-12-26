@@ -66,6 +66,8 @@
       { id: 'phyto', name: 'Phytosanitary certificate record', ok: typeof st.phyto === 'string', why: 'Issued by KEPHIS within 14 days of dispatch' },
       { id: 'origin', name: 'Certificate of origin details', ok: !!st.origin, why: 'Issued by the chamber of commerce before dispatch' },
       { id: 'awb', name: isSea(o) ? 'Bill of lading details' : 'Airway bill details', ok: !!st.awb && !!s, why: isSea(o) ? 'Issued when the vessel sails' : 'Issued when the airline accepts the cargo' },
+      { id: 'spray', name: 'Spray and harvest-interval record', ok: true, why: '' },
+      { id: 'mrl', name: 'Residue (MRL) test record', ok: !!st.mrl, why: 'Lab sample taken at harvest; result usually back in 3 to 5 working days' },
       { id: 'temp', name: 'Temperature log report', ok: !!started, why: 'Starts when the shipment leaves the farm' },
     ];
   }
@@ -148,7 +150,24 @@
     for (let i = 1; i <= n; i++) { doc.setPage(i); F(doc); doc.setFontSize(7.5); doc.setTextColor(140, 149, 142); if (note) doc.text(doc.splitTextToSize(note, 180), 15, 278); doc.text(SJ.db.config.brand + '  \u00b7  Page ' + i + ' of ' + n, 195, 290, { align: 'right' }); }
   }
   const table = (doc, y, head, body, extra) => { doc.autoTable(Object.assign({ startY: y, head: [head], body, theme: 'grid', styles: { font: fontReady ? 'Onest' : 'times', fontSize: 8.5, cellPadding: 2.2, lineColor: [210, 216, 211], textColor: [22, 27, 24] }, headStyles: { fillColor: [230, 242, 234], textColor: [19, 74, 40], fontStyle: 'bold' }, margin: { left: 15, right: 15 } }, extra || {})); return doc.lastAutoTable.finalY + 6; };
-  function rows(o) { return o.lines.map((l) => ({ l, ctn: Math.ceil(l.qty / (CTN[l.id] || 5)), net: l.qty, gross: Math.round(l.qty * 1.08), b: SJ.latestBatch(l.id) })); }
+  // The lot an order shipped from: harvested before the shipment left. Older orders get their lot record rebuilt and saved, so the code still traces.
+  function lotFor(o, pid) {
+    const s = o.shipment ? SJ.db.shipments.find((x) => x.id === o.shipment) : null; if (!s) return SJ.latestBatch(pid);
+    const t0 = new Date(s.legs[0].start).getTime();
+    const prior = SJ.db.batches.filter((b) => b.product === pid && new Date(b.harvested).getTime() <= t0).sort((a, b) => new Date(b.harvested) - new Date(a.harvested))[0];
+    if (prior && t0 - new Date(prior.harvested).getTime() < 4 * 864e5) return prior;
+    const tpl = SJ.latestBatch(pid); if (!tpl) return null;
+    const h = new Date(t0 - 20 * 3600e3); const shift = h.getTime() - new Date(tpl.harvested).getTime(); const p = SJ.product(pid);
+    const code = 'SJ-' + SJ.ymd(h) + '-' + p.code;
+    let b = SJ.db.batches.find((x) => x.code === code);
+    if (!b) {
+      const mv = (d) => SJ.iso(new Date(new Date(d).getTime() + shift));
+      b = Object.assign({}, tpl, { code, harvested: SJ.iso(h), planted: mv(tpl.planted), coldIn: mv(tpl.coldIn), sprays: tpl.sprays.map((x) => Object.assign({}, x, { date: mv(x.date) })), status: 'sold' });
+      SJ.db.batches.push(b); SJ.save();
+    }
+    return b;
+  }
+  function rows(o) { return o.lines.map((l) => ({ l, ctn: Math.ceil(l.qty / (CTN[l.id] || 5)), net: l.qty, gross: Math.round(l.qty * 1.08), b: lotFor(o, l.id) })); }
 
   function pdf(kind, o) {
     const fx = SJ.db.fx; const cur = o.currency || 'USD'; const v = (usd) => money(usd * fx.USD / fx[cur], cur);
@@ -182,6 +201,20 @@
       y = head(doc, isSea(o) ? 'Bill of lading details' : 'Airway bill details', (isSea(o) ? 'BL-' : 'AWB ') + (s ? s.id.replace('SHP-', '706-') + '4' + o.id.slice(-3) : o.id));
       table(doc, y, ['Field', 'Detail'], [['Shipper', SJ.db.config.brand + ', ' + SJ.db.config.collection], ['Consignee', o.customer + ', ' + o.area], ['Routing', isSea(o) ? 'Mombasa \u2192 ' + (d.port || '') : 'NBO \u2192 ' + (d.airport || '')], ['Departure', s ? new Date((s.legs.find((l) => l.mode === 'air' || l.mode === 'sea') || s.legs[0]).start).toLocaleString('en-GB') : 'To be confirmed'], ['Goods', 'Fresh vegetables, perishable (PER). ' + R.reduce((a, r) => a + r.ctn, 0) + ' pieces, gross ' + R.reduce((a, r) => a + r.gross, 0).toLocaleString('en-GB') + ' kg'], ['Handling', 'Keep at ' + [...new Set(o.lines.map((l) => FL().CROPS[SJ.product(l.id).crop].t))].join(' / ') + '. Do not freeze.'], ['Freight', ['CPT', 'CIF'].includes(o.incoterm) ? 'Prepaid' : 'Collect']], { columnStyles: { 0: { cellWidth: 50, fontStyle: 'bold' } } });
     }
+    if (kind === 'spray') {
+      y = head(doc, 'Spray and harvest-interval record', 'SR-' + o.id, 'Lots in this order');
+      R.forEach((r) => {
+        const b = r.b; if (!b) return;
+        F(doc, 'bold'); doc.setFontSize(9.5); doc.setTextColor(22, 27, 24); doc.text(r.l.name + '  \u00b7  lot ' + b.code + '  \u00b7  ' + b.plot + ', harvested ' + SJ.fmtDate(b.harvested), 15, y); y += 3;
+        y = table(doc, y, ['Product applied', 'Applied', 'Pre-harvest interval', 'Days to harvest', 'Interval met'], (b.sprays || []).map((x) => { const g = Math.round((new Date(b.harvested) - new Date(x.date)) / 864e5); return [x.product, SJ.fmtDate(x.date), x.phiDays + ' days', g + ' days', g >= x.phiDays ? 'Yes' : 'No']; }));
+      });
+      F(doc); doc.setFontSize(8.5); doc.setTextColor(60, 69, 64); doc.text(doc.splitTextToSize('Taken from the farm spray log, which records every application against the plot and lot. Only products registered with the Pest Control Products Board are used. GLOBALG.A.P.: not certified yet; the farm is preparing for its first audit. Demo data.', 180), 15, y);
+    }
+    if (kind === 'mrl') {
+      y = head(doc, 'Residue (MRL) test record', 'MRL-' + o.id, 'Sample per lot at harvest');
+      y = table(doc, y, ['Lot', 'Product', 'Sampled', 'Lab report', 'Scope', 'Result against EU MRLs'], R.filter((r) => r.b).map((r, i) => [r.b.code, r.l.name, SJ.fmtDate(r.b.harvested), (st.mrlRef || 'LR-' + o.id.slice(-3)) + '-' + (i + 1), 'Multi-residue screen', 'No exceedance']));
+      F(doc); doc.setFontSize(8.5); doc.setTextColor(60, 69, 64); doc.text(doc.splitTextToSize('Summary for your QA file. Limits checked against Regulation (EC) No 396/2005. The signed laboratory report for each lot is sent with this record on request. Demo data.', 180), 15, y);
+    }
     if (kind === 'temp' && s) {
       const t = temps(s); y = head(doc, 'Temperature log report', s.id + ' \u00b7 ' + o.id, (s.label || '') + ' to ' + s.destName);
       y = table(doc, y, ['Readings', 'Band', 'Minimum', 'Maximum', 'Mean', 'Outside band'], [[t.stats.readings, t.g.label, t.stats.min.toFixed(1) + ' \u00b0C', t.stats.max.toFixed(1) + ' \u00b0C', t.stats.mean.toFixed(1) + ' \u00b0C', t.stats.outCount ? t.stats.outMinutes + ' min (' + t.stats.outCount + ' readings)' : 'None']]);
@@ -205,5 +238,5 @@
   function download(kind, o) { return ensureLibs().then(() => { const r = pdf(kind, o); r.doc.save(r.name); return r.name; }); }
   function tempCSV(s) { const t = temps(s); return 'time_eat,leg,mode,temp_c\n' + t.series.map((p) => new Date(p.t).toISOString() + ',' + p.leg + ',' + ((s.legs[p.leg - 1] || {}).mode || '') + ',' + p.c).join('\n'); }
 
-  window.XD = { ensureLibs, HS, CTN, PACK, SEA, legPath, along, where, farmLL, milestones, eta, temps, tempSVG, docList, pdf, download, tempCSV, place };
+  window.XD = { ensureLibs, HS, CTN, PACK, SEA, legPath, along, where, farmLL, milestones, eta, temps, tempSVG, docList, lotFor, pdf, download, tempCSV, place };
 })();

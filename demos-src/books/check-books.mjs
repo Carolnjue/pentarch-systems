@@ -5,6 +5,9 @@ import { vatReport } from '../erp/core/erp-ops.js';
 import { r2, sum } from '../erp/core/util.js';
 import * as op from './ops.js';
 import { seedBooks } from './seed.js';
+import { oneStore, storyFacts } from '../erp/core/story.js';
+import { seedCrm, TABLES as CRM_TABLES } from '../crm/seed.js';
+import * as eop from '../erp/core/erp-ops.js';
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
 for (const kind of ['business', 'ngo', 'chama']) {
   const st = createStore({ key: 'b', tables: op.TABLES, seed: (s) => seedBooks(s, kind, '2026-12-26') }).init(null);
@@ -17,9 +20,9 @@ for (const kind of ['business', 'ngo', 'chama']) {
   // recurring invoices: one per period up to today, none twice
   for (const r of st.all('recurring')) {
     const inv = st.where('invoices', (i) => i.recurringId === r.id);
-    ok(inv.length === r.made && inv.length > 0, `${kind} recurring "${r.name}" made ${inv.length} invoices`);
+    ok(inv.length === r.made && (inv.length > 0 || r.startDate > '2026-12-26'), `${kind} recurring "${r.name}" made ${inv.length} invoices`);
     ok(new Set(inv.map((i) => i.date)).size === inv.length, `${kind} recurring "${r.name}" has no duplicate dates`);
-    ok(inv.every((i) => i.state === 'posted') === !!r.autoIssue, `${kind} recurring "${r.name}" issued automatically`);
+    ok(!inv.length || inv.every((i) => i.state === 'posted') === !!r.autoIssue, `${kind} recurring "${r.name}" issued automatically`);
     if (r.freq === 'monthly' && !r.count) ok(r.nextDate > '2026-12-26' && inv.length === 12, `${kind} monthly schedule is up to date (${inv.length})`);
     if (r.count) ok(r.made <= r.count, `${kind} schedule stops at its count`);
   }
@@ -40,8 +43,31 @@ for (const kind of ['business', 'ngo', 'chama']) {
   const nm = op.autoMatchBank(st, '1010'); ok(kind === 'chama' ? nm >= 0 : nm > 0, `${kind} auto-match reconciled ${nm} lines (only unique matches)`); ok(st.find('bankLines', (l) => l.account === '1010' && /charge/i.test(l.label) && l.imported).state === 'open', `${kind} an unknown charge stays open for review`);
   ok(trialBalance(st, '2026-01-01', '2027-12-31').totals.balanced, `${kind} books balance after reconciliation`);
   for (const k of ['ar', 'ap']) { const ag = op.agedBalances(st, k, '2027-12-31'); const ctl = k === 'ar' ? accountBalance(st, '1100') : -accountBalance(st, '2000'); ok(Math.abs(sum(ag.rows, (r) => r.total) - ctl) < 0.01, `${kind} aged ${k === 'ar' ? 'receivables' : 'payables'} total = control account (${ctl})`); for (const r of ag.rows) ok(Math.abs(r.current + r.d30 + r.d60 + r.d90 + r.older - r.total) < 0.01, `${kind} aged buckets add up for ${r.contactId}`); }
-  if (kind === 'business') { const v = vatReport(st, '2026-11-01', '2026-11-30'); ok(Math.abs(v.rows.standard.tax - r2(v.rows.standard.base * 0.16)) < 2, 'vat 16%'); ok(v.rows.exempt.base > 0, 'exempt sales on VAT report'); console.log('VAT Nov', v.rows.standard, v.rows.exempt, v.output, v.input, v.net); }
+  if (kind === 'business') { const v = vatReport(st, '2026-11-01', '2026-11-30'); ok(Math.abs(v.rows.standard.tax - r2(v.rows.standard.base * 0.16)) < 2, 'vat 16%'); ok(v.rows.standard.base > 0 && v.output > 0, 'standard-rated sales on the VAT report'); console.log('VAT Nov', v.rows.standard, v.rows.exempt, v.output, v.input, v.net); }
   if (kind === 'ngo') { for (const f of st.all('funds')) { const b = op.budgetVsActual(st, f.id, '2026-01-01', '2026-12-31'); console.log(f.code, 'budget', b.budget, 'actual', b.actual, 'received', b.received); ok(b.actual > 0, `${f.code} has spending`); } }
   if (kind === 'chama') { const tot = sum(st.all('members'), (m) => op.memberSavings(st, m.id)); ok(Math.abs(tot - -accountBalance(st, '3000')) < 0.05, `member savings ${tot} = account 3000 ${-accountBalance(st, '3000')}`); for (const ln of st.all('loans')) { const s = op.loanState(st, ln, '2026-12-26'); console.log('loan', ln.principal, s.principalLeft, s.interestDue, s.status); } ok(Math.abs(accountBalance(st, '1150') - sum(st.all('loans'), (l) => op.loanState(st, l, '2026-12-26').principalLeft)) < 0.05, 'loan book = loans receivable'); }
+}
+
+// one story: Pentarch One, Pentarch CRM and Pentarch Books share the same company, customers, orders and invoices
+{
+  const T = '2026-12-26'; const S = oneStore(T); const F = storyFacts(T);
+  const b = createStore({ key: 'sb', tables: op.TABLES, seed: (x) => seedBooks(x, 'business', T) }).init(null);
+  const c = createStore({ key: 'sc', tables: CRM_TABLES, seed: (x) => seedCrm(x, T) }).init(null);
+  ok(b.setting('org').name === S.setting('company').name && c.setting('company').name === S.setting('company').name, 'one company across One, CRM and Books');
+  ok(S.where('partners', (p) => p.customer).every((p) => b.find('contacts', (x) => x.name === p.name && x.type === 'customer') && c.find('companies', (x) => x.name === p.name)), 'every One customer is in Books and in CRM');
+  ok(c.all('users').every((u) => S.find('users', (x) => x.name === u.name)), 'the CRM sales team are One users');
+  const won = c.where('deals', (d) => d.status === 'won');
+  ok(won.length === F.chains.length && won.every((d) => { const so = S.find('saleOrders', (o) => o.name === d.soRef); return so && so.state === 'sale' && Math.abs(eop.docTotals(so.lines).untaxed - d.value) < 0.01 && c.get('companies', d.companyId).name === S.get('partners', so.partnerId).name; }), `each won CRM deal (${won.length}) is a confirmed One sales order with the same customer and value`);
+  ok(c.where('deals', (d) => d.oneQuoteId).every((d) => S.get('saleOrders', d.oneQuoteId)?.name === d.soRef && c.find('quotes', (q) => q.dealId === d.id && q.number === d.soRef)), 'open One quotations are open CRM deals with the same quotation number');
+  const oneInv = S.where('invoices', (i) => i.state === 'posted' && ['out', 'in'].includes(i.type));
+  ok(oneInv.every((i) => { const x = b.find('invoices', (y) => y.number === i.name); return x && x.date === i.date && (i.currency !== 'KES' || Math.abs(op.totals(x.lines).total - i.totalKES) < 0.01); }), `all ${oneInv.length} One invoices and bills are in Books with the same number, date and total`);
+  ok(oneInv.filter((i) => i.currency === 'KES').every((i) => { const x = b.find('invoices', (y) => y.number === i.name); return Math.abs(op.dueOf(x) - eop.invoiceResidual(i)) < 0.01; }), 'what is still owed on each invoice agrees between One and Books');
+  ok(won.flatMap((d) => d.invoiceRefs).every((n) => b.find('invoices', (x) => x.number === n)), 'invoices from won CRM deals are in Books');
+  for (const [o, k, n] of [['1000', '1000', 'Equity Bank'], ['1020', '1010', 'M-Pesa Paybill'], ['1100', '1100', 'trade debtors'], ['2000', '2000', 'trade creditors']]) ok(Math.abs(accountBalance(S, o, { to: T }) - accountBalance(b, k, { to: T })) < 0.01, `${n} balance agrees between One and Books`);
+  const p1 = profitLoss(S, '2026-01-01', T), p2 = profitLoss(b, '2026-01-01', T);
+  ok(Math.abs(p1.revenue - p2.revenue) < 0.01 && Math.abs(p1.gross - p2.gross) < 0.01 && Math.abs(p1.net - p2.net) < 5, `revenue, gross profit and net profit agree (One ${p1.net}, Books ${p2.net})`);
+  const pr = b.find('invoices', (x) => x.type === 'out' && op.dueOf(x) > 0 && b.setting('soByInvoice')[x.number]) || b.find('invoices', (x) => x.type === 'out' && op.dueOf(x) > 0);
+  const csv = op.sampleStatementCsv(b, '1010', T); const parsed = op.parseStatementCsv(csv); const r = op.importStatement(b, '1010', parsed.rows); const m = op.autoMatchBank(b, '1010');
+  ok(r.added > 0 && b.where('bankLines', (l) => l.state === 'matched' && /Acc INV\//.test(l.label || '')).length > 0, 'an M-Pesa receipt quoting the One invoice number reconciles in Books');
 }
 console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

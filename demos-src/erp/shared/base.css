@@ -154,7 +154,7 @@ table.dt { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 
 /* document lines editor */
 .lines { width: 100%; border-collapse: collapse; } .lines th { font-size: 12px; color: var(--muted); text-align: left; padding: 6px; border-bottom: 1px solid var(--line); font-weight: 600; } .lines td { padding: 5px 6px; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
-.lines .inp { height: 30px; } .lines td.num { text-align: right; white-space: nowrap; }
+.lines .inp { height: 34px; } .lines td.num { text-align: right; white-space: nowrap; }
 .mline { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; gap: 8px; grid-template-columns: 1fr 1fr; background: var(--panel); } .mline .span2 { grid-column: 1 / -1; }
 .totals { margin-left: auto; width: min(340px, 100%); display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; font-variant-numeric: tabular-nums; margin-top: 12px; } .totals .t { font-weight: 750; font-size: 16px; border-top: 1px solid var(--line); padding-top: 6px; }
 
@@ -184,3 +184,15 @@ table.dt { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   h1 { font-size: 18px; }
   .kv { grid-template-columns: 1fr; gap: 0 0; } .kv dt { margin-top: 6px; }
 }
+
+/* Touch targets: every control is at least 34 px on its short side, on phones and laptops alike */
+.btn { height: 36px; } .btn.sm { height: 34px; padding: 0 10px; } .btn-group .btn { height: 36px; }
+.icon-btn { width: 36px; height: 36px; flex-shrink: 0; } .icon-btn.sm { width: 34px; height: 34px; }
+.inp { height: 36px; } .inp.sm { height: 34px; } textarea.inp { height: auto; min-height: 72px; }
+.chip { height: 34px; border-radius: 17px; padding: 0 12px; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 2px; }
+.cbx { display: inline-grid; place-items: center; min-width: 34px; min-height: 34px; cursor: pointer; margin: -6px 0; }
+.cbx input { width: 18px; height: 18px; margin: 0; cursor: pointer; }
+.panel-h a, ul.plain a, .note a, .pagehead a.small, .pagehead .row a, label.field > a, .one-link a { display: inline-flex; align-items: center; min-height: 34px; }
+.crumbs a { min-width: 34px; justify-content: center; }
+.panel-h a { min-width: 34px; justify-content: center; }

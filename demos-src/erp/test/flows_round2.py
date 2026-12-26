@@ -7,7 +7,7 @@ def check(c, m): (ok if c else bad).append(m); print(('PASS ' if c else 'FAIL ')
 S = 'window.pentarchDemo.store'
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': W, 'height': 900}, accept_downloads=True, locale='en-GB', device_scale_factor=1 if W > 500 else 2)
+        b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': W, 'height': 768 if W == 1366 else 900}, accept_downloads=True, locale='en-GB', device_scale_factor=1 if W > 500 else 2)
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('http://localhost:8766/erp/index.html'); await pg.evaluate("localStorage.clear(); indexedDB.deleteDatabase('pentarch-one-v1'); indexedDB.deleteDatabase('pentarch-one-v1-sister')"); await pg.reload(); await pg.wait_for_timeout(1800)

@@ -74,3 +74,7 @@ ul.timeline2 { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px
 .acct-menu { position: absolute; right: 0; top: 40px; z-index: 50; width: 280px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-lg); padding: 6px; display: grid; }
 .acct-menu button { display: flex; gap: 8px; align-items: center; text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 6px; cursor: pointer; } .acct-menu button:hover { background: var(--line-2); }
 @media (max-width: 900px) { .acct-menu { position: fixed; left: 8px; right: 8px; top: 54px; width: auto; } }
+/* touch targets */
+.cword { display: inline-flex; align-items: center; min-height: 36px; }
+.acct-btn { min-width: 36px; min-height: 36px; display: inline-grid; place-items: center; }
+.one-link .kv { align-items: center; row-gap: 2px; }

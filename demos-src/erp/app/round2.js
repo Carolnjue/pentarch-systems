@@ -18,7 +18,7 @@ export function History({ table, id, path }) {
   const [open, setOpen] = useState(false);
   const p = path || (location.hash || '').slice(2);
   const rows = S.store.all('audit').filter((e) => (e.table === table && e.recId === +id) || e.where === p).slice().reverse();
-  return html`<div class="panel" style="margin-top:14px"><div class="panel-h"><h3><${Icon} n="i-history" /> History</h3><button class="btn ghost sm" onClick=${() => setOpen(!open)}>${open ? 'Hide' : `Show ${rows.length} entr${rows.length === 1 ? 'y' : 'ies'}`}</button></div>
+  return html`<div class="panel" style="margin-top:14px"><div class="panel-h"><h3><${Icon} n="i-history" /> History</h3>${rows.length ? html`<button class="btn ghost sm" onClick=${() => setOpen(!open)}>${open ? 'Hide' : `Show ${rows.length} entr${rows.length === 1 ? 'y' : 'ies'}`}</button>` : html`<span class="small muted">No changes since the sample was loaded</span>`}</div>
     ${open && html`<div class="panel-b">${rows.length ? html`<ul class="plain audit-list">${rows.map((e) => html`<li><span class="small muted">${new Date(e.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</span><b>${e.userName}</b><span class="small">${auditText(e)}</span></li>`)}</ul>` : html`<p class="small muted">No changes recorded since the audit trail started. Sample data loaded at set-up is not logged.</p>`}</div>`}</div>`;
 }
 export function auditText(e) {

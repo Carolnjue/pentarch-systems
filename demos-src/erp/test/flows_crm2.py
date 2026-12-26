@@ -6,12 +6,12 @@ def check(c, m): (ok if c else bad).append(m); print(('PASS ' if c else 'FAIL ')
 S = 'window.pentarchDemo.store'
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': W, 'height': 900}, device_scale_factor=1 if W > 500 else 2); errs = []
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': W, 'height': 768 if W == 1366 else 900}, device_scale_factor=1 if W > 500 else 2); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('http://localhost:8766/crm/index.html'); await pg.evaluate("localStorage.clear(); indexedDB.deleteDatabase('pentarch-crm-v1'); localStorage.setItem('pentarch-crm-v1-tour','1')"); await pg.reload(); await pg.wait_for_timeout(1600)
         async def nav(r, t=400): await pg.evaluate(f"location.hash='#/{r}'"); await pg.wait_for_timeout(t)
-        kevin = await pg.evaluate(f"{S}.find('users', u => u.name.startsWith('Kevin')).id")
-        await pg.click('.acct-btn'); await pg.wait_for_timeout(150); await pg.locator('.acct-menu button', has_text='Kevin').first.click(); await pg.wait_for_timeout(300)
+        kevin = await pg.evaluate(f"{S}.find('users', u => u.name.startsWith('Brian')).id")
+        await pg.click('.acct-btn'); await pg.wait_for_timeout(150); await pg.locator('.acct-menu button', has_text='Brian').first.click(); await pg.wait_for_timeout(300)
         await nav('deals'); await pg.screenshot(path=f'{OUT}/agent-pipeline-{W}.png')
         owners = await pg.evaluate(f"(() => {{ const ids = [...document.querySelectorAll('.kcard')].length; return ids; }})()")
         mine = await pg.evaluate(f"{S}.where('deals', d => d.status === 'open' && d.ownerId === {kevin}).length")
@@ -26,9 +26,9 @@ async def main():
         check(await pg.evaluate(f"{S}.get('deals', {own}).stage") == 'negotiation', 'agent moves their own deal')
         await nav('settings'); check(await pg.locator('text=Manager only').count() == 1, 'agent cannot open settings')
         # manager sees audit
-        await pg.click('.acct-btn'); await pg.wait_for_timeout(150); await pg.locator('.acct-menu button', has_text='Achieng').first.click(); await pg.wait_for_timeout(300)
+        await pg.click('.acct-btn'); await pg.wait_for_timeout(150); await pg.locator('.acct-menu button', has_text='Wanjiru').first.click(); await pg.wait_for_timeout(300)
         await nav('audit'); txt = await pg.inner_text('main')
-        check('Kevin Kiprotich' in txt and 'stage' in txt, 'manager audit log shows the agent changing a stage, old and new value')
+        check('Brian Otieno' in txt and 'stage' in txt, 'manager audit log shows the agent changing a stage, old and new value')
         await pg.screenshot(path=f'{OUT}/audit-log-{W}.png')
         check(not errs, f'no page errors {errs[:2]}')
         await b.close()

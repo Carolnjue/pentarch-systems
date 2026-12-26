@@ -12,7 +12,7 @@ export const ONE_ROLES = {
   auditor: { label: 'External auditor (read only)', apps: { crm: 'r', sales: 'r', accounting: 'r', inventory: 'r', purchase: 'r', pos: 'r', projects: 'r', employees: 'r', payroll: 'r', expenses: 'r', helpdesk: 'r', settings: 'r' } },
 };
 export const BOOKS_ROLES = {
-  owner: { label: 'Owner / treasurer', write: true, settings: true },
+  owner: { label: 'Owner', write: true, settings: true },
   bookkeeper: { label: 'Bookkeeper', write: true, settings: false },
   viewer: { label: 'Viewer (board member, donor, auditor)', write: false, settings: false },
 };

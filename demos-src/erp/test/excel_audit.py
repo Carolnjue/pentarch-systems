@@ -7,7 +7,7 @@ ERP = [('sales/quotations', 'Excel'), ('sales/orders', 'Excel'), ('purchase/rfqs
   ('inventory/products', 'Excel'), ('inventory/valuation', 'Excel'), ('projects/timesheets', 'Excel'), ('projects/costing', 'Excel'), ('expenses/claims', 'Excel'),
   ('accounting/reports/pl', 'Excel'), ('accounting/reports/bs', 'Excel'), ('accounting/reports/tb', 'Excel'), ('accounting/reports/gl', 'Excel'), ('accounting/reports/aged-ar', 'Excel'), ('accounting/reports/aged-ap', 'Excel'),
   ('accounting/tax', 'VAT3 workbook'), ('RUN', 'Excel'), ('payroll/p10', 'Excel'), ('payroll/p9', 'Excel P9A'), ('settings/audit', 'Excel'), ('accounting/reports/consolidated', 'Excel')]
-BOOKS = [('cashbook', 'Excel'), ('invoices', 'Excel'), ('bills', 'Excel'), ('FUND', 'Donor report'), ('vat', 'Excel'), ('reports', 'Excel'), ('reports#bs', 'Excel'), ('reports#tb', 'Excel'), ('reports#ar', 'Excel'), ('reports#ap', 'Excel'), ('CHAMA:members', 'Excel')]
+BOOKS = [('cashbook', 'Excel'), ('invoices', 'Excel'), ('bills', 'Excel'), ('FUND', 'report (Excel)'), ('vat', 'Excel'), ('reports', 'Excel'), ('reports#bs', 'Excel'), ('reports#tb', 'Excel'), ('reports#ar', 'Excel'), ('reports#ap', 'Excel'), ('CHAMA:members', 'Excel')]
 CRM = [('deals', 'Excel'), ('targets', 'Excel')]
 results = []
 async def run():

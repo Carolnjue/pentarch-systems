@@ -76,7 +76,9 @@
       + '<a class="btn btn-primary" href="#assess">Get a real number from a site visit</a>';
   }
   function roi() {
-    $('#r-pkg').innerHTML = PKGS.map((p) => '<option value="' + p.id + '">' + p.name + ' (' + M(p.lo) + '\u2013' + M(p.hi).replace('KES ', '') + ')</option>').join('');
+    $('#r-pkg').innerHTML = PKGS.map((p) => '<option value="' + p.id + '">' + p.name + '</option>').join('');
+    // The price range is too long for the select on a phone, so it shows under the field.
+    { const sel = $('#r-pkg'); const h = document.createElement('small'); h.className = 'zone-hint'; h.id = 'r-pkg-hint'; sel.setAttribute('aria-describedby', h.id); sel.insertAdjacentElement('afterend', h); const up = () => { const p = PKGS.find((x) => x.id === sel.value); h.textContent = p ? 'Indicative set-up cost ' + M(p.lo) + '\u2013' + M(p.hi).replace('KES ', '') : ''; }; sel.addEventListener('change', up); $('#pkgs').addEventListener('click', () => setTimeout(up)); up(); }
     $('#r-crop').innerHTML = Object.entries(CROPS).map(([k, c]) => '<option value="' + k + '">' + c.name + '</option>').join('');
     $('#r-pkg').addEventListener('change', () => { setDefaults(); calc(); });
     $('#r-crop').addEventListener('change', () => { $('#r-crop').dataset.touched = 1; const c = CROPS[$('#r-crop').value]; $('#r-yield').value = c.yield; $('#r-price').value = c.price; $('#r-cycles').value = c.cycles; $('#r-cost').value = c.cost; $('#r-loss').value = c.loss; calc(); });

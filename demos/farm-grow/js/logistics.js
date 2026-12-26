@@ -35,8 +35,8 @@
     cucumber:  { name: 'Cucumber', group: 'B', shelf: [10, 14], plan: 12, t: '10–13 °C', rh: '95%' },
     capsicum:  { name: 'Capsicum', group: 'B', shelf: [14, 21], plan: 18, t: '7–13 °C', rh: '90–95%' },
     courgette: { name: 'Courgette', group: 'B', shelf: [7, 14], plan: 10, t: '5–10 °C', rh: '95%' },
-    tomato:    { name: 'Tomatoes (firm ripe)', group: 'C', shelf: [4, 7], plan: 5, t: '13–21 °C', rh: '90–95%' },
-    tomatomg:  { name: 'Tomatoes (mature green)', group: 'C', shelf: [7, 21], plan: 14, t: '13–21 °C', rh: '90–95%' },
+    tomato:    { name: 'Tomatoes (firm ripe)', group: 'C', shelf: [4, 7], plan: 5, t: '12–15 °C', rh: '90–95%' },
+    tomatomg:  { name: 'Tomatoes (mature green)', group: 'C', shelf: [7, 21], plan: 14, t: '12–15 °C', rh: '90–95%' },
     avocado:   { name: 'Avocado (Hass)', group: 'B', shelf: [28, 50], plan: 45, t: '5–7 °C', rh: '85–90%', est: true },
     onion:     { name: 'Red onions (dry)', group: 'D', shelf: [30, 240], plan: 120, t: '0–4 °C', rh: '65–70%' },
   };

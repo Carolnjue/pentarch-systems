@@ -9,7 +9,7 @@ S = 'window.pentarchDemo.store'
 TMP = tempfile.mkdtemp()
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': W, 'height': 900}, accept_downloads=True, locale='en-GB', device_scale_factor=1 if W > 500 else 2)
+        b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': W, 'height': 768 if W == 1366 else 900}, accept_downloads=True, locale='en-GB', device_scale_factor=1 if W > 500 else 2)
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         OUT = SH.format('erp')

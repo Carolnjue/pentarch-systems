@@ -52,3 +52,8 @@ ul.plain { list-style: none; margin: 0; padding: 0; } ul.plain li { display: fle
 .us-t { display: grid; line-height: 1.2; flex: 1; min-width: 0; } .us-t b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .us-t span { font-size: 11.5px; color: var(--muted); }
 .us-menu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-lg); padding: 4px; display: grid; }
 .us-menu button { display: flex; gap: 8px; align-items: flex-start; text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 6px; cursor: pointer; } .us-menu button:hover { background: var(--line-2); }
+/* touch targets */
+.bw { display: inline-flex; align-items: center; min-height: 36px; }
+.bline { grid-template-columns: minmax(190px, 2fr) 72px 110px minmax(110px, .8fr) minmax(180px, 1.3fr) minmax(150px, 1fr) 110px; }
+@media (max-width: 900px) { .bline { grid-template-columns: 1fr 1fr; } }
+li.owed { display: flex; align-items: center; gap: 12px; } li.owed > a { display: grid; gap: 1px; flex: 1; min-width: 0; color: var(--ink); } li.owed > a:hover { text-decoration: none; } li.owed > a:hover > span:first-child { text-decoration: underline; } li.owed > b { flex: none; }

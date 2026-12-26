@@ -71,7 +71,7 @@ p { margin: 0 0 1em; }
 /* Top bar */
 .topbar { background: var(--leaf-ink); color: #dbe8dd; font-size: .82rem; }
 [data-theme='dark'] .topbar { background: #08120b; }
-.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--topbar); flex-wrap: wrap; padding: 6px 0; }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--topbar); flex-wrap: wrap; padding: 2px 0; }
 .topbar a { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 .topbar a:hover { color: #fff; }
 .topbar .contacts { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
@@ -181,8 +181,8 @@ p { margin: 0 0 1em; }
 .hero-car .dots { display: flex; gap: 8px; align-items: center; }
 .hero-car .pause { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(8,22,12,.25); color: #fff; display: grid; place-items: center; cursor: pointer; margin-left: 6px; }
 .hero-car .pause .ico { width: 14px; height: 14px; }
-.hero-car .dots button { width: 34px; height: 4px; border: 0; padding: 0; border-radius: 2px; background: rgba(255,255,255,.35); cursor: pointer; overflow: hidden; position: relative; }
-.hero-car .dots button i { position: absolute; inset: 0; background: #fff; transform-origin: left; transform: scaleX(0); }
+.hero-car .dots button { width: 34px; height: 34px; border: 0; padding: 15px 0; background-clip: content-box; border-radius: 2px; background-color: rgba(255,255,255,.35); cursor: pointer; overflow: hidden; position: relative; }
+.hero-car .dots button i { position: absolute; inset: 15px 0; background: #fff; transform-origin: left; transform: scaleX(0); }
 .hero-car .dots button.on i { animation: fill 6.5s linear forwards; }
 .hero-car.paused .dots button.on i { animation-play-state: paused; }
 @keyframes fill { to { transform: scaleX(1); } }
@@ -652,3 +652,19 @@ textarea.input { height: auto; min-height: 96px; padding: 12px 14px; resize: ver
   .po-t { text-align: left; } .porder { padding: 16px; }
 }
 @media (max-width: 560px) { .spray-table th, .spray-table td { padding: 8px 6px; } .spray-table th { letter-spacing: 0; font-size: .72rem; } }
+.po-cert { border: 1px solid var(--line); border-left: 3px solid var(--sun); border-radius: 10px; padding: 12px 14px; margin: 0 0 14px; font-size: .9rem; background: var(--paper); }
+.po-cert b { margin-right: 6px; }
+/* Tap targets: at least 34 px on every control */
+.hero-car .dots button.pause { height: 34px; padding: 0; background-clip: border-box; background-color: rgba(8,22,12,.25); border: 1px solid rgba(255,255,255,.5); border-radius: 50%; }
+.topbar a, .crumbs a, .site-footer a, .site-footer button, .link { min-height: 34px; display: inline-flex; align-items: center; }
+h3 > a { display: inline-block; padding: 9px 0; margin: -9px 0; }
+.brand { min-height: 34px; }
+.crumbs a { padding: 0 4px; margin: 0 -4px; }
+.hero-search .examples button { min-height: 34px; }
+.leaflet-bar a, .leaflet-touch .leaflet-bar a { width: 34px; height: 34px; line-height: 34px; }
+.leaflet-control-attribution a { display: inline-flex; align-items: center; min-height: 34px; }
+.stepper input { min-height: 34px; }
+.panel label:has(> input[type=checkbox]) { min-height: 34px; display: flex; align-items: center; gap: 8px; }
+.pdocs td.c-img { width: 56px; }
+.zone-hint { display: block; color: var(--muted); font-size: .82rem; margin-top: 6px; line-height: 1.4; }
+.tier-note { font-size: .84rem; color: var(--muted); margin: 8px 0 14px; }

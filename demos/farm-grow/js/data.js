@@ -102,7 +102,7 @@
           planted: iso(planted), harvested: iso(h), sprays: sp,
           waterL: 1800 + (i * 431) % 2600, solarKWh: Math.round((38 + (i * 17) % 60) * 10) / 10,
           kgHarvested: 80 + (i * 37) % 260, gradeA: 0.78 + ((i * 7) % 15) / 100,
-          coldIn: iso(new Date(h.getTime() + 5 * 3600e3)), roomTemp: p.crop === 'tomato' ? 13 : (['beans', 'cucumber', 'capsicum', 'courgette', 'avocado'].includes(p.crop) ? 7 : 2),
+          coldIn: iso(new Date(h.getTime() + 5 * 3600e3)), roomTemp: roomTempFor(p.crop),
           status: k === 0 ? 'in stock' : 'sold',
         });
       }
@@ -223,11 +223,14 @@
   function roadOpts() { if (!window.FarmRoads) return {}; const c = load().config; const farm = { lat: c.lat || -1.52, lng: c.lng || 37.26 }; return { road: (a, b, m) => window.FarmRoads.road(a, b, m, farm) }; }
 
   // ---------- store ----------
+  // Storage set points, matching the rooms in FarmGate: greens 1 °C, beans and peppers 7 °C, tomatoes and cucumbers 12 °C, onions in the dry store at 4 °C.
+  function roomTempFor(crop) { return ['tomato', 'cucumber'].includes(crop) ? 12 : crop === 'onion' ? 4 : (['beans', 'capsicum', 'courgette', 'avocado'].includes(crop) ? 7 : 1); }
   let db = null;
   function load() {
     if (db) return db;
     try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) { db = null; }
     if (!db || db.v !== 2) { db = seed(); save(); }
+    else if (db.rooms3 !== 2) { db.batches.forEach((b) => { const p = (db.products || PRODUCTS).find((x) => x.id === b.product); if (p) b.roomTemp = roomTempFor(p.crop); }); db.rooms3 = 2; save(); }
     return db;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* storage full or blocked */ } }

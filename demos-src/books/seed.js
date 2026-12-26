@@ -2,6 +2,7 @@
 import { r2, rng, iso, addDays, addMonths, monthStart, monthEnd } from '../erp/core/util.js';
 import { postMove } from '../erp/core/ledger.js';
 import * as op from './ops.js';
+import { seedMvule } from './story-seed.js';
 
 const BASE = [
   ['1000', 'Bank – current account', 'bank'], ['1010', 'M-Pesa Till', 'bank'], ['1020', 'Cash box', 'bank'], ['1100', 'Money owed to us (debtors)', 'receivable'], ['1150', 'Loans to members', 'current_asset'],
@@ -12,7 +13,7 @@ const BASE = [
   ['6150', 'Office supplies', 'expense'], ['6160', 'Bank and M-Pesa charges', 'expense'], ['6170', 'Marketing', 'expense'], ['6180', 'Audit and professional fees', 'expense'], ['6190', 'Meals and refreshments', 'expense'], ['6200', 'Repairs', 'expense'], ['6210', 'Licences and permits', 'expense'], ['6220', 'Programme materials', 'expense'], ['6230', 'Meeting costs', 'expense'],
 ];
 export const ORGS = {
-  business: { kind: 'business', name: 'Kamau & Daughters Agrovet', place: 'Kitengela, Kajiado County', pin: 'P051992734H', vat: true, phone: '+254 722 615 340', till: 'Buy Goods Till 774 1203', equity: "Owner's capital", pl: 'Profit and loss' },
+  business: { kind: 'business', name: 'Mvule Interiors & Supplies Ltd', place: 'Baba Dogo Road, Ruaraka, Nairobi', pin: 'P052614387K', vat: true, phone: '+254 711 400 218', till: 'Paybill 522533 · Account: invoice number', equity: 'Share capital', pl: 'Profit and loss', linkedOne: true },
   ngo: { kind: 'ngo', name: 'Tumaini Youth Trust', place: 'Milimani, Kisumu', pin: 'P051877230Q', vat: false, phone: '+254 733 208 911', till: 'Paybill 880 412', equity: 'Accumulated fund', pl: 'Income and expenditure' },
   chama: { kind: 'chama', name: 'Umoja Women Investment Group', place: 'Makongeni, Thika', pin: 'P052011458C', vat: false, phone: '+254 711 940 225', till: 'Paybill 247 247 · Acc 0712 940 225', equity: "Members' savings", pl: 'Income and expenditure' },
 };
@@ -29,40 +30,7 @@ export function seedBooks(store, kind = 'business', today = iso(new Date())) {
   const money = (d) => { if (d.date > today) return null; return op.recordMoney(store, d); };
   const mref = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'; let s = 'T'; for (let i = 0; i < 9; i++) s += A[Math.floor(R.next() * A.length)]; return s; };
 
-  if (kind === 'business') {
-    postMove(store, { date: open, journal: 'OPEN', ref: 'Opening balances', lines: [{ account: '1000', debit: 420000 }, { account: '1010', debit: 38500 }, { account: '1020', debit: 12000 }, { account: '1500', debit: 185000 }, { account: '3000', credit: 500000 }, { account: '3100', credit: 155500 }], sourceType: 'opening' });
-    const cust = [C('Ole Sankale Dairy Farm', '0722 410 993', 'customer', { pin: 'A004418823K' }), C('Kitengela Green Growers SHG', '0711 306 452', 'customer'), C('Isinya Poultry Ltd', '0733 552 108', 'customer', { pin: 'P051622910M' }), C('Mary Wanjiku (farmer)', '0798 220 314', 'customer'), C('Kajiado Dairy Co-operative', '0720 118 774', 'customer', { pin: 'P051733119R' })];
-    const sup = [C('Elgon Seed Distributors', '0722 900 155', 'supplier', { pin: 'P051309817A' }), C('Rift Agro-Chemicals Ltd', '0733 410 220', 'supplier', { pin: 'P051441902N' }), C('Unga Feeds Depot, Athi River', '0711 205 660', 'supplier', { pin: 'P051118204F' }), C('Kitengela Plaza Ltd (landlord)', '0720 551 902', 'supplier')];
-    const items = [['Hybrid maize seed 2 kg', 640, 'EX', '4000'], ['DAP fertiliser 50 kg', 3950, 'EX', '4000'], ['CAN top-dressing 50 kg', 3400, 'EX', '4000'], ['Dairy meal 70 kg', 3150, 'EX', '4000'], ['Layers mash 70 kg', 3600, 'EX', '4000'], ['Knapsack sprayer 16 L', 4200, 'VAT16', '4000'], ['Insecticide 1 L', 1850, 'VAT16', '4000'], ['Water tank fittings set', 2600, 'VAT16', '4000'], ['Vet consultation and farm visit', 2500, 'VAT16', '4010']];
-    items.forEach(([n, p, t, a]) => store.insert('items', { name: n, price: p, taxCode: t, accountCode: a }));
-    const fd = store.insert('funds', { code: 'FIELD-DAYS', name: 'Farmer field days and demo plots', start, end: addDays(addMonths(start, 12), -1), amount: 180000 });
-    const vn = store.insert('funds', { code: 'VAN-2026', name: 'Delivery motorbike and branding', start, end: addDays(addMonths(start, 12), -1), amount: 260000 });
-    [[fd, '6170', 90000, 'Posters, radio and SMS'], [fd, '6140', 60000, 'Field day hosting'], [fd, '6130', 30000, 'Transport to farms'], [vn, '1500', 210000, 'Motorbike purchase'], [vn, '6170', 50000, 'Branding and box']].forEach(([f, a, amt, line]) => store.insert('budgets', { fundId: f.id, accountCode: a, amount: amt, line }));
-    months.forEach((m, mi) => {
-      // daily till sales summarised weekly (M-Pesa and cash)
-      for (const w of [3, 10, 17, 24]) { const d = day(m, w); money({ kind: 'income', date: d, account: '1010', amount: r2(R.int(38, 70) * 1000 + R.int(0, 99) * 10), category: '4000', taxCode: 'EX', desc: `Till sales, week to ${d.slice(8)}/${d.slice(5, 7)} (exempt inputs)`, ref: mref(), method: 'mpesa' }); money({ kind: 'income', date: d, account: '1010', amount: r2(R.int(9, 20) * 1160), category: '4000', taxCode: 'VAT16', desc: `Till sales, week to ${d.slice(8)}/${d.slice(5, 7)} (standard rated)`, ref: mref(), method: 'mpesa' }); money({ kind: 'income', date: d, account: '1020', amount: R.int(6, 14) * 1000, category: '4000', desc: 'Cash sales', method: 'cash' }); }
-      // credit sales to farms and groups
-      for (let k = 0; k < 3; k++) { const d = day(m, 5 + k * 8); if (d > today) continue; const c = R.pick(cust); const its = [R.pick(items), R.pick(items)].filter((x, i, a) => a.indexOf(x) === i);
-        const inv = store.insert('invoices', { type: 'out', number: 'Draft', contactId: c.id, date: d, dueDate: addDays(d, 30), state: 'draft', paid: [], lines: its.map(([n, p, t, a]) => ({ desc: n, qty: R.int(3, 25), price: p, taxCode: t, accountCode: a })) });
-        op.postInvoice(store, inv.id); const pd = addDays(d, R.int(10, 45)); if (pd <= today && R.chance(0.85)) money({ kind: 'receipt', invoiceId: inv.id, date: pd, account: R.chance(0.6) ? '1010' : '1000', amount: op.dueOf(inv), ref: mref(), method: 'mpesa' }); }
-      // restock bills
-      for (const [si, base] of [[0, 120000], [1, 82000], [2, 128000]]) { const d = day(m, 2 + si * 9); if (d > today) continue; const amt = r2(base + R.int(-8, 12) * 1000); const vatable = si === 1;
-        const b = store.insert('invoices', { type: 'in', number: 'Draft', contactId: sup[si].id, date: d, dueDate: addDays(d, 21), state: 'draft', paid: [], supplierRef: `${R.int(10000, 99999)}`, etimsRef: R.chance(0.85) ? `KRACU0100${R.int(100000, 999999)}/${R.int(10, 999)}` : '', lines: [{ desc: ['Seeds and planting materials', 'Agro-chemicals and sprayers', 'Animal feeds'][si], qty: 1, price: vatable ? r2(amt / 1.16) : amt, taxCode: vatable ? 'PVAT16' : 'PEX', accountCode: '5000' }] });
-        op.postInvoice(store, b.id); const pd = addDays(d, R.int(12, 25)); if (pd <= today) money({ kind: 'payment', invoiceId: b.id, date: pd, account: '1000', amount: op.dueOf(b), ref: `EFT ${b.supplierRef}` }); }
-      money({ kind: 'expense', date: day(m, 1), account: '1000', amount: 35000, category: '6100', desc: 'Shop rent', contactId: sup[3].id });
-      money({ kind: 'expense', date: day(m, 28), account: '1000', amount: 46000, category: '6000', desc: 'Wages: 2 shop attendants' });
-      money({ kind: 'expense', date: day(m, 9), account: '1010', amount: R.int(28, 46) * 100, category: '6110', desc: 'KPLC tokens and water' });
-      money({ kind: 'expense', date: day(m, 12), account: '1010', amount: 3000, category: '6120', taxCode: 'PVAT16', desc: 'Safaricom airtime and data' });
-      money({ kind: 'expense', date: day(m, 20), account: '1020', amount: R.int(25, 60) * 100, category: '6130', desc: 'Boda deliveries to farms' });
-      money({ kind: 'expense', date: day(m, 27), account: '1010', amount: R.int(9, 15) * 100, category: '6160', desc: 'M-Pesa till and withdrawal charges' });
-      { const d = day(m, 26); if (d <= today) { const b = op.bookBalance(store, '1010', d); if (b > 80000) money({ kind: 'transfer', date: d, account: '1010', toAccount: '1000', amount: Math.floor((b - 50000) / 1000) * 1000, desc: 'Till sweep to bank' }); } }
-      money({ kind: 'transfer', date: day(m, 15), account: '1020', toAccount: '1000', amount: 30000, desc: 'Cash banked' });
-      if (mi === 2) money({ kind: 'expense', date: day(m, 18), account: '1000', amount: 12500, category: '6210', desc: 'Single business permit, Kajiado County' });
-      if (mi % 3 === 1) { money({ kind: 'expense', date: day(m, 13), account: '1010', amount: R.int(14, 24) * 1000, category: '6170', fundId: store.find('funds', (f) => f.code === 'FIELD-DAYS').id, desc: 'Field day: posters and Radio Mayienga mention' }); money({ kind: 'expense', date: day(m, 14), account: '1020', amount: R.int(9, 16) * 1000, category: '6140', fundId: store.find('funds', (f) => f.code === 'FIELD-DAYS').id, desc: 'Field day: tent, tea and demo seed' }); }
-      if (mi === 4) { money({ kind: 'expense', date: day(m, 7), account: '1000', amount: 198000, category: '1500', fundId: store.find('funds', (f) => f.code === 'VAN-2026').id, desc: 'TVS HLX 150 delivery motorbike' }); money({ kind: 'expense', date: day(m, 19), account: '1010', amount: 38500, category: '6170', fundId: store.find('funds', (f) => f.code === 'VAN-2026').id, desc: 'Delivery box and branding' }); }
-      if (mi === 5) money({ kind: 'expense', date: day(m, 22), account: '1000', amount: 30000, category: '6180', taxCode: 'PVAT16', desc: 'Annual tax return and bookkeeping review' });
-    });
-  }
+  if (kind === 'business') seedMvule(store, today);
 
   if (kind === 'ngo') {
     postMove(store, { date: open, journal: 'OPEN', ref: 'Opening balances', lines: [{ account: '1000', debit: 1250000 }, { account: '1010', debit: 45000 }, { account: '1020', debit: 8000 }, { account: '1500', debit: 320000 }, { account: '3000', credit: 1623000 }], sourceType: 'opening' });
@@ -124,14 +92,14 @@ export function seedBooks(store, kind = 'business', today = iso(new Date())) {
   }
 
   // people who use the books, and recurring invoices
-  const USERS = { business: [['Wanjiku Kamau', 'Owner', 'owner'], ['Daniel Mutua', 'Shop bookkeeper', 'bookkeeper'], ['Achieng & Co. Accountants', 'External accountant', 'viewer']], ngo: [['Dr. Pamela Oduor', 'Executive director', 'owner'], ['Brian Onyango', 'Finance officer', 'bookkeeper'], ['Board treasurer', 'Board member', 'viewer']], chama: [['Esther Nyokabi Kamau', 'Treasurer', 'owner'], ['Grace Akinyi Otieno', 'Secretary', 'bookkeeper'], ['Jane Wambui Mwangi', 'Chairperson (view only)', 'viewer']] }[kind];
+  const USERS = { business: [['Peter Njoroge Kariuki', 'Managing director', 'owner'], ['Grace Atieno Ouma', 'Accountant', 'bookkeeper'], ['Ndungu & Achieng (auditors)', 'External auditor', 'viewer']], ngo: [['Dr. Pamela Oduor', 'Executive director', 'owner'], ['Brian Onyango', 'Finance officer', 'bookkeeper'], ['Board treasurer', 'Board member', 'viewer']], chama: [['Esther Nyokabi Kamau', 'Treasurer', 'owner'], ['Grace Akinyi Otieno', 'Secretary', 'bookkeeper'], ['Jane Wambui Mwangi', 'Chairperson (view only)', 'viewer']] }[kind];
   const us = USERS.map(([name, title, role]) => store.insert('users', { name, title, role, active: true }));
   store.setting('currentUser', us[0].id);
   if (kind === 'business') {
-    const isinya = store.find('contacts', (c) => c.name.startsWith('Isinya'));
-    store.insert('recurring', { contactId: isinya.id, name: 'Vet farm visit retainer', freq: 'monthly', day: 1, startDate: start, nextDate: start, endDate: '', count: 0, terms: 14, autoIssue: true, autoSend: true, status: 'active', made: 0, lines: [{ desc: 'Monthly vet retainer: two farm visits and flock health check', qty: 1, price: 15000, taxCode: 'VAT16', accountCode: '4010', fundId: null }], notes: 'Retainer per agreement of January.' });
-    const ole = store.find('contacts', (c) => c.name.startsWith('Ole Sankale'));
-    store.insert('recurring', { contactId: ole.id, name: 'Dairy meal supply contract', freq: 'monthly', day: 15, startDate: addMonths(start, 6).slice(0, 8) + '15', nextDate: addMonths(start, 6).slice(0, 8) + '15', endDate: '', count: 12, terms: 30, autoIssue: true, autoSend: false, status: 'active', made: 0, lines: [{ desc: 'Dairy meal 70 kg, monthly contract', qty: 10, price: 3150, taxCode: 'EX', accountCode: '4000', fundId: null }] });
+    // a maintenance retainer agreed this month; the first invoice goes out on the 1st of next month
+    const bh = store.find('contacts', (c) => c.name.startsWith('Baraka Heights')) || store.find('contacts', (c) => c.type === 'customer');
+    const nx = addMonths(monthStart(today), 1);
+    store.insert('recurring', { contactId: bh.id, name: 'Common areas maintenance retainer', freq: 'monthly', day: 1, startDate: nx, nextDate: nx, endDate: '', count: 12, terms: 14, autoIssue: true, autoSend: true, status: 'active', made: 0, lines: [{ desc: 'Monthly maintenance: ceilings, doors and paintwork touch-ups in common areas', qty: 1, price: 38000, taxCode: 'VAT16', accountCode: store.find('accounts', (a) => a.code === '4010') ? '4010' : '4000', fundId: null }], notes: 'Per the maintenance agreement signed this month.' });
   }
   if (kind === 'ngo') {
     const ky = store.find('contacts', (c) => c.name.startsWith('Kisumu County'));
@@ -144,8 +112,17 @@ export function seedBooks(store, kind = 'business', today = iso(new Date())) {
   const from = addDays(today, -30);
   for (const m of store.where('money', (x) => x.date >= from && ['1000', '1010'].includes(x.account))) {
     const recent = m.date > addDays(today, -5);
-    store.insert('bankLines', { account: m.account, date: m.date, amount: m.dir === 'in' ? m.amount : -m.amount, label: m.desc || m.kind, ref: m.ref || m.number, state: recent ? 'open' : 'matched', moneyId: recent ? null : m.id });
+    store.insert('bankLines', { account: m.account, date: m.date, amount: m.dir === 'in' ? m.amount : -m.amount, label: bankLabel(store, m), ref: m.ref || m.number, state: recent ? 'open' : 'matched', moneyId: recent ? null : m.id });
   }
   store.insert('bankLines', { account: '1000', date: addDays(today, -2), amount: -350, label: 'Monthly ledger fee', ref: 'CHG', state: 'open' });
   store.insert('bankLines', { account: '1010', date: addDays(today, -1), amount: kind === 'chama' ? 2000 : 4500, label: kind === 'chama' ? 'Paybill receipt, ESTHER NYOKABI' : 'Till payment, unknown customer', ref: mref(), state: 'open' });
+}
+
+// How a line reads on the bank or M-Pesa statement
+function bankLabel(store, m) {
+  if (m.desc) return m.desc;
+  const inv = m.invoiceId ? store.get('invoices', m.invoiceId) : null; const who = (inv && store.get('contacts', inv.contactId)?.name) || '';
+  if (m.kind === 'receipt') return m.account === '1010' ? `Funds received from ${who.toUpperCase()} Acc ${inv?.number || ''}` : `RTGS ${who} ${inv?.number || ''}`.trim();
+  if (m.kind === 'payment') return m.account === '1010' ? `Pay Bill to ${who.toUpperCase()}` : `EFT ${who} ${inv?.supplierRef || inv?.number || ''}`.trim();
+  return m.kind;
 }

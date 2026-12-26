@@ -76,11 +76,11 @@
 
   // ---------- COLD ROOM ----------
   let crRoom = 'all';
-  function roomOf(b) { const g = FL.CROPS[SJ.product(b.product).crop].group; return ROOMS.find((r) => r.groups.includes(g)); }
+  function roomOf(b) { const c = SJ.product(b.product).crop; const g = FL.CROPS[c].group; return ROOMS.find((r) => (r.crops || []).includes(c)) || ROOMS.find((r) => r.groups.includes(g) && !(r.not || []).includes(c)); }
   function coldroom(v, p) {
     const stock = db().batches.filter((b) => b.status === 'in stock');
     v.innerHTML = '<div class="ph"><div><h2>Cold room</h2><p>Stock by batch, first expiry first out. Days left count down from the planning shelf life of each crop at its storage temperature.</p></div><div class="btns"><button class="btn" id="cr-xl">' + ico('doc') + 'Excel</button></div></div>'
-      + '<div class="cols c3" style="margin-bottom:16px">' + ROOMS.map((r) => { const t = roomTemps(r); const kg = stock.filter((b) => roomOf(b) === r).reduce((s, b) => s + b.onHand, 0); return '<div class="card"><div class="hd"><h3>' + r.name + '</h3><b>' + t[t.length - 1].toFixed(1) + ' \u00b0C</b></div><div class="bd">' + spark(t, '#2e8a50') + '<div style="display:flex;justify-content:space-between;font-size:.8rem" class="muted"><span>' + r.range + ' \u00b7 last 24 h</span><span>' + kg.toLocaleString('en-GB') + ' kg</span></div></div></div>'; }).join('') + '</div>'
+      + '<div class="cols c4" style="margin-bottom:16px">' + ROOMS.map((r) => { const t = roomTemps(r); const kg = stock.filter((b) => roomOf(b) === r).reduce((s, b) => s + b.onHand, 0); return '<div class="card"><div class="hd"><h3>' + r.name + '</h3><b>' + t[t.length - 1].toFixed(1) + ' \u00b0C</b></div><div class="bd">' + spark(t, '#2e8a50') + '<div style="display:flex;justify-content:space-between;font-size:.8rem" class="muted"><span>' + r.range + ' \u00b7 last 24 h</span><span>' + kg.toLocaleString('en-GB') + ' kg</span></div></div></div>'; }).join('') + '</div>'
       + '<div class="bar"><div class="seg" id="cr-r"><button data-r="all">All rooms</button>' + ROOMS.map((r) => '<button data-r="' + r.id + '">' + r.name.split(' \u00b7 ')[0] + '</button>').join('') + '<button data-r="soon">Expiring \u2264 2 days</button></div></div>'
       + '<div class="card"><div class="tbl-wrap"><table class="t stack"><thead><tr><th>Batch</th><th>Crop</th><th>Room</th><th class="num">On hand</th><th>Harvested</th><th>Shelf life left</th><th></th></tr></thead><tbody id="cr-b"></tbody></table></div></div>';
     const render = () => {
@@ -153,7 +153,7 @@
   const CTN = { cabbage: 20, capsicum: 5, cucumber: 6, courgette: 5, beans: 4, snowpeas: 3, carrots: 10, onion: 25, avocado: 4 };
   function template(kind, o) {
     const d = FL.DESTS[o.dest] || {}; const fx = db().fx;
-    const rows = o.lines.map((l) => ({ l, ctn: Math.ceil(l.qty / (CTN[l.id] || 5)), net: l.qty, gross: Math.round(l.qty * 1.08), b: SJ.latestBatch(l.id) }));
+    const rows = o.lines.map((l) => ({ l, ctn: Math.ceil(l.qty / (CTN[l.id] || 5)), net: l.qty, gross: Math.round(l.qty * 1.08), b: (window.XD && XD.lotFor) ? XD.lotFor(o, l.id) : SJ.latestBatch(l.id) }));
     const buyer = '<p><b>Consignee</b><br>' + E(o.customer) + '<br>' + E(o.area) + (o.email ? '<br>' + E(o.email) : '') + '</p>';
     let body = '';
     if (kind === 'invoice') body = docHead('Commercial invoice', 'CI-' + o.id, 'Incoterm ' + o.incoterm + ' (Incoterms 2020)') + buyer + '<table><thead><tr><th>Description</th><th>HS</th><th class="r">Net kg</th><th class="r">US$/kg</th><th class="r">Amount US$</th></tr></thead><tbody>' + rows.map((r) => '<tr><td>' + E(r.l.name) + ', fresh, Kenya origin</td><td>' + (HS[r.l.id] || '') + '</td><td class="r">' + r.net.toLocaleString('en-GB') + '</td><td class="r">' + (r.l.priceUSD || 0).toFixed(2) + '</td><td class="r">' + (r.net * (r.l.priceUSD || 0)).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</td></tr>').join('') + '<tr><td colspan="4"><b>Total goods value</b></td><td class="r"><b>' + (o.subtotalUSD || 0).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</b></td></tr></tbody></table><p style="font-size:.78rem;color:#69736d">We certify this invoice is true and correct and the goods are of Kenyan origin. Payment terms: ' + E(o.pay.method) + '.</p>';
@@ -176,7 +176,7 @@
     tl.on('tileerror', () => { fails++; if (fails === 4) { el.style.background = 'repeating-linear-gradient(45deg,#eef2ee,#eef2ee 12px,#e6ebe6 12px,#e6ebe6 24px)'; const n = document.createElement('div'); n.className = 'leaflet-bottom leaflet-left'; n.innerHTML = '<div class="leaflet-control" style="background:#fff;padding:4px 8px;border-radius:6px;font-size:11px">Map tiles offline. Routes and positions still shown.</div>'; el.appendChild(n); } });
     tl.addTo(m); return m;
   }
-  const divI = (cls, html, sz) => window.L.divIcon({ className: cls, html, iconSize: [sz || 26, sz || 26], iconAnchor: [(sz || 26) / 2, (sz || 26) / 2] });
+  const divI = (cls, html) => window.L.divIcon({ className: cls, html, iconSize: [34, 34], iconAnchor: [17, 17] }); // 34 px: big enough to tap
   function along(pts, f) { // point at fraction f along polyline
     const seg = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); tot += d; }
     let t = f * tot; for (let i = 0; i < seg.length; i++) { if (t <= seg[i]) { const k = seg[i] ? t / seg[i] : 0; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k]; } t -= seg[i]; }
@@ -209,9 +209,18 @@
       + (zones.length ? '<div class="cols c2"><div><div class="map tall" id="rd-map"></div></div><div style="display:grid;gap:12px;align-content:start" id="rd-list"></div></div>' : '<div class="card"><div class="empty">No deliveries on this day. Pick another day above.</div></div>');
     $('#rd-d').onchange = (e) => (location.hash = '#dispatch?tab=local&d=' + encodeURIComponent(e.target.value));
     if (!zones.length) return;
+    // Drop order: sequenced once per round, so the list, the map pins and the driver's route agree.
+    const nodeOf = (o) => { if (o.zone === 'col') return 'utawala'; const k = String(o.area || '').toLowerCase().split(',')[0].replace(/[^a-z]/g, ''); return window.FarmRoads && FarmRoads.NODES[k] ? k : null; };
+    const stopsOf = (g) => g.map((o) => ({ o, id: nodeOf(o), ll: o.zone === 'col' ? AREA.utawala : coordOf(o.area, (+String(o.id).replace(/\D/g, '') || 0) % 7) }));
+    zones.forEach((z) => {
+      const stops = stopsOf(groups[z]); const farm = farmLL(); let order;
+      if (window.FarmRoads) { const sq = FarmRoads.sequence(stops.map((x) => ({ id: x.id, ll: x.ll })), { lat: farm[0], lng: farm[1] }); order = sq.order.map((i) => stops[i]); }
+      else { let cur = [-1.335, 36.895]; const rem = stops.slice(); order = []; while (rem.length) { rem.sort((a, b) => Math.hypot(a.ll[0] - cur[0], a.ll[1] - cur[1]) - Math.hypot(b.ll[0] - cur[0], b.ll[1] - cur[1])); const n = rem.shift(); order.push(n); cur = n.ll; } }
+      groups[z] = order.map((x) => x.o);
+    });
     const drawList = () => {
       $('#rd-list').innerHTML = zones.map((z) => { const r = R[z]; const g = groups[z]; const done = g.filter((o) => r.pod[o.id]).length; return '<div class="card" style="' + (z === active ? 'border-color:var(--pri-2);box-shadow:0 0 0 1px var(--pri-2) inset' : '') + '"><div class="hd" style="cursor:pointer" data-z="' + z + '"><div><h3>' + zName[z] + '</h3><small class="muted">' + g.length + (g.length === 1 ? ' drop' : ' drops') + ' \u00b7 ' + done + ' delivered</small></div>' + (r.startedAt ? (done === g.length ? '<span class="b g">Complete</span>' : '<span class="b bl">On the road</span>') : '<span class="b">Not started</span>') + '</div>'
-        + (z === active ? '<div class="bd" style="display:grid;gap:10px"><div class="fg"><div class="f"><label>Driver</label><select class="in" data-dv="' + z + '">' + db().drivers.map((d) => '<option value="' + d.id + '"' + (d.id === r.driver ? ' selected' : '') + '>' + d.name + '</option>').join('') + '</select></div><div class="f"><label>Vehicle</label><select class="in" data-vh="' + z + '">' + db().vehicles.map((d) => '<option value="' + d.id + '"' + (d.id === r.vehicle ? ' selected' : '') + '>' + d.plate + ' \u00b7 ' + d.kind + '</option>').join('') + '</select></div></div>'
+        + (z === active ? '<div class="bd" style="display:grid;gap:10px"><div class="fg" style="grid-template-columns:1fr"><div class="f"><label>Driver</label><select class="in" data-dv="' + z + '">' + db().drivers.map((d) => '<option value="' + d.id + '"' + (d.id === r.driver ? ' selected' : '') + '>' + d.name + '</option>').join('') + '</select></div><div class="f"><label>Vehicle</label><select class="in" data-vh="' + z + '">' + db().vehicles.map((d) => '<option value="' + d.id + '"' + (d.id === r.vehicle ? ' selected' : '') + '>' + d.plate + ' \u00b7 ' + d.kind + '</option>').join('') + '</select></div></div>'
         + '<ol class="tl">' + g.map((o, i) => '<li class="' + (r.pod[o.id] ? 'done' : '') + '"><i></i><div style="display:flex;justify-content:space-between;gap:8px"><span><b>' + (i + 1) + '. ' + E(o.customer) + '</b><small>' + E(o.area) + ' \u00b7 ' + E(o.slot.window) + ' \u00b7 ' + o.id + '</small>' + (r.pod[o.id] ? '<small style="display:block">Received by ' + E(r.pod[o.id].by) + ' at ' + new Date(r.pod[o.id].at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</small>' : '') + '<span class="btns" style="margin-top:6px"><a class="btn s" href="tel:' + String(o.phone || '').replace(/\s/g, '') + '">' + ico('phone') + 'Call</a><a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + (o.zone === 'col' ? AREA.utawala : coordOf(o.area, i)).join(',') + '">' + ico('pin') + 'Directions</a></span></span>' + (!r.pod[o.id] && r.startedAt ? '<button class="btn s" data-pod="' + o.id + '">Delivered</button>' : '') + '</div></li>').join('') + '</ol>'
         + '<div class="btns">' + (!r.startedAt ? '<button class="btn pri" data-start="' + z + '">' + ico('truck') + 'Start round</button>' : '') + '<button class="btn" data-sms="' + z + '">' + ico('phone') + 'SMS customers</button></div></div>' : '') + '</div>'; }).join('');
     };
@@ -219,11 +228,7 @@
     const drawMap = () => {
       layer.clearLayers(); const g = groups[active]; const r = R[active];
       const farm = farmLL(); const pts = [farm, [-1.45, 37.06], [-1.385, 36.955], [-1.335, 36.895]];
-      const nodeOf = (o) => { if (o.zone === 'col') return 'utawala'; const k = String(o.area || '').toLowerCase().split(',')[0].replace(/[^a-z]/g, ''); return window.FarmRoads && FarmRoads.NODES[k] ? k : null; };
-      const stops = g.map((o, i) => ({ o, id: nodeOf(o), ll: o.zone === 'col' ? AREA.utawala : coordOf(o.area, i) }));
-      let order;
-      if (window.FarmRoads) { const sq = FarmRoads.sequence(stops.map((x) => ({ id: x.id, ll: x.ll })), { lat: farm[0], lng: farm[1] }); order = sq.order.map((i) => stops[i]); }
-      else { let cur = pts[pts.length - 1]; const rem = stops.slice(); order = []; while (rem.length) { rem.sort((a, b) => Math.hypot(a.ll[0] - cur[0], a.ll[1] - cur[1]) - Math.hypot(b.ll[0] - cur[0], b.ll[1] - cur[1])); const n = rem.shift(); order.push(n); cur = n.ll; } }
+      const order = stopsOf(g);
       // Farm to Industrial Area along Mombasa Road (estimated until the farm is set), then real roads between drops.
       let path = pts.concat([[-1.3045, 36.856]]); let prev = 'H-IND';
       order.forEach((x) => { const r = window.FarmRoads && x.id ? FarmRoads.road(prev, x.id, 'van') : null; path = path.concat(r && r.coords.length > 1 ? r.coords.slice(1) : [x.ll]); if (x.id) prev = x.id; });

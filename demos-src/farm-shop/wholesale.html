@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wholesale for hotels, restaurants and schools | Sheejec Ventures</title>
+<title>Wholesale for hotels, restaurants, schools and grocers | Sheejec Ventures</title>
 <meta name="description" content="Trade prices by the kilo, dock deliveries from 6am and invoices on 14 or 30-day terms.">
 <meta name="theme-color" content="#12301c">
 <link rel="canonical" href="https://pentarchsystemssolutions.co.ke/demo/farm-shop/wholesale.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sheejec Ventures">
-<meta property="og:title" content="Wholesale for hotels, restaurants and schools | Sheejec Ventures">
+<meta property="og:title" content="Wholesale for hotels, restaurants, schools and grocers | Sheejec Ventures">
 <meta property="og:description" content="Trade prices by the kilo, dock deliveries from 6am and invoices on 14 or 30-day terms.">
 <meta property="og:url" content="https://pentarchsystemssolutions.co.ke/demo/farm-shop/wholesale.html">
 <meta property="og:image" content="https://pentarchsystemssolutions.co.ke/demo/farm-shop/img/og-shop.jpg">
@@ -32,6 +32,7 @@
     <div>
       <div class="sec-head" style="margin-bottom:18px"><div><span class="kicker">Quick order</span><h2>Today&rsquo;s trade price list</h2></div><button class="btn btn-ghost btn-s" id="csv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="doc"></svg>Download CSV</button></div>
       <div class="toolbar"><div class="field" style="min-width:260px"><label for="acct">Ordering as</label><select class="input" id="acct"></select></div><div class="chips" id="tiers" style="align-self:end"><button class="chip" data-t="1">Tier 1</button><button class="chip" data-t="2">Tier 2, &minus;5%</button><button class="chip" data-t="3">Tier 3, &minus;10%</button></div></div>
+      <p class="tier-note">Tier 1 up to 100 kg a week, tier 2 from 100 kg, tier 3 from 300 kg. Your tier is set on your account and reviewed each month.</p>
       <div class="panel" style="padding:4px 18px;overflow-x:auto"><table class="table stack"><thead><tr><th></th><th>Product</th><th class="c-hide">Freshness</th><th class="num">Price</th><th class="num">kg</th></tr></thead><tbody id="pl"></tbody></table></div>
     </div>
     <aside class="panel summary"><h3>Order</h3><div id="ws-sum"></div><div class="field" style="margin-top:14px"><label for="ws-day">Delivery</label><select class="input" id="ws-day"></select></div><div class="field" style="margin-top:12px"><label for="ws-po">Your PO number (optional)</label><input class="input" id="ws-po" placeholder="PO-"></div><label style="display:flex;gap:10px;align-items:center;margin:14px 0;font-size:.92rem"><input type="checkbox" id="ws-standing"> Repeat this order every week</label><button class="btn btn-primary btn-block" id="ws-go" disabled>Place trade order</button></aside>
@@ -41,7 +42,7 @@
 <section class="sec sec-mist" id="apply">
   <div class="wrap two-col">
     <div><span class="kicker">New buyers</span><h2>Open a trade account</h2><p class="muted">Tell us what you buy each week. We call back within one working day with a sample crate and your tier.</p><div class="pill-row"><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="check"></svg>KRA eTIMS invoices</span><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="check"></svg>Delivery notes with batch codes</span></div></div>
-    <form class="panel form-grid" id="apply-form"><div class="field"><label>Business name</label><input class="input" name="biz" required></div><div class="field"><label>Type</label><select class="input" name="type"><option>Hotel</option><option>Restaurant</option><option>Supermarket</option><option>School or college</option><option>Hospital</option><option>Caterer</option></select></div><div class="field"><label>Contact person</label><input class="input" name="contact" required></div><div class="field"><label>Phone</label><input class="input" name="phone" required placeholder="07xx xxx xxx"></div><div class="field"><label>Area</label><input class="input" name="area" placeholder="e.g. Westlands"></div><div class="field"><label>About how many kg a week?</label><input class="input" name="kg" type="number" min="20" value="60"></div><div class="full"><button class="btn btn-primary">Send application</button></div></form>
+    <form class="panel form-grid" id="apply-form"><div class="field"><label>Business name</label><input class="input" name="biz" required></div><div class="field"><label>Type</label><select class="input" name="type"><option>Hotel</option><option>Restaurant</option><option>Supermarket</option><option>Grocer or greengrocer</option><option>School or college</option><option>Hospital</option><option>Caterer</option></select></div><div class="field"><label>Contact person</label><input class="input" name="contact" required></div><div class="field"><label>Phone</label><input class="input" name="phone" required placeholder="07xx xxx xxx"></div><div class="field"><label>Area</label><input class="input" name="area" placeholder="e.g. Westlands"></div><div class="field"><label>About how many kg a week?</label><input class="input" name="kg" type="number" min="20" value="60"></div><div class="full"><button class="btn btn-primary">Send application</button></div></form>
   </div>
 </section>
 </main>

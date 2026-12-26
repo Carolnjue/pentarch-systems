@@ -3,6 +3,7 @@ import { html, Icon, useState, useEffect, PageHead, Field, Select, Input, Textar
 import { ListPage, exportXlsx } from './list.js';
 import { S, pName, today, cur, LinesEditor, printSalesDoc, StateBadge, partnerOptions, invBadge, journalOptions, accountOptions, dueLabel, projectOptions, company } from './common.js';
 import * as op from '../core/erp-ops.js';
+import { LINK, COMPANY as STORY_CO } from '../core/story.js';
 import { accountBalance, profitLoss, postMove, reverseMove, SECTIONS } from '../core/ledger.js';
 import { r2, sum, addDays, MON, monthEnd, monthStart, normPhone, fmtPhone } from '../core/util.js';
 import { WHT_RATES, TAXES } from '../core/kenya.js';
@@ -162,6 +163,7 @@ export function InvoiceForm({ id, screen }) {
   </div></div></div>
   <div style="margin-top:14px"><${LinesEditor} lines=${doc.lines} onChange=${(l) => set('lines', l)} kind=${sale ? 'sale' : 'purchase'} readOnly=${!draft} currency=${doc.currency} showProject=${!sale || doc.lines.some((l) => l.projectId)} showAccount /></div>
   ${rec && rec.etims && html`<div class="note ok" style="margin-top:14px"><${Icon} n="i-shield-check" /><div><b>Signed on KRA eTIMS</b> <${Demo} /><br /><span class="mono">CU invoice ${rec.etims.cuInvoiceNo} · signature ${rec.etims.signature}</span></div></div>`}
+  ${rec && rec.state === 'posted' && company().pin === STORY_CO.pin && html`<p class="small muted" style="margin-top:10px"><${Icon} n="i-link" size=${14} /> Also in <a href=${LINK.booksInvoice(rec.name)}>Pentarch Books</a>, where the receipt is reconciled against the bank and M-Pesa statements.</p>`}
   ${pays.length > 0 && html`<div class="panel" style="margin-top:14px"><div class="panel-h"><h3>Payments and credits</h3><span class="muted small">Amount due ${cur(rec.currency, res)}</span></div><div class="panel-b"><ul class="plain">${pays.map((x) => html`<li><span>${fdate(x.date)}</span> <span class="muted">${x.pay ? `${S.store.get('journals', x.pay.journalId)?.name} ${x.pay.ref || ''}${x.pay.wht || x.pay.whvat ? ` · withheld ${num(x.pay.wht + x.pay.whvat)}` : ''}` : `Credit note ${x.other?.name}`}</span><b class="r">${cur(rec.currency, x.amount)}</b></li>`)}</ul></div></div>`}`;
 }
 

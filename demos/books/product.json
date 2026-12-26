@@ -2,7 +2,7 @@
   "slug": "books",
   "name": "Pentarch Books",
   "tagline": "Simple books for shops, NGOs and chamas.",
-  "summary": "Pentarch Books keeps proper double-entry accounts without asking anyone to learn accounting. Record money in and money out from bank, M-Pesa and cash, send invoices and receipts, pay bills, reconcile the M-Pesa statement and produce a profit and loss (or income and expenditure), balance sheet and trial balance. VAT-registered businesses get a VAT3-ready summary with exempt and zero-rated sales. NGOs track every shilling against donor and project codes with budget versus actual reports. Chamas keep member contributions, fines, loans with interest on the reducing balance and member statements. Recurring invoices bill retainers and contracts on schedule, and roles with an audit log show the board or donor exactly who recorded what.",
+  "summary": "Pentarch Books keeps proper double-entry accounts without asking anyone to learn accounting. Record money in and money out from bank, M-Pesa and cash, send invoices and receipts, pay bills, reconcile the M-Pesa statement and produce a profit and loss (or income and expenditure), balance sheet and trial balance. VAT-registered businesses get a VAT3-ready summary with exempt and zero-rated sales. NGOs track every shilling against donor and project codes with budget versus actual reports. Chamas keep member contributions, fines, loans with interest on the reducing balance and member statements. Recurring invoices bill retainers and contracts on schedule, and roles with an audit log show the board or donor exactly who recorded what. The business sample is Mvule Interiors & Supplies, the same company as the Pentarch One and Pentarch CRM demos: its invoices, bills and M-Pesa receipts carry the same numbers as in One, and they reconcile here.",
   "targetBuyers": [
     "Micro and small businesses: agrovets, salons, hardware shops, clinics, consultants",
     "Community-based organisations, youth groups and NGOs with donor grants",
@@ -90,13 +90,13 @@
     ],
     "addedForKenya": [
       "M-Pesa Till and Paybill as first-class accounts with statement matching",
-      "VAT summary that separates exempt agricultural inputs from standard-rated goods",
+      "VAT summary that separates exempt and zero-rated sales from standard-rated sales",
       "Donor and project codes with budget versus actual for NGOs",
       "Chama module: contributions, fines and member loans with reducing-balance interest"
     ],
     "improved": [
       "Plain words (money in, money out) with full double-entry underneath",
-      "Three sample organisations to try in one click",
+      "Three sample organisations to try in one click; the business is the same company as the Pentarch One and CRM demos",
       "Every table stacks on a phone; nothing scrolls sideways"
     ]
   },
@@ -144,6 +144,10 @@
     {
       "q": "Do the reports balance?",
       "a": "Yes. Every entry is double-entry, so the balance sheet balances and the aged receivables and payables agree with the control accounts. The Excel versions carry formulas that show the check."
+    },
+    {
+      "q": "Does it work with Pentarch One and Pentarch CRM?",
+      "a": "Yes. In the business sample, the invoices and bills are the ones raised in Pentarch One, with the same numbers, dates and amounts, and the deals behind the larger orders are in Pentarch CRM. Bank, M-Pesa, debtors and creditors balances agree with One to the shilling. Each invoice links back to One. In this demo the apps are seeded from the same records; live syncing is simulated."
     }
   ],
   "videoScript": {
@@ -151,7 +155,7 @@
     "shots": [
       {
         "t": "0–8 s",
-        "screen": "Home (agrovet sample)",
+        "screen": "Home (Mvule Interiors sample)",
         "action": "Balances strip for bank, M-Pesa and cash; total in green.",
         "voice": "Pentarch Books shows exactly where your money is: bank, M-Pesa and cash."
       },
@@ -170,7 +174,7 @@
       {
         "t": "30–40 s",
         "screen": "Bank and M-Pesa",
-        "action": "Match a Till line to its cashbook entry.",
+        "action": "Import the M-Pesa statement; the Paybill receipt that quotes the invoice number matches itself.",
         "voice": "Match the M-Pesa statement line by line."
       },
       {
@@ -194,48 +198,82 @@
     ]
   },
   "screenshots": [
+    "aged-ap-1366.png",
     "aged-ap-1440.png",
     "aged-ap-390.png",
+    "aged-ar-1366.png",
     "aged-ar-1440.png",
     "aged-ar-390.png",
+    "audit-log-1366.png",
     "audit-log-1440.png",
     "audit-log-390.png",
+    "bank-1366.png",
     "bank-1440.png",
     "bank-390.png",
+    "bank-after-import-1366.png",
     "bank-after-import-1440.png",
     "bank-after-import-390.png",
+    "budget-vs-actual-1366.png",
     "budget-vs-actual-1440.png",
     "budget-vs-actual-390.png",
+    "budget-vs-actual-ngo-1366.png",
     "budget-vs-actual-ngo-1440.png",
+    "budgets-1366.png",
     "budgets-1440.png",
     "budgets-390.png",
+    "budgets-ngo-1366.png",
     "budgets-ngo-1440.png",
+    "cashbook-1366.png",
     "cashbook-1440.png",
     "cashbook-390.png",
     "dark-mode-1440.png",
+    "home-1366.png",
     "home-1440.png",
     "home-390.png",
+    "home-chama-1366.png",
     "home-chama-1440.png",
+    "home-ngo-1366.png",
     "home-ngo-1440.png",
+    "invoice-1366.png",
     "invoice-1440.png",
     "invoice-390.png",
+    "invoices-1366.png",
+    "invoices-1440.png",
+    "invoices-390.png",
+    "loans-chama-1366.png",
     "loans-chama-1440.png",
+    "members-chama-1366.png",
     "members-chama-1440.png",
+    "print-bs-1366.png",
     "print-bs-1440.png",
     "print-bs-390.png",
+    "print-pl-1366.png",
     "print-pl-1440.png",
     "print-pl-390.png",
+    "receipt-1366.png",
     "receipt-1440.png",
+    "recurring-1366.png",
     "recurring-1440.png",
     "recurring-390.png",
+    "reports-1366.png",
     "reports-1440.png",
     "reports-390.png",
+    "settings-1366.png",
     "settings-1440.png",
     "settings-390.png",
+    "statement-import-1366.png",
     "statement-import-1440.png",
     "statement-import-390.png",
+    "story-invoice-1366.png",
+    "story-invoice-1440.png",
+    "story-invoice-390.png",
+    "story-reconciled-1366.png",
+    "story-reconciled-1440.png",
+    "story-reconciled-390.png",
+    "vat-1366.png",
     "vat-1440.png",
     "vat-390.png",
+    "view-only-refused-1366.png",
     "view-only-refused-1440.png",
     "view-only-refused-390.png"
   ],

@@ -6,7 +6,7 @@ only = sys.argv[5].split(',') if len(sys.argv) > 5 else None
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for w, h in [(1440, 900), (390, 844)]:
+        for w, h in [(1440, 900), (1366, 768), (390, 844)]:
             if only and str(w) not in only: continue
             pg = await b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=1 if w > 500 else 2)
             await pg.goto(f'http://localhost:8766/{slug}/index.html'); await pg.evaluate(f"localStorage.setItem('{key}-tour','1')"); await pg.reload(); await pg.wait_for_timeout(1500)

@@ -76,6 +76,7 @@ const TOUR = [
   { sel: '.navmenu', title: 'Menus for each app', body: 'Each app has its own menu. Here in Sales you go from quotation to order to invoice, with deliveries created for stocked items.', before: () => go('sales/quotations') },
   { sel: '.ph-actions', title: 'Create, export, print', body: 'Lists export to Excel with live formulas and to CSV. Documents print or save as PDF, with an eTIMS QR on posted invoices (simulated).', before: () => go('accounting/invoices') },
   { sel: '.recon-list, .page', title: 'M-Pesa and bank reconciliation', body: 'Paybill receipts that quote an invoice number are matched for you. Bank charges are cleared to the right expense in one click.', before: () => go('accounting/reconcile') },
+  { sel: '.page, .launcher', title: 'Part of one suite', body: 'The same company is the sample in Pentarch CRM and Pentarch Books. Larger orders link to the deal won in CRM, and every invoice is reconciled in Books.', before: () => go('') },
   { sel: '.topbar-right', title: 'Help and demo data', body: 'Restart this tour from Help, switch to dark mode, or reset the sample company at any time. Your changes are kept in this browser only.', before: () => go('') },
 ];
 

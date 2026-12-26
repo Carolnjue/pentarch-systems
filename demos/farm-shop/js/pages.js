@@ -10,6 +10,8 @@
   const qs = new URLSearchParams(location.search);
 
   function stockList() { return SJ.PRODUCTS.map((p) => ({ p, b: SJ.latestBatch(p.id) })).sort((a, b) => new Date(b.b.harvested) - new Date(a.b.harvested)); }
+  // Zone areas are too long for a phone-width select, so the chosen zone's areas show under the field.
+  function zoneHint(sel) { if (!sel) return; let h = sel.parentElement.querySelector('.zone-hint'); if (!h) { h = document.createElement('small'); h.className = 'zone-hint'; h.id = sel.id + '-hint'; sel.setAttribute('aria-describedby', h.id); sel.insertAdjacentElement('afterend', h); } const up = () => { const z = SJ.ZONES.find((x) => x.id === sel.value); h.textContent = z ? z.areas : ''; }; sel.addEventListener('change', up); up(); }
 
   // ---------- HOME ----------
   function home() {
@@ -145,7 +147,7 @@
     const days = SJ.nextDeliveryDays(6);
     $('#start').innerHTML = days.map((d) => '<option value="' + d.date.toISOString() + '">' + SJ.fmtDay(d.date) + '</option>').join('');
     $('#slot').innerHTML = SJ.SLOTS.map((s) => '<option>' + s + '</option>').join('');
-    $('#zone').innerHTML = SJ.ZONES.map((z) => '<option value="' + z.id + '">' + z.name + (z.fee ? ' (' + SJ.money(z.fee) + ')' : ' (free)') + ' \u2013 ' + z.areas + '</option>').join('');
+    $('#zone').innerHTML = SJ.ZONES.map((z) => '<option value="' + z.id + '">' + z.name + (z.fee ? ' (' + SJ.money(z.fee) + ')' : ' (free)') + '</option>').join(''); zoneHint($('#zone'));
     const swaps = () => { const b = SJ.box($('input[name=size]:checked').value); $('#dislikes').innerHTML = b.items.map((id) => '<label class="choice"><input type="checkbox" value="' + id + '"><span><b>' + SJ.product(id).name + '</b><small>Swap it out</small></span></label>').join(''); };
     const calc = () => {
       const b = SJ.box($('input[name=size]:checked').value); const freq = $('input[name=freq]:checked').value;
@@ -216,7 +218,7 @@
         + step('spray', 'Crop protection', b.sprays.length + ' applications logged', sprayT)
         + step('drop', 'Solar drip irrigation', 'Through the season', b.waterL.toLocaleString('en-GB') + ' litres delivered to the root zone, pumped with ' + b.solarKWh + ' kWh from the solar array. No diesel used.')
         + step('scissors', 'Harvested', new Date(b.harvested).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), b.kgHarvested + ' kg cut. ' + Math.round(b.gradeA * 100) + '% packed as grade A, the rest sold to processors and staff.')
-        + step('snow', 'Into the cold room', new Date(b.coldIn).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), 'Held at ' + b.roomTemp + ' \u00b0C (' + c.t + ' is ideal for this crop). <svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none"><polyline fill="none" stroke="#2c6340" stroke-width="2" points="' + pts + '"/></svg><small class="muted">Logged every 30 minutes: ' + min.toFixed(1) + '\u2013' + max.toFixed(1) + ' \u00b0C</small>')
+        + step('snow', 'Into the cold room', new Date(b.coldIn).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), (b.roomTemp === 1 ? 'Held in the greens room, set to 1 \u00b0C. ' + c.name + ' keeps best at ' + c.t + '; the room runs one degree warmer so leaves near the cooling coil never freeze. ' : b.roomTemp === 12 ? 'Held in the tomato and cucumber room at 12 \u00b0C, with an ethylene filter running. Any colder and the fruit suffers chilling injury. ' : b.roomTemp === 4 ? 'Sun-cured, then held in the dry store at 4 \u00b0C and 65\u201370% humidity, so the skins stay papery and the bulbs do not sprout. ' : 'Held in the beans and peppers room at 7 \u00b0C, where the safe ranges for beans (4\u20137 \u00b0C) and peppers (7\u201313 \u00b0C) meet. This crop keeps best at ' + c.t + '. ') + '<svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none"><polyline fill="none" stroke="#2c6340" stroke-width="2" points="' + pts + '"/></svg><small class="muted">Logged every 30 minutes: ' + min.toFixed(1) + '\u2013' + max.toFixed(1) + ' \u00b0C</small>')
         + step('truck', 'Out for delivery', 'On your delivery day', 'Leaves the farm in a refrigerated van on the Tuesday or Friday round.')
         + '</ol></div><aside class="side-card"><img src="img/' + p.img.replace('.webp', '-400.webp') + '" alt="' + p.name + '"><h3>' + p.name + '</h3><span class="muted">' + p.alt + '</span><dl><dt>Batch</dt><dd class="mono">' + b.code + '</dd><dt>Harvested</dt><dd>' + SJ.fmtDate(b.harvested) + '</dd><dt>Best before</dt><dd>' + SJ.fmtDate(new Date(b.harvested).getTime() + c.shelf[0] * 864e5) + '</dd><dt>Grade A</dt><dd>' + Math.round(b.gradeA * 100) + '%</dd><dt>Store at</dt><dd>' + c.t + '</dd></dl><a class="btn btn-primary btn-block" style="margin-top:18px" href="product.html?id=' + p.id + '">Buy ' + p.name.toLowerCase() + '</a></aside></div>';
       out.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -269,7 +271,7 @@
   // ---------- EXPORT ----------
   function exportPage() {
     const dests = Object.entries(L.DESTS).filter(([, d]) => ['europe', 'gulf', 'asia'].includes(d.region));
-    $('#x-dest').innerHTML = ['europe', 'gulf', 'asia'].map((r) => '<optgroup label="' + SJ.LANES.find((l) => l.id === r).name + '">' + dests.filter(([, d]) => d.region === r).map(([k, d]) => '<option value="' + k + '">' + d.name + '</option>').join('') + '</optgroup>').join('');
+    $('#x-dest').innerHTML = ['europe', 'gulf', 'asia'].map((r) => '<optgroup label="' + SJ.LANES.find((l) => l.id === r).name + '">' + dests.filter(([, d]) => d.region === r).map(([k, d]) => '<option value="' + k + '" title="' + d.name + '">' + d.name.replace(/, [^,]+$/, '') + '</option>').join('') + '</optgroup>').join('');
     $('#x-cur').innerHTML = ['EUR', 'USD', 'AED', 'GBP', 'KES'].map((c) => '<option>' + c + '</option>').join('');
     $('#x-inc').innerHTML = SJ.INCOTERMS.map((i) => '<label class="choice"><input type="radio" name="inc" value="' + i.id + '"' + (i.id === 'FCA' ? ' checked' : '') + '><span><b>' + i.name + '</b><small>' + i.desc + '</small></span></label>').join('');
     const expP = SJ.PRODUCTS.filter((p) => p.exp);
@@ -356,14 +358,15 @@
     const days = SJ.nextDeliveryDays(4);
     $('#co-date').innerHTML = days.map((d) => '<option value="' + d.date.toISOString() + '">' + SJ.fmtDay(d.date) + '</option>').join('');
     $('#co-slot').innerHTML = SJ.SLOTS.map((s) => '<option>' + s + '</option>').join('');
-    $('#co-zone').innerHTML = SJ.ZONES.map((z) => '<option value="' + z.id + '">' + z.name + (z.fee ? ' (' + SJ.money(z.fee) + ')' : ' (free)') + ' \u2013 ' + z.areas + '</option>').join('');
+    $('#co-zone').innerHTML = SJ.ZONES.map((z) => '<option value="' + z.id + '">' + z.name + (z.fee ? ' (' + SJ.money(z.fee) + ')' : ' (free)') + '</option>').join(''); zoneHint($('#co-zone'));
     const sub = UI.cart().find((l) => l.sub);
-    if (sub) { $('#co-zone').value = sub.subCfg.zone; $('#co-slot').value = sub.subCfg.slot; }
+    if (sub) { $('#co-zone').value = sub.subCfg.zone; $('#co-slot').value = sub.subCfg.slot; $('#co-zone').dispatchEvent(new Event('change')); }
     const render = () => {
       const c = UI.cart();
       $('#cart-page').innerHTML = c.length ? '<table class="table stack"><thead><tr><th></th><th>Item</th><th class="c-hide">Price</th><th>Quantity</th><th class="num">Total</th></tr></thead><tbody>' + c.map((l) => { const it = UI.itemOf(l.id); return '<tr><td class="c-img"><img src="img/t-' + (it.img || 'p-box.webp') + '" alt="" width="44" height="44"></td><td><b>' + E(it.name) + '</b><br><small class="muted">' + E(it.unit || it.who) + (l.sub ? ' \u00b7 <span class="pill sun">' + l.sub + '</span>' : '') + '</small></td><td class="c-hide">' + SJ.money(it.price) + '</td><td>' + UI.stepper(l.id, l.qty) + '</td><td class="num"><b>' + SJ.money(it.price * l.qty) + '</b></td></tr>'; }).join('') + '</tbody></table>'
         : '<div class="empty"><p>Your basket is empty.</p><a class="btn btn-primary" href="shop.html">Shop this week\u2019s harvest</a></div>';
       $('#co-form').style.display = c.length ? '' : 'none';
+      $('#co-sum').style.display = c.length ? '' : 'none';
       totals();
     };
     const totals = () => {
