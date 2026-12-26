@@ -61,6 +61,16 @@
         "Excel workbooks that recalculate in Excel, built with VLOOKUP, COUNTIFS, SUMIFS and IF formulas, plus CSV export",
         "Branches, riders, accounts and the rate card can all be edited from the app"
       ]
+    },
+    {
+      "name": "Riders and merchants",
+      "features": [
+        "Each rider is paid per pickup and delivery, with per-km pay over the free km, an express bonus, COD handling, failed-attempt pay and a 5-star bonus; all rates can be edited",
+        "Weekly payouts by M-Pesa B2C, with unremitted COD cash deducted, an earnings statement per rider, and an Excel pay sheet with formulas",
+        "The rider app shows earnings this week, money due, the last payout and the rider's rating",
+        "After delivery, customers rate 1–5 stars with tags and a comment, and riders are ranked by real ratings",
+        "Business portal for merchants: book one parcel or bulk-paste orders, track every parcel, download a COD statement in Excel, and view and pay invoices by M-Pesa"
+      ]
     }
   ],
   "pricing": {
@@ -145,7 +155,8 @@
     ],
     "improved": [
       "Prices are worked out from real road distance, not straight lines",
-      "The routing and costing engine is shared with Pentarch's farm-export product. The same core plans van, reefer truck, air freight and sea reefer legs with cold-chain checks."
+      "The routing and costing engine is shared with Pentarch's farm-export product. The same core plans van, reefer truck, air freight and sea reefer legs with cold-chain checks.",
+      "Rider pay is worked out from the same delivery records as dispatch and COD, so pay, cash and proof always agree"
     ]
   },
   "faqs": [
@@ -184,6 +195,14 @@
     {
       "q": "Can we try it before paying?",
       "a": "Yes. Every plan includes a one-month free trial, and we set it up on your own computers at no charge."
+    },
+    {
+      "q": "How are riders paid?",
+      "a": "Each job earns pay by the rate card: pickup, delivery, km over the free distance, an express bonus, COD handling and a 5-star bonus. Payouts go weekly by M-Pesa B2C. Any COD cash the rider has not handed in can be deducted, and every payout has a statement."
+    },
+    {
+      "q": "Can our merchants book and check COD themselves?",
+      "a": "Yes. Each business account gets a portal where it can book single or bulk orders, track every parcel, see what COD has been collected and paid out, download the statement, and pay invoices by M-Pesa."
     }
   ],
   "video_script": {
@@ -256,6 +275,14 @@
     "shots/live-map-1440.png",
     "shots/map-390.png",
     "shots/menu-390.png",
+    "shots/merchant-AC-ZURI-book-390.png",
+    "shots/merchant-AC-ZURI-cod-390.png",
+    "shots/merchant-AC-ZURI-home-390.png",
+    "shots/merchant-bulk-1440.png",
+    "shots/merchant-cod-statement-1440.png",
+    "shots/merchant-home-1440.png",
+    "shots/merchant-invoices-1440.png",
+    "shots/merchant-parcels-1440.png",
     "shots/messages-1440.png",
     "shots/messages-390.png",
     "shots/overview-1440.png",
@@ -263,13 +290,18 @@
     "shots/parcel-detail-1440.png",
     "shots/parcels-1440.png",
     "shots/parcels-390.png",
+    "shots/pay-390.png",
     "shots/rates-1440.png",
     "shots/rates-390.png",
     "shots/reports-1440.png",
     "shots/reports-390.png",
     "shots/rider-R-01-390.png",
     "shots/rider-at-door-1440.png",
+    "shots/rider-earnings-1440.png",
     "shots/rider-enroute-1440.png",
+    "shots/rider-pay-1440.png",
+    "shots/rider-pay-mpesa-1440.png",
+    "shots/rider-payouts-1440.png",
     "shots/rider-proof-of-delivery-1440.png",
     "shots/riders-1440.png",
     "shots/riders-390.png",
@@ -278,6 +310,7 @@
     "shots/track-KSC2612053805-390.png",
     "shots/tracking-delivered-1440.png",
     "shots/tracking-live-1440.png",
+    "shots/tracking-rate-1440.png",
     "shots/waybill-print.png"
   ],
   "demo_notes": "Sample data is for a fictional company, Kasi Couriers Ltd, and is stored in the browser. Reset it from Settings and help. M-Pesa, SMS, WhatsApp, eTIMS and GPS are simulated and labelled demo."

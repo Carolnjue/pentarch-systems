@@ -7,6 +7,8 @@
 <meta name="description" content="Pentarch Maintain: work orders, QR fault reporting, preventive maintenance, calibration and spare parts for Kenyan plants and workshops. By Pentarch Systems.">
 <meta name="theme-color" content="#11191b">
 <link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
 </head>
 <body>
 <div class="shell">
@@ -24,6 +26,7 @@
       <a href="#/parts" data-route="parts"><svg class="ic"><use href="#i-box"/></svg>Spare parts<span class="count" id="cntLow">0</span></a>
       <a href="#/orders" data-route="orders" id="navOrders"><svg class="ic"><use href="#i-shopping-cart"/></svg>Parts orders<span class="count" id="cntPo">0</span></a>
       <div class="grp">People and insight</div>
+      <a href="#/feeds" data-route="feeds" id="navFeeds"><svg class="ic"><use href="#i-activity"/></svg>Meter and sensor feeds</a>
       <a href="#/team" data-route="team"><svg class="ic"><use href="#i-hard-hat"/></svg>Team and escalation</a>
       <a href="#/alerts" data-route="alerts" id="navAlerts"><svg class="ic"><use href="#i-bell"/></svg>Alerts<span class="count" id="cntAl">0</span></a>
       <a href="#/reports" data-route="reports"><svg class="ic"><use href="#i-chart-column"/></svg>KPIs and reports</a>
@@ -54,6 +57,7 @@
 <script src="js/core.js"></script>
 <script src="js/data.js"></script>
 <script src="js/logic.js"></script>
+<script src="js/field.js"></script>
 <script src="js/docs.js"></script>
 <script src="js/screens-work.js"></script>
 <script src="js/screens-assets.js"></script>

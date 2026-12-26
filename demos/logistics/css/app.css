@@ -420,3 +420,8 @@ body[data-layout='phone'] main#main, body[data-layout='public'] main#main { padd
   .tbl td:has(> .cv > input[type=checkbox])::before { display: none; }
   .topbar .search { max-width: none; }
 }
+
+.stars { display: inline-flex; gap: 1px; vertical-align: -2px; }
+.stars svg { fill: var(--line-2); } .stars svg.on { fill: #e0a100; }
+.rate-pick { display: flex; gap: 6px; } .rate-pick button { border: 0; background: none; padding: 2px; cursor: pointer; }
+.rate-pick svg { fill: var(--line-2); } .rate-pick svg.on { fill: #e0a100; } .rate-pick button:hover svg { fill: #f0c75a; }

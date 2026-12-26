@@ -59,6 +59,9 @@ KNOWN = {
     "logistics": (["logistics", "retail"], "system"), "maintenance": (["services", "energy"], "system"),
     "farm-ops": (["agriculture", "logistics"], "system"), "farm-grow": (["agriculture", "energy"], "system"),
     "farm-shop": (["agriculture", "retail"], "website"),
+    "ai-label": (["ai", "services"], "system"), "ai-agent": (["ai", "retail", "services"], "system"), "ai-academy": (["ai", "education"], "system"),
+    "solar-design": (["energy", "services"], "tool"), "solar-field": (["energy", "services"], "system"), "solar-monitor": (["energy"], "system"),
+    "solar-payg": (["energy", "finance"], "system"), "solar-irrigation": (["energy", "agriculture"], "system"),
 }
 
 # Products that already have a page of their own. They keep it; the library links to it.
@@ -112,6 +115,23 @@ EDUSPONSOR = {  # content for the one catalogue product without a page of its ow
 }
 
 PAGE_FIELDS = ("name", "tagline", "summary")
+
+# What each product is, in two or three words (the label above its name, as app catalogues do). product.json "category" wins.
+CATEGORY = {
+    "medicore": "Hospital and pharmacy", "pos": "Point of sale", "complyscope": "Business compliance", "portal": "College management",
+    "beautysuite": "Salon and spa", "learning": "Course catalogue", "simlab": "Virtual labs", "qr": "QR campaign tracking",
+    "liveedit": "Website editor", "dashboards": "Data dashboards", "storymaps": "Maps and StoryMaps", "edusponsor": "Sponsorship management",
+    "websites": "Custom websites", "erp": "ERP", "books": "Accounting", "crm": "Sales CRM", "contact": "Contact centre",
+    "hotspot": "Wi-Fi hotspot billing", "isp": "ISP billing and CRM", "logistics": "Courier management", "maintenance": "Maintenance and calibration",
+    "farm-shop": "Farm e-commerce", "farm-ops": "Farm back office", "farm-grow": "Greenhouse set-ups", "solar-design": "Solar sizing and quotes",
+    "solar-field": "Solar installation jobs", "solar-monitor": "Solar monitoring", "solar-payg": "Pay-as-you-go solar",
+    "solar-irrigation": "Solar irrigation", "ai-label": "AI data labelling", "ai-agent": "WhatsApp AI assistant", "ai-academy": "AI training",
+}
+# "Featured" order: flagships first, then product families together. Slugs not listed follow, in folder order.
+FEATURED = ["medicore", "pos", "erp", "books", "crm", "isp", "hotspot", "contact", "logistics", "maintenance",
+            "solar-design", "solar-field", "solar-monitor", "solar-payg", "solar-irrigation", "farm-shop", "farm-ops", "farm-grow",
+            "ai-agent", "ai-label", "ai-academy", "portal", "learning", "simlab", "beautysuite", "complyscope", "edusponsor",
+            "qr", "dashboards", "storymaps", "liveedit", "websites"]
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -247,8 +267,9 @@ def _low(label):
 
 def _prices(tiers):
     """Monthly prices for "From KES" and JSON-LD: flat prices first; per-seat prices only when there are no flat ones."""
-    flat = [t["num"] for t in tiers if t.get("num") and not t.get("unit")]
-    return flat or [t["num"] for t in tiers if t.get("num")]
+    rec = [t for t in tiers if t.get("num") and not t.get("once")]
+    flat = [t["num"] for t in rec if not t.get("unit")]
+    return flat or [t["num"] for t in rec]
 
 
 def wa_link(text):
@@ -417,6 +438,7 @@ def _pricing(raw):
         name = _txt(_get(t, "name", "tier", "plan", "title", default=""))
         price = _get(t, "price_kes", "monthly_kes", "price_month", "month_kes", "monthly_price", "kes_per_month", "price_monthly_kes", "monthly", "price", "amount", "kes", default=None)
         period = _txt(_get(t, "period", "billing", "per", "unit", default=""))
+        period = {"month": "per month", "monthly": "per month", "year": "per year", "annual": "per year", "yearly": "per year"}.get(period.lower(), period)
         if not period:
             period = "per month" if any(k in t for k in ("monthly_kes", "price_month", "month_kes", "monthly_price", "kes_per_month", "price_monthly_kes", "monthly")) else ""
         setup = _get(t, "setup_kes", "setup", "one_off_kes", "one_off", "setup_fee_kes", "price_once", default=None)
@@ -433,7 +455,14 @@ def _pricing(raw):
                       "period": period, "setup": _kes(setup) if setup not in (None, "") else "",
                       "yearly": _kes(yearly) if yearly not in (None, "") else "", "who": who, "inc": [x for x in inc if x],
                       "hi": bool(_get(t, "popular", "recommended", "highlight", "featured", default=False)),
-                      "unit": bool(re.search(r"\bper\s+(?!month|year)\w+", str(price or ""), re.I) and not re.search(r"minimum", str(price or ""), re.I))})
+                      "unit": bool(re.search(r"\bper\s+(?!month|year)\w+", f"{price} {period}", re.I) and not re.search(r"minimum", f"{price} {period}", re.I)),
+                      "once": bool(re.search(r"\bonce\b|one-off", period, re.I)) and not re.search(r"a month|per month|monthly", period, re.I)})
+        t_ = tiers[-1]
+        mn = re.search(r"minimum\s+(?:of\s+)?KES\s*([\d,]+)", period, re.I)
+        if mn and t_["num"]:
+            t_["num"] = float(mn.group(1).replace(",", ""))
+        if _get(t, "from", default=False) and t_["price"] and not t_["price"].lower().startswith("from"):
+            t_["price"] = "From " + t_["price"]
     if tiers and not any(t["hi"] for t in tiers) and len(tiers) >= 3:
         tiers[1]["hi"] = True
     if hw:
@@ -498,7 +527,7 @@ def _faqs(raw):
 
 
 def _script(raw):
-    sc = _get(raw, "video_script", "usage_video", "video", "usage_video_script", "script", "walkthrough", default=None)
+    sc = _get(raw, "video_script", "videoScript", "usageVideo", "usage_video", "video", "usage_video_script", "script", "walkthrough", default=None)
     title, steps = "", []
     if isinstance(sc, dict):
         title = _txt(_get(sc, "title", "name", default=""))
@@ -511,6 +540,8 @@ def _script(raw):
             say = _txt(_get(s, "voiceover", "voice", "vo", "narration", "say", "audio", "line", "caption", "text", default=""))
             vis = _txt(_get(s, "on_screen", "screen", "visual", "shot", "action", "description", "scene", default=""))
             ttl = _txt(_get(s, "title", "name", "heading", default=""))
+            if not ttl and s.get("screen") and s.get("action") and len(_txt(s["screen"])) <= 48:
+                ttl, vis = _txt(s["screen"]), _txt(s["action"])
             ref = _get(s, "screenshot", "image", "shot_file", "file", "frame", default=None)
             dur = _num(_get(s, "duration", "seconds", "secs", default=None))
         else:
@@ -571,7 +602,8 @@ def normalise(slug, raw, from_fixture=False):
         "buyers": buyers, "features": feats, "tiers": tiers, "pnote": pnote, "emulates": emu, "faqs": faqs,
         "script_title": stitle, "script": script, "shotfiles": named,
         "industries": _industries(raw, slug, text), "type": _type(raw, slug), "text": text,
-        "demo": f"/demo/{slug}/" if os.path.isfile(os.path.join(DEMOS, slug, "index.html")) else _txt(_get(raw, "demo_url", "demo", default="")),
+        "demo": f"/demo/{slug}/" if os.path.isfile(os.path.join(DEMOS, slug, "index.html")) else _txt(_get(raw, "demo_url", "demoUrl", "demo", default="")),
+        "category": _txt(_get(raw, "category", default="")) or CATEGORY.get(slug, ""),
         "lead": slug, "page": f"/products/{slug}/", "generated": True, "fixture": from_fixture,
         "updated": os.path.getmtime(os.path.join(DEMOS, slug)) if os.path.isdir(os.path.join(DEMOS, slug)) else 0,
     }
@@ -623,6 +655,11 @@ def load():
                         "type": KNOWN.get(slug, (None, "system"))[1], "page": "", "demo": f"/demo/{slug}/", "demo_label": "Open the live demo",
                         "thumb_file": shots[0] if shots else None, "lead": slug, "text": f"{nm} {purpose}", "generated": False,
                         "updated": os.path.getmtime(os.path.join(DEMOS, slug))})
+    rank = {k: i for i, k in enumerate(FEATURED)}
+    pos0 = {id(p): i for i, p in enumerate(out)}
+    out.sort(key=lambda p: (rank.get(p["slug"], len(FEATURED)), pos0[id(p)]))
+    for p in out:
+        p.setdefault("category", CATEGORY.get(p["slug"], ""))
     # thumbnails for generated pages
     for p in out:
         if p.get("generated") and p.get("shotfiles"):
@@ -647,11 +684,11 @@ def _row(p, n):
         links += f'<a class="lb-l lb-det" href="{e(p["page"])}">Details<span class="sr"> about {p["name"]}</span>{ic("arrow")}</a>'
     thumb = img(p["thumb"], f'{p["name"]} screen') if p.get("thumb") else ""
     href = p.get("page") or p.get("demo") or "#"
-    words = re.sub(r"\s+", " ", _plain(p["text"] + " " + " ".join(IND.get(k, "") for k in p["industries"]) + " " + TYP[p["type"]])).lower()
+    words = re.sub(r"\s+", " ", _plain(p["text"] + " " + (p.get("category") or "") + " " + " ".join(IND.get(k, "") for k in p["industries"]) + " " + TYP[p["type"]])).lower()
     return (f'<li class="lb-row" data-i="{" ".join(p["industries"])}" data-t="{p["type"]}" data-n="{n}" data-u="{int(p.get("updated") or 0)}"'
             f' data-d="{1 if p.get("demo") else 0}" data-name="{e(p["name"].replace("Pentarch ", "").lower())}" data-s="{e(words)}">'
             f'<a class="lb-th" href="{e(href)}" tabindex="-1" aria-hidden="true">{thumb}</a>'
-            f'<div class="lb-tx"><p class="lb-ty mono">{TYP[p["type"]]}</p><h3><a href="{e(href)}">{e(p["name"])}</a></h3>'
+            f'<div class="lb-tx"><p class="lb-ty mono">{e(p.get("category") or TYP[p["type"]])}</p><h3><a href="{e(href)}">{e(p["name"])}</a></h3>'
             f'<p class="lb-pu">{e(p["purpose"])}</p><ul class="lb-tg" aria-label="Industries">{inds}</ul></div>'
             f'<div class="lb-ac">{links}</div></li>')
 
@@ -666,7 +703,7 @@ def library_page(prods):
     hero = f'''<section class="hero lb-hero t-paper"><div class="wrap">
 {crumb("Products")}
 <div class="lb-hg"><div><h1>The Pentarch product library</h1>
-<p class="hero-p">{n} products for Kenyan shops, clinics, schools, internet providers, couriers and programmes. Each one has a live demo or a walk-through, prices in shillings and a free first month.</p></div>
+<p class="hero-p">{n} products for Kenyan shops, clinics, schools, farms, solar installers, internet providers, couriers and programmes. Each one has a live demo or a walk-through, prices in shillings and a free first month.</p></div>
 <dl class="lb-stats"><div><dt>Products</dt><dd>{n}</dd></div><div><dt>Live demos</dt><dd>{live}</dd></div><div><dt>Industries</dt><dd>{sum(1 for k in counts if counts[k])}</dd></div></dl></div>
 <form class="lb-search" role="search" action="/products/" data-lb-form><label for="lb-q" class="sr">Search products</label>{ic("search")}
 <input id="lb-q" name="q" type="search" autocomplete="off" placeholder="Search, for example M-Pesa till, school fees, hotspot, courier" data-lb-q>
@@ -746,17 +783,20 @@ def product_page(p, prods):
         pts.append("Live demo, no sign-up")
     if p.get("tiers"):
         lows = _prices(p["tiers"])
-        if lows:
-            pts.append(f"From KES {min(lows):,.0f}")
+        flat_ok = any(t.get("num") and not t.get("unit") and not t.get("once") for t in p["tiers"])
+        if any(t["price"] == "Free" for t in p["tiers"]):
+            pts.append("Free plan available")
+        elif lows and flat_ok:
+            pts.append(f"From KES {min(lows):,.0f} a month")
     pts.append("First month free")
     tl_parts = re.split(r"(?<=[.!?])\s+(?=[A-Z])", p["tagline"].strip(), maxsplit=1)
     if len(tl_parts) == 2 and len(p["tagline"]) > 60:
         h1, lede = tl_parts[0], tl_parts[1] + " " + _sentences(p["summary"], 150)
     else:
-        h1, lede = p["tagline"], _sentences(p["summary"], 230)
+        h1, lede = p["tagline"], _sentences(p["summary"], 230 if len(p["tagline"]) <= 90 else 140)
     hero = f'''<section class="hero pd-hero t-white"><div class="wrap pd-hg{"" if vis else " pd-solo"}"><div class="pd-ht">
-{crumb(("Products", "/products/"), short)}<p class="hs-k pd-k">{e(name)} · {e(kicker)}</p>
-<h1{" class=pd-long" if len(h1) > 52 else ""}>{e(h1)}</h1><p class="hero-p">{e(lede)}</p>
+{crumb(("Products", "/products/"), short)}<p class="hs-k pd-k">{e(name)} · {e(p.get("category") or kicker)}</p>
+<h1{" class=pd-xlong" if len(h1) > 90 else (" class=pd-long" if len(h1) > 52 else "")}>{e(h1)}</h1><p class="hero-p">{e(lede)}</p>
 <div class="btns">{demo_btn}{btn("#pricing", "Start a free month", "g", "arrow")}</div>
 <ul class="pd-pts">{"".join(f"<li>{ic('check')}{x}</li>" for x in pts)}</ul></div>{vis}</div></section>'''
 

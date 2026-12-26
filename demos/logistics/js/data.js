@@ -135,8 +135,8 @@
         const tPick = t0 + (20 + r() * 50) * 60e3, tHub = tPick + (25 + r() * 35) * 60e3, tTr = tHub + (15 + r() * 40) * 60e3;
         const total = (up ? (data.rates.upcountry[to].hours * 60) * (0.55 + r() * 0.4) : svcMin * (late ? 1.15 + r() * 0.4 : 0.35 + r() * 0.5)) * 60e3;
         const tDel = t0 + Math.max(total, (tTr - t0) + 40 * 60e3); const tOut = tDel - (25 + r() * 50) * 60e3;
-        const rider = pick(data.riders.filter((x) => x.branchId === PC.areaHub(p.from)) .concat(data.riders.slice(0, 1)));
-        const drider = up ? null : pick(data.riders.filter((x) => x.branchId === PC.areaHub(to)).concat(data.riders.slice(0, 1)));
+        const pool1 = data.riders.filter((x) => x.branchId === PC.areaHub(p.from)); const rider = pick(pool1.length ? pool1 : data.riders);
+        const pool2 = data.riders.filter((x) => x.branchId === PC.areaHub(to)); const drider = up ? null : pick(pool2.length ? pool2 : data.riders);
         p.pickupRiderId = rider.id; p.deliveryRiderId = drider ? drider.id : null;
         p.hubId = up ? to : PC.areaHub(to);
         ev(p, 'booked', t0, acc ? 'Booked via API by ' + acc.name : 'Booked at counter', PC.areaHub(p.from));

@@ -30,7 +30,7 @@
   Object.assign(PC, { $, $$, esc, icon, uid, kes, num, fmtDate, fmtTime, fmtDT, fmtWhen, ago, dur, startOfDay, debounce, phoneFmt, isToday, MONTHS, pad });
 
   /* ---------- store (localStorage, versioned) ---------- */
-  const KEY = 'pentarch-courier-v1';
+  const KEY = 'pentarch-courier-v2';
   const DB = {
     data: null,
     load() {

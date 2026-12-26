@@ -487,3 +487,10 @@ body[data-layout='phone'] main#main, body[data-layout='public'] main#main { padd
 
 .show-m { display: none; }
 @media (max-width: 560px) { .show-m { display: block; } }
+
+.netbar { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 9px; border-radius: 6px; font: 600 11.5px var(--font); }
+.netbar .ic { width: 13px; height: 13px; }
+.netbar.ok { background: rgba(95, 211, 194, .14); color: #8fe3d6; }
+.netbar.sync { background: rgba(141, 193, 255, .16); color: #b8d7ff; }
+.netbar.off { background: rgba(240, 168, 58, .2); color: #ffd08a; }
+.spark .s1, .spark polyline.s1 { stroke: var(--brand); fill: none; }

@@ -15,7 +15,7 @@
   PM.manager = () => D().techs.find((t) => /manager/i.test(t.role));
   PM.supervisor = () => D().techs.find((t) => /supervisor/i.test(t.role));
 
-  function ev(w, s, by, note, t = Date.now()) { w.events.push({ s, t, by, note: note || '' }); if (!['note', 'escalated', 'ack', 'reopened'].includes(s)) w.status = s; w.updatedAt = t; }
+  function ev(w, s, by, note, t = Date.now()) { w.events.push(PM._offline ? { s, t, by, note: note || '', offline: PM._offline } : { s, t, by, note: note || '' }); if (!['note', 'escalated', 'ack', 'reopened'].includes(s)) w.status = s; w.updatedAt = t; }
   PM.ev = ev;
   const save = (what = 'workOrders') => { DB.save(); PM.emit('change', what); };
 
@@ -70,6 +70,7 @@
     if (w.downtime && !w.downtime.end) { w.downtime.end = Date.now(); const a = PM.asset(w.assetId); if (!D().workOrders.some((x) => x !== w && x.assetId === a.id && x.downtime && !x.downtime.end)) a.status = 'running'; }
     if (f.meter != null && f.meter !== '') PM.addReading(w.assetId, Number(f.meter), PM.techName(techId));
     ev(w, 'completed', PM.techName(techId), f.note || (w.failure ? w.failure.remedy : 'Work done')); w.completedAt = Date.now();
+    (f.followUps || []).forEach((fu) => { const nw = PM.createWO({ assetId: w.assetId, type: 'corrective', priority: 3, title: `Out-of-range reading on PM: ${fu.text}`, description: `Recorded ${fu.value} ${fu.reading.unit} during ${w.no}; normal range ${fu.reading.min}–${fu.reading.max} ${fu.reading.unit}.`, reportedBy: { name: PM.techName(techId), via: 'PM' } }); ev(w, 'note', PM.techName(techId), 'Follow-up ' + nw.no + ' raised for an out-of-range reading'); });
     if (w.planId) { const pl = DB.get('plans', w.planId); if (pl) { pl.lastDoneAt = Date.now(); const a = PM.asset(w.assetId); if (a.meter) pl.lastDoneMeter = a.meter.value; } }
     save();
   };
@@ -123,7 +124,7 @@
       const nx = PM.planNext(pl); const a = PM.asset(pl.assetId);
       const trigger = pl.trigger === 'calendar' ? nx.left <= pl.leadDays * DAY : nx.leftMeter <= pl.leadMeter;
       if (!trigger) return;
-      const w = PM.createWO({ type: 'preventive', priority: a.criticality === 'A' ? 2 : 3, assetId: a.id, title: pl.title, description: `Planned maintenance from ${pl.id} (${pl.trigger === 'calendar' ? 'every ' + pl.every + ' ' + pl.unit : 'every ' + PM.num(pl.every) + ' ' + pl.unit}).`, reportedBy: { name: 'PM scheduler', via: 'PM' }, planId: pl.id, due: Math.max(nx.due, Date.now() + 2 * H), checklist: pl.tasks.map((t) => ({ text: t, done: false })), estMins: pl.estMins, assignTo: pl.assignTo || undefined, via: 'PM', note: pl.trigger === 'meter' ? `Meter at ${PM.num(a.meter.value)} ${a.meter.unit}; due at ${PM.num(nx.dueMeter)}` : `Due ${PM.fmtDate(nx.due)}` });
+      const w = PM.createWO({ type: 'preventive', priority: a.criticality === 'A' ? 2 : 3, assetId: a.id, title: pl.title, description: `Planned maintenance from ${pl.id} (${pl.trigger === 'calendar' ? 'every ' + pl.every + ' ' + pl.unit : 'every ' + PM.num(pl.every) + ' ' + pl.unit}).`, reportedBy: { name: 'PM scheduler', via: 'PM' }, planId: pl.id, due: Math.max(nx.due, Date.now() + 2 * H), checklist: pl.tasks.map((t) => Object.assign(PM.parseStep(t), { done: false })), estMins: pl.estMins, assignTo: pl.assignTo || undefined, via: 'PM', note: pl.trigger === 'meter' ? `Meter at ${PM.num(a.meter.value)} ${a.meter.unit}; due at ${PM.num(nx.dueMeter)}` : `Due ${PM.fmtDate(nx.due)}` });
       w.assignees.forEach((t) => PM.alert(w, t, 0, Date.now(), d, 'pm'));
       n++;
     });
@@ -173,7 +174,7 @@
     const mttr = corr.length ? corr.reduce((s, w) => s + (w.completedAt - (w.startedAt || w.createdAt)), 0) / corr.length / H : 0;
     const respond = corr.filter((w) => w.ackAt).length ? corr.filter((w) => w.ackAt).reduce((s, w) => s + (w.ackAt - w.createdAt), 0) / corr.filter((w) => w.ackAt).length / MIN : 0;
     const failures = ws.filter((w) => w.type === 'corrective' && w.createdAt >= from && w.createdAt < to);
-    const fleetA = d.assets.filter((a) => a.category !== 'Instrument' && a.criticality === 'A' && filter({ assetId: a.id }));
+    const fleetA = d.assets.filter((a) => !['Instrument', 'System'].includes(a.category) && a.criticality === 'A' && filter({ assetId: a.id }));
     const periodH = (to - from) / H; const downA = failures.filter((w) => fleetA.some((a) => a.id === w.assetId)).reduce((s, w) => s + PM.downHours(w, from, to), 0);
     const failA = failures.filter((w) => fleetA.some((a) => a.id === w.assetId)).length;
     const mtbf = failA ? (fleetA.length * periodH - downA) / failA : fleetA.length * periodH;

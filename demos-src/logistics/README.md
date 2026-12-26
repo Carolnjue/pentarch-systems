@@ -15,6 +15,8 @@ Runtime files in `demos/logistics/js`:
 - `data.js`: network, rate card and seed.
 - `sim.js`: dispatch, trips, hub sorting, proof of delivery and COD.
 - `map.js`: Leaflet.
+- `pay.js`: rider earnings, M-Pesa B2C payouts and customer ratings. It also adds ratings and pay history to the seed.
+- `screens-merchant.js`: the business portal (`#/merchant/<account>/<tab>`).
 - `docs.js`: labels, waybills, invoices and Excel.
 - `screens-*.js`: the screens.
 - `app.js`: boot.

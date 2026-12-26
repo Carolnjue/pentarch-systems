@@ -17,7 +17,7 @@
     cause: ['Wear and tear', 'Lack of lubrication', 'Misalignment', 'Contamination or blockage', 'Electrical fault (cable, contactor, motor)', 'Operator error', 'Power supply fluctuation (KPLC)', 'Poor installation or previous repair', 'Design or material defect', 'Calibration drift', 'Unknown'],
     remedy: ['Replaced part', 'Repaired part', 'Adjusted or realigned', 'Cleaned and flushed', 'Lubricated', 'Reset and tested', 'Recalibrated', 'Temporary repair, follow-up raised', 'Replaced whole unit'],
   };
-  PM.SKILL_OF = { Processing: 'Mechanical', Packing: 'Mechanical', Boiler: 'Boilers', Utilities: 'Mechanical', Refrigeration: 'Refrigeration', Electrical: 'Electrical', Vehicles: 'Mechanical', Instrument: 'Instrumentation', Water: 'Mechanical' };
+  PM.SKILL_OF = { System: 'Mechanical', Processing: 'Mechanical', Packing: 'Mechanical', Boiler: 'Boilers', Utilities: 'Mechanical', Refrigeration: 'Refrigeration', Electrical: 'Electrical', Vehicles: 'Mechanical', Instrument: 'Instrumentation', Water: 'Mechanical' };
 
   function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
@@ -106,18 +106,18 @@
     ['VEH-TYR', 'Forklift solid tyre, front', 'Vehicle spares', 'E1-02', 2, 2, 2, 23500, 'SUP-02'],
   ];
   const PM_PLANS = [
-    ['PAS-001', 'Plate pack inspection and gasket check', 'calendar', 30, 'days', 240, ['Isolate and drain', 'Open plate pack, inspect plates for cracks and deposits', 'Check gaskets for hardening and tears', 'Measure tightening dimension', 'Pressure test and record']],
-    ['HOM-001', 'Piston seal and valve inspection', 'meter', 500, 'h', 180, ['Lock out motor', 'Remove valve block covers', 'Inspect seals and valve seats', 'Check crankcase oil level and condition', 'Run up and check pressure 160 bar']],
+    ['PAS-001', 'Plate pack inspection and gasket check', 'calendar', 30, 'days', 240, ['Isolate, lock out and drain [photo]', 'Open plate pack, inspect plates for cracks and deposits [photo]', 'Check gaskets for hardening and tears', 'Measure tightening dimension [reading 812-818 mm]', 'Pressure test and record [reading 4.5-5.5 bar]']],
+    ['HOM-001', 'Piston seal and valve inspection', 'meter', 500, 'h', 180, ['Lock out motor and fit tag [photo]', 'Remove valve block covers', 'Inspect seals and valve seats [photo]', 'Check crankcase oil level and condition', 'Run up and check homogenising pressure [reading 150-170 bar]']],
     ['SEP-001', 'Bowl clean and disc inspection', 'calendar', 30, 'days', 150, ['Dismantle bowl', 'Clean discs and inspect for damage', 'Check bowl seals', 'Check vibration after reassembly']],
-    ['FIL-001', 'Sealing jaws and film path check', 'calendar', 7, 'days', 60, ['Clean jaws', 'Check heater resistance', 'Check PTFE tape', 'Test seal strength on 10 pouches']],
-    ['FIL-002', 'Sealing jaws and film path check', 'calendar', 7, 'days', 60, ['Clean jaws', 'Check heater resistance', 'Check PTFE tape', 'Test seal strength on 10 pouches']],
-    ['BLR-001', 'Blowdown, water test and safety valve check', 'calendar', 7, 'days', 90, ['Bottom blowdown', 'Test water TDS and hardness', 'Lift safety valve by hand', 'Test low-water alarm and cut-out']],
+    ['FIL-001', 'Sealing jaws and film path check', 'calendar', 7, 'days', 60, ['Clean jaws', 'Check heater resistance [reading 38-46 ohm]', 'Check PTFE tape [photo]', 'Test seal strength on 10 pouches']],
+    ['FIL-002', 'Sealing jaws and film path check', 'calendar', 7, 'days', 60, ['Clean jaws', 'Check heater resistance [reading 38-46 ohm]', 'Check PTFE tape [photo]', 'Test seal strength on 10 pouches']],
+    ['BLR-001', 'Blowdown, water test and safety valve check', 'calendar', 7, 'days', 90, ['Bottom blowdown', 'Test water TDS [reading 0-2500 ppm]', 'Lift safety valve by hand [photo]', 'Test low-water alarm and cut-out']],
     ['BLR-001', 'Statutory boiler examination preparation', 'calendar', 12, 'months', 960, ['Cool down and open boiler', 'Clean fire side and water side', 'Book Approved Person examination (OSHA 2007)', 'File examination report']],
-    ['CMP-001', '2,000-hour service', 'meter', 2000, 'h', 180, ['Change oil', 'Change oil filter and air filter', 'Check separator differential pressure', 'Check belt and coupling']],
+    ['CMP-001', '2,000-hour service', 'meter', 2000, 'h', 180, ['Change oil [photo]', 'Change oil filter and air filter', 'Check separator differential pressure [reading 0-0.8 bar]', 'Check belt and coupling']],
     ['CMP-001', 'Drain and intake check', 'calendar', 1, 'months', 30, ['Check auto-drain', 'Clean intake grille', 'Record discharge temperature']],
-    ['CHL-001', 'Condenser clean and refrigerant check', 'calendar', 3, 'months', 240, ['Clean condenser coils', 'Check oil level', 'Leak test with detector', 'Record suction and discharge pressures']],
+    ['CHL-001', 'Condenser clean and refrigerant check', 'calendar', 3, 'months', 240, ['Clean condenser coils [photo]', 'Check oil level', 'Leak test with detector', 'Record discharge pressure [reading 12-16 bar]']],
     ['CHL-002', 'Condenser clean and refrigerant check', 'calendar', 3, 'months', 180, ['Clean condenser coils', 'Leak test', 'Record pressures']],
-    ['GEN-001', '250-hour service', 'meter', 250, 'h', 150, ['Change engine oil and oil filter', 'Change fuel filters', 'Check coolant and belts', 'Load test 30 minutes']],
+    ['GEN-001', '250-hour service', 'meter', 250, 'h', 150, ['Change engine oil and oil filter', 'Change fuel filters [photo]', 'Check coolant and belts', 'Load test 30 minutes, record voltage [reading 395-425 V]']],
     ['GEN-001', 'Weekly test run and ATS check', 'calendar', 7, 'days', 30, ['Run off load for 15 minutes', 'Simulate mains failure to test ATS', 'Check battery voltage and fuel level']],
     ['FLT-001', '250-hour service', 'meter', 250, 'h', 120, ['Change oil and filter', 'Check hydraulic hoses', 'Grease mast', 'Check brakes and horn']],
     ['FLT-002', '250-hour service', 'meter', 250, 'h', 120, ['Change oil and filter', 'Check hydraulic hoses', 'Grease mast', 'Check brakes and horn']],
@@ -148,7 +148,7 @@
     Water: [['Low permeate flow', 'Low output or pressure', 'Contamination or blockage', 'Cleaned and flushed', null], ['Blower tripping', 'Electrical trip', 'Electrical fault (cable, contactor, motor)', 'Replaced part', 'ELC-CT32']],
   };
 
-  PM.defaultSettings = () => ({ speed: 30, escalation: { 1: { ack: 10, l1: 10, l2: 25 }, 2: { ack: 30, l1: 30, l2: 90 }, 3: { ack: 240, l1: 240, l2: 720 }, 4: { ack: 1440, l1: 1440, l2: 2880 } }, channel: 'whatsapp', voiceOnL2: true, autoPM: true, calWarnDays: 14, approvalLimit: 50000, wrench: 0.6 });
+  PM.defaultSettings = () => ({ speed: 30, escalation: { 1: { ack: 10, l1: 10, l2: 25 }, 2: { ack: 30, l1: 30, l2: 90 }, 3: { ack: 240, l1: 240, l2: 720 }, 4: { ack: 1440, l1: 1440, l2: 2880 } }, channel: 'whatsapp', voiceOnL2: true, autoPM: true, calWarnDays: 14, approvalLimit: 50000, wrench: 0.6, feedHoursPerTick: 1 });
 
   PM.seed = function () {
     const r = rng(17025); const pick = (a) => a[Math.floor(r() * a.length)];
@@ -172,6 +172,12 @@
       if (opts && opts.cal) a.cal = Object.assign({ last: null, due: null, status: 'pass' }, opts.cal);
       d.assets.push(a);
     });
+    const SYS = [['PROC', 'Milk processing line 1', 'Processing hall', 'A', ['PAS-001', 'HOM-001', 'SEP-001', 'CIP-001']], ['RCV', 'Milk reception', 'Milk reception', 'A', ['WB-001', 'FLW-401']], ['PACK', 'Packing lines', 'Packing hall', 'A', ['FIL-001', 'FIL-002', 'YOG-001', 'SC-303']], ['STEAM', 'Steam system', 'Boiler house', 'A', ['BLR-001', 'BLR-002', 'PG-202']], ['AIR', 'Compressed air system', 'Utilities', 'A', ['CMP-001', 'CMP-002']], ['COOL', 'Refrigeration plant', 'Utilities', 'A', ['CHL-001', 'CHL-002', 'CRM-001']], ['PWR', 'Standby power', 'Utilities', 'A', ['GEN-001']], ['FLEET', 'Vehicles and handling', 'Dispatch yard', 'B', ['FLT-001', 'FLT-002', 'TRK-001', 'TRK-002']], ['WTR', 'Water and effluent', 'Water and effluent', 'B', ['WTP-001', 'ETP-001']], ['LAB', 'QC laboratory instruments', 'QC laboratory', 'B', ['BAL-301', 'PH-302', 'TH-303']], ['WSH', 'Workshop tools', 'Workshop', 'C', ['TW-501']], ['NKR', 'Nakuru collection centre', 'Collection centre', 'A', ['BMC-501', 'GEN-002']]];
+    SYS.forEach(([k, name, loc, crit, kids]) => { const id = 'A-SYS-' + k; d.assets.push({ id, tag: 'SD-SYS-' + k, name, category: 'System', model: 'System (groups ' + kids.length + ' assets)', siteId: k === 'NKR' ? 'S-NKR' : 'S-RUI', location: loc, criticality: crit, status: 'running', installed: now - 2900 * DAY, serial: '—', costCentre: 'CC-SYS', notes: '', parentId: null }); kids.forEach((t) => { const c = d.assets.find((a) => a.tag === 'SD-' + t); if (c) c.parentId = id; }); });
+    [['TT-101', 'PAS-001'], ['PG-201', 'BLR-001'], ['THR-102', 'CRM-001']].forEach(([c, p]) => { d.assets.find((a) => a.tag === 'SD-' + c).parentId = 'A-' + p; });
+    d.assets.forEach((a) => { if (a.parentId === undefined) a.parentId = null; if (a.meter) a.meter.feed = { source: ['CMP-001', 'GEN-001', 'HOM-001', 'CHL-001', 'TRK-001', 'FIL-002'].includes(a.tag.replace('SD-', '')) ? 'iot' : 'manual', gateway: a.tag.startsWith('SD-TRK') ? 'Telematics unit (demo)' : 'Plant IoT gateway GW-01 (demo)', on: true }; });
+    const sens = (tag, key, label, unit, base, lo, hi, alarm, dir) => { const a = d.assets.find((x) => x.tag === 'SD-' + tag); a.sensors = a.sensors || []; const hist = []; let v = base; for (let k = 0; k < 40; k++) { v = Math.max(lo - (hi - lo), Math.min(hi + (hi - lo) * 0.3, v + (r() - 0.5) * (hi - lo) * 0.25)); hist.push(Math.round(v * 100) / 100); } a.sensors.push({ key, label, unit, value: hist[hist.length - 1], normal: [lo, hi], alarm, dir: dir || 'high', history: hist, over: 0, drift: 0 }); };
+    sens('CMP-001', 'temp', 'Discharge temperature', '°C', 87, 82, 92, 100); sens('CHL-001', 'water', 'Ice-water supply temperature', '°C', 1.8, 1, 2.5, 4); sens('BMC-501', 'milk', 'Milk temperature', '°C', 3.9, 3.5, 4.3, 6); sens('BLR-001', 'press', 'Drum pressure', 'bar', 9.6, 9, 10, 10.6); sens('HOM-001', 'vib', 'Crankcase vibration', 'mm/s', 3.1, 2, 4.5, 7.1);
     const asset = (tag) => d.assets.find((a) => a.tag === 'SD-' + tag);
     const tech = (id) => d.techs.find((t) => t.id === id);
     const techFor = (a) => { const sk = PM.SKILL_OF[a.category]; const c = d.techs.filter((t) => t.skills.includes(sk) && t.site === a.siteId && !/manager|supervisor/i.test(t.role)); return c.length ? pick(c) : tech('T-04'); };
@@ -204,7 +210,7 @@
       return w;
     };
     // corrective history: weighted by criticality
-    const fleet = d.assets.filter((a) => a.category !== 'Instrument');
+    const fleet = d.assets.filter((a) => !['Instrument', 'System'].includes(a.category));
     for (let k = 0; k < 74; k++) { const a = pick(fleet.filter((x) => x.criticality === 'A').concat(fleet)); const t0 = now - (2 + r() * 118) * DAY; corrective(a, t0, k); }
     // PM history
     d.plans.forEach((pl) => {
@@ -216,7 +222,7 @@
       while (due < now - 1 * DAY) {
         const t = techFor(a); const created = due - pl.leadDays * DAY; const late = r() < 0.12; const done = due + (late ? (1 + r() * 4) * DAY : -(r() * 0.8) * DAY);
         if (done > now - 2 * H) break;
-        const w = wo({ type: 'preventive', priority: 3, assetId: a.id, planId: pl.id, title: pl.title, description: 'Planned maintenance generated from ' + pl.id + '.', reportedBy: { name: 'PM scheduler', via: 'PM' }, createdAt: created, due, checklist: pl.tasks.map((x) => ({ text: x, done: true })) });
+        const w = wo({ type: 'preventive', priority: 3, assetId: a.id, planId: pl.id, title: pl.title, description: 'Planned maintenance generated from ' + pl.id + '.', reportedBy: { name: 'PM scheduler', via: 'PM' }, createdAt: created, due, checklist: pl.tasks.map((x) => Object.assign(PM.parseStep(x), { done: true, value: PM.parseStep(x).reading ? Math.round(((PM.parseStep(x).reading.min + PM.parseStep(x).reading.max) / 2) * 10) / 10 : undefined })) });
         ev(w, 'reported', created, 'PM scheduler', `Generated ${pl.leadDays} day(s) before due`); ev(w, 'assigned', created + 5 * MIN, 'Lucy Wanjiku', 'Assigned to ' + t.name); w.assignees = [t.id];
         const st = done - pl.estMins * MIN * (0.8 + r() * 0.5); ev(w, 'arrived', st - 10 * MIN, t.name, ''); ev(w, 'in_progress', st, t.name, ''); ev(w, 'completed', done, t.name, 'All checklist items done');
         w.labour.push({ techId: t.id, start: st, end: done, mins: Math.round((done - st) / MIN) }); w.completedAt = done; w.startedAt = st;
@@ -268,6 +274,8 @@
     d.plans.forEach((pl) => { if (pl.trigger === 'calendar' && ['FIL-001', 'BLR-001', 'GEN-001'].some((t) => pl.assetId === 'A-' + t) && pl.every === 7) pl.lastDoneAt = now - (pl.assetId === 'A-GEN-001' ? 9 : 6) * DAY; });
     const hm = d.plans.find((p) => p.assetId === 'A-HOM-001'); hm.lastDoneMeter = asset('HOM-001').meter.value - 488;
     const g = d.plans.find((p) => p.assetId === 'A-GEN-001' && p.trigger === 'meter'); g.lastDoneMeter = asset('GEN-001').meter.value - 262;
+    const cp = d.plans.find((p) => p.assetId === 'A-CMP-001' && p.trigger === 'meter'); cp.lastDoneMeter = asset('CMP-001').meter.value - (cp.every - cp.leadMeter - 6); cp.lastDoneAt = now - 100 * DAY;
+    d.workOrders.filter((w) => w.planId === cp.id && PM.isOpenSeed(w)).forEach((w) => { w.status = 'closed'; });
 
     // part orders
     const po = (o, stage, ago) => {
@@ -291,6 +299,9 @@
     return d;
   };
 
+  PM.isOpenSeed = (w) => !['closed', 'cancelled'].includes(w.status);
+  PM.parseStep = function (s) { const o = { text: String(s), photo: false, reading: null }; o.text = o.text.replace(/\s*\[photo\]/i, () => { o.photo = true; return ''; }).replace(/\s*\[reading ([\d.]+)-([\d.]+) ([^\]]+)\]/i, (_, a, b, u) => { o.reading = { min: Number(a), max: Number(b), unit: u.trim() }; return ''; }).trim(); return o; };
+  PM.stepToText = (st) => st.text + (st.photo ? ' [photo]' : '') + (st.reading ? ` [reading ${st.reading.min}-${st.reading.max} ${st.reading.unit}]` : '');
   PM.makeCalRecord = function (a, t, r = Math.random, forceAdjust) {
     const c = a.cal; const std = { '°C': 'STD-01', bar: 'STD-02', g: c.unit === 'g' && c.tol < 0.01 ? 'STD-03' : 'STD-06', pH: 'STD-04', 'N·m': 'STD-05', kg: 'STD-06', '%': 'STD-01' }[c.unit] || 'STD-01';
     const pts = c.points.map((n) => { const drift = (r() - 0.45) * c.tol * (forceAdjust ? 2.6 : 1.3); const found = round(n + drift, dp(c)); const left = Math.abs(found - n) > c.tol * 0.6 ? round(n + (r() - 0.5) * c.tol * 0.3, dp(c)) : found; return { nominal: n, asFound: found, asLeft: left }; });

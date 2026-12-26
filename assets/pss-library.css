@@ -291,3 +291,4 @@
 .pd-steps b{color:var(--coral-d);padding-top:3px}
 .pd-steps h3{font-size:1.04rem}.pd-steps p{font-size:.95rem;margin-top:4px}
 .pd-prl b{font-size:1.2rem;letter-spacing:-.01em;line-height:1.3}
+.pd-hero h1.pd-xlong{font-size:clamp(1.6rem,1.1rem + 1.5vw,2.25rem);max-width:26ch;letter-spacing:-.025em;line-height:1.1}

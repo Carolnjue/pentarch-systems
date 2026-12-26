@@ -41,7 +41,9 @@
       { go: 'calibration', el: '#navOrders', title: 'Stores and parts orders', text: 'Request, approve, PO, deliver, issue. The job waits on parts and the technician is told when they arrive. Restart this tour from Settings and help.' },
     ], { force }), force ? 500 : 900);
   };
-  PM.startLoop();
+  PM.startLoop(); PM.startFeeds();
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (PM.net.online) setTimeout(() => { const n = PM.flush(); if (n) PM.toast(n + ' offline action(s) synced'); }, 1500);
   counts();
   PM.render();
   if (!/^#\/(report|tech)/.test(location.hash)) PM.startTour(false);
