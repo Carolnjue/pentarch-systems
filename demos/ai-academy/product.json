@@ -1,0 +1,141 @@
+{
+ "name": "Pentarch AI Academy",
+ "slug": "ai-academy",
+ "tagline": "Practical AI skills for Kenyan teams, run with Pentarch Training Institute.",
+ "summary": "Short, hands-on AI courses in Nairobi and live online: AI at Work (6 weeks), in-house corporate workshops, AI for Managers, and the sponsored Data Work Ready youth programme that feeds trained people into paid data work. Learners use their own documents and Kenyan examples, and are assessed on a workplace project.",
+ "target_buyers": [
+  "HR and learning heads at banks, NGOs and companies",
+  "County and national government departments",
+  "Working professionals and SME owners",
+  "Foundations and companies sponsoring youth employment"
+ ],
+ "feature_groups": [
+  {
+   "name": "Courses",
+   "features": [
+    "AI at Work, 12 evening sessions",
+    "2-day corporate workshop on the client's own documents",
+    "1-day AI for Managers",
+    "4-week Data Work Ready youth programme"
+   ]
+  },
+  {
+   "name": "Outcomes",
+   "features": [
+    "Assessed workplace project",
+    "Data protection and AI use guideline",
+    "Preparation for Google AI Essentials and Azure AI Fundamentals",
+    "Certificate of completion from Pentarch Training Institute"
+   ]
+  },
+  {
+   "name": "Page features",
+   "features": [
+    "Tabbed curriculum per course",
+    "Fee estimator by course and learner count",
+    "Enquiry form with validation (stored locally in the demo)",
+    "Light and dark mode"
+   ]
+  }
+ ],
+ "pricing": [
+  {
+   "tier": "AI at Work",
+   "price": "KES 28,000 per learner",
+   "notes": "Benchmark: Mctaba AI at Work KES 30,000; AKU AI for Communicators KES 80,000"
+  },
+  {
+   "tier": "Corporate workshop",
+   "price": "KES 380,000 per group of up to 25",
+   "notes": "KES 15,200 per head"
+  },
+  {
+   "tier": "AI for Managers",
+   "price": "KES 160,000 per group of up to 15",
+   "notes": ""
+  },
+  {
+   "tier": "Data Work Ready",
+   "price": "KES 22,000 per learner, paid by a sponsor",
+   "notes": "Graduates offered paid trial work"
+  }
+ ],
+ "pricing_reasoning": "Priced just under the closest local evening course and well under university executive programmes; corporate rate per head stays below public cohort price to win group bookings.",
+ "emulates": {
+  "company": "Mctaba Labs AI at Work and Aga Khan University GSMC short courses",
+  "simplified": "One landing page, no learner portal in this demo",
+  "added": "Data Work Ready pathway into paid annotation work",
+  "improved_for_kenya": "Swahili drafting, M-Pesa and eTIMS examples, Data Protection Act module, instalments by M-Pesa"
+ },
+ "faqs": [
+  {
+   "q": "Is this an accredited certificate?",
+   "a": "Learners receive a certificate of completion from Pentarch Training Institute. The course prepares for Google and Microsoft certificates, which are booked with those providers."
+  },
+  {
+   "q": "Is the enquiry form live?",
+   "a": "No. On the demo page enquiries are stored only in the browser."
+  },
+  {
+   "q": "Can the training levy be claimed?",
+   "a": "Levy claims need a NITA-registered trainer; registration status should be confirmed before booking."
+  },
+  {
+   "q": "Do learners need technical skills?",
+   "a": "No, only email and spreadsheet basics."
+  },
+  {
+   "q": "Are instalments possible?",
+   "a": "Yes, two instalments for AI at Work."
+  },
+  {
+   "q": "Who pays for Data Work Ready?",
+   "a": "Sponsors; learners study free."
+  }
+ ],
+ "video_script": [
+  {
+   "shot": 1,
+   "seconds": "0–10",
+   "visual": "Hero, scroll to the 'Why now' figures",
+   "voiceover": "Most Kenyan firms already use AI. What they lack is staff who use it well."
+  },
+  {
+   "shot": 2,
+   "seconds": "10–25",
+   "visual": "Courses and fees table",
+   "voiceover": "Pentarch AI Academy runs four practical courses, from a six-week evening course to in-house workshops."
+  },
+  {
+   "shot": 3,
+   "seconds": "25–45",
+   "visual": "Curriculum tabs switching between courses",
+   "voiceover": "Every session is hands-on, on your own reports, spreadsheets and customer messages."
+  },
+  {
+   "shot": 4,
+   "seconds": "45–60",
+   "visual": "Outcomes list and certificate note",
+   "voiceover": "Learners are assessed on a real project and prepared for Google and Microsoft certificates."
+  },
+  {
+   "shot": 5,
+   "seconds": "60–75",
+   "visual": "Enquiry form with fee estimate, submitted",
+   "voiceover": "Book a place or a team workshop. Pentarch AI Academy, with Pentarch Training Institute."
+  }
+ ],
+ "screenshots": [
+  "curriculum-1440.png",
+  "curriculum-390.png",
+  "enquiry-sent-1440.png",
+  "enquiry-sent-390.png",
+  "full-1440.png",
+  "full-390.png",
+  "hero-1440.png",
+  "hero-390.png",
+  "hero-dark-1440.png",
+  "hero-dark-390.png",
+  "menu-390.png"
+ ]
+}

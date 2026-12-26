@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pentarch AI Academy · AI skills for Kenyan teams</title>
+<meta name="description" content="Practical AI training in Nairobi and online: AI at Work, corporate workshops, AI for Managers and the Data Work Ready youth programme. Run with Pentarch Training Institute.">
+<style>
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#f7f5ef;--paper:#fffdf8;--ink:#1b1d1f;--ink-2:#4a4d50;--ink-3:#77797b;--line:#ddd8cb;--line-2:#c9c2b1;--accent:#9c3d12;--accent-2:#1f4d3f;--soft:#f1e6da;--soft-2:#e3ece6;--serif:Newsreader,Georgia,serif;--sans:"Albert Sans",system-ui,sans-serif}
+[data-theme=dark]{--bg:#141413;--paper:#1c1c1a;--ink:#efece4;--ink-2:#c3bfb5;--ink-3:#8f8b82;--line:#33312c;--line-2:#45423b;--accent:#e08354;--accent-2:#7cc3a6;--soft:#2b221c;--soft-2:#1d2a24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.topbar{background:var(--accent-2);color:#f3efe6;font-size:13px}
+.topbar .wrap{display:flex;gap:18px;align-items:center;min-height:36px;flex-wrap:wrap}
+.topbar .grow{flex:1}
+.topbar button{background:none;border:1px solid rgba(255,255,255,.35);color:inherit;border-radius:4px;font:inherit;font-size:12px;padding:2px 8px;cursor:pointer}
+header.site{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:26px;height:66px}
+.mark{font-family:var(--serif);font-size:21px;font-weight:600;text-decoration:none;line-height:1.1}
+.mark small{display:block;font-family:var(--sans);font-size:11.5px;font-weight:500;color:var(--ink-3);letter-spacing:.01em}
+nav.menu{display:flex;gap:22px;flex:1;justify-content:flex-end;font-weight:500;font-size:14.5px}
+nav.menu a{text-decoration:none;color:var(--ink-2)}nav.menu a:hover{color:var(--accent)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:11px 18px;font:600 14.5px var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap}
+.cta:hover{filter:brightness(1.08)}.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+.hero{min-height:calc(100svh - 104px);max-height:860px;display:grid;align-items:center;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:36px;padding-bottom:36px}
+.kicker{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.04;margin:14px 0 18px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p.lead{font-size:18.5px;color:var(--ink-2);max-width:560px;margin:0 0 26px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.facts{border:1px solid var(--line);background:var(--paper);border-radius:4px}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts div:last-child{border-bottom:0}.facts dt{color:var(--ink-3);font-size:13px;padding-top:2px}.facts dd{margin:0;font-weight:500}
+.facts .big{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1}
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+.sec-h{display:grid;grid-template-columns:280px 1fr;gap:40px;margin-bottom:40px}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.sec-h p{margin:0;color:var(--ink-2);font-size:17px;max-width:640px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.why div{padding:22px 24px 6px 0}
+.why b{display:block;font-family:var(--serif);font-size:44px;font-weight:500;line-height:1;margin-bottom:10px;color:var(--accent-2)}
+.why span{color:var(--ink-2);font-size:15px}
+.why small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:6px}
+.tracks{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line)}
+.tracks th,.tracks td{padding:18px 20px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tracks thead th{font:600 12.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);background:var(--bg)}
+.tracks td.nm{width:26%}.tracks td.nm h3{font-size:22px}.tracks td.nm>span{display:block;color:var(--ink-3);font-size:13.5px;margin-top:4px}
+.tracks td.pr{white-space:nowrap;font-family:var(--serif);font-size:24px}.tracks td.pr small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--ink-3)}
+.tracks tr.feat td{background:var(--soft)}
+.tracks .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:middle}
+.curr{display:grid;grid-template-columns:280px 1fr;gap:40px}
+.curr aside{position:sticky;top:96px;align-self:start}
+.curr aside p{color:var(--ink-2)}
+.tabs{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.tabs button{text-align:left;background:none;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:500 14.5px var(--sans);color:var(--ink-2);cursor:pointer}
+.tabs button.on{border-color:var(--accent);color:var(--accent);background:var(--paper)}
+ol.mods{list-style:none;margin:0;padding:0;counter-reset:m;border-top:1px solid var(--ink)}
+ol.mods li{display:grid;grid-template-columns:70px 1fr 130px;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+ol.mods .n{font-family:var(--serif);font-size:30px;color:var(--accent-2);line-height:1}
+ol.mods h3{font-size:21px;margin-bottom:4px}ol.mods p{margin:0;color:var(--ink-2);font-size:15px}
+ol.mods .wk{font-size:13px;color:var(--ink-3);text-align:right}
+.outcomes{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.outcomes p{margin:0;padding:16px 0 16px 34px;border-bottom:1px solid var(--line);position:relative;font-size:16px}
+.outcomes p::before{content:"";position:absolute;left:0;top:23px;width:18px;height:2px;background:var(--accent)}
+.note{margin-top:28px;padding:16px 18px;border-left:3px solid var(--accent-2);background:var(--soft-2);font-size:14.5px;color:var(--ink-2)}
+.cal{width:100%;border-collapse:collapse}
+.cal td,.cal th{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.cal th{font:600 12.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.seats{font-size:13px;color:var(--accent-2);font-weight:600}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-family:var(--serif);font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";font-family:var(--sans);color:var(--accent);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:10px 0 0;color:var(--ink-2);max-width:760px}
+.enq{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+form.e{background:var(--paper);border:1px solid var(--line);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.e label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+form.e label.full{grid-column:1/-1}
+form.e input,form.e select,form.e textarea{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line-2);border-radius:4px;background:var(--bg);color:var(--ink);min-width:0}
+form.e input:focus,form.e select:focus,form.e textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.err{color:#b3352b;font-size:12.5px;min-height:0}
+.ok{grid-column:1/-1;padding:16px;border:1px solid var(--accent-2);background:var(--soft-2);font-size:15px}
+.demo-tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a5600;background:#fbefda;border:1px solid #e9c98d;border-radius:3px;padding:1px 5px}
+footer{padding:40px 0;font-size:14px;color:var(--ink-3)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.mfacts{display:none;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+.mb{display:none;background:none;border:1px solid var(--line-2);border-radius:5px;padding:7px 10px;font:inherit;cursor:pointer;color:var(--ink)}
+@media (max-width:960px){
+ .hero .wrap,.sec-h,.curr,.enq{grid-template-columns:1fr;gap:28px}
+ .curr aside{position:static}
+ .why{grid-template-columns:1fr}
+ .why div{border-bottom:1px solid var(--line);padding:18px 0}
+ .outcomes{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+ .wrap{padding:0 18px}
+ nav.menu{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+ nav.menu.open{display:flex}nav.menu a{padding:14px 18px;border-top:1px solid var(--line)}
+ .mb{display:inline-block;margin-left:auto}
+ header.site .cta{display:none}
+ .hero{min-height:calc(100svh - 104px);max-height:none}
+ .hero .facts{display:none}
+ .topbar .loc,.topbar .long{display:none}
+ .topbar .wrap{flex-wrap:nowrap;gap:10px}
+ .topbar{font-size:12px}
+ .hero .wrap{padding-top:24px;padding-bottom:24px}
+ .hero .mfacts{display:block}
+ .hero h1{font-size:36px}
+ .hero p.lead{font-size:17px}
+ section{padding:56px 0}
+ .tracks thead{display:none}.tracks,.tracks tbody,.tracks tr,.tracks td{display:block;width:100%}
+ .tracks tr{border-bottom:1px solid var(--line)}.tracks td{border:0;padding:8px 18px}.tracks td.nm{padding-top:18px;width:100%}.tracks td:last-child{padding-bottom:18px}
+ ol.mods li{grid-template-columns:44px 1fr;gap:12px}ol.mods .wk{grid-column:2;text-align:left}
+ .cal thead{display:none}.cal,.cal tbody,.cal tr,.cal td{display:block;width:100%}.cal tr{border-bottom:1px solid var(--line);padding:10px 0}.cal td{border:0;padding:3px 0}
+ form.e{grid-template-columns:1fr;padding:18px}
+ .facts div{grid-template-columns:100px 1fr}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Next cohort: <b>AI at Work</b><span class="long">, from Tuesday</span> 9 Feb 2027</span><span class="grow"></span><span class="loc">Nairobi and live online</span><button id="theme" aria-label="Toggle dark mode">Dark mode</button></div></div>
+<header class="site"><div class="wrap"><a class="mark" href="#top">Pentarch AI Academy<small>with Pentarch Training Institute</small></a>
+<nav class="menu" id="menu"><a href="#tracks">Courses and fees</a><a href="#curriculum">Curriculum</a><a href="#outcomes">Outcomes</a><a href="#dates">Dates</a><a href="#faq">Questions</a></nav>
+<button class="mb" id="mb" aria-expanded="false" aria-controls="menu">Menu</button><a class="cta" href="#enquire">Enquire</a></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap"><div>
+<div class="kicker">Practical AI skills for Kenyan teams</div>
+<h1>Use AI at work <em>properly</em>: faster, safer and on your own documents.</h1>
+<p class="lead">Short, hands-on courses taught in Nairobi and live online. Learners work on their own reports, spreadsheets, customer messages and processes, with Kenyan examples from M-Pesa statements to KRA eTIMS.</p>
+<div class="row"><a class="cta" href="#enquire">Book a place or a team workshop</a><a class="cta ghost" href="#curriculum">See the curriculum</a></div><div class="mfacts"><b>AI at Work</b>: 6 weeks, 12 evening sessions · KES 28,000 · up to 25 per class · prepares for Google AI Essentials and Azure AI Fundamentals</div></div>
+<dl class="facts" aria-label="Course facts">
+<div><dt>Flagship</dt><dd><span class="big">AI at Work</span><br>6 weeks · 12 evening sessions</dd></div>
+<div><dt>Fee</dt><dd>KES 28,000 per learner</dd></div>
+<div><dt>Class size</dt><dd>Up to 25, so every project gets feedback</dd></div>
+<div><dt>Prepares for</dt><dd>Google AI Essentials and Microsoft Azure AI Fundamentals</dd></div>
+<div><dt>For teams</dt><dd>2-day in-house workshop, up to 25 staff</dd></div>
+</dl></div></div>
+
+<section><div class="wrap"><div class="sec-h"><h2>Why now</h2><p>Most Kenyan firms already use AI, mostly free tools with no training. The gap is skills, and it is the barrier firms name most often.</p></div>
+<div class="why"><div><b>56.5%</b><span>of Kenyan firms use AI in some form</span><small>CBK CEO survey, November 2026</small></div>
+<div><b>21.9%</b><span>name staff lacking AI skills as a major barrier, more than any other</span><small>CBK CEO survey, November 2026</small></div>
+<div><b>64.5%</b><span>of firms report rising demand for AI, data and digital skills</span><small>CBK CEO survey, November 2026</small></div></div></div></section>
+
+<section id="tracks"><div class="wrap"><div class="sec-h"><h2>Courses and fees</h2><p>Four tracks. Public cohorts run evenings so learners keep working. Corporate workshops are built around your own documents and tools.</p></div>
+<table class="tracks"><thead><tr><th>Course</th><th>Who it is for</th><th>Format</th><th>Fee</th></tr></thead><tbody>
+<tr class="feat"><td class="nm"><h3>AI at Work <span class="tag">Flagship</span></h3><span>Public cohort</span></td><td>Officers, analysts, administrators, communicators and SME owners</td><td>6 weeks, Tuesday and Thursday 6–8 pm, in Nairobi or live online. Final workplace project.</td><td class="pr">KES 28,000<small>per learner · instalments available</small></td></tr>
+<tr><td class="nm"><h3>Corporate workshop</h3><span>In-house</span></td><td>Teams in banks, NGOs, county offices, schools and growing companies</td><td>2 days at your office, up to 25 staff. Built on your own documents, with an AI use policy draft at the end.</td><td class="pr">KES 380,000<small>per group · KES 15,200 per head</small></td></tr>
+<tr><td class="nm"><h3>AI for Managers</h3><span>Leadership session</span></td><td>Directors and heads of department</td><td>1 day: where AI pays, risks and data protection, choosing tools, measuring results.</td><td class="pr">KES 160,000<small>per group of up to 15</small></td></tr>
+<tr><td class="nm"><h3>Data Work Ready</h3><span>Sponsored youth programme</span></td><td>Young people aged 18–30 entering digital and AI data work</td><td>4 weeks, weekdays: digital skills, annotation, transcription, quality, pay and rights, online safety. Paid trial work offered to graduates.</td><td class="pr">KES 22,000<small>per learner · paid by a sponsor</small></td></tr>
+</tbody></table></div></section>
+
+<section id="curriculum"><div class="wrap curr"><aside><h2 style="font-size:36px">Curriculum</h2><p>Every session is hands-on. Learners bring real work and leave with something they can use the next morning.</p>
+<div class="tabs" role="tablist"><button role="tab" class="on" data-t="work" aria-selected="true">AI at Work · 12 sessions</button><button role="tab" data-t="corp" aria-selected="false">Corporate workshop · 2 days</button><button role="tab" data-t="data" aria-selected="false">Data Work Ready · 4 weeks</button></div></aside>
+<ol class="mods" id="mods"></ol></div></section>
+
+<section id="outcomes"><div class="wrap"><div class="sec-h"><h2>What learners can do afterwards</h2><p>Assessed on a workplace project against a written rubric, not on attendance.</p></div>
+<div class="outcomes"><p>Write prompts that give usable first drafts of reports, letters and briefs, and check them for errors</p><p>Summarise long documents, meetings and calls, and turn them into action lists</p><p>Clean and analyse spreadsheet data with AI help, and explain the result in plain language</p><p>Draft customer replies in English and Swahili that match the organisation's tone</p><p>Know what never to paste into a public AI tool, under Kenya's Data Protection Act</p><p>Spot invented facts, figures and sources, and verify before sharing</p><p>Choose between free and paid tools for a task, and estimate the cost</p><p>Write a one-page AI use guideline for their own team</p></div>
+<div class="note">Pentarch AI Academy issues a certificate of completion from Pentarch Training Institute. It does not issue Google or Microsoft certificates; AI at Work prepares learners to sit Google AI Essentials (Coursera) and Microsoft Azure AI Fundamentals, which they book with those providers.</div></div></section>
+
+<section id="dates"><div class="wrap"><div class="sec-h"><h2>Dates</h2><p>Public cohorts for the first half of 2027. Corporate workshops are booked on dates that suit your team.</p></div>
+<table class="cal"><thead><tr><th>Course</th><th>Starts</th><th>Schedule</th><th>Where</th><th>Places</th></tr></thead><tbody>
+<tr><td><b>AI at Work</b>, cohort 1</td><td>Tue 9 Feb 2027</td><td>Tue and Thu, 6–8 pm, 6 weeks</td><td>Nairobi and online</td><td class="seats">25 places</td></tr>
+<tr><td><b>AI for Managers</b></td><td>Fri 19 Mar 2027</td><td>One day, 9 am–4 pm</td><td>Nairobi</td><td class="seats">15 places</td></tr>
+<tr><td><b>AI at Work</b>, cohort 2</td><td>Tue 13 Apr 2027</td><td>Tue and Thu, 6–8 pm, 6 weeks</td><td>Nairobi and online</td><td class="seats">25 places</td></tr>
+<tr><td><b>Data Work Ready</b>, cohort 1</td><td>Mon 3 May 2027</td><td>Mon–Fri, 9 am–1 pm, 4 weeks</td><td>Nairobi</td><td class="seats">Sponsored places</td></tr>
+</tbody></table></div></section>
+
+<section id="faq" class="faq"><div class="wrap"><div class="sec-h"><h2>Questions</h2><p>If yours is not here, send an enquiry and we will reply within one working day.</p></div>
+<details><summary>Do I need a technical background?</summary><p>No. AI at Work is for people who write, analyse, plan or serve customers. If you can use email and a spreadsheet, you can take it.</p></details>
+<details><summary>Which tools do you teach?</summary><p>Mainstream assistants (ChatGPT, Gemini, Claude and Microsoft Copilot), plus AI features inside Google Workspace and Microsoft 365. We compare free and paid versions, so learners choose what their budget allows.</p></details>
+<details><summary>Can our company claim the training levy?</summary><p>Levy claims need training from a NITA-registered trainer. Ask us about Pentarch Training Institute's registration status for your course before you book.</p></details>
+<details><summary>What do I need to bring?</summary><p>A laptop and real work you are allowed to use: a report, a dataset, customer messages with personal details removed. For Data Work Ready, laptops are provided.</p></details>
+<details><summary>Can I pay in instalments?</summary><p>Yes. AI at Work can be paid in two instalments of KES 14,000, by M-Pesa or bank transfer. Every invoice is issued through KRA eTIMS.</p></details>
+<details><summary>How is Data Work Ready funded?</summary><p>Sponsors such as foundations, county programmes and companies pay the fee, so learners study free. Graduates are offered paid trial work on Pentarch data projects, at a guaranteed hourly rate.</p></details>
+</div></section>
+
+<section id="enquire"><div class="wrap enq"><div><h2 style="font-size:40px;line-height:1.1">Book a place or a workshop</h2><p style="color:var(--ink-2);font-size:17px">Tell us which course and how many people. We reply within one working day with dates, an invoice and joining details.</p><p class="note">Demo page: enquiries are saved only in this browser and are not sent anywhere.</p></div>
+<form class="e" id="ef" novalidate>
+<label>Full name<input name="name" autocomplete="name" required></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Organisation <span style="font-weight:400;color:var(--ink-3)">optional</span><input name="org" autocomplete="organization"></label>
+<label>Course<select name="track"><option>AI at Work (KES 28,000)</option><option>Corporate workshop (KES 380,000)</option><option>AI for Managers (KES 160,000)</option><option>Data Work Ready (sponsor)</option></select></label>
+<label>Number of learners<input name="n" type="number" min="1" max="500" value="1"></label>
+<label class="full">Anything we should know <span style="font-weight:400;color:var(--ink-3)">optional</span><textarea name="msg" rows="3"></textarea></label>
+<div class="err full" id="err" role="alert"></div>
+<div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="cta" type="submit">Send enquiry</button><span id="est" style="color:var(--ink-3);font-size:14px"></span></div>
+</form></div></section>
+</main>
+<footer><div class="wrap"><span>Pentarch AI Academy, run with Pentarch Training Institute · by Pentarch Systems</span><span>Nairobi, Kenya · <a href="#" id="reset">Reset demo</a></span></div></footer>
+
+<script>
+const MODS={
+ work:[["Where AI helps, and where it fails","How assistants work, what they get wrong, and the three checks before you trust an answer.","Week 1"],["Prompting that works","Role, task, context, format: rewriting weak prompts into strong ones with your own tasks.","Week 1"],["Writing and editing","Reports, letters, minutes and briefs. Keeping your organisation's voice. Swahili drafts.","Week 2"],["Reading long documents","Summaries, comparisons and question-answering over policies, tenders and contracts.","Week 2"],["Spreadsheets and data","Cleaning data, formulas, pivot summaries and charts with AI help; checking the numbers.","Week 3"],["Meetings and calls","Transcripts, summaries and action lists from Zoom, Teams and phone recordings.","Week 3"],["Customers and WhatsApp","Reply templates, complaint handling and FAQs in English and Swahili; when to hand to a person.","Week 4"],["Research and fact-checking","Finding sources, spotting invented references, and citing properly.","Week 4"],["Data protection and policy","What the Data Protection Act means for AI use; what never to paste; writing a team guideline.","Week 5"],["Automating routine work","Simple workflows with Google Workspace and Microsoft 365; when an automation is worth building.","Week 5"],["Choosing tools and costs","Free versus paid, per-seat pricing in KES, and measuring time saved.","Week 6"],["Project presentations","Each learner presents a workplace project, assessed against the rubric.","Week 6"]],
+ corp:[["Day 1 morning: foundations","What AI can and cannot do, live on your organisation's own documents.","Day 1"],["Day 1 afternoon: writing and analysis","Reports, briefs and spreadsheet work tailored to your teams.","Day 1"],["Day 2 morning: customers and operations","Customer replies, meeting notes and process automation for your departments.","Day 2"],["Day 2 afternoon: policy and roll-out","Data protection, an AI use guideline draft, and a 90-day adoption plan.","Day 2"]],
+ data:[["Digital work foundations","Typing, files, spreadsheets, online safety and professional communication.","Week 1"],["How AI is trained","Why labelled data matters; classification, entities, boxes, transcription and ranking.","Week 2"],["Swahili and Sheng data tasks","Hands-on labelling and transcription with quality checks and agreement scores.","Week 2"],["Quality and speed","Following guidelines, reviewer feedback, and accuracy targets buyers expect.","Week 3"],["Pay, contracts and rights","Reading a contract, hourly floors, M-Pesa payouts, and saying no to harmful content.","Week 3"],["Trial project","A paid trial batch on a real project, reviewed and scored.","Week 4"]]};
+const mods=document.getElementById('mods');
+function show(t){mods.innerHTML=MODS[t].map((m,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><div><h3>${m[0]}</h3><p>${m[1]}</p></div><span class="wk">${m[2]}</span></li>`).join('');document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));show('work');
+const mb=document.getElementById('mb'),menu=document.getElementById('menu');mb.onclick=()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)};menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+const th=document.getElementById('theme');const setT=t=>{document.documentElement.dataset.theme=t;th.textContent=t==='dark'?'Light mode':'Dark mode';localStorage.setItem('pta-theme',t)};setT(localStorage.getItem('pta-theme')||'light');th.onclick=()=>setT(document.documentElement.dataset.theme==='dark'?'light':'dark');
+const f=document.getElementById('ef'),err=document.getElementById('err'),est=document.getElementById('est');
+const price={0:28000,1:380000,2:160000,3:22000};
+function estimate(){const i=f.track.selectedIndex,n=Math.max(1,+f.n.value||1);let t=i===1?Math.ceil(n/25)*380000:i===2?Math.ceil(n/15)*160000:price[i]*n;est.textContent=`Estimated fee: KES ${t.toLocaleString('en-KE')}${i===3?' (paid by sponsor)':''}`}
+f.track.onchange=estimate;f.n.oninput=estimate;estimate();
+f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const ph=(d.phone||'').replace(/\D/g,'');const problems=[];
+ if((d.name||'').trim().length<3)problems.push('your full name');if(!/^(254[17]\d{8}|0[17]\d{8})$/.test(ph))problems.push('a Kenyan phone number');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||''))problems.push('a valid email');
+ if(problems.length){err.textContent='Please add '+problems.join(', ')+'.';return}err.textContent='';
+ const list=JSON.parse(localStorage.getItem('pta-enquiries')||'[]');list.push(Object.assign(d,{at:new Date().toISOString()}));localStorage.setItem('pta-enquiries',JSON.stringify(list));
+ f.innerHTML=`<div class="ok"><b>Thank you, ${d.name.split(' ')[0].replace(/[<>&]/g,'')}.</b> Your enquiry for ${d.track.replace(/ \(.*/,'')} is recorded. <span class="demo-tag">demo</span><br>In the live site our team would reply within one working day. ${list.length} enquir${list.length>1?'ies':'y'} saved in this browser.</div>`};
+document.getElementById('reset').onclick=e=>{e.preventDefault();localStorage.removeItem('pta-enquiries');localStorage.removeItem('pta-theme');location.reload()};
+</script>
+</body>
+</html>
