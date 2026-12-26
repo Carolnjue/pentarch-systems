@@ -1,0 +1,200 @@
+{
+  "slug": "duka-workbook",
+  "name": "Pentarch Duka Workbook",
+  "category": "Spreadsheet for shops",
+  "format": "Microsoft Excel workbook (.xlsx)",
+  "tagline": "Run your duka in one Excel file.",
+  "summary": "Pentarch Duka Workbook is an Excel workbook for small shops that are not ready for a POS. The shopkeeper types in items, deliveries, daily sales and expenses; the workbook works out stock on hand, offers, loyalty points and tiers, what credit customers owe and for how long, profit for the day and the month, best sellers, slow movers, stock to reorder and a VAT summary, with a dashboard of charts. Every result is a live formula, the formula cells are protected, and the guide on the first sheet is in English and Kiswahili.",
+  "targetBuyers": [
+    "Dukas, mini-marts and kiosks keeping sales in a notebook",
+    "Agrovets, hardware shops, chemists' counters and cosmetics shops with a few hundred items",
+    "Shops that sell on credit to regular customers and need to see who owes what",
+    "Owners who want offers and loyalty points without buying a POS",
+    "Business trainers, SACCOs and programmes that teach record-keeping to small traders"
+  ],
+  "featureGroups": [
+    {
+      "name": "Daily records",
+      "features": [
+        "Items list with buy and sell prices, VAT class and reorder level",
+        "Stock in with supplier and invoice number",
+        "Daily sales with dropdowns for item and payment: M-Pesa, cash or credit",
+        "Expenses by category: rent, KPLC tokens, wages, transport, permits",
+        "Data checks stop wrong dates, quantities and duplicate item codes"
+      ]
+    },
+    {
+      "name": "Offers that apply themselves",
+      "features": [
+        "Percentage off an item, a category or the whole shop",
+        "Buy X, get Y free, worked out from the quantity sold",
+        "Happy hour between set times",
+        "Start and end dates, with each offer shown as running, upcoming or ended",
+        "Times used and discount given for every offer"
+      ]
+    },
+    {
+      "name": "Loyalty",
+      "features": [
+        "Points per KES 100 spent, set by the shop",
+        "Redemption threshold and point value",
+        "Bronze, Silver and Gold tiers by points earned",
+        "SMS-ready messages in Kiswahili and English",
+        "A list of only the customers who can redeem, ready to paste into a bulk SMS tool"
+      ]
+    },
+    {
+      "name": "Credit customers",
+      "features": [
+        "Balance per customer from credit sales and payments received",
+        "Ageing in 0–30, 31–60, 61–90 and over 90 days",
+        "Credit limits with over-limit and overdue flags",
+        "Payments recorded on the same sheet"
+      ]
+    },
+    {
+      "name": "Results",
+      "features": [
+        "Profit for the day and the month after expenses",
+        "Best sellers and slow movers for the month",
+        "Stock to reorder with a suggested order quantity",
+        "VAT summary: standard-rated, zero-rated and exempt sales, output and input VAT",
+        "Dashboard with headline figures and four charts"
+      ]
+    },
+    {
+      "name": "Built like a commercial template",
+      "features": [
+        "Light theme in Pentarch Systems colours with frozen headers",
+        "Named ranges throughout, so formulas read in plain words",
+        "Formula cells protected without a password",
+        "Print set up for A4 with titles repeated on every page",
+        "Guide in English and Kiswahili on the first sheet"
+      ]
+    }
+  ],
+  "emulates": {
+    "company": "Microsoft's Excel templates for inventory and sales tracking, with offer and loyalty features usually found in retail POS apps",
+    "simplified": [
+      "No barcode scanning or receipt printing (that is Pentarch POS)",
+      "One shop per workbook; start a new copy for each period",
+      "SMS messages are prepared for copying, not sent from Excel"
+    ],
+    "addedForKenya": [
+      "M-Pesa, cash and credit as payment types, with the M-Pesa code on each sale",
+      "VAT classes Standard, Exempt and Zero-rated, with VAT switched off for shops not registered",
+      "Kiswahili guide and SMS messages",
+      "Kenyan duka sample: unga, sukuma wiki, KPLC tokens and the county business permit"
+    ],
+    "improved": [
+      "Offers apply by date and time through formulas, not by hand",
+      "Credit ageing clears the oldest debt first, as a shopkeeper would",
+      "Every result is a formula and is protected, so the numbers can be trusted at closing time"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Do I need to know Excel formulas?",
+      "a": "No. Type into the white cells and pick from the dropdowns. The formulas are already in place and protected."
+    },
+    {
+      "q": "Which programs does it open in?",
+      "a": "Excel 2016 or later, Excel for Microsoft 365 and LibreOffice Calc. The sample was recalculated in LibreOffice with no formula errors."
+    },
+    {
+      "q": "What if my shop is not registered for VAT?",
+      "a": "Set \"Registered for VAT?\" to No on the first sheet. VAT shows as zero everywhere and profit is worked out on the full price."
+    },
+    {
+      "q": "How do offers work?",
+      "a": "Add an offer with its type, the item, category or whole shop it applies to, and its dates (and hours for a happy hour). Every sale that matches gets the discount automatically. If two offers match, the lower one on the list applies."
+    },
+    {
+      "q": "How many records can it hold?",
+      "a": "4,000 sale lines, 600 deliveries, 400 expenses, 200 items, 300 loyalty members and 60 credit customers, enough for about two months of a busy duka."
+    },
+    {
+      "q": "Is the VAT summary ready to file?",
+      "a": "It gives the month's figures a VAT3 return needs. Confirm each item's VAT class and file on iTax yourself or through your accountant."
+    },
+    {
+      "q": "Does it send SMS messages?",
+      "a": "No. It prepares the messages and the numbers to send them to; paste them into your bulk SMS service. Keep customer numbers only with their consent."
+    },
+    {
+      "q": "Can I change a formula or the layout?",
+      "a": "Yes. The sheets are protected without a password: Review › Unprotect Sheet. Protect them again afterwards."
+    }
+  ],
+  "videoScript": {
+    "duration": "70 seconds",
+    "shots": [
+      {
+        "t": "0–8 s",
+        "screen": "Start here",
+        "action": "Type the shop name; set VAT to Yes.",
+        "voice": "Pentarch Duka Workbook runs a small shop in one Excel file."
+      },
+      {
+        "t": "8–18 s",
+        "screen": "Items",
+        "action": "Add an item with prices and reorder level; on-hand stock fills in.",
+        "voice": "List your items once. Stock on hand keeps itself up to date."
+      },
+      {
+        "t": "18–32 s",
+        "screen": "Daily sales",
+        "action": "Pick cooking oil, quantity 2, M-Pesa; the Christmas offer and VAT appear.",
+        "voice": "Record each sale. Price, offer, VAT and profit fill in on their own."
+      },
+      {
+        "t": "32–42 s",
+        "screen": "Offers",
+        "action": "Add a 6 to 8 pm happy hour on drinks; an evening soda sale picks it up.",
+        "voice": "Offers apply themselves inside their dates and hours."
+      },
+      {
+        "t": "42–52 s",
+        "screen": "Loyalty, then Credit customers",
+        "action": "SMS list of customers who can redeem; ageing bands for credit.",
+        "voice": "Loyalty points, SMS messages, and who owes you and since when."
+      },
+      {
+        "t": "52–64 s",
+        "screen": "Summary and Dashboard",
+        "action": "Day and month profit, best sellers, stock to reorder, VAT summary and charts.",
+        "voice": "At closing time, see profit, what to reorder and your VAT."
+      },
+      {
+        "t": "64–70 s",
+        "screen": "Demo page",
+        "action": "Download button.",
+        "voice": "Pentarch Duka Workbook, by Pentarch Systems."
+      }
+    ]
+  },
+  "download": "pentarch-duka-workbook.xlsx",
+  "screenshots": [
+    "credit-customers.png",
+    "daily-sales.png",
+    "dashboard.png",
+    "expenses.png",
+    "items.png",
+    "loyalty.png",
+    "offers.png",
+    "page-1366.png",
+    "page-1440.png",
+    "page-390.png",
+    "page-sheets-1366.png",
+    "page-sheets-1440.png",
+    "page-sheets-390.png",
+    "page-zoom-1366.png",
+    "page-zoom-1440.png",
+    "page-zoom-390.png",
+    "start-here.png",
+    "stock-in.png",
+    "summary.png"
+  ],
+  "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/duka-workbook/",
+  "brandLine": "by Pentarch Systems"
+}

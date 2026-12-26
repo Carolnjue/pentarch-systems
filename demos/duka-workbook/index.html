@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pentarch Duka Workbook · Excel for small shops · by Pentarch Systems</title>
+<meta name="description" content="An Excel workbook for small shops: items, stock, daily sales with M-Pesa, automatic offers, loyalty points, credit customers, expenses, profit, VAT and a dashboard. Every figure is a live formula.">
+<style>
+@font-face { font-family: 'IBM Plex Sans'; src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url(fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url(fonts/ibm-plex-sans-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+:root { --ink: #0A1530; --navy: #1F3C7A; --teal: #14B1AC; --teal-d: #087470; --coral: #EE4B3B; --sun: #F6B22C; --paper: #F7F5F0; --line: #E4E0D7; --body: #3D475C; --mute: #646E82; --calc: #EEF2F8; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 16px/1.6 'IBM Plex Sans', system-ui, sans-serif; color: var(--body); background: #fff; }
+a { color: var(--teal-d); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 5; }
+header.top .wrap { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+.word { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -.01em; font-size: 18px; }
+.word span { color: var(--teal-d); }
+.by { color: var(--mute); font-size: 13px; }
+.grow { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: #fff; }
+.btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn.primary:hover { background: var(--ink); }
+.btn svg { width: 18px; height: 18px; }
+.hero { background: var(--paper); border-bottom: 1px solid var(--line); border-top: 4px solid var(--teal); }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+.eyebrow { font: 500 13px/1 'IBM Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-d); margin: 0 0 14px; }
+h1 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.1; color: var(--ink); margin: 0 0 18px; letter-spacing: -.02em; }
+h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; color: var(--ink); margin: 0 0 10px; letter-spacing: -.01em; }
+h3 { font-size: 18px; color: var(--ink); margin: 0 0 6px; }
+.lead { font-size: 18px; margin: 0 0 26px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.note { font-size: 13px; color: var(--mute); margin-top: 14px; }
+.hero figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 18px 40px -24px rgba(10, 21, 48, .35); }
+section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+section.tint { background: var(--paper); }
+.intro { max-width: 720px; margin-bottom: 32px; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.facts div { padding: 18px 20px; border-left: 1px solid var(--line); }
+.facts div:first-child { border-left: 0; }
+.facts b { display: block; font-size: 26px; color: var(--ink); line-height: 1.2; }
+.facts span { font-size: 14px; color: var(--mute); }
+.sheets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.sheet { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.sheet button { all: unset; cursor: zoom-in; display: block; border-bottom: 1px solid var(--line); background: #fff; }
+.sheet button img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; }
+.sheet button:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+.sheet .cap { padding: 16px 18px 18px; }
+.sheet .cap p { margin: 0; font-size: 15px; }
+.tag { display: inline-block; font: 500 12px/1 'IBM Plex Mono', monospace; color: var(--teal-d); background: #DDF4F2; padding: 5px 8px; border-radius: 5px; margin-bottom: 8px; }
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; padding: 0; margin: 0; }
+.steps li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; margin-bottom: 12px; }
+.steps p { margin: 0; font-size: 15px; }
+.offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.offers div { border-top: 4px solid var(--sun); background: #fff; border-radius: 0 0 10px 10px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px; }
+.offers p { margin: 0; font-size: 15px; }
+.sw { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.sw ol { margin: 0; padding-left: 20px; }
+.sw li { margin-bottom: 8px; font-size: 15px; }
+details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+details summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 34px; display: flex; align-items: center; }
+details p { margin: 8px 0 0; font-size: 15px; }
+footer { padding: 32px 0 48px; font-size: 14px; color: var(--mute); }
+footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+dialog { border: 0; padding: 0; border-radius: 10px; max-width: min(1400px, 96vw); max-height: 92vh; overflow: auto; box-shadow: 0 30px 80px rgba(10, 21, 48, .45); }
+dialog::backdrop { background: rgba(10, 21, 48, .7); }
+dialog .bar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; background: #fff; border-bottom: 1px solid var(--line); font-weight: 600; color: var(--ink); }
+dialog .bar button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: #fff; border-radius: 8px; font-size: 22px; cursor: pointer; color: var(--ink); }
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 32px; padding-top: 36px; padding-bottom: 40px; }
+  .sheets, .steps, .offers, .sw { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:nth-child(3) { border-left: 0; }
+  .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  section { padding: 44px 0; }
+  .by { display: none; }
+}
+@media (max-width: 480px) {
+  .wrap { padding: 0 18px; }
+  header.top .btn { padding: 0 12px; font-size: 14px; }
+  .actions .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="word" href="#top">Pentarch <span>Duka Workbook</span></a><span class="by">by Pentarch Systems</span><span class="grow"></span>
+  <a class="btn primary" href="pentarch-duka-workbook.xlsx" download>Download</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Excel workbook for small shops</p>
+    <h1>Run your duka in one Excel file.</h1>
+    <p class="lead">Record what comes in and what you sell. The workbook works out stock, offers, loyalty points, who owes you, profit and VAT, with a dashboard for the month. For shops that are not ready for a POS.</p>
+    <div class="actions">
+      <a class="btn primary" href="pentarch-duka-workbook.xlsx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download the sample workbook</a>
+      <a class="btn" href="#sheets">See every sheet</a>
+    </div>
+    <p class="note">Sample shop: Baraka Mini-Mart, with six weeks of fictional sales. Opens in Excel 2016 or later and LibreOffice Calc. File size about 1 MB.</p>
+  </div>
+  <figure><img src="thumbs/dashboard.webp" width="900" height="415" alt="The Dashboard sheet: sales, profit, money owed and items to reorder, with charts for the last 14 days, weekly results, best sellers and how customers paid."></figure>
+</div></div>
+
+<section><div class="wrap">
+  <div class="facts" aria-label="What the sample contains">
+    <div><b>10 sheets</b><span>from items to dashboard</span></div>
+    <div><b>Live formulas</b><span>no typed results anywhere</span></div>
+    <div><b>3 kinds of offer</b><span>applied by date and time</span></div>
+    <div><b>English and Kiswahili</b><span>guide on the first sheet</span></div>
+  </div>
+</div></section>
+
+<section class="tint" id="sheets"><div class="wrap">
+  <div class="intro"><h2>What is inside</h2><p>White cells are for typing. Tinted cells are worked out by formula and protected, so a busy day at the counter cannot break them. Tap a picture to see it full size.</p></div>
+  <div class="sheets">
+    <article class="sheet"><button data-full="shots/start-here.png" aria-label="Enlarge: Start here"><img loading="lazy" src="thumbs/start-here.webp" width="900" height="1053" alt="Start here sheet with shop settings, colour key and the guide in English and Kiswahili."></button><div class="cap"><span class="tag">Start here</span><h3>Settings and guide</h3><p>Shop name, VAT on or off, loyalty points and tiers, and an eight-step guide in English and Kiswahili.</p></div></article>
+    <article class="sheet"><button data-full="shots/items.png" aria-label="Enlarge: Items"><img loading="lazy" src="thumbs/items.webp" width="900" height="395" alt="Items sheet listing products with buy and sell prices, VAT class, stock on hand and reorder status."></button><div class="cap"><span class="tag">Items</span><h3>Your price list and stock</h3><p>Buy and sell prices, VAT class (Standard, Exempt or Zero-rated) and reorder level. Stock on hand, margin and stock value update themselves.</p></div></article>
+    <article class="sheet"><button data-full="shots/stock-in.png" aria-label="Enlarge: Stock in"><img loading="lazy" src="thumbs/stock-in.webp" width="900" height="539" alt="Stock in sheet with deliveries, suppliers, invoice numbers and input VAT."></button><div class="cap"><span class="tag">Stock in</span><h3>Goods received</h3><p>Each delivery adds to stock. Keep the supplier invoice number; input VAT is worked out for the VAT summary.</p></div></article>
+    <article class="sheet"><button data-full="shots/daily-sales.png" aria-label="Enlarge: Daily sales"><img loading="lazy" src="thumbs/daily-sales.webp" width="900" height="361" alt="Daily sales sheet with dropdowns for item and payment, offers applied, VAT, cost and profit per line."></button><div class="cap"><span class="tag">Daily sales</span><h3>Sales with M-Pesa, cash or credit</h3><p>Pick the item and how the customer paid. Price, offer, VAT and profit fill in. Add a phone number for loyalty points, or a name for credit.</p></div></article>
+    <article class="sheet"><button data-full="shots/offers.png" aria-label="Enlarge: Offers"><img loading="lazy" src="thumbs/offers.webp" width="900" height="257" alt="Offers sheet with a percentage offer, buy X get Y, a happy hour, their dates and how often each was used."></button><div class="cap"><span class="tag">Offers</span><h3>Offers that apply themselves</h3><p>Percentage off, buy X get Y free, or a happy hour, each with dates. The sheet shows which are running and the discount each has given.</p></div></article>
+    <article class="sheet"><button data-full="shots/loyalty.png" aria-label="Enlarge: Loyalty"><img loading="lazy" src="thumbs/loyalty.webp" width="900" height="367" alt="Loyalty sheet with points, tiers and SMS messages, and a list of customers who can redeem."></button><div class="cap"><span class="tag">Loyalty</span><h3>Points, tiers and SMS</h3><p>Points per KES 100 spent, Bronze, Silver and Gold tiers, and a ready-to-send SMS list of customers who can redeem.</p></div></article>
+    <article class="sheet"><button data-full="shots/credit-customers.png" aria-label="Enlarge: Credit customers"><img loading="lazy" src="thumbs/credit-customers.webp" width="900" height="308" alt="Credit customers sheet with balances, ageing in 30-day bands, status and payments received."></button><div class="cap"><span class="tag">Credit customers</span><h3>Who owes you, and since when</h3><p>Balances aged 0–30, 31–60, 61–90 and over 90 days, with credit limits flagged. Record each payment on the same sheet.</p></div></article>
+    <article class="sheet"><button data-full="shots/expenses.png" aria-label="Enlarge: Expenses"><img loading="lazy" src="thumbs/expenses.webp" width="900" height="786" alt="Expenses sheet listing rent, KPLC tokens, wages, transport and permits."></button><div class="cap"><span class="tag">Expenses</span><h3>Running costs</h3><p>Rent, KPLC tokens, wages, transport, permits and charges, so net profit is real profit.</p></div></article>
+    <article class="sheet"><button data-full="shots/summary.png" aria-label="Enlarge: Summary"><img loading="lazy" src="thumbs/summary.webp" width="900" height="644" alt="Summary sheet with results for the day and month, VAT summary, best sellers, slow movers and stock to reorder."></button><div class="cap"><span class="tag">Summary</span><h3>Day and month at a glance</h3><p>Profit, payment mix, best sellers, slow movers, stock to reorder and a VAT summary for the month. Change the date to look back.</p></div></article>
+    <article class="sheet"><button data-full="shots/dashboard.png" aria-label="Enlarge: Dashboard"><img loading="lazy" src="thumbs/dashboard.webp" width="900" height="415" alt="Dashboard sheet with headline figures and four charts."></button><div class="cap"><span class="tag">Dashboard</span><h3>Charts for the month</h3><p>Sales and profit over 14 days and by week, best sellers and how customers paid.</p></div></article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="intro"><h2>How to start</h2><p>Try it with the sample shop first, then make it yours.</p></div>
+  <ol class="steps">
+    <li><h3>Download and open</h3><p>Open the file in Excel or LibreOffice Calc. If Excel shows "Enable editing", click it.</p></li>
+    <li><h3>Set up your shop</h3><p>On <b>Start here</b>, type your shop name and location, and set VAT to Yes or No.</p></li>
+    <li><h3>Clear the sample</h3><p>On each sheet, select the white cells and press Delete. The formulas stay in place.</p></li>
+    <li><h3>Add your items</h3><p>List each product once on <b>Items</b>, with your prices, VAT class, opening stock and reorder level.</p></li>
+    <li><h3>Record the day</h3><p>Add deliveries on <b>Stock in</b>, each sale on <b>Daily sales</b>, and costs on <b>Expenses</b>.</p></li>
+    <li><h3>Read the results</h3><p>Check <b>Summary</b> and <b>Dashboard</b> at closing time: profit, what to reorder and who owes you.</p></li>
+  </ol>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <div class="intro"><h2>Three kinds of offer</h2><p>Set an offer once with its dates. Every sale inside the dates gets it automatically, and the offer shows how many times it was used.</p></div>
+  <div class="offers">
+    <div><h3>Percentage off</h3><p>For example, 10% off cooking oil from 15 to 31 December, or 5% off everything on Jamhuri Day.</p></div>
+    <div><h3>Buy X, get Y free</h3><p>For example, buy 5 bars of soap and get 1 free. The free units are worked out from the quantity sold.</p></div>
+    <div><h3>Happy hour</h3><p>For example, 20% off drinks between 6 and 8 pm. It applies to an item, a category or the whole shop.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap sw">
+  <div><h2>Kwa Kiswahili</h2><p>Mwongozo kamili wa Kiswahili uko kwenye karatasi ya kwanza, <b>Start here</b>.</p></div>
+  <ol>
+    <li>Pakua faili na ulifungue kwenye Excel au LibreOffice.</li>
+    <li>Andika jina la duka lako na uchague kama umesajiliwa kwa VAT.</li>
+    <li>Futa data ya mfano kwenye visanduku vyeupe; fomula hubaki.</li>
+    <li>Andika bidhaa zako, mzigo unaoingia na mauzo ya kila siku.</li>
+    <li>Angalia Muhtasari na Dashibodi: faida, bidhaa za kuagiza na madeni.</li>
+  </ol>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Do I need to know Excel formulas?</summary><p>No. You type into the white cells and pick from dropdowns. The formulas are already in place and protected.</p></details>
+  <details><summary>What if my shop is not registered for VAT?</summary><p>Set "Registered for VAT?" to No on Start here. VAT then shows as zero everywhere, and profit is worked out on the full price.</p></details>
+  <details><summary>How many sales can it hold?</summary><p>The sample has room for 4,000 sale lines, 600 deliveries, 400 expenses and 200 items, enough for about two months of a busy duka. Start a new copy for each period and keep the old one as your record.</p></details>
+  <details><summary>Can I change a formula?</summary><p>Yes. The sheets are protected without a password: Review › Unprotect Sheet. Protect it again when you are done.</p></details>
+  <details><summary>Is the VAT summary ready to file?</summary><p>It gives the figures a VAT3 return needs for the month (standard-rated, zero-rated and exempt sales, output and input VAT). Confirm each item's VAT class and file on iTax yourself or through your accountant.</p></details>
+  <details><summary>Does it send the SMS messages?</summary><p>No. It prepares the messages and the list of numbers; paste them into your bulk SMS service. Keep customer numbers only with their consent.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span><b>Pentarch Duka Workbook</b> by Pentarch Systems</span><span>Sample data is fictional; phone numbers are masked.</span></div></footer>
+
+<dialog id="zoom" aria-label="Sheet picture"><div class="bar"><span id="zoom-t"></span><button type="button" aria-label="Close" id="zoom-x">×</button></div><img id="zoom-i" alt=""></dialog>
+<script>
+const d = document.getElementById('zoom'), img = document.getElementById('zoom-i'), t = document.getElementById('zoom-t');
+document.querySelectorAll('.sheet button').forEach((b) => b.addEventListener('click', () => { img.src = b.dataset.full; img.alt = b.querySelector('img').alt; t.textContent = b.getAttribute('aria-label').replace('Enlarge: ', ''); d.showModal(); }));
+document.getElementById('zoom-x').addEventListener('click', () => d.close());
+d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+</script>
+</body>
+</html>

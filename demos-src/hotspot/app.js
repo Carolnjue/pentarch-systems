@@ -175,7 +175,7 @@
       ${pst.err ? `<div class="cp-err">${esc(pst.err)}</div>` : ''}<button class="cp-go" data-a="cpRedeem">Connect</button>
       <p class="cp-note">Tip: unused codes are listed under Vouchers in the admin.</p></div>`;
     if (pst.step === 'points') { const b = buyers()[pst.ph]; return head + `<div class="cp-pay"><button class="cp-back" data-a="cpBack">${ic('chevron-left')}Packages</button><h3 class="cp-h3">Loyalty points</h3>
-      <input class="cp-in" id="cpPPh" type="tel" placeholder="07XX XXX XXX" value="${esc(pst.ph)}"><button class="cp-go ghost" data-a="cpCheck">Check points</button>
+      <input class="cp-in" id="cpPPh" type="tel" placeholder="07XX XXX XXX" value="${esc(pst.ph)}"><button class="cp-go ghost" data-a="cpCheck">Check points</button><button class="cp-back" style="color:#56534a;align-self:center" data-a="cpDemoBuyer">Demo: use a regular buyer's number</button>
       ${pst.ph ? (b ? `<div class="cp-sum"><b>${b.points} points</b><span>${b.n} purchases · 1 point per KES ${d().loyalty.per}</span></div>${d().loyalty.rewards.map((rw) => `<button class="cp-p" data-a="cpRedeemPts" data-id="${rw.id}" ${b.points < rw.pts ? 'disabled' : ''}><span class="cp-pn"><b>${esc(P(rw.pkg).name)} free</b><small>${rw.pts} points</small></span><span class="cp-pr"><b>${b.points >= rw.pts ? 'Redeem' : 'Need ' + (rw.pts - b.points)}</b></span></button>`).join('')}` : `<div class="cp-err">No purchases found for ${esc(phone(pst.ph))}.</div>`) : ''}</div>`; }
     return '';
   };
@@ -201,7 +201,8 @@
   act.cpReset = () => { pst.step = 'list'; pst.sess = null; cp(); };
   act.cpVoucher = () => { pst.step = 'voucher'; pst.err = ''; cp(); };
   act.cpPoints = () => { pst.step = 'points'; pst.err = ''; cp(); };
-  act.cpCheck = () => { const v = ($('#cpPPh').value || '').replace(/\s/g, ''); if (!okPhone(v)) { K.toast('Enter a valid number', 'bad'); return; } pst.ph = v.replace(/^\+?254/, '0'); cp(); };
+  act.cpCheck = () => { const raw = ($('#cpPPh').value || '').trim(); const v = raw.replace(/\s/g, ''); if (!okPhone(raw) && !okPhone(v)) { K.toast('Enter a valid number', 'bad'); return; } const hit = Object.keys(buyers()).find((p) => p.replace(/\s/g, '') === v.replace(/^\+?254/, '0')); pst.ph = hit || v.replace(/^\+?254/, '0'); cp(); };
+  act.cpDemoBuyer = () => { const b = Object.values(buyers()).sort((a, c) => c.points - a.points)[0]; if (b) { pst.ph = b.phone; cp(); } };
   act.cpPay = () => {
     const v = ($('#cpPh').value || '').replace(/\s/g, '');
     if (!okPhone(v)) { pst.err = 'Enter a Safaricom or Airtel number, e.g. 0700 000 678'; pst.ph = v; cp(); return; }
@@ -648,7 +649,7 @@
     `<div class="grid g-1-2 portal-wrap"><div><div class="phone" data-tour="agent"><div class="notch"></div><div class="status"><span>${time(Date.now())}</span><span>${ic('signal')}</span></div><div class="screen" id="agScreen" style="position:relative">${agScreen()}</div></div></div>
     <div class="stack"><div class="panel"><header><h3>Log in as an agent</h3></header><div class="body"><div class="chips">${d().resellers.filter((g) => g.active).map((g) => `<button class="chip" data-a="agAs" data-id="${g.id}">${esc(g.name)} · ${esc(g.area)}</button>`).join('')}</div><p class="small faint" style="margin-bottom:0">Paused resellers cannot log in. Agents sign in with their phone number and a PIN you set.</p></div></div><div id="agSide">${agSide()}</div></div></div>`;
   act.agAs = (el) => { const g = R(el.dataset.id); ag.id = g.id; ag.ph = g.phone; ag.step = 'home'; ag.err = ag.msg = ''; agR(); };
-  act.agLogin = () => { const ph = ($('#agPh').value || '').replace(/\s/g, '').replace(/^\+?254/, '0'); ag.ph = ph; const g = d().resellers.find((x) => x.phone === ph || (K.masked(x.phone) && ph === '0700000' + x.phone.slice(-3))); if (!g) { ag.err = 'This number is not registered as an agent.'; agR(); return; } if (!g.active) { ag.err = 'Your agent account is paused. Call ' + d().settings.support + '.'; agR(); return; } if ($('#agPin').value !== '1234') { ag.err = 'Wrong PIN.'; agR(); return; } ag.id = g.id; ag.err = ''; ag.step = 'home'; agR(); };
+  act.agLogin = () => { const ph = ($('#agPh').value || '').replace(/\s/g, '').replace(/^\+?254/, '0'); ag.ph = ph; const g = d().resellers.find((x) => x.phone === ph || x.phone.replace(/\s/g, '') === ph || (K.masked(x.phone) && ph === '0700000' + x.phone.slice(-3))); if (!g) { ag.err = 'This number is not registered as an agent.'; agR(); return; } if (!g.active) { ag.err = 'Your agent account is paused. Call ' + d().settings.support + '.'; agR(); return; } if ($('#agPin').value !== '1234') { ag.err = 'Wrong PIN.'; agR(); return; } ag.id = g.id; ag.err = ''; ag.step = 'home'; agR(); };
   act.agOut = () => { ag.step = 'login'; ag.id = ''; agR(); };
   act.agGo = (el) => { ag.step = el.dataset.s; ag.err = ag.msg = ''; agR(); };
   act.agSell = () => {

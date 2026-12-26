@@ -47,11 +47,12 @@
       const plan = biz ? (r.chance(0.7) ? plans[5] : plans[6]) : (z.id === 'z3' || z.id === 'z6') && r.chance(0.35) ? plans[4] : plans[[0, 0, 1, 1, 1, 2, 2, 3][r.int(0, 7)]];
       const installed = now - r.int(20, 900) * D;
       const behaviour = r(); // payer type
+      const ei = r.int(0, 3); // estate within the zone; customers sit around their estate
       const c = {
         id: 'c' + (i + 1), acc: 'TF' + ++accNo, name: biz ? r.pick(BIZ) : first + ' ' + last, contact: biz ? first + ' ' + last : '', kind: biz ? 'Business' : 'Home',
         phones: [MK(r.pick(['0712', '0722', '0733', '0741', '0757', '0768', '0790', '0110', '0701', '0729', '0745']) + r.int(100000, 999999))], email: biz ? '' : (first + '.' + last).toLowerCase() + r.int(1, 99) + '@gmail.com',
-        zone: z.id, lat: +(z.lat + (r() - 0.5) * 0.026).toFixed(5), lng: +(z.lng + (r() - 0.5) * 0.026).toFixed(5),
-        address: `${r.pick(['House', 'Apt', 'Unit', 'Shop'])} ${r.pick(['A', 'B', 'C', 'D'])}${r.int(1, 40)}, ${r.pick(ESTATES[z.id])}, ${ROADS[z.id]}`,
+        zone: z.id, lat: +(z.lat + [-1, 1, -1, 1][ei] * 0.0075 + (r() - 0.5) * 0.009).toFixed(5), lng: +(z.lng + [-1, -1, 1, 1][ei] * 0.0075 + (r() - 0.5) * 0.009).toFixed(5),
+        address: `${r.pick(['House', 'Apt', 'Unit', 'Shop'])} ${r.pick(['A', 'B', 'C', 'D'])}${r.int(1, 40)}, ${ESTATES[z.id][ei]}, ${ROADS[z.id]}`,
         plan: plan.id, status: 'active', installed, pppoe: { user: '', pass: '' }, ip: '', pop: 'pop' + z.id.slice(1),
         equip: plan.type === 'Fixed wireless' ? [{ type: 'CPE', model: r.pick(['Ubiquiti LiteBeam 5AC Gen2', 'Mikrotik SXTsq 5 ac']), serial: ser('UB') }, { type: 'Router', model: r.pick(RTR), serial: ser('TP') }] : [{ type: 'ONU', model: r.pick(ONU), serial: ser('HWTC') }, { type: 'Router', model: r.pick(RTR), serial: ser('TP') }],
         wa: r.chance(0.86), waGroup: false, points: 0, tags: [], notes: '', churned: 0, beh: behaviour, ref: '',
@@ -160,6 +161,15 @@
     ];
     const referrals = leads.filter((l) => l.ref).map((l, i) => ({ id: 'rf' + (i + 1), referrer: l.ref, lead: l.id, name: l.name, status: l.stage === 'won' ? (i % 2 ? 'rewarded' : 'installed') : 'pending', reward: 500, t: l.created }));
     const sms = [];
+    const waLog = []; const wl = (key, type, text, t, cust) => waLog.push({ id: 'wl' + waLog.length, t, key, type, text, cust: cust || '' });
+    customers.filter((c) => c.wa && c.waGroup && c.installed > now - 30 * D).forEach((c) => wl(c.zone, 'join', `${c.name} added (invite link sent)`, c.installed + 2 * H, c.id));
+    customers.filter((c) => c.status === 'disconnected').forEach((c) => { if (c.waGroup) wl(c.zone, 'leave', `${c.name} removed: account disconnected`, c.churned + 6 * H, c.id); c.waGroup = false; });
+    wl('z1', 'message', 'Tandaza: planned maintenance in Kasarani tonight 1–3 am on the Kasarani OLT. Short drops expected.', now - 4 * D, '');
+    wl('z7', 'message', 'Tandaza: planned maintenance in Kahawa West tonight 1–3 am. Short drops expected.', now - 4 * D, '');
+    wl('z8', 'message', 'Tandaza: service interruption in Embakasi. Cause: power outage at Fedha POP. Expected back by 8:30 am.', now - 3 * D - 4 * H, '');
+    wl('z8', 'message', 'Tandaza: service in Embakasi is back. If you are still offline, restart your router.', now - 3 * D - 1.5 * H, '');
+    wl('z3', 'message', 'Tandaza: service interruption in Kitengela. Cause: fibre cut on Namanga Rd. Expected back this afternoon. No need to report it.', now - 90 * M, '');
+    waLog.sort((a, b) => b.t - a.t);
     const nm = (c) => (c.kind === 'Business' && c.contact ? c.contact : c.name).split(' ')[0];
     payments.filter((p) => p.cust && p.t > now - 12 * D).forEach((p) => { const c = customers.find((x) => x.id === p.cust); sms.push({ id: 'ms' + sms.length, t: p.t + 9000, cust: c.id, to: c.phones[0], ch: 'SMS', ev: 'Payment received', text: `Tandaza: KES ${K.num(p.amount)} received (${p.ref}). Balance KES 0. Thank you, ${nm(c)}.`, status: 'Delivered' }); });
     customers.filter((c) => c.status === 'suspended' && c.suspendedAt > now - 25 * D).forEach((c) => { sms.push({ id: 'ms' + sms.length, t: c.suspendedAt, cust: c.id, to: c.phones[0], ch: 'SMS', ev: 'Suspended', text: `Tandaza: internet paused on ${c.acc} for unpaid balance. Pay via Paybill 4092170 and you reconnect automatically within 2 minutes.`, status: r.chance(0.95) ? 'Delivered' : 'Failed' }); sms.push({ id: 'ms' + sms.length, t: c.suspendedAt - 3 * D, cust: c.id, to: c.phones[0], ch: c.wa ? 'WhatsApp' : 'SMS', ev: 'Overdue', text: `Tandaza: your account ${c.acc} is overdue. Pay by ${K.date(c.suspendedAt)} to avoid suspension.`, status: 'Delivered' }); });
@@ -168,7 +178,7 @@
       settings: { company: 'Tandaza Fibre Ltd', short: 'Tandaza', paybill: '4092170', support: '0709 455 100', ivrLine: '0709 811 400', grace: 5, autoSuspend: true, autoReconnect: true, installFee: 3500, vat: 16, kraPin: 'P051987620K', sender: 'TANDAZA', invoiceDay: 1, dueDays: 5 },
       sla: { P1: { resp: 30, res: 240, name: 'Critical: no service' }, P2: { resp: 60, res: 480, name: 'Degraded service' }, P3: { resp: 240, res: 1440, name: 'Request or query' } },
       loyalty: { per: 100, redeemAt: 500, value: 500, tenure: 50 },
-      zones, pops, plans, techs, customers, invoices, payments, leads, jobs, tickets, outages, rules, waGroups, broadcasts, campaigns, ivr, offers, referrals, messages: sms, callLog: [], activity: [],
+      zones, pops, plans, techs, customers, invoices, payments, leads, jobs, tickets, outages, rules, waGroups, broadcasts, waLog, campaigns, ivr, offers, referrals, messages: sms, callLog: [], activity: [],
     };
   };
 })();

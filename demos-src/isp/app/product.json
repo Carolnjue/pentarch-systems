@@ -13,7 +13,7 @@
     {
       "name": "Customers and map",
       "features": [
-        "Leaflet map of every subscriber with status colours, OLT/POP markers and leads",
+        "Leaflet map of every subscriber, clustered by estate, with filters for zone, plan, status and arrears",
         "Filter by zone, plan and status; export the filtered list",
         "Profiles with several phones, WhatsApp, email, landmark address and GPS with directions",
         "Equipment serials (ONU, router, CPE), PPPoE credentials, IP and POP",
@@ -54,9 +54,11 @@
       "name": "Automation centre",
       "features": [
         "SMS and WhatsApp rules for invoice, reminder, due, overdue, suspended, payment, reconnected, welcome and outage",
-        "WhatsApp zone groups with auto-add for new customers and scheduled broadcasts (demo)",
-        "Automated reminder-call campaigns with text-to-speech and press-1-to-pay (demo)",
-        "IVR designer with a live tester that reads balances and outages"
+        "WhatsApp groups built by zone or estate from customer location, kept in sync as customers join, leave or are disconnected; admin-only posting (demo)",
+        "Group templates for outages, maintenance, promotions and restoration, with a message and membership log per group (demo)",
+        "Automated voice calls: payment reminders at D-3, D0 and D+3, outage notices and restoration confirmations (demo)",
+        "Text-to-speech scripts in English and Kiswahili with preview; retries for no-answers; results by answered, no answer and pressed 1 to pay by M-Pesa STK",
+        "Press 2 hands the caller to the Contact Centre IVR (Tandaza Fibre → Bills or Faults)"
       ]
     },
     {
@@ -200,8 +202,13 @@
     }
   ],
   "screenshots": [
+    "automation-1366.png",
     "automation-1440.png",
     "automation-390.png",
+    "automation-calls-1366.png",
+    "automation-calls-390.png",
+    "automation-groups-1366.png",
+    "automation-groups-390.png",
     "billing-1366.png",
     "billing-1440.png",
     "billing-390.png",
@@ -236,6 +243,8 @@
     "map-1440.png",
     "map-390.png",
     "map-dark-1440.png",
+    "map-estate-drill-1440.png",
+    "map-estates-1440.png",
     "map-filtered-1440.png",
     "map-popup-1440.png",
     "message-log-1440.png",
@@ -277,7 +286,13 @@
     "tickets-1440.png",
     "tickets-390.png",
     "tour-map-1440.png",
-    "whatsapp-groups-1440.png"
+    "voice-calls-1440.png",
+    "voice-run-results-1440.png",
+    "voice-script-1440.png",
+    "whatsapp-estates-1440.png",
+    "whatsapp-group-log-1440.png",
+    "whatsapp-groups-1440.png",
+    "whatsapp-zones-1440.png"
   ],
   "by": "Pentarch Systems",
   "demo_url": "https://pentarchsystemssolutions.co.ke/demo/isp/"
