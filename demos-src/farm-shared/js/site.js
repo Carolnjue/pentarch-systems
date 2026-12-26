@@ -218,7 +218,7 @@
         const cw = card.offsetWidth, ch = card.offsetHeight;
         let top = r.top + r.height + 16; if (top + ch > innerHeight - 10) top = Math.max(10, r.top - ch - 16);
         let left = Math.min(Math.max(10, r.left), innerWidth - cw - 10);
-        if (!el) { top = innerHeight / 2 - ch / 2; left = innerWidth / 2 - cw / 2; }
+        if (!el) { top = innerHeight / 2 - ch / 2; left = innerWidth >= 900 ? Math.min(innerWidth - cw - 40, innerWidth * .62) : innerWidth / 2 - cw / 2; }
         Object.assign(card.style, { top: top + 'px', left: left + 'px' });
         card.querySelector('[data-t=skip]').onclick = end;
         card.querySelector('[data-t=next]').onclick = () => { i++; if (i >= steps.length) end(); else show(); };

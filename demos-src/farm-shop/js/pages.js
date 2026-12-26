@@ -28,25 +28,26 @@
     const wake = () => $$('img[data-src]', hero).forEach((im) => { im.srcset = im.dataset.srcset; im.src = im.dataset.src; im.removeAttribute('data-src'); });
     if (document.readyState === 'complete') setTimeout(wake, 800); else window.addEventListener('load', () => setTimeout(wake, 800));
     let cur = 0, timer;
+    const next = () => go(document.querySelector('.tour') ? cur : cur + 1);
     const go = (n) => {
       wake();
       const ss = $$('.slide', hero), ds = $$('.dots button', hero);
       ss[cur].classList.remove('on'); ss[cur].setAttribute('aria-hidden', 'true'); ds[cur].classList.remove('on');
       cur = (n + ss.length) % ss.length;
       ss[cur].classList.add('on'); ss[cur].setAttribute('aria-hidden', 'false'); void ds[cur].offsetWidth; ds[cur].classList.add('on');
-      clearTimeout(timer); if (!paused) timer = setTimeout(() => go(cur + 1), 6500);
+      clearTimeout(timer); if (!paused) timer = setTimeout(next, 6500);
     };
     const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     let paused = false;
     const pb = hero.querySelector('[data-pause]');
-    const setPause = (v) => { paused = v; hero.classList.toggle('paused', v); pb.innerHTML = ico(v ? 'play' : 'pause'); pb.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow'); clearTimeout(timer); if (!v) timer = setTimeout(() => go(cur + 1), 4000); };
+    const setPause = (v) => { paused = v; hero.classList.toggle('paused', v); pb.innerHTML = ico(v ? 'play' : 'pause'); pb.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow'); clearTimeout(timer); if (!v) timer = setTimeout(next, 4000); };
     pb.onclick = () => setPause(!paused);
-    if (still) setPause(true); else timer = setTimeout(() => go(1), 6500);
+    if (still) setPause(true); else timer = setTimeout(next, 6500);
     hero.addEventListener('focusin', () => { clearTimeout(timer); hero.classList.add('paused'); });
     $$('.dots button', hero).forEach((b, i) => b.onclick = () => go(i));
     $$('.arrows button', hero).forEach((b) => b.onclick = () => go(cur + +b.dataset.dir));
     hero.addEventListener('mouseenter', () => { clearTimeout(timer); hero.classList.add('paused'); });
-    hero.addEventListener('mouseleave', () => { if (paused) return; hero.classList.remove('paused'); clearTimeout(timer); timer = setTimeout(() => go(cur + 1), 4000); });
+    hero.addEventListener('mouseleave', () => { if (paused) return; hero.classList.remove('paused'); clearTimeout(timer); timer = setTimeout(next, 4000); });
     let sx = null; hero.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
     hero.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
 
@@ -127,7 +128,7 @@
       + '<div class="pp">' + SJ.money(p.price) + '</div><small class="muted">' + SJ.money(p.price / p.kgPerUnit) + ' per kg</small>'
       + '<p style="margin-top:16px">' + E(p.note) + '</p>'
       + '<div class="buyrow">' + UI.stepper('pdp', 1) + '<button class="btn btn-primary" id="pdp-add">' + ico('cart') + 'Add to basket</button><a class="btn btn-ghost" href="boxes.html">Add to a weekly box</a></div>'
-      + '<div class="batch-card"><div><span class="kicker" style="margin:0 0 6px">Batch on your bag</span><div class="mono" style="font-size:1.05rem;font-weight:600">' + b.code + '</div><small class="muted">' + E(b.plot) + ' \u00b7 cut ' + SJ.fmtDate(b.harvested, { weekday: 'short', day: 'numeric', month: 'short' }) + '</small><div style="margin-top:10px"><a class="link" href="trace.html?b=' + b.code + '">Open the full record ' + ico('arrow') + '</a></div></div><div class="qr">' + UI.qrSvg(trace, 3) + '</div></div>'
+      + '<div class="batch-card"><div><span class="kicker" style="margin:0 0 6px">Batch on your bag</span><div class="mono" style="font-size:1.05rem">' + b.code + '</div><small class="muted">' + E(b.plot) + ' \u00b7 cut ' + SJ.fmtDate(b.harvested, { weekday: 'short', day: 'numeric', month: 'short' }) + '</small><div style="margin-top:10px"><a class="link" href="trace.html?b=' + b.code + '">Open the full record ' + ico('arrow') + '</a></div></div><div class="qr">' + UI.qrSvg(trace, 3) + '</div></div>'
       + '<div class="facts-list"><details open><summary>Keeping it fresh ' + ico('chev') + '</summary><div class="in">Store at ' + c.t + ', humidity ' + c.rh + '. Expect ' + c.shelf[0] + '\u2013' + c.shelf[1] + ' days at that temperature' + (p.crop === 'tomato' ? '. A home fridge is colder than tomatoes like, so keep them in a bowl on the counter and eat within four or five days.' : '. In a home fridge, keep it in the crisper drawer in a loosely closed bag.') + '</div></details>'
       + '<details><summary>How it was grown ' + ico('chev') + '</summary><div class="in">' + E(p.grown) + '. Irrigated by drip from a solar-pumped borehole: this batch used about ' + b.waterL.toLocaleString('en-GB') + ' litres, pumped with ' + b.solarKWh + ' kWh of solar power. Sprays on this batch: ' + b.sprays.map((s) => E(s.product)).join('; ') + '.</div></details>'
       + '<details><summary>Delivery and collection ' + ico('chev') + '</summary><div class="in">Nairobi deliveries on Tuesdays and Fridays, order by noon the day before. Free over ' + SJ.money(SJ.FREE_DELIVERY_OVER) + '. Collect free from ' + E(SJ.db.config.collection) + '.</div></details>'
@@ -210,7 +211,7 @@
       const pts = temps.map((t, i) => (i / 47 * 300).toFixed(1) + ',' + (70 - (t - min) / (max - min || 1) * 56).toFixed(1)).join(' ');
       const step = (icon, h, t, body) => '<li><span class="dot">' + ico(icon) + '</span><h4>' + h + '</h4><time>' + t + '</time>' + (body ? '<p>' + body + '</p>' : '') + '</li>';
       const sprayT = '<div class="spray-scroll" role="region" tabindex="0" aria-label="Spray record"><table class="spray-table"><thead><tr><th>Product</th><th>Applied</th><th>Interval needed</th><th>Gap to harvest</th></tr></thead><tbody>' + b.sprays.map((s) => { const g = Math.round((new Date(b.harvested) - new Date(s.date)) / 864e5); return '<tr><td>' + E(s.product) + '</td><td>' + SJ.fmtDate(s.date, { day: 'numeric', month: 'short' }) + '</td><td>' + s.phiDays + ' days</td><td>' + g + ' days ' + (g >= s.phiDays ? '\u2713' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
-      out.innerHTML = '<div class="wrap trace-wrap"><div><span class="kicker">Batch record</span><h2 class="mono" style="font-family:\'IBM Plex Mono\',monospace;font-size:1.6rem">' + b.code + '</h2><p class="muted">' + p.name + ' from ' + E(b.plot) + '. Records follow the fields of the national horticulture traceability system.</p><ol class="timeline" style="margin-top:28px">'
+      out.innerHTML = '<div class="wrap trace-wrap"><div><span class="kicker">Batch record</span><h2 class="mono" style="font-size:1.6rem;font-weight:400">' + b.code + '</h2><p class="muted">' + p.name + ' from ' + E(b.plot) + '. Records follow the fields of the national horticulture traceability system.</p><ol class="timeline" style="margin-top:28px">'
         + step('seed', 'Planted', SJ.fmtDate(b.planted), E(b.plot) + ', ' + E(p.grown) + '.')
         + step('spray', 'Crop protection', b.sprays.length + ' applications logged', sprayT)
         + step('drop', 'Solar drip irrigation', 'Through the season', b.waterL.toLocaleString('en-GB') + ' litres delivered to the root zone, pumped with ' + b.solarKWh + ' kWh from the solar array. No diesel used.')
