@@ -8,11 +8,18 @@ import { TAXES } from '../erp/core/kenya.js';
 import { r2, sum, addDays, addMonths, monthStart, monthEnd, MON, monthLabel, fmtPhone } from '../erp/core/util.js';
 import * as op from './ops.js';
 import { seedBooks, ORGS } from './seed.js';
+import { attachAccess, BOOKS_ROLES, ACTION_LABEL, TABLE_LABEL } from '../erp/core/access.js';
+import { setActionLogger } from '../erp/shared/ui.js';
 
 const KEY = 'pentarch-books-v1';
 const persist = idbPersistence(KEY);
 const store = createStore({ key: KEY, tables: op.TABLES, seed: (s) => seedBooks(s, localStorage.getItem(KEY + '-org') || 'business') });
-window.pentarchDemo = { store };
+window.pentarchDemo = { store, op };
+const me = () => { const u = store.get('users', store.setting('currentUser')) || store.all('users')[0]; return u ? { ...u, roleLabel: BOOKS_ROLES[u.role]?.label || '' } : null; };
+const page = () => (location.hash || '#/').slice(2).split('/')[0];
+attachAccess(store, { currentUser: me, context: () => (location.hash || '').slice(2), canWrite: () => { const u = me(); if (!u) return true; const r = BOOKS_ROLES[u.role]; if (!r.write) return `${u.name} has view-only access (${r.label}). Sign in as the treasurer or bookkeeper to make changes.`; if (page() === 'settings' && !r.settings) return `Only the owner or treasurer can change settings.`; return true; } });
+setActionLogger((message) => store.log('action', { message }));
+const canEdit = () => BOOKS_ROLES[me()?.role]?.write;
 const org = () => store.setting('org');
 const today = () => { const t = new Date().toISOString().slice(0, 10); const s = store.setting('today'); return s && s > t ? s : t; };
 const acc = (code) => store.find('accounts', (a) => a.code === code);
@@ -132,7 +139,7 @@ function InvoiceForm({ id, type }) {
       <div class="bl-amt"><span class="small muted">Amount</span><b class="num">${num(op.lineCalc(l).sub)}</b>${draft && d.lines.length > 1 && html`<button class="icon-btn sm" aria-label="Remove line" onClick=${() => set('lines', d.lines.filter((_, j) => j !== i))}><${Icon} n="i-trash-2" size=${14} /></button>`}</div></div>`;
   const st = rec ? op.statusOf(rec, today()) : 'draft';
   return html`<${PageHead} crumbs=${[{ label: sale ? 'Invoices' : 'Bills', href: `#/${sale ? 'invoices' : 'bills'}` }]} title=${`${sale ? 'Invoice' : 'Bill'} ${d.number}`} actions=${html`${draft && html`<button class="btn" onClick=${save}>Save draft</button><button class="btn primary" onClick=${post}><${Icon} n="i-check" /> ${sale ? 'Issue invoice' : 'Record bill'}</button>`}
-      ${rec && rec.state === 'posted' && op.dueOf(rec) > 0 && html`<button class="btn primary" onClick=${pay}><${Icon} n="i-banknote" /> ${sale ? 'Record payment' : 'Pay bill'}</button>`}${rec && rec.state === 'posted' && sale && html`<button class="btn" onClick=${() => toast(`Invoice sent to ${cName(rec.contactId)} by WhatsApp with a PDF and Till number (demo)`)}><${Icon} n="i-message-circle" /> Send</button>`}<button class="btn" onClick=${printInv}><${Icon} n="i-printer" /> Print</button>${rec && html`<button class="btn ghost" onClick=${async () => { if (await confirmBox('Void this document?', 'It is kept for the record but no longer counts.', 'Void', true)) tryAct(() => { op.voidInvoice(store, rec.id); go(sale ? 'invoices' : 'bills'); }, 'Voided'); }}>Void</button>`}`}>
+      ${rec && rec.state === 'posted' && op.dueOf(rec) > 0 && html`<button class="btn primary" onClick=${pay}><${Icon} n="i-banknote" /> ${sale ? 'Record payment' : 'Pay bill'}</button>`}${rec && rec.state === 'posted' && sale && html`<button class="btn" onClick=${() => toast(`Invoice sent to ${cName(rec.contactId)} by WhatsApp with a PDF and Till number (demo)`)}><${Icon} n="i-message-circle" /> Send</button>`}<button class="btn" onClick=${printInv}><${Icon} n="i-printer" /> Print</button>${sale && rec && !isChama() && html`<button class="btn" onClick=${() => recurringDialog({ contactId: rec.contactId, lines: rec.lines, name: rec.lines[0]?.desc, startDate: op.addMonthsKeep(rec.date, 1) })}><${Icon} n="i-repeat" /> Make recurring</button>`}${rec && html`<button class="btn ghost" onClick=${async () => { if (await confirmBox('Void this document?', 'It is kept for the record but no longer counts.', 'Void', true)) tryAct(() => { op.voidInvoiceTx(store, rec.id); go(sale ? 'invoices' : 'bills'); }, 'Voided'); }}>Void</button>`}`}>
     ${rec && html`<div class="row"><${Badge} tone=${{ paid: 'green', open: 'blue', partial: 'amber', overdue: 'red', draft: 'grey' }[st]}>${{ paid: 'Paid', open: 'Open', partial: 'Part paid', overdue: 'Overdue', draft: 'Draft' }[st]}<//>${rec.etims && html`<span class="small muted">eTIMS ${rec.etims} <${Demo} /></span>`}</div>`}<//>
     <datalist id="items">${store.all('items').map((it) => html`<option value=${it.name} />`)}</datalist>
     <div class="panel"><div class="panel-b grid-form" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><${Field} label=${sale ? 'Customer' : 'Supplier'} req><${Select} value=${d.contactId} onChange=${(v) => set('contactId', +v)} options=${store.all('contacts').map((c) => ({ value: c.id, label: c.name }))} placeholder="Choose…" disabled=${!draft} /><//>
@@ -151,7 +158,7 @@ function Bank() {
   const stmt = r2(accountBalance(store, a, { to: addDays(today(), -31) }) + sum(lines, (l) => l.amount));
   const fetch = () => { const inv = store.where('invoices', (i) => i.type === 'out' && op.dueOf(i) > 0).slice(-1)[0]; const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'; let c = 'T'; for (let i = 0; i < 9; i++) c += A[Math.floor(Math.random() * A.length)];
     store.insert('bankLines', { account: '1010', date: today(), amount: inv ? op.dueOf(inv) : 1500, label: inv ? `Till payment, ${cName(inv.contactId)}` : 'Till payment', ref: `${c}${inv ? ' ' + inv.number : ''}`, state: 'open' }); setA('1010'); toast('New M-Pesa transactions pulled from the statement (demo)'); };
-  const match = (l, s) => tryAct(() => { if (s.kind === 'money') { l.state = 'matched'; l.moneyId = s.money.id; store.changed(); } else op.recordMoney(store, { kind: 'receipt', invoiceId: s.invoice.id, account: l.account, amount: l.amount, date: l.date, ref: l.ref, bankLineId: l.id }); }, 'Matched');
+  const match = (l, s) => tryAct(() => { if (s.kind === 'money') { store.update('bankLines', l.id, { state: 'matched', moneyId: s.money.id }); } else op.recordMoney(store, { kind: 'receipt', invoiceId: s.invoice.id, account: l.account, amount: l.amount, date: l.date, ref: l.ref, bankLineId: l.id }); }, 'Matched');
   return html`<${PageHead} title="Bank and M-Pesa" actions=${html`<button class="btn" onClick=${fetch}><${Icon} n="i-refresh-cw" /> Fetch M-Pesa statement <${Demo} /></button><button class="btn" onClick=${() => toast('Upload a bank CSV or MT940 file to import lines (demo)')}><${Icon} n="i-upload" /> Import bank CSV</button>`}>
     <${Tabs} tabs=${op.cashAccounts(store).filter((x) => x.code !== '1020').map((x) => ({ k: x.code, label: x.name, count: store.where('bankLines', (l) => l.account === x.code && l.state === 'open').length }))} value=${a} onChange=${setA} /><//>
     <div class="stats"><${Stat} label="Statement balance" value=${num(stmt)} /><${Stat} label="Balance in the books" value=${num(accountBalance(store, a))} /><${Stat} label="To reconcile" value=${open.length} tone=${open.length ? 'warn' : 'ok'} /></div>
@@ -255,7 +262,7 @@ function Settings() {
 }
 
 // ---------- shell ----------
-const NAV = () => [['', 'Home', 'i-house'], ['cashbook', 'Cashbook', 'i-book-open'], ...(isChama() ? [['members', 'Members', 'i-users']] : [['invoices', 'Invoices', 'i-file-text'], ['bills', 'Bills', 'i-receipt']]), ['bank', 'Bank & M-Pesa', 'i-landmark'], ...(!isChama() ? [['budgets', isNgo() ? 'Budgets' : 'Project codes', 'i-target']] : []), ...(org().vat ? [['vat', 'VAT', 'i-percent']] : []), ['reports', 'Reports', 'i-chart-column'], ['contacts', 'Contacts', 'i-contact'], ['settings', 'Settings', 'i-settings-2']];
+const NAV = () => [['', 'Home', 'i-house'], ['cashbook', 'Cashbook', 'i-book-open'], ...(isChama() ? [['members', 'Members', 'i-users']] : [['invoices', 'Invoices', 'i-file-text'], ['recurring', 'Recurring', 'i-repeat'], ['bills', 'Bills', 'i-receipt']]), ['bank', 'Bank & M-Pesa', 'i-landmark'], ...(!isChama() ? [['budgets', isNgo() ? 'Budgets' : 'Project codes', 'i-target']] : []), ...(org().vat ? [['vat', 'VAT', 'i-percent']] : []), ['reports', 'Reports', 'i-chart-column'], ['contacts', 'Contacts', 'i-contact'], ['audit', 'Audit log', 'i-history'], ['settings', 'Settings', 'i-settings-2']];
 const TOUR = [
   { sel: '.quick', title: 'Record money in seconds', body: 'Money in, money out and transfers go straight into the cashbook and the double-entry ledger. No accounting words needed.', before: () => go('') },
   { sel: '.balances', title: 'Bank, M-Pesa and cash', body: 'Each balance comes from the ledger. Tap one to see its cashbook with a running balance.', before: () => go('') },
@@ -269,18 +276,61 @@ function Shell() {
   useEffect(() => { if (!localStorage.getItem(KEY + '-tour')) setTimeout(() => setTour(true), 600); }, []);
   useEffect(() => { setMenu(false); window.scrollTo(0, 0); }, [route.parts.join('/')]);
   const [p0, p1] = route.parts;
-  const V = { '': Home, cashbook: Cashbook, invoices: p1 ? () => html`<${InvoiceForm} id=${p1} type="out" />` : () => html`<${InvoiceList} type="out" />`, bills: p1 ? () => html`<${InvoiceForm} id=${p1} type="in" />` : () => html`<${InvoiceList} type="in" />`, bank: Bank, budgets: p1 ? () => html`<${FundView} id=${p1} />` : Budgets, members: Members, vat: Vat, reports: Reports, contacts: Contacts, settings: Settings }[p0 || ''] || Home;
+  const V = { '': Home, cashbook: Cashbook, invoices: p1 ? () => html`<${InvoiceForm} id=${p1} type="out" />` : () => html`<${InvoiceList} type="out" />`, bills: p1 ? () => html`<${InvoiceForm} id=${p1} type="in" />` : () => html`<${InvoiceList} type="in" />`, bank: Bank, budgets: p1 ? () => html`<${FundView} id=${p1} />` : Budgets, members: Members, vat: Vat, reports: Reports, contacts: Contacts, settings: Settings, recurring: Recurring, audit: AuditLog }[p0 || ''] || Home;
   const nav = html`<nav>${NAV().map(([k, l, i]) => html`<a class=${(p0 || '') === k ? 'on' : ''} href=${'#/' + k}><${Icon} n=${i} size=${17} />${l}</a>`)}</nav>`;
   return html`<div class="bshell">
-    ${!mobile && html`<aside class="side"><a class="bw" href="#/"><b>Pentarch</b> Books</a><div class="org-chip"><span class="dot"></span>${org().name}</div>${nav}<div class="side-foot"><button class="btn ghost sm" onClick=${() => setTour(true)}><${Icon} n="i-circle-help" /> Tour</button><button class="btn ghost sm" onClick=${() => toggleTheme(KEY + '-theme')}><${Icon} n="i-moon" /> Theme</button><span class="small muted">Pentarch Books by Pentarch Systems</span></div></aside>`}
-    ${mobile && html`<header class="mtop"><a class="bw" href="#/"><b>Pentarch</b> Books</a><span class="grow"></span><button class="icon-btn" aria-label="Help" onClick=${() => setTour(true)}><${Icon} n="i-circle-help" size=${18} /></button><button class="icon-btn" aria-label="Menu" onClick=${() => setMenu(!menu)}><${Icon} n=${menu ? 'i-x' : 'i-menu'} size=${20} /></button></header>${menu && html`<div class="mdrawer"><div class="org-chip"><span class="dot"></span>${org().name}</div>${nav}<button class="btn ghost sm" onClick=${() => toggleTheme(KEY + '-theme')}><${Icon} n="i-moon" /> Light / dark</button></div>`}`}
+    ${!mobile && html`<aside class="side"><a class="bw" href="#/"><b>Pentarch</b> Books</a><div class="org-chip"><span class="dot"></span>${org().name}</div>${nav}<${UserSwitch} /><div class="side-foot"><button class="btn ghost sm" onClick=${() => setTour(true)}><${Icon} n="i-circle-help" /> Tour</button><button class="btn ghost sm" onClick=${() => toggleTheme(KEY + '-theme')}><${Icon} n="i-moon" /> Theme</button><span class="small muted">Pentarch Books by Pentarch Systems</span></div></aside>`}
+    ${mobile && html`<header class="mtop"><a class="bw" href="#/"><b>Pentarch</b> Books</a><span class="grow"></span><button class="icon-btn" aria-label="Help" onClick=${() => setTour(true)}><${Icon} n="i-circle-help" size=${18} /></button><button class="icon-btn" aria-label="Menu" onClick=${() => setMenu(!menu)}><${Icon} n=${menu ? 'i-x' : 'i-menu'} size=${20} /></button></header>${menu && html`<div class="mdrawer"><div class="org-chip"><span class="dot"></span>${org().name}</div><${UserSwitch} />${nav}<button class="btn ghost sm" onClick=${() => toggleTheme(KEY + '-theme')}><${Icon} n="i-moon" /> Light / dark</button></div>`}`}
     <main class="bmain"><div class="page"><${V} key=${route.parts.join('/')} route=${route} /></div>${mobile && html`<footer class="mfoot">Pentarch Books by Pentarch Systems · demo with sample data</footer>`}</main>
     <${Toasts} /><${ModalHost} /><${Tour} steps=${TOUR} storageKey=${KEY + '-tour'} open=${tour} onClose=${() => setTour(false)} /></div>`;
+}
+function migrateBooks() {
+  store.quiet(() => {
+    if (!store.all('users').length) { const o = org(); const u = store.insert('users', { name: o.kind === 'chama' ? 'Treasurer' : 'Owner', title: 'Owner', role: 'owner', active: true }); store.db.settings.currentUser = u.id; }
+  });
+}
+function UserSwitch() {
+  const [open, setOpen] = useState(false); const u = me();
+  return html`<div class="user-switch"><button class="us-btn" onClick=${() => setOpen(!open)} aria-label="Signed-in user"><span class="us-av">${(u?.name || '?').split(' ').map((w) => w[0]).slice(0, 2).join('')}</span><span class="us-t"><b>${u?.name}</b><span>${u?.roleLabel}</span></span><${Icon} n="i-chevron-down" size=${14} /></button>
+    ${open && html`<div class="us-menu"><div class="small muted" style="padding:6px 10px">Sign in as (sample users)</div>${store.all('users').map((x) => html`<button onClick=${() => { store.quiet(() => store.setting('currentUser', x.id)); store.log('signin', { role: BOOKS_ROLES[x.role]?.label }); setOpen(false); toast(`Signed in as ${x.name}`); }}><${Icon} n=${x.id === u?.id ? 'i-circle-check' : 'i-user'} /><span><b>${x.name}</b><br /><span class="small muted">${x.title} · ${BOOKS_ROLES[x.role]?.label}</span></span></button>`)}</div>`}</div>`;
+}
+const FREQ_OPTS = Object.entries(op.FREQ).map(([value, label]) => ({ value, label }));
+async function recurringDialog(pre = {}, rec) {
+  const base = rec || { freq: 'monthly', startDate: addDays(today(), 1), terms: 14, autoIssue: true, autoSend: true, ...pre };
+  const l0 = base.lines?.[0] || {};
+  const v = await editRecord({ title: rec ? `Recurring: ${rec.name}` : 'New recurring invoice', fields: [{ k: 'name', label: 'Name', req: true, span: 2, ph: 'e.g. Monthly vet retainer' }, { k: 'contactId', label: 'Customer', type: 'select', num: true, req: true, options: store.all('contacts').map((c) => ({ value: c.id, label: c.name })) }, { k: 'freq', label: 'Repeat', type: 'select', options: FREQ_OPTS, placeholder: null }, { k: 'startDate', label: rec ? 'Next invoice date' : 'First invoice date', type: 'date', req: true }, { k: 'endDate', label: 'End date (optional)', type: 'date' }, { k: 'count', label: 'Or stop after (invoices)', type: 'number' }, { k: 'terms', label: 'Payment terms (days)', type: 'number' },
+    ...(base.lines && base.lines.length > 1 ? [] : [{ k: 'desc', label: 'Line description', req: true, span: 2 }, { k: 'qty', label: 'Quantity', type: 'number', req: true }, { k: 'price', label: 'Unit price (KES)', type: 'number', req: true }, ...(org().vat ? [{ k: 'taxCode', label: 'VAT', type: 'select', options: [{ value: 'VAT16', label: 'VAT 16%' }, { value: 'EX', label: 'Exempt' }, { value: 'ZR', label: 'Zero-rated' }], placeholder: 'None' }] : []), { k: 'accountCode', label: 'Category', type: 'select', options: incomeOpts(), placeholder: null }]),
+    { k: 'autoIssue', label: 'Issue', type: 'check', text: 'Issue automatically (otherwise saved as a draft to review)' }, { k: 'autoSend', label: 'Send', type: 'check', text: 'Send to the customer by WhatsApp and email when issued (demo)' }],
+    value: { ...base, startDate: rec ? rec.nextDate : base.startDate, desc: l0.desc, qty: l0.qty ?? 1, price: l0.price, taxCode: l0.taxCode, accountCode: l0.accountCode || incomeOpts()[0]?.value }, validate: (x) => (x.endDate && x.endDate < x.startDate ? 'The end date is before the first invoice' : ''), okLabel: rec ? 'Save' : 'Start schedule' });
+  if (!v) return;
+  const lines = base.lines && base.lines.length > 1 ? base.lines : [{ desc: v.desc, qty: +v.qty, price: +v.price, taxCode: v.taxCode || null, accountCode: v.accountCode, fundId: l0.fundId || null }];
+  const data = { name: v.name, contactId: v.contactId, freq: v.freq, day: +v.startDate.slice(8), nextDate: v.startDate, endDate: v.endDate || '', count: +v.count || 0, terms: +v.terms || 0, autoIssue: !!v.autoIssue, autoSend: !!v.autoSend, lines };
+  tryAct(() => { if (rec) store.update('recurring', rec.id, data); else store.insert('recurring', { ...data, startDate: v.startDate, status: 'active', made: 0 }); const made = op.runRecurring(store, today()); if (made.length) toast(`${made.length} invoice${made.length > 1 ? 's' : ''} already due were created`); }, rec ? 'Schedule saved' : 'Recurring invoice scheduled');
+}
+function Recurring() {
+  const rows = store.all('recurring').slice().reverse();
+  const total = (r) => op.totals(r.lines).total;
+  const tone = { active: 'green', paused: 'amber', ended: 'grey' };
+  return html`<${PageHead} title="Recurring invoices" actions=${html`<button class="btn" onClick=${() => tryAct(() => { const m = op.runRecurring(store, today()); toast(m.length ? `${m.length} invoice${m.length > 1 ? 's' : ''} created` : 'Nothing due today'); })}><${Icon} n="i-play" /> Run due now</button><button class="btn primary" onClick=${() => recurringDialog()}><${Icon} n="i-plus" /> New schedule</button>`} />
+    <div class="note" style="margin-bottom:12px"><${Icon} n="i-repeat" /><div>Schedules create the next invoice on its date, issue it (with its eTIMS reference when VAT-registered) and can send it to the customer. Each date is invoiced once, so nothing is billed twice.</div></div>
+    <${DataTable} rows=${rows} empty="No recurring invoices yet. Use “Make recurring” on an invoice or start a new schedule." onRow=${(r) => recurringDialog({}, r)} columns=${[{ k: 'name', label: 'Schedule', m: 'title' }, { k: 'c', label: 'Customer', val: (r) => cName(r.contactId), m: 'sub' }, { k: 'f', label: 'Repeats', val: (r) => op.FREQ[r.freq] }, { k: 'nextDate', label: 'Next invoice', fmt: 'date', m: 'meta' }, { k: 'made', label: 'Invoices made', align: 'r', render: (r) => `${r.made || 0}${r.count ? ` of ${r.count}` : ''}` }, { k: 't', label: 'Amount', align: 'r', val: total, fmt: 'money', m: 'right' }, { k: 's', label: 'Status', render: (r) => html`<span class="row" style="gap:4px;flex-wrap:nowrap"><${Badge} tone=${tone[r.status]}>${{ active: 'Active', paused: 'Paused', ended: 'Ended' }[r.status]}<//>${r.status !== 'ended' && html`<button class="btn sm ghost" onClick=${() => tryAct(() => store.update('recurring', r.id, { status: r.status === 'active' ? 'paused' : 'active' }), r.status === 'active' ? 'Paused' : 'Resumed')}>${r.status === 'active' ? 'Pause' : 'Resume'}</button>`}</span>` }]} />
+    ${rows.length > 0 && html`<h3 style="margin:18px 0 8px">Invoices made by schedules</h3><${DataTable} rows=${store.where('invoices', (i) => i.recurringId).slice().reverse()} onRow=${(i) => go(`invoices/${i.id}`)} columns=${[{ k: 'number', label: 'Invoice', m: 'title' }, { k: 'c', label: 'Customer', val: (i) => cName(i.contactId), m: 'sub' }, { k: 'date', label: 'Date', fmt: 'date', m: 'meta' }, { k: 't', label: 'Total', align: 'r', val: (i) => op.totals(i.lines).total, fmt: 'money', m: 'right' }, { k: 'd', label: 'Balance', align: 'r', val: (i) => op.dueOf(i), fmt: 'money' }]} />`}`;
+}
+const auditTxt = (e) => (e.action === 'action' ? e.message : e.action === 'signin' ? `Signed in as ${e.role}` : `${ACTION_LABEL[e.action] || e.action} ${TABLE_LABEL[e.table] || e.table || ''} ${e.ref || ''}${e.changes?.length ? ': ' + e.changes.map((c) => `${c.field} ${c.from ?? '(empty)'} → ${c.to ?? '(empty)'}`).join('; ') : ''}`);
+function AuditLog() {
+  const [q, setQ] = useState(''); let rows = store.all('audit').slice().reverse(); if (q) rows = rows.filter((e) => `${auditTxt(e)} ${e.userName}`.toLowerCase().includes(q.toLowerCase()));
+  return html`<${PageHead} title="Audit log" actions=${html`<button class="btn" onClick=${() => downloadCSV('audit-log.csv', ['When', 'User', 'Role', 'Screen', 'What happened'], rows.map((e) => [e.at, e.userName, e.role, e.where, auditTxt(e)]))}><${Icon} n="i-download" /> CSV</button>`}><${SearchBox} value=${q} onInput=${setQ} placeholder="Search the audit log…" /><//>
+    <div class="note" style="margin-bottom:12px"><${Icon} n="i-shield-check" /><div>Who recorded, changed or deleted what, and when. Useful for treasurers, boards and donor audits. Entries cannot be edited.</div></div>
+    <${DataTable} rows=${rows} empty="Nothing recorded yet. Record money in or out and it appears here." columns=${[{ k: 'at', label: 'When', m: 'meta', render: (e) => new Date(e.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) }, { k: 'userName', label: 'User', m: 'sub' }, { k: 'role', label: 'Role' }, { k: 'd', label: 'What happened', val: auditTxt, m: 'title' }]} />`;
 }
 async function boot() {
   initTheme(KEY + '-theme');
   let data = null; try { data = await persist.load(); } catch { data = null; }
   store.init(data && data.accounts?.length ? data : null); store.setPersist((db) => persist.save(db)); if (!data) persist.save(store.db);
+  migrateBooks();
+  // invoices that fell due since the last visit are created on opening, as a scheduled job would
+  const made = store.quiet(() => op.runRecurring(store, today()));
+  if (made.length) { for (const i of made) store.log('action', { message: `Recurring invoice ${i.number} created for ${cName(i.contactId)}`, table: 'invoices', recId: i.id }); setTimeout(() => toast(`${made.length} recurring invoice${made.length > 1 ? 's' : ''} created`), 800); }
   render(html`<${Shell} />`, document.getElementById('app'));
 }
 boot();

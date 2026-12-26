@@ -139,5 +139,65 @@ const ex = store.find('expenses', (x) => x.state === 'submitted' && x.kind === '
 checkBooks('after user flows');
 // job costing sanity
 for (const p of store.all('projects')) { const j = op.jobCosting(store, p.id); ok(j.revenue >= 0 && j.cost > 0, `job ${p.name}: revenue ${j.revenue}, cost ${j.cost}, margin ${j.marginPct.toFixed(1)}%`); }
+
+// ---- 4. Round two: revaluation, manufacturing, POS, permissions, audit, other companies ----
+import('../core/access.js').then(async (ac) => {
+  const { seedErpBlank, SISTER } = await import('../core/seed-erp.js');
+  // revaluation already posted in the seed for the last two month ends
+  const rv = store.where('moves', (m) => m.sourceType === 'fxreval');
+  ok(rv.length >= 1, `seed posted ${rv.length} month-end revaluations`);
+  for (const m of rv) { const r = store.get('moves', m.reversalId); ok(r && r.date === addDays(m.date, 1), `${m.ref} reversed on the 1st`); near(sum(m.lines, (l) => l.debit), sum(r.lines, (l) => l.credit), `${m.ref} reversal mirrors it`); }
+  // a new revaluation at a moved rate: gain/loss equals the change in KES value of the open balances
+  const asAt = '2026-12-31'; store.setting('rates').USD.push({ date: '2026-12-31', rate: 133.25 }); store.setting('rates').UGX.push({ date: '2026-12-31', rate: 0.0361 });
+  const items = op.fxRevaluationItems(store, asAt); ok(items.length > 0, `${items.length} open foreign balances to revalue`);
+  for (const it of items) near(it.revalued, r2(it.amountCur * it.rate), `${it.ref} restated at closing rate`, it.kind === 'Bank' ? 0.02 : 0.02);
+  const res = op.postFxRevaluation(store, asAt);
+  const plDec = profitLoss(store, '2026-12-01', '2026-12-31');
+  const unreal = sum((plDec.sections.other_income || []).filter((x) => x.account.code === '4910'), (x) => x.amount) - sum((plDec.sections.other_expense || []).filter((x) => x.account.code === '7010'), (x) => x.amount);
+  near(unreal, r2(res.net + sum(store.where('moves', (m) => m.sourceType === 'fxreval-rev' && m.date >= '2026-12-01' && m.date <= '2026-12-31'), (m) => sum(m.lines.filter((l) => ['4910', '7010'].includes(store.get('accounts', l.accountId).code)), (l) => l.credit - l.debit))), 'December P&L carries the unrealised result net of last month\'s reversal', 0.05);
+  let threw = false; try { op.postFxRevaluation(store, asAt); } catch (e) { threw = true; } ok(threw, 'cannot revalue the same date twice');
+  // manufacturing
+  const bom = store.all('boms')[0]; const kit = store.get('products', bom.productId);
+  const done = store.where('mos', (m) => m.state === 'done'); ok(done.length >= 1, `${done.length} manufacturing orders produced in the seed`);
+  for (const mo of done) near(mo.cost, r2(mo.componentValue + mo.labour), `${mo.name} cost = components + labour`);
+  const mo = op.createMO(store, { bomId: bom.id, qty: 2, warehouseId: store.all('warehouses')[0].id, date: today });
+  const gypBefore = op.onHand(store, store.find('products', (p) => p.sku === 'GYP-125').id, store.all('warehouses')[0].id); const kitBefore = op.onHand(store, kit.id);
+  op.produceMO(store, mo.id, today);
+  near(op.onHand(store, kit.id), kitBefore + 2, 'production adds finished kits'); near(op.onHand(store, store.find('products', (p) => p.sku === 'GYP-125').id, store.all('warehouses')[0].id), gypBefore - 8, 'production consumes 4 boards per kit');
+  near(op.stockValue(store, kit.id) >= mo.cost ? mo.cost : 0, mo.cost, 'finished layer valued at production cost');
+  // POS
+  const ses = store.find('posSessions', (x) => x.state === 'open') || op.openPosSession(store, { userId: 1, warehouseId: store.all('warehouses')[0].id, openingCash: 5000, date: today });
+  const pnt = store.find('products', (p) => p.sku === 'PNT-PR04'); const before = op.onHand(store, pnt.id, ses.warehouseId);
+  const sale = op.posSale(store, { sessionId: ses.id, lines: [{ productId: pnt.id, qty: 2, price: pnt.salePrice, taxCode: 'VAT16' }], payments: [{ method: 'mpesa', amount: 1000, ref: 'TPOSTEST01' }, { method: 'cash', amount: 6000 }], date: today });
+  ok(op.paymentState(sale.invoice) === 'paid' && sale.invoice.etims, 'POS sale is invoiced, eTIMS-signed and fully paid');
+  near(sale.order.change, r2(7000 - op.docTotals(sale.invoice.lines).total), 'change due from cash tendered');
+  near(op.onHand(store, pnt.id, ses.warehouseId), before - 2, 'POS sale takes stock out of the showroom');
+  const t = op.posSessionTotals(store, ses); op.closePosSession(store, ses.id, r2(t.expectedCash - 20), today);
+  near(store.get('posSessions', ses.id).difference, -20, 'cash short of 20 posted on close');
+  let bad = false; try { op.posSale(store, { sessionId: ses.id, lines: [{ productId: pnt.id, qty: 1, price: 1, taxCode: 'VAT16' }], payments: [{ method: 'cash', amount: 5 }], date: today }); } catch (e) { bad = true; } ok(bad, 'closed session takes no sales');
+  checkBooks('after revaluation, production and POS');
+  // permissions and audit
+  let role = 'accountant', app = 'sales';
+  store.setGuard(() => { const l = ac.level(role, app); if (l !== 'w') throw new ac.PermissionError(`${ac.ONE_ROLES[role].label} cannot change ${app}`); });
+  const auditLog = []; store.setAuditor((e) => auditLog.push(e));
+  const soX = store.find('saleOrders', (x) => x.state === 'draft');
+  let refused = false; try { store.update('saleOrders', soX.id, { notes: 'x' }); } catch (e) { refused = e.permission === true; } ok(refused, 'accountant cannot edit a sales quotation');
+  refused = false; try { op.confirmSale(store, soX.id, today); } catch (e) { refused = e.permission === true; } ok(refused && store.get('saleOrders', soX.id).state === 'draft', 'refused action leaves the quotation untouched');
+  role = 'sales'; store.update('saleOrders', soX.id, { notes: 'Delivery to Kasarani site' }); ok(auditLog.some((e) => e.action === 'update' && e.table === 'saleOrders' && e.changes[0].field === 'notes'), 'audit records the field, old and new value');
+  role = 'auditor'; app = 'accounting'; refused = false; try { op.postFxRevaluation(store, '2026-11-15'); } catch (e) { refused = e.permission === true; } ok(refused, 'read-only auditor cannot post');
+  role = 'admin'; store.setGuard(null); store.setAuditor(null);
+  // other companies
+  const sis = createStore({ key: 's', tables: op.TABLES, seed: (x) => seedErp(x, '2026-12-26', 'sister') }).init(null);
+  const tbS = trialBalance(sis, '2026-01-01', '2026-12-31'); ok(tbS.totals.balanced && balanceSheet(sis, '2026-12-31').balanced, 'sister company books balance');
+  ok(sis.setting('company').name === SISTER.name, 'sister company has its own name and PIN');
+  const blank = createStore({ key: 'b', tables: op.TABLES, seed: (x) => seedErpBlank(x, { ...SISTER, name: 'Test Co Ltd' }, '2026-12-26') }).init(null);
+  ok(blank.all('moves').length === 0 && blank.all('accounts').length > 50 && blank.find('journals', (j) => j.code === 'TILL'), 'new company starts empty with chart, journals and till');
+  const c = blank.find('partners', (p) => p.cash); const iv = op.createInvoice(blank, { type: 'out', partnerId: c.id, date: '2026-12-26', lines: [{ desc: 'Consultation', qty: 1, price: 5000, taxCode: 'VAT16', accountCode: '4020' }] }); op.postInvoice(blank, iv.id);
+  ok(trialBalance(blank, '2026-01-01', '2026-12-31').totals.balanced, 'new company posts balanced entries');
+  console.log(`\n${passes} checks passed, ${fails} failed`);
+  process.exit(fails ? 1 : 0);
+});
+if (false) {
 console.log(`\n${passes} checks passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);
+}

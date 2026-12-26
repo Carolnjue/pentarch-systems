@@ -3,6 +3,7 @@ import { html, Icon, useState, PageHead, Field, Select, Input, Badge, DataTable,
 import { exportXlsx } from '../shared/excel.js';
 import { S, pName, today, cur, company, journalOptions } from './common.js';
 import * as op from '../core/erp-ops.js';
+import { Consolidated } from './round2.js';
 import { trialBalance, profitLoss, balanceSheet, generalLedger, accountBalance, postMove } from '../core/ledger.js';
 import { r2, sum, addDays, addMonths, monthStart, monthEnd, MON, monthLabel } from '../core/util.js';
 import { TAXES, WHT_RATES } from '../core/kenya.js';
@@ -15,6 +16,7 @@ const REPORTS = [
   ['aged-ar', 'Aged receivables', 'What customers owe, by how late it is', 'i-hourglass'],
   ['aged-ap', 'Aged payables', 'What we owe vendors, by due date', 'i-calendar-clock'],
   ['cash', 'Cash summary', 'Money in and out of each bank, M-Pesa and cash account', 'i-banknote'],
+  ['consolidated', 'Consolidated group reports', 'Profit and loss and balance sheet added across all companies', 'i-layers'],
 ];
 export function Reports() {
   return html`<${PageHead} title="Reports" /><div class="report-list">${REPORTS.map(([k, n, d, i]) => html`<a class="report-link" href=${`#/accounting/reports/${k}`}><${Icon} n=${i} size=${20} /><span><b>${n}</b><span class="muted small">${d}</span></span><${Icon} n="i-chevron-right" /></a>`)}
@@ -35,7 +37,7 @@ const Amt = ({ v }) => html`<span class=${v < 0 ? 'neg' : ''}>${v < 0 ? `(${num(
 const glLink = (a, q = '') => `#/accounting/reports/gl?account=${a.id}${q}`;
 
 export function ReportView({ id, route }) {
-  const V = { pl: PL, bs: BS, tb: TB, gl: GL, 'aged-ar': () => html`<${Aged} kind="ar" />`, 'aged-ap': () => html`<${Aged} kind="ap" />`, cash: Cash }[id];
+  const V = { consolidated: Consolidated, pl: PL, bs: BS, tb: TB, gl: GL, 'aged-ar': () => html`<${Aged} kind="ar" />`, 'aged-ap': () => html`<${Aged} kind="ap" />`, cash: Cash }[id];
   return V ? html`<${V} route=${route} />` : html`<p>Unknown report.</p>`;
 }
 const crumbs = [{ label: 'Reports', href: '#/accounting/reports' }];

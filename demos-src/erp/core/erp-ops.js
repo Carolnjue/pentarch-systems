@@ -3,7 +3,7 @@ import { r2, sum, addDays, monthStart, monthEnd, daysBetween } from './util.js';
 import { postMove, acc, accByCode, LedgerError, accountBalance } from './ledger.js';
 import { TAXES, WHT_RATES, computePayslip, workingDays, etimsSign, PAYE_BANDS } from './kenya.js';
 
-export const TABLES = ['accounts', 'journals', 'moves', 'partners', 'products', 'warehouses', 'locations', 'stockMoves', 'layers', 'pickings',
+export const TABLES = ['audit', 'boms', 'mos', 'posSessions', 'accounts', 'journals', 'moves', 'partners', 'products', 'warehouses', 'locations', 'stockMoves', 'layers', 'pickings',
   'leads', 'saleOrders', 'purchaseOrders', 'invoices', 'payments', 'statementLines', 'projects', 'tasks', 'timesheets', 'employees', 'leaves',
   'payruns', 'expenses', 'tickets', 'assets', 'users', 'activities', 'stages'];
 
@@ -628,3 +628,144 @@ export function integrity(store) {
   const stSub = sum(store.all('layers'), (l) => l.remainingValue);
   return { issues, arGL, arSub, apGL, apSub, stGL, stSub };
 }
+
+// ---------- month-end foreign currency revaluation (unrealised gains and losses, reversed the next day) ----------
+const paidAsAt = (inv, asAt) => sum((inv.payments || []).filter((p) => (p.date || '0000') <= asAt), (p) => p.amount);
+export function fxRevaluationItems(store, asAt) {
+  const items = [];
+  for (const inv of store.where('invoices', (i) => i.state === 'posted' && i.currency && i.currency !== 'KES' && i.date <= asAt)) {
+    const open = r2(docTotals(inv.lines).total - paidAsAt(inv, asAt)); if (open <= 0.004) continue;
+    const sale = inv.type.startsWith('out'); const sg = inv.type.endsWith('refund') ? -1 : 1;
+    const rate = rateOn(store, inv.currency, asAt); const booked = r2(open * (inv.rate || 1) * sg); const revalued = r2(open * rate * sg);
+    const diff = r2(revalued - booked); if (Math.abs(diff) < 0.01) continue;
+    // receivables: a higher value is a gain; payables: a higher value is a loss
+    items.push({ kind: sale ? 'Receivable' : 'Payable', account: sale ? '1100' : '2000', ref: inv.name, partnerId: inv.partnerId, currency: inv.currency, amountCur: r2(open * sg), bookedRate: inv.rate, rate, booked, revalued, diff, gain: sale ? diff : -diff, invoiceId: inv.id });
+  }
+  for (const jr of store.where('journals', (j) => j.type === 'bank' && j.currency && j.currency !== 'KES')) {
+    let cur = 0, kes = 0;
+    for (const m of store.all('moves')) { if (m.state !== 'posted' || m.date > asAt) continue; for (const l of m.lines) if (l.accountId === jr.accountId) { kes += l.debit - l.credit; if (l.currency === jr.currency) cur += l.amountCurrency; } }
+    cur = r2(cur); kes = r2(kes); const rate = rateOn(store, jr.currency, asAt); const revalued = r2(cur * rate); const diff = r2(revalued - kes);
+    if (Math.abs(diff) >= 0.01) items.push({ kind: 'Bank', account: store.get('accounts', jr.accountId).code, ref: jr.name, currency: jr.currency, amountCur: cur, bookedRate: cur ? r2(kes / cur) : 0, rate, booked: kes, revalued, diff, gain: diff });
+  }
+  return items;
+}
+export function postFxRevaluation(store, asAt) {
+  return store.tx(() => {
+    need(!store.find('moves', (m) => m.sourceType === 'fxreval' && m.date === asAt && m.state === 'posted'), `A revaluation is already posted for ${asAt}`);
+    const items = fxRevaluationItems(store, asAt); need(items.length, 'Nothing to revalue: no open foreign-currency balances have moved');
+    const L = [];
+    for (const it of items) {
+      const adj = it.diff; // change in the KES carrying value of the asset (+) or of the liability (−)
+      const line = it.account === '2000' ? (adj > 0 ? { credit: adj } : { debit: -adj }) : (adj > 0 ? { debit: adj } : { credit: -adj });
+      L.push({ account: it.account, ...line, label: `Revaluation ${it.ref} at ${it.rate}`, partnerId: it.partnerId || null, currency: it.currency, amountCurrency: 0 });
+    }
+    const net = r2(sum(items, (i) => i.gain));
+    if (net > 0) L.push({ account: '4910', credit: net, label: `Unrealised exchange gain ${asAt}` }); else if (net < 0) L.push({ account: '7010', debit: -net, label: `Unrealised exchange loss ${asAt}` });
+    // gross up when both gains and losses exist so the gain and loss accounts each show their own side
+    const mv = postMove(store, { date: asAt, journal: 'MISC', ref: `FX revaluation ${asAt}`, lines: L, sourceType: 'fxreval', narration: 'Open foreign-currency balances restated at the closing rate' });
+    const rev = postMove(store, { date: addDays(asAt, 1), journal: 'MISC', ref: `Reversal of FX revaluation ${asAt}`, lines: mv.lines.map((l) => ({ ...l, debit: l.credit, credit: l.debit, amountCurrency: 0 })), sourceType: 'fxreval-rev' });
+    mv.reversalId = rev.id;
+    return { move: mv, reversal: rev, items, net };
+  });
+}
+
+// ---------- manufacturing (bill of materials and manufacturing orders) ----------
+export function bomCost(store, bom) { return r2(sum(bom.lines, (l) => l.qty * unitCost(store, l.productId)) / (bom.qty || 1) + (bom.labour || 0)); }
+export function createMO(store, { bomId, qty, warehouseId, date }) {
+  const bom = store.get('boms', bomId); need(bom, 'Choose a bill of materials'); need(+qty > 0, 'Enter a quantity');
+  return store.insert('mos', { name: store.seq('MO/', 5), bomId: bom.id, productId: bom.productId, qty: +qty, warehouseId: +warehouseId, date, state: 'confirmed' });
+}
+export function moAvailability(store, mo) {
+  const bom = store.get('boms', mo.bomId);
+  return bom.lines.map((l) => { const needQ = r2((l.qty * mo.qty) / bom.qty); const have = onHand(store, l.productId, mo.warehouseId); return { ...l, need: needQ, have, ok: have + 1e-9 >= needQ }; });
+}
+export function produceMO(store, moId, date) {
+  return store.tx(() => {
+    const mo = store.get('mos', moId); need(mo && mo.state === 'confirmed', 'Only confirmed orders can be produced');
+    const bom = store.get('boms', mo.bomId); const av = moAvailability(store, mo);
+    const short = av.filter((a) => !a.ok); need(!short.length, `Not enough ${short.map((s) => store.get('products', s.productId).name).join(', ')} in stock`);
+    const stockLoc = locOf(store, 'internal', mo.warehouseId).id; const prodLoc = locOf(store, 'production').id;
+    let compValue = 0; const L = [];
+    for (const a of av) {
+      const v = consume(store, a.productId, a.need); compValue = r2(compValue + v);
+      store.insert('stockMoves', { productId: a.productId, qty: a.need, from: stockLoc, to: prodLoc, date, ref: mo.name, value: v });
+      L.push({ account: '1300', credit: v, label: `${store.get('products', a.productId).name} consumed`, productId: a.productId, qty: -a.need });
+    }
+    const labour = r2((bom.labour || 0) * mo.qty); const total = r2(compValue + labour); const unit = r2(total / mo.qty);
+    store.insert('stockMoves', { productId: mo.productId, qty: mo.qty, from: prodLoc, to: stockLoc, date, ref: mo.name, value: total });
+    // the finished layer carries the exact total so the inventory account and valuation agree to the cent
+    store.insert('layers', { productId: mo.productId, qty: mo.qty, unitCost: unit, value: total, remainingQty: mo.qty, remainingValue: total, date, ref: mo.name });
+    const p = store.get('products', mo.productId); p.cost = unitCost(store, p.id);
+    L.unshift({ account: '1300', debit: total, label: `${p.name} produced × ${mo.qty}`, productId: p.id, qty: mo.qty });
+    if (labour) L.push({ account: '5030', credit: labour, label: `Labour and overhead absorbed ${mo.name}` });
+    const mv = postMove(store, { date, journal: 'STJ', ref: mo.name, lines: L, sourceType: 'mo', sourceId: mo.id });
+    Object.assign(mo, { state: 'done', doneDate: date, cost: total, unitCost: unit, componentValue: compValue, labour, moveId: mv.id });
+    store.changed(); return mo;
+  });
+}
+
+// ---------- point of sale (counter sales from the showroom) ----------
+export function openPosSession(store, { userId, warehouseId, openingCash = 0, date }) {
+  need(!store.find('posSessions', (s) => s.state === 'open'), 'A till session is already open. Close it first.');
+  return store.insert('posSessions', { name: store.seq(`POS/${date.slice(0, 4)}/`, 4), openedAt: date, userId, warehouseId: +warehouseId, openingCash: +openingCash, state: 'open', orders: [] });
+}
+export function posSale(store, { sessionId, lines, payments, partnerId, date }) {
+  return store.tx(() => {
+    const ses = store.get('posSessions', sessionId); need(ses && ses.state === 'open', 'Open a till session first');
+    need(lines.length, 'The basket is empty');
+    const partner = partnerId ? store.get('partners', partnerId) : store.find('partners', (p) => p.cash);
+    const total = docTotals(lines).total; const paid = r2(sum(payments, (p) => p.amount));
+    need(paid + 0.004 >= total, `KES ${r2(total - paid)} still to pay`);
+    const goods = lines.map((l, i) => ({ ...l, soLine: i })).filter((l) => store.get('products', l.productId)?.type === 'product');
+    let pk = null;
+    if (goods.length) { pk = createPicking(store, { type: 'out', warehouseId: ses.warehouseId, partnerId: partner.id, origin: ses.name, scheduledDate: date, lines: goods }); validatePicking(store, pk.id, date); }
+    const inv = createInvoice(store, { type: 'out', partnerId: partner.id, date, origin: ses.name, paymentTermDays: 0, lines: lines.map((l) => ({ productId: l.productId, desc: store.get('products', l.productId).name, qty: l.qty, price: l.price, discount: l.discount || 0, taxCode: l.taxCode })) });
+    postInvoice(store, inv.id);
+    // cash pays last so change comes out of the cash tendered
+    let left = total; const pays = [];
+    for (const p of [...payments].sort((a, b) => (a.method === 'cash') - (b.method === 'cash'))) {
+      const amt = r2(Math.min(left, p.amount)); if (amt <= 0) continue;
+      pays.push(registerPayment(store, { invoiceId: inv.id, journal: p.method === 'mpesa' ? 'MPESA' : p.method === 'card' ? 'BNK1' : 'TILL', date, amount: amt, method: p.method, ref: p.ref || '' }));
+      left = r2(left - amt);
+    }
+    const order = { invoiceId: inv.id, pickingId: pk?.id || null, total, paid, change: r2(paid - total), methods: payments.map((p) => p.method), at: new Date().toISOString(), date };
+    ses.orders.push(order); store.changed();
+    return { invoice: inv, order };
+  });
+}
+export function posSessionTotals(store, ses) {
+  const by = { cash: 0, mpesa: 0, card: 0 };
+  for (const o of ses.orders) { const inv = store.get('invoices', o.invoiceId); for (const p of inv?.payments || []) { const pay = p.paymentId && store.get('payments', p.paymentId); if (pay) by[pay.method] = r2((by[pay.method] || 0) + pay.amount); } }
+  return { ...by, sales: sum(ses.orders, (o) => o.total), count: ses.orders.length, expectedCash: r2(ses.openingCash + by.cash) };
+}
+export function closePosSession(store, sessionId, countedCash, date) {
+  return store.tx(() => {
+    const ses = store.get('posSessions', sessionId); need(ses.state === 'open', 'Session already closed');
+    const t = posSessionTotals(store, ses); const diff = r2(+countedCash - t.expectedCash);
+    if (Math.abs(diff) >= 0.01) postMove(store, { date, journal: 'TILL', ref: `${ses.name} cash count`, lines: diff > 0 ? [{ account: '1040', debit: diff, label: 'Cash over' }, { account: '6900', credit: diff, label: 'Till cash over' }] : [{ account: '6900', debit: -diff, label: 'Till cash short' }, { account: '1040', credit: -diff, label: 'Cash short' }], sourceType: 'pos' });
+    Object.assign(ses, { state: 'closed', closedAt: date, countedCash: +countedCash, difference: diff, totals: t });
+    store.changed(); return ses;
+  });
+}
+
+// ---------- upgrade a saved company to the current version ----------
+export function migrateErp(store) {
+  store.quiet(() => {
+    const addAcc = (code, name, type) => { if (!store.find('accounts', (a) => a.code === code)) store.insert('accounts', { code, name, type }); };
+    addAcc('1040', 'Showroom till (cash)', 'bank'); addAcc('4910', 'Unrealised exchange gains', 'other_income'); addAcc('7010', 'Unrealised exchange losses', 'other_expense'); addAcc('5030', 'Production labour and overhead absorbed', 'cogs');
+    if (!store.find('journals', (j) => j.code === 'TILL')) store.insert('journals', { code: 'TILL', name: 'Showroom till', type: 'bank', accountId: store.find('accounts', (a) => a.code === '1040').id, subtype: 'cash' });
+    if (!store.find('locations', (l) => l.type === 'production')) store.insert('locations', { name: 'Virtual/Production', type: 'production' });
+    const roles = { 'Sales manager': 'sales', 'Sales executive': 'sales', 'Projects lead': 'projects' };
+    for (const u of store.all('users')) if (!u.access) u.access = roles[u.role] || 'sales';
+    const ensureUser = (name, role, access) => { if (!store.find('users', (u) => u.name === name)) store.insert('users', { name, role, access }); };
+    ensureUser('Peter Njoroge Kariuki', 'Managing Director', 'admin'); ensureUser('Grace Atieno Ouma', 'Accountant', 'accountant'); ensureUser('Mercy Wambui', 'Storekeeper', 'stores'); ensureUser('Lucy Nyambura', 'HR and payroll', 'hr'); ensureUser('Ndungu & Achieng (auditors)', 'External auditor', 'auditor');
+    if (!store.setting('currentUser')) store.db.settings.currentUser = store.find('users', (u) => u.access === 'admin').id;
+  });
+}
+
+// Every operation that changes data runs as one transaction: the permission check happens first and a refusal or error rolls everything back.
+const txw = (fn) => (store, ...a) => store.tx(() => fn(store, ...a));
+cancelDraftInvoice = txw(cancelDraftInvoice); matchStatementToInvoice = txw(matchStatementToInvoice); matchStatementToPayment = txw(matchStatementToPayment);
+recomputeSlip = txw(recomputeSlip); createInvoice = txw(createInvoice); createRefund = txw(createRefund); depreciateMonth = txw(depreciateMonth); topUpPetty = txw(topUpPetty);
+createRfqFromReorder = txw(createRfqFromReorder); createMO = txw(createMO); createPicking = txw(createPicking); draftPayrun = txw(draftPayrun); settleVat = txw(settleVat);
+remitWithholding = txw(remitWithholding); openPosSession = txw(openPosSession); createInvoiceFromSO = txw(createInvoiceFromSO); createBillFromPO = txw(createBillFromPO);

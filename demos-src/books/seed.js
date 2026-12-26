@@ -123,6 +123,23 @@ export function seedBooks(store, kind = 'business', today = iso(new Date())) {
     money({ kind: 'expense', date: addDays(today, -40), account: '1000', amount: 6500, category: '6210', desc: 'Annual renewal, Department of Social Development' });
   }
 
+  // people who use the books, and recurring invoices
+  const USERS = { business: [['Wanjiku Kamau', 'Owner', 'owner'], ['Daniel Mutua', 'Shop bookkeeper', 'bookkeeper'], ['Achieng & Co. Accountants', 'External accountant', 'viewer']], ngo: [['Dr. Pamela Oduor', 'Executive director', 'owner'], ['Brian Onyango', 'Finance officer', 'bookkeeper'], ['Board treasurer', 'Board member', 'viewer']], chama: [['Esther Nyokabi Kamau', 'Treasurer', 'owner'], ['Grace Akinyi Otieno', 'Secretary', 'bookkeeper'], ['Jane Wambui Mwangi', 'Chairperson (view only)', 'viewer']] }[kind];
+  const us = USERS.map(([name, title, role]) => store.insert('users', { name, title, role, active: true }));
+  store.setting('currentUser', us[0].id);
+  if (kind === 'business') {
+    const isinya = store.find('contacts', (c) => c.name.startsWith('Isinya'));
+    store.insert('recurring', { contactId: isinya.id, name: 'Vet farm visit retainer', freq: 'monthly', day: 1, startDate: start, nextDate: start, endDate: '', count: 0, terms: 14, autoIssue: true, autoSend: true, status: 'active', made: 0, lines: [{ desc: 'Monthly vet retainer: two farm visits and flock health check', qty: 1, price: 15000, taxCode: 'VAT16', accountCode: '4010', fundId: null }], notes: 'Retainer per agreement of January.' });
+    const ole = store.find('contacts', (c) => c.name.startsWith('Ole Sankale'));
+    store.insert('recurring', { contactId: ole.id, name: 'Dairy meal supply contract', freq: 'monthly', day: 15, startDate: addMonths(start, 6).slice(0, 8) + '15', nextDate: addMonths(start, 6).slice(0, 8) + '15', endDate: '', count: 12, terms: 30, autoIssue: true, autoSend: false, status: 'active', made: 0, lines: [{ desc: 'Dairy meal 70 kg, monthly contract', qty: 10, price: 3150, taxCode: 'EX', accountCode: '4000', fundId: null }] });
+  }
+  if (kind === 'ngo') {
+    const ky = store.find('contacts', (c) => c.name.startsWith('Kisumu County'));
+    store.insert('recurring', { contactId: ky.id, name: 'Youth digital skills day (quarterly)', freq: 'quarterly', day: 5, startDate: start.slice(0, 8) + '05', nextDate: start.slice(0, 8) + '05', endDate: addDays(addMonths(start, 12), -1), count: 0, terms: 30, autoIssue: true, autoSend: true, status: 'active', made: 0, lines: [{ desc: 'Facilitation of youth digital skills day', qty: 1, price: 85000, taxCode: null, accountCode: '4010', fundId: store.find('funds', (f) => f.code === 'CORE').id }] });
+  }
+  const madeInv = op.runRecurring(store, today);
+  for (const inv of madeInv) { if (inv.state !== 'posted') continue; const pd = addDays(inv.date, R.int(6, 20)); if (pd <= addDays(today, -10)) money({ kind: 'receipt', invoiceId: inv.id, date: pd, account: R.chance(0.5) ? '1010' : '1000', amount: op.dueOf(inv), ref: mref(), method: 'mpesa' }); }
+
   // bank statement lines for the last month, mostly matched, a few to reconcile
   const from = addDays(today, -30);
   for (const m of store.where('money', (x) => x.date >= from && ['1000', '1010'].includes(x.account))) {

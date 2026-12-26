@@ -9,19 +9,19 @@ export const COMPANY = { name: 'Mvule Interiors & Supplies Ltd', short: 'Mvule I
 const ACCOUNTS = [
   ['1000', 'Equity Bank – current account', 'bank'], ['1010', 'KCB – USD account', 'bank'], ['1020', 'M-Pesa Paybill 522533', 'bank'], ['1030', 'Petty cash', 'bank'],
   ['1100', 'Trade debtors', 'receivable'], ['1110', 'Staff advances', 'current_asset'], ['1150', 'Withholding income tax recoverable', 'current_asset'], ['1160', 'Withholding VAT recoverable', 'current_asset'],
-  ['1200', 'VAT input', 'current_asset'], ['1210', 'VAT credit carried forward', 'current_asset'], ['1250', 'Prepayments and deposits', 'current_asset'], ['1300', 'Inventory – stock valuation', 'inventory'],
+  ['1040', 'Showroom till (cash)', 'bank'], ['1200', 'VAT input', 'current_asset'], ['1210', 'VAT credit carried forward', 'current_asset'], ['1250', 'Prepayments and deposits', 'current_asset'], ['1300', 'Inventory – stock valuation', 'inventory'],
   ['1500', 'Motor vehicles', 'fixed_asset'], ['1510', 'Tools and site equipment', 'fixed_asset'], ['1520', 'Office equipment and computers', 'fixed_asset'], ['1590', 'Accumulated depreciation', 'fixed_asset'],
   ['2000', 'Trade creditors', 'payable'], ['2010', 'Goods received not invoiced', 'current_liability'], ['2100', 'VAT output', 'current_liability'], ['2120', 'VAT payable to KRA', 'current_liability'],
   ['2200', 'PAYE payable', 'current_liability'], ['2210', 'NSSF payable', 'current_liability'], ['2220', 'SHIF payable', 'current_liability'], ['2230', 'Affordable Housing Levy payable', 'current_liability'], ['2240', 'NITA levy payable', 'current_liability'],
   ['2250', 'Net salaries payable', 'current_liability'], ['2260', 'Pension, SACCO and loan deductions payable', 'current_liability'], ['2270', 'Withholding income tax payable', 'current_liability'], ['2275', 'Withholding VAT payable', 'current_liability'],
   ['2280', 'Employee expense claims payable', 'current_liability'], ['2290', 'Accrued expenses', 'current_liability'], ['2400', "Director's loan", 'long_liability'],
   ['3000', 'Share capital', 'equity'], ['3100', 'Retained earnings', 'equity'],
-  ['4000', 'Sales – materials', 'income'], ['4010', 'Sales – installation and fit-out', 'income'], ['4020', 'Sales – design and supervision', 'income'], ['4800', 'Interest on late payments', 'other_income'], ['4900', 'Foreign exchange gains', 'other_income'],
-  ['5000', 'Cost of goods sold', 'cogs'], ['5010', 'Subcontractors', 'cogs'], ['5020', 'Site transport and haulage', 'cogs'],
+  ['4000', 'Sales – materials', 'income'], ['4010', 'Sales – installation and fit-out', 'income'], ['4020', 'Sales – design and supervision', 'income'], ['4800', 'Interest on late payments', 'other_income'], ['4900', 'Foreign exchange gains', 'other_income'], ['4910', 'Unrealised exchange gains', 'other_income'],
+  ['5000', 'Cost of goods sold', 'cogs'], ['5010', 'Subcontractors', 'cogs'], ['5020', 'Site transport and haulage', 'cogs'], ['5030', 'Production labour and overhead absorbed', 'cogs'],
   ['6000', 'Salaries and wages', 'expense'], ['6010', 'Employer NSSF', 'expense'], ['6020', 'Employer Housing Levy', 'expense'], ['6030', 'NITA levy', 'expense'], ['6050', 'Staff welfare and meals', 'expense'],
   ['6100', 'Rent – Ruaraka yard and showroom', 'expense'], ['6110', 'Electricity and water', 'expense'], ['6120', 'Internet and telephone', 'expense'], ['6130', 'Fuel and vehicle running', 'expense'], ['6140', 'Repairs and maintenance', 'expense'],
   ['6150', 'Office supplies and stationery', 'expense'], ['6160', 'Bank and M-Pesa charges', 'expense'], ['6170', 'Marketing and advertising', 'expense'], ['6180', 'Professional and audit fees', 'expense'], ['6190', 'Travel and subsistence', 'expense'],
-  ['6200', 'Insurance', 'expense'], ['6210', 'Licences and county permits', 'expense'], ['6800', 'Depreciation', 'depreciation'], ['6900', 'Stock count adjustments', 'expense'], ['7000', 'Foreign exchange losses', 'other_expense'], ['7100', 'Interest on director loan', 'other_expense'],
+  ['6200', 'Insurance', 'expense'], ['6210', 'Licences and county permits', 'expense'], ['6800', 'Depreciation', 'depreciation'], ['6900', 'Stock count adjustments', 'expense'], ['7000', 'Foreign exchange losses', 'other_expense'], ['7010', 'Unrealised exchange losses', 'other_expense'], ['7100', 'Interest on director loan', 'other_expense'],
 ];
 
 const PRODUCTS = [
@@ -99,12 +99,30 @@ const EMPLOYEES = [
   ['Lucy Nyambura', 'Office Assistant', 'Admin', 14000, 2000, 1500, 0, 0, 0, 0, '2025-10-01'],
 ];
 
-export function seedErp(store, today = iso(new Date())) {
-  const R = rng(20261226);
+export const SISTER = { name: 'Mvule Projects Ltd', short: 'Mvule Projects', pin: 'P052780341M', vat: true, address: 'Mombasa Road, opposite Cabanas, Nairobi', postal: 'P.O. Box 41207-00100 Nairobi', phone: '+254 711 400 219', email: 'projects@mvule-interiors.co.ke', currency: 'KES', bank: 'Equity Bank, Mombasa Road branch · A/C 0250 2918 55102', paybill: '522534 · Account: invoice number' };
+
+// A company with the chart of accounts, journals, taxes, a warehouse and an administrator, but no transactions.
+export function seedErpBlank(store, company, today = iso(new Date())) {
+  store.setting('company', company); store.setting('fyStartMonth', 1); store.setting('today', today); store.setting('currencies', ['KES', 'USD', 'UGX']);
+  store.setting('rates', { USD: [{ date: addMonths(monthStart(today), -1), rate: 129.0 }], UGX: [{ date: addMonths(monthStart(today), -1), rate: 0.035 }] });
+  for (const [code, name, type] of ACCOUNTS) store.insert('accounts', { code, name, type });
+  const A = (c) => store.find('accounts', (a) => a.code === c).id;
+  for (const [code, name, type, x] of [['INV', 'Customer invoices', 'sale'], ['BILL', 'Supplier bills', 'purchase'], ['BNK1', 'Bank (KES)', 'bank', { accountId: A('1000'), subtype: 'bank' }], ['USD', 'Bank (USD)', 'bank', { accountId: A('1010'), currency: 'USD', subtype: 'bank' }], ['MPESA', 'M-Pesa Paybill', 'bank', { accountId: A('1020'), subtype: 'mpesa' }], ['PETTY', 'Petty cash', 'bank', { accountId: A('1030'), subtype: 'cash' }], ['MISC', 'Miscellaneous operations', 'general'], ['PAY', 'Payroll', 'general'], ['STJ', 'Inventory valuation', 'general'], ['OPEN', 'Opening balances', 'general']]) store.insert('journals', { code, name, type, ...(x || {}) });
+  const wh = store.insert('warehouses', { name: 'Main store', code: 'WH', address: company.address });
+  store.insert('locations', { name: 'WH/Stock', type: 'internal', warehouseId: wh.id });
+  for (const [n, t] of [['Partners/Vendors', 'supplier'], ['Partners/Customers', 'customer'], ['Virtual/Inventory adjustment', 'inventory'], ['Virtual/Issued to jobs', 'job']]) store.insert('locations', { name: n, type: t });
+  ['new', 'qualified', 'proposal', 'negotiation', 'won', 'lost'].forEach((k, i) => store.insert('stages', { k, label: ['New', 'Qualified', 'Proposal sent', 'Negotiation', 'Won', 'Lost'][i], seq: i, model: 'lead' }));
+  store.insert('partners', { name: 'Walk-in customer', customer: true, supplier: false, cash: true, paymentTermDays: 0, currency: 'KES', city: '' });
+  store.insert('users', { name: 'Company administrator', role: 'Administrator', access: 'admin' });
+  op.migrateErp(store);
+}
+
+export function seedErp(store, today = iso(new Date()), variant = 'main') {
+  const R = rng(variant === 'sister' ? 7731 : 20261226);
   const start = addMonths(monthStart(today), -11);
   const opening = addDays(start, -1);
   const clamp = (d) => (d > today ? today : d);
-  store.setting('company', COMPANY);
+  store.setting('company', variant === 'sister' ? SISTER : COMPANY);
   store.setting('fyStartMonth', 1);
   store.setting('today', today);
   store.setting('seedStart', start);
@@ -128,17 +146,18 @@ export function seedErp(store, today = iso(new Date())) {
   for (const w of [whMain, whMsa]) store.insert('locations', { name: `${w.code}/Stock`, type: 'internal', warehouseId: w.id });
   for (const [n, t] of [['Partners/Vendors', 'supplier'], ['Partners/Customers', 'customer'], ['Virtual/Inventory adjustment', 'inventory'], ['Virtual/Issued to jobs', 'job']]) store.insert('locations', { name: n, type: t });
 
-  const users = USERS.map(([name, role]) => store.insert('users', { name, role }));
+  const users = USERS.map(([name, role]) => store.insert('users', { name, role, access: role === 'Projects lead' ? 'projects' : 'sales' }));
   const cust = CUSTOMERS.map(([name, pin, phone, city, terms, x = {}]) => store.insert('partners', { name, pin, phone, city, paymentTermDays: terms, customer: true, supplier: false, email: name.toLowerCase().replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '').slice(0, 18) + '@example.co.ke', currency: x.currency || 'KES', ...x }));
   const sup = SUPPLIERS.map(([name, pin, phone, city, terms, x = {}]) => store.insert('partners', { name, pin, phone, city, paymentTermDays: terms, customer: false, supplier: true, currency: 'KES', ...x }));
   const prods = PRODUCTS.map(([name, sku, type, uom, cost, price, method, categ, min, max, vIdx, income, expense]) => store.insert('products', {
     name, sku, type, uom, cost, purchasePrice: cost, salePrice: type === 'product' ? Math.round(price * 1.08 / 10) * 10 : price, costMethod: method || 'fifo', categ, reorderMin: min, reorderMax: max, reorderWarehouseId: null,
     vendorId: vIdx != null ? sup[vIdx].id : null, saleTax: sku === 'SRV-INT' ? 'EX' : 'VAT16', purchaseTax: 'PVAT16', incomeAccount: income || (type === 'service' ? '4010' : '4000'), expenseAccount: expense || (type === 'consu' ? '6050' : '5000'), active: true, barcode: '616' + String(1000000000 + sku.length * 7919 + name.length * 104729).slice(0, 10) }));
   const P = (sku) => prods.find((p) => p.sku === sku);
+  const SIS_NAMES = ['Ruth Wairimu Gathogo', 'Wanjiru Kamau', 'Daniel Kipchumba', 'Brian Otieno', 'Faith Chebet', 'Kevin Mutua', 'Moses Barasa', 'Patrick Omondi', 'Agnes Mwikali', 'Yusuf Adan', 'Rose Akoth'];
   const emps = EMPLOYEES.map(([name, title, dept, basic, house, transport, pension, insurancePremium, sacco, helb, hireDate, u], i) => store.insert('employees', {
-    name, jobTitle: title, department: dept, hireDate, userId: u != null ? users[u].id : null, active: true, phone: `07${String(11 + i * 7).padStart(2, '0')} ${String(300 + i * 41).padStart(3, '0')} ${String(100 + i * 67).slice(0, 3)}`,
+    name: variant === 'sister' ? SIS_NAMES[i] : name, jobTitle: title, department: dept, hireDate, userId: u != null ? users[u].id : null, active: true, phone: `07${String(11 + i * 7).padStart(2, '0')} ${String(300 + i * 41).padStart(3, '0')} ${String(100 + i * 67).slice(0, 3)}`,
     kraPin: `A0${String(10293847 + i * 71131).slice(0, 8)}${'BCDFGHJKLMN'[i]}`, nssfNo: String(2008123400 + i * 1137), shaNo: `CR${String(55120034 + i * 9091)}`, idNo: String(23100450 + i * 337211).slice(0, 8), payMethod: i < 6 ? 'bank' : 'mpesa',
-    contract: { basic, house, transport, otherAllowance: 0, pension, insurancePremium, sacco, helb, loan: 0 }, leaveOpening: [6, 4, 9, 3, 2, 7, 5, 1, 8, 0, 0][i] }));
+    contract: variant === 'sister' ? { basic: Math.round(basic * 0.82 / 100) * 100, house: Math.round(house * 0.8 / 100) * 100, transport, otherAllowance: 0, pension, insurancePremium, sacco, helb, loan: 0 } : { basic, house, transport, otherAllowance: 0, pension, insurancePremium, sacco, helb, loan: 0 }, leaveOpening: [6, 4, 9, 3, 2, 7, 5, 1, 8, 0, 0][i] }));
   emps.forEach((e) => { if (e.name === 'Grace Atieno Ouma') e.managerId = emps[0].id; else if (['Samuel Kiprono', 'Joseph Wekesa'].includes(e.name)) e.managerId = emps[5].id; else if (e.department === 'Sales' && e.id !== emps[1].id) e.managerId = emps[1].id; else if (e.id !== emps[0].id) e.managerId = emps[0].id; });
 
   // --- opening balances ---
@@ -165,7 +184,8 @@ export function seedErp(store, today = iso(new Date())) {
   store.insert('assets', { name: 'Laptops, printer and CCTV', category: 'Office equipment', account: '1520', cost: 640000, salvage: 0, lifeMonths: 36, startDate: '2025-02-01', openingDep: 190000, state: 'running', posted: [] });
 
   // --- projects ---
-  const jobs = [
+  const vf = variant === 'sister' ? 1.37 : 1;
+  const jobs0 = [
     { name: 'Amani Dental – Westlands clinic fit-out', c: 0, m: 1, budget: 1750000, mgr: 5 },
     { name: 'Riverside Health – Kibera outreach office', c: 6, m: 3, budget: 980000, mgr: 5 },
     { name: 'Nyota Pharmaceuticals – QA lab partitions', c: 4, m: 5, budget: 1320000, mgr: 5 },
@@ -173,6 +193,9 @@ export function seedErp(store, today = iso(new Date())) {
     { name: 'Pwani Coastal Resorts – staff block refurbishment', c: 9, m: 9, budget: 2650000, mgr: 5 },
     { name: 'Lavington Junior Academy – library and ICT room', c: 2, m: 10, budget: 1150000, mgr: 5 },
   ];
+  const SIS_JOBS = ['Tujenge Sacco – Kasarani banking hall', 'Savannah Freight – Mombasa Road offices', 'Kijani Agro – Thika packhouse offices', 'Baraka Heights – show flat and lobby', 'Lavington Junior Academy – new classroom block', 'Nyota Pharmaceuticals – warehouse offices'];
+  const SIS_CUST = [1, 3, 7, 5, 2, 4];
+  const jobs = jobs0.map((jb, i) => ({ ...jb, budget: Math.round(jb.budget * vf / 1000) * 1000, ...(variant === 'sister' ? { name: SIS_JOBS[i], c: SIS_CUST[i] } : {}) }));
 
   const months = []; for (let i = 0; i < 12; i++) months.push(addMonths(start, i));
   const day = (m, d) => { const x = `${m.slice(0, 8)}${String(Math.min(d, +monthEnd(m).slice(8))).padStart(2, '0')}`; return x; };
@@ -236,7 +259,7 @@ export function seedErp(store, today = iso(new Date())) {
     directBill(day(m, 8), 11, [['Fibre 100 Mbps and Fixed-Mobile bundle', 1, 14650, 'PVAT16', '6120']], { payIn: 7, ref: `SAF-${R.int(1000000, 9999999)}` });
     if (mi % 3 === 2) directBill(day(m, 24), 12, [['Quarterly bookkeeping review and tax advisory', 1, 85000, 'PVAT16', '6180']], { payIn: 21, ref: `NA/${m.slice(0, 7)}` });
     // trade sales
-    const n = 15 + R.int(0, 6);
+    const n = variant === 'sister' ? 12 + R.int(0, 4) : 15 + R.int(0, 6);
     for (let k = 0; k < n; k++) {
       const d = day(m, R.int(2, 28)); const ci = R.pick([0, 1, 2, 3, 4, 5, 7, 8, 8, 8, 12, 12, 1, 5]);
       const pool = ['GYP-125', 'STD-075', 'JNT-020', 'PNT-VS20', 'PNT-WG20', 'PNT-PR04', 'TIL-6060', 'TIL-ADH', 'LAM-08', 'LED-6048', 'CBL-25', 'SKT-13D', 'DOR-FL', 'ACT-600', 'FUR-WS14'];
@@ -350,7 +373,31 @@ export function seedErp(store, today = iso(new Date())) {
       messages: [{ at: created, from: 'customer', body: `${subject}. Please advise when someone can come through.` }, ...(stage !== 'New' ? [{ at: new Date(new Date(created).getTime() + 2 * 3600000).toISOString(), from: 'agent', body: 'Thank you, we have logged this and will confirm a visit time today.' }] : [])], solvedAt: stage === 'Solved' ? new Date(new Date(created).getTime() + 20 * 3600000).toISOString() : null });
   });
 
+  op.migrateErp(store);
+  seedExtras(store, today, R, P, whMain, cust);
   buildStatements(store, today, R, mpesaRef, cust);
+}
+
+// Manufacturing, showroom till sessions and month-end currency revaluations.
+function seedExtras(store, today, R, P, whMain, cust) {
+  const kit = store.insert('products', { name: 'Drywall partition kit 2.4 m (pre-cut, assembled frame)', sku: 'KIT-PART24', type: 'product', uom: 'kit', cost: 0, purchasePrice: 0, salePrice: 13900, costMethod: 'fifo', categ: 'Ceilings and partitions', reorderMin: null, reorderMax: null, saleTax: 'VAT16', purchaseTax: 'PVAT16', incomeAccount: '4000', expenseAccount: '5000', active: true, barcode: '6160000004321' });
+  const bom = store.insert('boms', { name: 'Partition kit 2.4 m', productId: kit.id, qty: 1, labour: 1800, lines: [{ productId: P('GYP-125').id, qty: 4 }, { productId: P('STD-075').id, qty: 6 }, { productId: P('JNT-020').id, qty: 0.25 }] });
+  for (const [d, q] of [[-24, 6], [-9, 8]]) { const mo = op.createMO(store, { bomId: bom.id, qty: q, warehouseId: whMain.id, date: addDays(today, d) }); try { op.produceMO(store, mo.id, addDays(today, d)); } catch (e) { /* components short: stays confirmed */ } }
+  op.createMO(store, { bomId: bom.id, qty: 10, warehouseId: whMain.id, date: today });
+  // showroom till: three closed sessions and an open one today
+  const cashier = store.find('users', (u) => u.access === 'stores') || store.all('users')[0];
+  const items = ['PNT-VS20', 'PNT-PR04', 'SKT-13D', 'LED-6048', 'TIL-ADH', 'JNT-020'];
+  for (const back of [3, 2, 1, 0]) {
+    const date = addDays(today, -back); const ses = op.openPosSession(store, { userId: cashier.id, warehouseId: whMain.id, openingCash: 5000, date });
+    for (let k = 0; k < 4 + R.int(0, 3); k++) {
+      const ls = [R.pick(items), R.pick(items)].filter((x, i, a) => a.indexOf(x) === i).map((sku) => { const p = P(sku); return { productId: p.id, qty: R.int(1, 4), price: p.salePrice, taxCode: 'VAT16' }; });
+      const total = op.docTotals(ls).total; const mp = R.chance(0.6);
+      try { op.posSale(store, { sessionId: ses.id, lines: ls, payments: [mp ? { method: 'mpesa', amount: total, ref: 'T' + R.int(100000000, 999999999) } : { method: 'cash', amount: Math.ceil(total / 100) * 100 }], date }); } catch (e) { /* out of stock */ }
+    }
+    if (back > 0) op.closePosSession(store, ses.id, r2(op.posSessionTotals(store, ses).expectedCash - (back === 2 ? 50 : 0)), date);
+  }
+  // month-end revaluation of open USD and UGX balances for the last two closed months
+  for (const k of [2, 1]) { const me = monthEnd(addMonths(monthStart(today), -k)); try { op.postFxRevaluation(store, me); } catch (e) { /* nothing open */ } }
 }
 
 // Bank and M-Pesa statements for the last six weeks; older items are already reconciled.

@@ -4,11 +4,26 @@ import { exportXlsx } from '../erp/shared/excel.js';
 import { createStore, idbPersistence } from '../erp/core/store.js';
 import { r2, sum, addDays, addMonths, monthStart, monthEnd, MON, monthLabel, fmtPhone, initials } from '../erp/core/util.js';
 import { seedCrm, TABLES, STAGES, LOST_REASONS } from './seed.js';
+import { attachAccess, CRM_ROLES, ACTION_LABEL, TABLE_LABEL } from '../erp/core/access.js';
+import { setActionLogger } from '../erp/shared/ui.js';
 
 const KEY = 'pentarch-crm-v1';
 const persist = idbPersistence(KEY);
 const store = createStore({ key: KEY, tables: TABLES, seed: (s) => seedCrm(s) });
 window.pentarchDemo = { store };
+const isManager = () => (store.get('users', store.setting('me'))?.access || 'manager') === 'manager';
+attachAccess(store, {
+  currentUser: () => { const u = store.get('users', store.setting('me')); return u ? { ...u, roleLabel: CRM_ROLES[u.access || 'manager']?.label } : null; },
+  context: () => (location.hash || '').slice(2),
+  canWrite: () => {
+    if (isManager()) return true; const [p0, p1] = (location.hash || '#/').slice(2).split('/'); const uid = store.setting('me');
+    if (p0 === 'settings' || p0 === 'targets') return 'Only the sales manager can change settings and targets.';
+    if (p0 === 'deals' && p1 && store.get('deals', +p1)?.ownerId !== uid) return `This deal belongs to ${uName(store.get('deals', +p1)?.ownerId)}. Ask the sales manager to reassign it.`;
+    if (p0 === 'quotes' && p1 && store.get('quotes', +p1)?.ownerId !== uid) return 'This quote belongs to another agent.';
+    return true;
+  },
+});
+setActionLogger((message) => store.log('action', { message }));
 const today = () => { const t = new Date().toISOString().slice(0, 10); const s = store.setting('today'); return s && s > t ? s : t; };
 const nowTs = () => `${today()}T${new Date().toTimeString().slice(0, 8)}`;
 const me = () => store.get('users', store.setting('me'));
@@ -23,7 +38,7 @@ const Avatar = ({ id, size = 26 }) => { const u = store.get('users', id); const 
 const rotting = (d) => { if (d.status !== 'open') return 0; const st = store.find('stages', (s) => s.k === d.stage); const last = d.lastActivity || d.createdAt; const days = Math.round((new Date(today()) - new Date(last)) / 86400000); return days > (st?.rotDays || 10) ? days : 0; };
 const fill = (tpl, d) => { const c = ctc(d?.contactId); const q = store.find('quotes', (x) => x.dealId === d?.id); return tpl.replaceAll('{first}', c?.name.split(' ')[0] || '').replaceAll('{me}', me().name).replaceAll('{myphone}', me().phone).replaceAll('{deal}', d?.title.split(': ').pop() || '').replaceAll('{quote}', q?.number || 'the quotation'); };
 const dueLbl = (ts) => { const d = ts.slice(0, 10); const t = today(); const n = Math.round((new Date(d) - new Date(t)) / 86400000); return n === 0 ? `Today ${ts.slice(11, 16)}` : n === 1 ? `Tomorrow ${ts.slice(11, 16)}` : n < 0 ? `${-n} d overdue` : `${fdate(d)} ${ts.slice(11, 16)}`; };
-const viewing = () => store.setting('viewAs') || 'all';
+const viewing = () => (isManager() ? store.setting('viewAs') || 'all' : String(store.setting('me')));
 const mine = (x, k = 'ownerId') => viewing() === 'all' || x[k] === +viewing();
 
 // ---------- messaging and activities ----------
@@ -119,9 +134,9 @@ async function newDeal(stage = 'lead-in') {
 }
 function moveDeal(d, k) { const st = store.find('stages', (s) => s.k === k); store.update('deals', d.id, { stage: k, probability: st.prob, lastActivity: today() }); store.insert('messages', { dealId: d.id, userId: me().id, channel: 'note', dir: 'out', body: `Stage changed to ${st.label}`, at: nowTs(), read: true }); toast(`${d.title} → ${st.label}`); }
 async function winLose(d, won) {
-  if (won) { store.update('deals', d.id, { status: 'won', closedAt: today(), probability: 100 }); store.where('quotes', (q) => q.dealId === d.id && q.status === 'sent').forEach((q) => (q.status = 'accepted')); store.changed(); toast('Deal won. Well done.'); return; }
+  if (won) { tryAct(() => store.tx(() => { store.update('deals', d.id, { status: 'won', closedAt: today(), probability: 100 }); store.where('quotes', (q) => q.dealId === d.id && q.status === 'sent').forEach((q) => store.update('quotes', q.id, { status: 'accepted' })); }), 'Deal won. Well done.'); return; }
   const v = await editRecord({ title: 'Mark as lost', fields: [{ k: 'reason', label: 'Reason', type: 'select', req: true, options: LOST_REASONS }, { k: 'note', label: 'Comment', type: 'textarea' }], value: {} });
-  if (v) { store.update('deals', d.id, { status: 'lost', closedAt: today(), probability: 0, lostReason: v.reason }); store.where('quotes', (q) => q.dealId === d.id && q.status === 'sent').forEach((q) => (q.status = 'declined')); store.changed(); toast('Marked as lost'); }
+  if (v) tryAct(() => store.tx(() => { store.update('deals', d.id, { status: 'lost', closedAt: today(), probability: 0, lostReason: v.reason }); store.where('quotes', (q) => q.dealId === d.id && q.status === 'sent').forEach((q) => store.update('quotes', q.id, { status: 'declined' })); }), 'Marked as lost');
 }
 function dealCard(d) {
   const rot = rotting(d); const next = store.where('activities', (a) => a.dealId === d.id && !a.done).sort((a, b) => (a.due < b.due ? -1 : 1))[0];
@@ -146,7 +161,7 @@ function DealView({ id }) {
   const msgs = store.where('messages', (x) => x.dealId === d.id).sort((a, b) => (a.at < b.at ? 1 : -1));
   const acts = store.where('activities', (a) => a.dealId === d.id && !a.done).sort((a, b) => (a.due < b.due ? -1 : 1));
   const quotes = store.where('quotes', (q) => q.dealId === d.id);
-  useEffect(() => { const u = msgs.filter((x) => !x.read); if (u.length) { u.forEach((x) => (x.read = true)); store.changed(); } }, [id]);
+  useEffect(() => { const u = msgs.filter((x) => !x.read); if (u.length) store.quiet(() => { u.forEach((x) => (x.read = true)); store.changed(); }); }, [id]);
   const edit = async () => { const v = await editRecord({ title: 'Edit deal', fields: [{ k: 'title', label: 'Title', req: true, span: 2 }, { k: 'value', label: 'Value (KES)', type: 'number' }, { k: 'expectedClose', label: 'Expected close', type: 'date' }, { k: 'ownerId', label: 'Owner', type: 'select', num: true, options: store.all('users').map((u) => ({ value: u.id, label: u.name })), placeholder: null }, { k: 'source', label: 'Source' }], value: d }); if (v) { store.update('deals', d.id, { ...v, value: +v.value }); toast('Saved'); } };
   return html`<${PageHead} crumbs=${[{ label: 'Deals', href: '#/deals' }]} title=${d.title} actions=${html`${d.status === 'open' ? html`<button class="btn won" onClick=${() => winLose(d, true)}><${Icon} n="i-trophy" /> Won</button><button class="btn" onClick=${() => winLose(d, false)}>Lost</button>` : html`<${Badge} tone=${d.status === 'won' ? 'green' : 'red'}>${d.status === 'won' ? 'Won' : `Lost: ${d.lostReason}`}<//><button class="btn" onClick=${() => store.update('deals', d.id, { status: 'open', closedAt: null, probability: store.find('stages', (s) => s.k === d.stage).prob })}>Reopen</button>`}<button class="btn" onClick=${edit}><${Icon} n="i-pencil" /> Edit</button>`}>
     ${d.status === 'open' && html`<ol class="stagebar">${stages().map((s) => html`<li class=${s.seq <= store.find('stages', (x) => x.k === d.stage).seq ? 'on' : ''} onClick=${() => moveDeal(d, s.k)} title=${`Move to ${s.label}`}>${s.label}</li>`)}</ol>`}<//>
@@ -167,7 +182,7 @@ function Inbox() {
   const cur = sel ? store.get('messages', sel) : threads[0]; const deal = cur?.dealId ? store.get('deals', cur.dealId) : null;
   const convo = cur ? store.where('messages', (x) => (cur.dealId ? x.dealId === cur.dealId : x.leadId === cur.leadId) && ['whatsapp', 'sms', 'email'].includes(x.channel)).sort((a, b) => (a.at < b.at ? -1 : 1)) : [];
   const mobile = useMobile();
-  useEffect(() => { const u = convo.filter((x) => !x.read); if (u.length) { u.forEach((x) => (x.read = true)); store.changed(); } }, [cur?.id]);
+  useEffect(() => { const u = convo.filter((x) => !x.read); if (u.length) store.quiet(() => { u.forEach((x) => (x.read = true)); store.changed(); }); }, [cur?.id]);
   return html`<${PageHead} title="Inbox" actions=${html`<${Demo} /><button class="btn" onClick=${() => { const d = store.where('deals', (x) => x.status === 'open')[2]; store.insert('messages', { dealId: d.id, contactId: d.contactId, userId: d.ownerId, channel: 'whatsapp', dir: 'in', body: 'Hello, are you open on Saturday? We want to collect the printers.', at: nowTs(), read: false }); toast('New WhatsApp message received (simulated)'); }}><${Icon} n="i-refresh-cw" /> Simulate incoming</button>`}><${Chips} options=${[{ value: '', label: 'All channels' }, { value: 'whatsapp', label: 'WhatsApp' }, { value: 'sms', label: 'SMS' }, { value: 'email', label: 'Email' }]} value=${ch} onChange=${setCh} /><//>
     <div class=${'inbox' + (mobile && sel ? ' show-convo' : '')}><ul class="threads">${threads.map((x) => { const dl = x.dealId ? store.get('deals', x.dealId) : null; const unread = store.where('messages', (y) => (x.dealId ? y.dealId === x.dealId : y.leadId === x.leadId) && !y.read && y.dir === 'in').length;
         return html`<li class=${(cur && (x.dealId ? cur.dealId === x.dealId : cur.leadId === x.leadId) ? 'on ' : '') + (unread ? 'unread' : '')} onClick=${() => setSel(x.id)}><span class=${'tl-ch ' + x.channel}><${Icon} n=${CH[x.channel][0]} size=${14} /></span><div class="grow"><div class="row" style="justify-content:space-between"><b>${ctc(x.contactId)?.name || store.get('leads', x.leadId)?.name || 'Contact'}</b><span class="small muted">${fdate(x.at)}</span></div><div class="small muted">${dl ? dl.title : 'Lead'}</div><div class="small clamp">${x.dir === 'out' ? 'You: ' : ''}${x.body}</div></div>${unread ? html`<b class="unread-n">${unread}</b>` : ''}</li>`; })}</ul>
@@ -281,8 +296,19 @@ function Settings() {
       <div class="panel"><div class="panel-h"><h3>Channels and data</h3></div><div class="panel-b"><ul class="plain"><li>WhatsApp Business API <${Badge} tone="amber">Simulated<//></li><li>Bulk SMS (Africa's Talking-style) <${Badge} tone="amber">Simulated<//></li><li>Email sending and inbox sync <${Badge} tone="amber">Simulated<//></li><li>Click-to-call <${Badge} tone="amber">Simulated<//></li></ul><div class="row" style="margin-top:12px"><button class="btn danger" onClick=${async () => { if (await confirmBox('Reset demo data?', 'Your changes are removed.', 'Reset', true)) { await persist.clear(); store.reset(); toast('Sample data restored'); go(''); } }}><${Icon} n="i-rotate-ccw" /> Reset demo</button></div></div></div></div>`;
 }
 
+function NoAccess() { return html`<div class="empty"><${Icon} n="i-lock" size=${30} /><h2>Manager only</h2><p>Sign in as the sales manager to open this page.</p></div>`; }
+const auditTxt = (e) => (e.action === 'action' ? e.message : e.action === 'signin' ? `Signed in as ${e.role}` : `${ACTION_LABEL[e.action] || e.action} ${TABLE_LABEL[e.table] || e.table || ''} ${e.ref || ''}${e.changes?.length ? ': ' + e.changes.map((c) => `${c.field} ${c.from ?? '(empty)'} → ${c.to ?? '(empty)'}`).join('; ') : ''}`);
+function AuditLog() {
+  const [q, setQ] = useState(''); const [u, setU] = useState(''); let rows = store.all('audit').slice().reverse();
+  if (u) rows = rows.filter((e) => String(e.userId) === u); if (q) rows = rows.filter((e) => `${auditTxt(e)} ${e.userName}`.toLowerCase().includes(q.toLowerCase()));
+  return html`<${PageHead} title="Audit log" actions=${html`<button class="btn" onClick=${() => downloadCSV('crm-audit-log.csv', ['When', 'User', 'Role', 'Screen', 'What happened'], rows.map((e) => [e.at, e.userName, e.role, e.where, auditTxt(e)]))}><${Icon} n="i-download" /> CSV</button>`}><div class="toolbar"><${SearchBox} value=${q} onInput=${setQ} placeholder="Search the audit log…" /><div style="min-width:200px"><${Select} value=${u} onChange=${setU} options=${store.all('users').map((x) => ({ value: String(x.id), label: x.name }))} placeholder="All users" /></div></div><//>
+    <div class="note" style="margin-bottom:12px"><${Icon} n="i-shield-check" /><div>Every change to leads, deals, quotes, targets and settings, with the agent, time and old and new values. Agents only see and change their own deals.</div></div>
+    <${DataTable} rows=${rows} empty="No changes recorded yet." onRow=${(e) => e.where && go(e.where)} columns=${[{ k: 'at', label: 'When', m: 'meta', render: (e) => new Date(e.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) }, { k: 'userName', label: 'User', m: 'sub' }, { k: 'role', label: 'Role' }, { k: 'd', label: 'What happened', val: auditTxt, m: 'title' }]} />`;
+}
+
 // ---------- shell ----------
-const NAV = [['', 'Home', 'i-house'], ['leads', 'Leads', 'i-user-plus'], ['deals', 'Deals', 'i-kanban'], ['inbox', 'Inbox', 'i-inbox'], ['activities', 'Activities', 'i-calendar-check'], ['quotes', 'Quotes', 'i-file-text'], ['contacts', 'Contacts', 'i-contact'], ['targets', 'Targets', 'i-target'], ['leaderboard', 'Leaderboard', 'i-trophy'], ['reports', 'Reports', 'i-chart-column'], ['settings', 'Settings', 'i-settings-2']];
+const NAV0 = [['', 'Home', 'i-house'], ['leads', 'Leads', 'i-user-plus'], ['deals', 'Deals', 'i-kanban'], ['inbox', 'Inbox', 'i-inbox'], ['activities', 'Activities', 'i-calendar-check'], ['quotes', 'Quotes', 'i-file-text'], ['contacts', 'Contacts', 'i-contact'], ['targets', 'Targets', 'i-target'], ['leaderboard', 'Leaderboard', 'i-trophy'], ['reports', 'Reports', 'i-chart-column'], ['audit', 'Audit log', 'i-history'], ['settings', 'Settings', 'i-settings-2']];
+const navList = () => (isManager() ? NAV0 : NAV0.filter(([k]) => !['audit', 'settings'].includes(k)));
 const TOUR = [
   { sel: '.rail, .mtab', title: 'Everything a sales team needs', body: 'Leads, deals, an inbox for WhatsApp, SMS and email, reminders, quotes, targets and a leaderboard, built around how Kenyan teams actually sell.', before: () => go('') },
   { sel: '.kanban, .kb-m', title: 'Drag deals through the pipeline', body: 'Each stage carries a win probability, so the board shows a weighted forecast. Deals without a next step or with no recent activity are flagged.', before: () => go('deals') },
@@ -296,21 +322,25 @@ function Shell() {
   useEffect(() => { if (!localStorage.getItem(KEY + '-tour')) setTimeout(() => setTour(true), 600); }, []);
   useEffect(() => { setMore(false); window.scrollTo(0, 0); }, [route.parts.join('/')]);
   const [p0, p1] = route.parts;
-  const V = { '': Home, leads: Leads, deals: p1 ? () => html`<${DealView} id=${p1} />` : Deals, inbox: Inbox, activities: Activities, quotes: p1 ? () => html`<${QuoteView} id=${p1} />` : Quotes, contacts: Contacts, targets: Targets, leaderboard: Leaderboard, reports: Reports, settings: Settings }[p0 || ''] || Home;
+  const V = { '': Home, leads: Leads, deals: p1 ? () => html`<${DealView} id=${p1} />` : Deals, inbox: Inbox, activities: Activities, quotes: p1 ? () => html`<${QuoteView} id=${p1} />` : Quotes, contacts: Contacts, targets: Targets, leaderboard: Leaderboard, reports: Reports, settings: isManager() ? Settings : NoAccess, audit: isManager() ? AuditLog : NoAccess }[p0 || ''] || Home;
   const unread = store.where('messages', (x) => !x.read && x.dir === 'in').length; const overdue = store.where('activities', (a) => !a.done && a.due.slice(0, 10) < today()).length;
   const badge = (k) => (k === 'inbox' && unread ? html`<b class="nbadge">${unread}</b>` : k === 'activities' && overdue ? html`<b class="nbadge">${overdue}</b>` : '');
-  const viewAs = html`<select class="inp sm viewas" value=${viewing()} onChange=${(e) => store.setting('viewAs', e.target.value)} aria-label="View as"><option value="all">Whole team</option>${store.all('users').map((u) => html`<option value=${u.id}>${u.name}</option>`)}</select>`;
+  const [acct, setAcct] = useState(false);
+  const viewAs = isManager() ? html`<select class="inp sm viewas" value=${viewing()} onChange=${(e) => store.quiet(() => store.setting('viewAs', e.target.value))} aria-label="View as"><option value="all">Whole team</option>${store.all('users').map((u) => html`<option value=${u.id}>${u.name}</option>`)}</select>` : html`<span class="small muted viewas">My pipeline</span>`;
+  const signIn = (u) => { store.quiet(() => { store.setting('me', u.id); store.setting('viewAs', 'all'); }); store.log('signin', { role: CRM_ROLES[u.access]?.label }); setAcct(false); toast(`Signed in as ${u.name}, ${CRM_ROLES[u.access]?.label}`); };
+  const account = html`<div class="acct"><button class="acct-btn" aria-label="Account" onClick=${() => setAcct(!acct)}><${Avatar} id=${me().id} size=${30} /></button>${acct && html`<div class="acct-menu"><div class="small muted" style="padding:6px 10px">Signed in as ${me().name} · ${CRM_ROLES[me().access]?.label}</div><div class="small muted" style="padding:2px 10px 6px">Sign in as (sample users)</div>${store.all('users').map((u) => html`<button onClick=${() => signIn(u)}><${Avatar} id=${u.id} size=${22} /><span><b>${u.name}</b><br /><span class="small muted">${CRM_ROLES[u.access]?.label}</span></span></button>`)}</div>`}</div>`;
   return html`<div class="cshell">
-    ${!mobile && html`<aside class="rail"><a class="cw" href="#/"><span>P</span></a><nav>${NAV.map(([k, l, i]) => html`<a class=${(p0 || '') === k ? 'on' : ''} href=${'#/' + k} title=${l}><${Icon} n=${i} size=${19} /><span>${l}</span>${badge(k)}</a>`)}</nav><button class="icon-btn" title="Theme" onClick=${() => toggleTheme(KEY + '-theme')}><${Icon} n="i-moon" /></button></aside>`}
-    <div class="cmain"><header class="ctop"><a class="cword" href="#/"><b>Pentarch</b> CRM</a><span class="small muted hide-m">${store.setting('company').name}</span><span class="grow"></span>${viewAs}<button class="icon-btn" aria-label="Help" onClick=${() => setTour(true)}><${Icon} n="i-circle-help" size=${18} /></button>${!mobile && html`<${Avatar} id=${me().id} size=${30} />`}</header>
+    ${!mobile && html`<aside class="rail"><a class="cw" href="#/"><span>P</span></a><nav>${navList().map(([k, l, i]) => html`<a class=${(p0 || '') === k ? 'on' : ''} href=${'#/' + k} title=${l}><${Icon} n=${i} size=${19} /><span>${l}</span>${badge(k)}</a>`)}</nav><button class="icon-btn" title="Theme" onClick=${() => toggleTheme(KEY + '-theme')}><${Icon} n="i-moon" /></button></aside>`}
+    <div class="cmain"><header class="ctop"><a class="cword" href="#/"><b>Pentarch</b> CRM</a><span class="small muted hide-m">${store.setting('company').name}</span><span class="grow"></span>${viewAs}<button class="icon-btn" aria-label="Help" onClick=${() => setTour(true)}><${Icon} n="i-circle-help" size=${18} /></button>${account}</header>
       <main class="page"><${V} key=${route.parts.join("/")} route=${route} /></main><footer class="cfoot">Pentarch CRM by Pentarch Systems · demo with fictional sample data</footer></div>
-    ${mobile && html`<nav class="mtab">${NAV.slice(0, 4).map(([k, l, i]) => html`<a class=${(p0 || '') === k ? 'on' : ''} href=${'#/' + k}><${Icon} n=${i} size=${20} /><span>${l}</span>${badge(k)}</a>`)}<button class=${more ? 'on' : ''} onClick=${() => setMore(!more)}><${Icon} n="i-ellipsis" size=${20} /><span>More</span></button></nav>${more && html`<div class="mmore">${NAV.slice(4).map(([k, l, i]) => html`<a href=${'#/' + k}><${Icon} n=${i} size=${18} />${l}${badge(k)}</a>`)}<button onClick=${() => toggleTheme(KEY + '-theme')}><${Icon} n="i-moon" size=${18} />Light / dark</button></div>`}`}
+    ${mobile && html`<nav class="mtab">${navList().slice(0, 4).map(([k, l, i]) => html`<a class=${(p0 || '') === k ? 'on' : ''} href=${'#/' + k}><${Icon} n=${i} size=${20} /><span>${l}</span>${badge(k)}</a>`)}<button class=${more ? 'on' : ''} onClick=${() => setMore(!more)}><${Icon} n="i-ellipsis" size=${20} /><span>More</span></button></nav>${more && html`<div class="mmore">${navList().slice(4).map(([k, l, i]) => html`<a href=${'#/' + k}><${Icon} n=${i} size=${18} />${l}${badge(k)}</a>`)}<button onClick=${() => toggleTheme(KEY + '-theme')}><${Icon} n="i-moon" size=${18} />Light / dark</button></div>`}`}
     <${Toasts} /><${ModalHost} /><${Tour} steps=${TOUR} storageKey=${KEY + '-tour'} open=${tour} onClose=${() => setTour(false)} /></div>`;
 }
 async function boot() {
   initTheme(KEY + '-theme');
   let data = null; try { data = await persist.load(); } catch { data = null; }
   store.init(data && data.users?.length ? data : null); store.setPersist((db) => persist.save(db)); if (!data) persist.save(store.db);
+  store.quiet(() => { for (const u of store.all('users')) if (!u.access) u.access = u.role === 'Sales manager' ? 'manager' : 'agent'; });
   render(html`<${Shell} />`, document.getElementById('app'));
 }
 boot();

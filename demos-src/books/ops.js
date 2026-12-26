@@ -3,7 +3,7 @@ import { r2, sum, addDays } from '../erp/core/util.js';
 import { postMove, accountBalance } from '../erp/core/ledger.js';
 import { TAXES } from '../erp/core/kenya.js';
 
-export const TABLES = ['accounts', 'journals', 'moves', 'contacts', 'invoices', 'money', 'funds', 'budgets', 'members', 'loans', 'bankLines', 'items', 'payments'];
+export const TABLES = ['audit', 'users', 'recurring', 'accounts', 'journals', 'moves', 'contacts', 'invoices', 'money', 'funds', 'budgets', 'members', 'loans', 'bankLines', 'items', 'payments'];
 export class BooksError extends Error {}
 const need = (c, m) => { if (!c) throw new BooksError(m); };
 
@@ -114,3 +114,26 @@ export function bankMatchSuggestions(store, bl) {
   return out.sort((a, b) => b.score - a.score).slice(0, 4);
 }
 export const bookBalance = (store, code, to) => accountBalance(store, code, to ? { to } : {});
+
+// ---------- recurring invoices ----------
+export function addMonthsKeep(d, n) { const [y, m, dd] = d.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1 + n, 1)); const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate(); return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}-${String(Math.min(dd, last)).padStart(2, '0')}`; }
+export const FREQ = { weekly: 'Every week', monthly: 'Every month', quarterly: 'Every three months', yearly: 'Every year' };
+export const nextOf = (d, f, startDay) => { if (f === 'weekly') return addDays(d, 7); const n = { monthly: 1, quarterly: 3, yearly: 12 }[f]; const x = addMonthsKeep(d.slice(0, 8) + '01', n); return addMonthsKeep(x.slice(0, 8) + String(startDay || +d.slice(8)).padStart(2, '0'), 0); };
+export function recurringActive(r) { return r.status === 'active' && (!r.endDate || r.nextDate <= r.endDate) && (!r.count || (r.made || 0) < r.count); }
+// Creates every invoice that has fallen due up to asAt. Safe to run repeatedly: each schedule only moves forward.
+export function runRecurring(store, asAt) {
+  return store.tx(() => {
+    const made = [];
+    for (const r of store.where('recurring', (x) => x.status === 'active')) {
+      let guard = 0;
+      while (recurringActive(r) && r.nextDate <= asAt && guard++ < 120) {
+        const inv = store.insert('invoices', { type: 'out', number: 'Draft', contactId: r.contactId, date: r.nextDate, dueDate: addDays(r.nextDate, r.terms ?? 14), state: 'draft', paid: [], recurringId: r.id, lines: JSON.parse(JSON.stringify(r.lines)), notes: r.notes || '' });
+        if (r.autoIssue) postInvoice(store, inv.id);
+        made.push(inv); r.made = (r.made || 0) + 1; r.lastDate = r.nextDate; r.nextDate = nextOf(r.nextDate, r.freq, r.day);
+      }
+      if (!recurringActive(r) && r.status === 'active' && ((r.endDate && r.nextDate > r.endDate) || (r.count && r.made >= r.count))) r.status = 'ended';
+    }
+    store.changed(); return made;
+  });
+}
+export function voidInvoiceTx(store, id) { return store.tx(() => voidInvoice(store, id)); }

@@ -51,8 +51,14 @@ export function Toasts() {
   toastSet = set;
   return html`<div class="toasts" role="status">${items.map((t) => html`<div class=${'toast ' + t.kind} key=${t.id}><${Icon} n=${t.kind === 'err' ? 'i-circle-alert' : 'i-circle-check'} />${t.msg}</div>`)}</div>`;
 }
+let actionLogger = null;
+export const setActionLogger = (fn) => { actionLogger = fn; };
 export function tryAct(fn, okMsg) {
-  try { const r = fn(); if (okMsg) toast(okMsg); return r; } catch (e) { console.error(e); toast(e.message || String(e), 'err'); return null; }
+  try { const r = fn(); if (okMsg) { toast(okMsg); if (actionLogger) actionLogger(okMsg); } return r; } catch (e) { console.error(e); toast(e.message || String(e), 'err'); return null; }
+}
+// errors thrown from plain click handlers (for example a permission refusal) still reach the user
+if (typeof window !== 'undefined') {
+  window.addEventListener('error', (e) => { if (e.error && e.error.permission) { e.preventDefault(); toast(e.error.message, 'err'); } });
 }
 
 // ---------- modal layer ----------

@@ -1,7 +1,7 @@
 // Fictional sample sales team for Pentarch CRM: an office equipment supplier in Westlands, Nairobi.
 import { r2, rng, iso, addDays, addMonths, monthStart } from '../erp/core/util.js';
 
-export const TABLES = ['users', 'companies', 'contacts', 'leads', 'deals', 'activities', 'messages', 'quotes', 'products', 'targets', 'stages', 'templates', 'notes'];
+export const TABLES = ['audit', 'users', 'companies', 'contacts', 'leads', 'deals', 'activities', 'messages', 'quotes', 'products', 'targets', 'stages', 'templates', 'notes'];
 export const COMPANY = { name: 'Nuru Office Solutions Ltd', place: 'Westlands, Nairobi', phone: '+254 709 330 120', email: 'sales@nuru-office.co.ke', pin: 'P051446702Z', currency: 'KES' };
 export const STAGES = [['lead-in', 'Qualified', 10], ['contact', 'Contact made', 20], ['demo', 'Demo / site visit', 40], ['proposal', 'Quote sent', 60], ['negotiation', 'Negotiation', 80]];
 export const LOST_REASONS = ['Price too high', 'Went with a competitor', 'No budget this year', 'No response', 'Bought second-hand'];
@@ -11,7 +11,7 @@ export function seedCrm(store, today = iso(new Date())) {
   store.setting('company', COMPANY); store.setting('today', today);
   STAGES.forEach(([k, label, prob], i) => store.insert('stages', { k, label, prob, seq: i, rotDays: [5, 7, 10, 10, 14][i] }));
   const U = [['Achieng Otieno', 'Sales manager', '0722 301 554'], ['Kevin Kiprotich', 'Account executive', '0711 640 278'], ['Mercy Wanjiku', 'Account executive', '0733 902 115'], ['Brian Mutiso', 'Account executive', '0724 118 660'], ['Halima Yusuf', 'Inside sales', '0745 220 913'], ['Dennis Ochieng', 'Inside sales', '0798 305 441']]
-    .map(([name, role, phone]) => store.insert('users', { name, role, phone, email: name.toLowerCase().split(' ')[0] + '@nuru-office.co.ke' }));
+    .map(([name, role, phone]) => store.insert('users', { name, role, phone, access: role === 'Sales manager' ? 'manager' : 'agent', email: name.toLowerCase().split(' ')[0] + '@nuru-office.co.ke' }));
   store.setting('me', U[0].id);
   const P = [['Ricoh IM 3000 multifunction copier', 'Copiers', 385000], ['Kyocera ECOSYS M3655 MFP', 'Copiers', 168000], ['HP LaserJet Pro M404dn', 'Printers', 48500], ['Lenovo ThinkPad E14 (i5, 16 GB)', 'Computers', 112000], ['Dell OptiPlex 3000 desktop', 'Computers', 84500], ['Ergonomic task chair', 'Furniture', 18500], ['Executive desk 1.6 m', 'Furniture', 46000], ['Managed print contract (per month)', 'Services', 32000], ['Copier service and toner (per month)', 'Services', 14500], ['Network setup and cabling (per point)', 'Services', 6800]]
     .map(([name, cat, price]) => store.insert('products', { name, cat, price, taxCode: 'VAT16' }));
