@@ -105,7 +105,7 @@
     else if (f.type === 'textarea') ctl = `<textarea class="inp" ${attrs}>${K.esc(val)}</textarea>`;
     else if (f.type === 'checkbox') return `<label class="chk ${f.full ? 'full' : ''}"><input type="checkbox" ${attrs} ${val ? 'checked' : ''}> ${K.esc(f.l)}</label>`;
     else ctl = `<input class="inp ${f.type === 'number' ? 'num' : ''}" type="${f.type || 'text'}" value="${K.esc(val)}" ${attrs} ${f.readonly ? 'readonly' : ''}>`;
-    return `<label class="f ${f.full ? 'full' : ''}" for="${id}">${K.esc(f.l)}${f.req ? ' <span class="muted">*</span>' : ''}${ctl}${f.hint ? `<span class="hint">${f.hint}</span>` : ''}</label>`;
+    return `<label class="f ${f.full ? 'full' : ''}" for="${id}"><span>${K.esc(f.l)}${f.req ? ' <span class="muted" aria-hidden="true">*</span>' : ''}</span>${ctl}${f.hint ? `<span class="hint">${f.hint}</span>` : ''}</label>`;
   };
   K.readFields = function (root, fields) {
     const out = {};
@@ -377,7 +377,7 @@
 
   /* ---------- DSS workspace: one shared key across the solar apps (same origin) ---------- */
   K.WS_KEY = 'pss:dss-workspace';
-  K.SUITE = [['solar-design', 'Solar Design', 'calculator'], ['solar-field', 'Solar Field', 'hard-hat'], ['solar-monitor', 'Solar Monitor', 'map'], ['solar-payg', 'PayGo', 'wallet'], ['solar-irrigation', 'FarmFlow', 'sprout']];
+  K.SUITE = [['solar-design', 'Design', 'calculator'], ['solar-field', 'Field', 'hard-hat'], ['solar-monitor', 'Monitor', 'map'], ['solar-payg', 'PayGo', 'wallet'], ['solar-irrigation', 'FarmFlow', 'sprout']];
   K.wsRead = () => { try { return Object.assign({ jobs: [], calls: [], feed: [] }, JSON.parse(localStorage.getItem(K.WS_KEY)) || {}); } catch (e) { return { jobs: [], calls: [], feed: [] }; } };
   K.wsWrite = (w) => { try { localStorage.setItem(K.WS_KEY, JSON.stringify(w)); } catch (e) {} };
   /* push an item for another app; status 'new' until that app takes it */
@@ -397,7 +397,7 @@
     <div class="app"><aside class="side" id="side"><div class="wm"><span class="k">PENTARCH</span><span class="n">${K.esc(cfg.short)}<i></i></span></div>
       <div class="tenant"><span class="av">DSS</span><div><b>${K.esc((K.db.company && K.db.company.name) || 'Dynamic Smart Systems')}</b><span>${K.esc(cfg.tenantSub || 'Utawala, Nairobi')}</span></div></div>
       <nav class="nav" id="nav"></nav>
-      <div class="suite" aria-label="DSS workspace"><div class="grp">DSS workspace</div>${K.SUITE.map(([slug, label, ic]) => `<a href="../${slug}/" class="${slug === cfg.key ? 'on' : ''}" ${slug === cfg.key ? 'aria-current="page"' : ''}>${K.icon(ic)}<span>${label}</span></a>`).join('')}</div>
+      <div class="suite" aria-label="DSS workspace"><div class="grp">DSS workspace</div>${K.SUITE.map(([slug, label, ic]) => `<a href="../${slug}/" title="Pentarch ${label === 'Design' || label === 'Field' || label === 'Monitor' ? 'Solar ' + label : label}" class="${slug === cfg.key ? 'on' : ''}" ${slug === cfg.key ? 'aria-current="page"' : ''}>${K.icon(ic)}<span>${label}</span></a>`).join('')}</div>
       <div class="side-foot"><span>by <b>Pentarch Systems</b></span><span class="row" style="gap:2px"><button class="btn ghost sm icon" id="k-help" title="Help and tour" aria-label="Help">${K.icon('circle-help')}</button><button class="btn ghost sm icon" id="k-theme" title="Switch theme" aria-label="Switch theme">${K.icon(K.theme() === 'dark' ? 'sun' : 'moon')}</button></span></div></aside>
       <div class="main"><header class="top"><button class="btn ghost icon menu-btn" id="k-menu" aria-label="Open menu">${K.icon('menu')}</button><div class="crumb" id="crumb"></div><div class="sp"></div><div class="row" id="topacts" style="flex-wrap:nowrap"></div></header><main class="page" id="main" tabindex="-1"></main></div></div>`;
     $('#k-menu').onclick = () => document.body.classList.toggle('nav-open');

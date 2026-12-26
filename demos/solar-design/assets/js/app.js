@@ -1,4 +1,4 @@
-/* Pentarch Solar Design — load audit, sizing, BOM, quote and savings for solar installers. */
+/* Pentarch Solar Design: load audit, sizing, BOM, quote and savings for solar installers. */
 (function () {
   'use strict';
   const S = window.SOLAR, $ = K.$, $$ = K.$$, esc = K.esc, I = K.icon;
@@ -269,7 +269,7 @@
     });
   }
   function projects(el) {
-    el.innerHTML = K.ph('Projects', 'Every design and quote, from first site visit to won or lost.', `<button class="btn" data-do="csv">${I('download')}CSV</button><button class="btn pri" data-do="new">${I('plus')}New design</button>`) + '<div id="tbl"></div>';
+    el.innerHTML = K.ph('Projects and quotes', 'Every design and quote, from first site visit to won or lost.', `<button class="btn" data-do="csv">${I('download')}CSV</button><button class="btn pri" data-do="new">${I('plus')}New design</button>`) + '<div id="tbl"></div>';
     projTable($('#tbl', el));
     K.bind(el, {
       new: () => createProject(),
@@ -366,13 +366,13 @@
       { k: 'diversity', l: 'Diversity factor', type: 'number', step: 0.05, min: 0.3, max: 1, hint: 'share of loads on at once' },
       { k: 'pr', l: 'Performance ratio', type: 'number', step: 0.01, min: 0.6, max: 0.9, hint: 'losses: heat, dust, wiring, inverter' },
       { k: 'mount', l: 'Mounting', type: 'select', opts: [['roof', 'Roof (iron sheet / tile)'], ['ground', 'Ground frame']] },
-      { k: 'orient', l: 'Array faces', type: 'select', opts: [['north', 'North (or south): no loss near the equator'], ['flat', 'Flat or under 5°: −3%'], ['east', 'East: −10%'], ['west', 'West: −10%']] },
+      { k: 'orient', l: 'Array faces', type: 'select', opts: [['north', 'North or south (no loss)'], ['flat', 'Flat, under 5° (−3%)'], ['east', 'East (−10%)'], ['west', 'West (−10%)']], hint: 'Near the equator, north and south faces yield about the same' },
       { k: 'shade', l: 'Shading loss (0–0.5)', type: 'number', step: 0.01, min: 0, max: 0.5, hint: 'From the site survey, e.g. 0.05 for a tree in the late afternoon' },
       { k: 'lenPV', l: 'PV cable run (m, one way)', type: 'number', min: 1 }, { k: 'lenBat', l: 'Battery cable run (m)', type: 'number', min: 0.5, step: 0.5 },
       { k: 'lenAC', l: 'AC run to DB (m)', type: 'number', min: 1 }, { k: 'phase', l: 'Supply', type: 'select', opts: [[1, 'Single-phase'], [3, 'Three-phase']] },
-      { k: 'netMeter', l: 'Apply for net metering (KPLC)', type: 'checkbox', full: 1 }
+      { k: 'netMeter', l: 'Apply for net metering with Kenya Power', type: 'checkbox', full: 1 }
     ];
-    b.innerHTML = `<div class="grid g-1-2"><div class="stack">${K.card('Design inputs', `<form class="fgrid" id="df">${F.map((f) => K.fieldHTML(f, d[f.k])).join('')}</form>`, { foot: `<button class="btn" data-do="regen">${I('refresh-cw')}Rebuild bill of materials</button>` })}</div>
+    b.innerHTML = `<div class="grid g-design"><div class="stack">${K.card('Design inputs', `<form class="fgrid narrow" id="df">${F.map((f) => K.fieldHTML(f, d[f.k])).join('')}</form>`, { foot: `<button class="btn" data-do="regen">${I('refresh-cw')}Rebuild bill of materials</button>` })}</div>
       <div class="stack" id="res"></div></div>`;
     const res = () => {
       const r2 = calc(p); p._refresh && p._refresh();

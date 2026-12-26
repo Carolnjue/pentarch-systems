@@ -14,7 +14,7 @@
       "group": "Jobs and surveys",
       "features": [
         "Job board by stage, plus a searchable list",
-        "Site survey: roof, orientation, shading, supply, KPLC meter, earthing, cable runs",
+        "Site survey: roof, orientation, shading, supply, Kenya Power meter, earthing, cable runs",
         "Phone camera photos, compressed for weak networks",
         "GPS capture with a site map",
         "Stage gates: no scheduling without a survey, no handover without tests and signatures"
@@ -66,7 +66,7 @@
   "emulates": {
     "modelled_on": "Field-service and installer tools such as the job, survey and install modules of Aurora, OpenSolar and generic field-service apps",
     "simplified": "No route optimisation or time sheets: crews in Nairobi and the counties around it plan by day and area.",
-    "added_for_kenya": "EPRA technician classes and licence expiry, a completion certificate carrying what the regulations ask for (date, installer, owner, location, capacity, warranty), KPLC meter details, mabati roof types, SMS to clients and technicians, materials variance in KES.",
+    "added_for_kenya": "EPRA technician classes and licence expiry, a completion certificate carrying what the regulations ask for (date, installer, owner, location, capacity, warranty), Kenya Power meter details, mabati roof types, SMS to clients and technicians, materials variance in KES.",
     "improved": "Stage gates stop a job reaching handover without tests and signatures, and serials flow straight into the warranty register."
   },
   "faqs": [

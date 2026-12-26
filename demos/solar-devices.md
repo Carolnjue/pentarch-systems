@@ -67,7 +67,7 @@ Eight device concepts for Dynamic Smart Systems (Genesis House, Utawala, Nairobi
 
 **Billing-grade option.** For landlords who need an approved meter, replace the PZEM modules with Eastron SDM120 Modbus DIN-rail meters on the RS485 bus. They sell for about US$24 abroad [S11], an estimated KES 4,500 each landed. That adds about KES 6,800 to the four-unit board.
 
-**Compliance.** Reselling electricity is regulated under the Energy Act, 2019. Sell PlotMeter for cost-sharing at the landlord's own Kenya Power rate. Get EPRA's written position before any landlord charges tenants more than the KPLC cost.
+**Compliance.** Reselling electricity is regulated under the Energy Act, 2019. Sell PlotMeter for cost-sharing at the landlord's own Kenya Power rate. Get EPRA's written position before any landlord charges tenants more than the Kenya Power cost.
 
 **Dashboard.** A plot view in Solar Monitor (use per unit, balance, cut-offs), with payments through the PayGo M-Pesa and token engine. It is the seed of a future product, Pentarch PlotPower.
 

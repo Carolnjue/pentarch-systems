@@ -1,4 +1,4 @@
-/* Pentarch Solar Monitor — fleet telemetry, alarms, tickets, client view and monthly reports. */
+/* Pentarch Solar Monitor: fleet telemetry, alarms, tickets, client view and monthly reports. */
 (function () {
   'use strict';
   const S = window.SOLAR, $ = K.$, esc = K.esc, I = K.icon;
@@ -209,7 +209,7 @@
   function client(el, [id]) {
     const s = site(id) || K.db.sites[0];
     el.innerHTML = K.ph('Client app', 'What your client sees on their phone. Pick a site to preview it.', `<select class="inp" id="pick" style="width:auto;min-width:220px" aria-label="Site">${K.db.sites.map((x) => `<option value="${x.id}" ${x.id === s.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`) +
-      `<div class="grid g-1-2"><div class="phone"><div class="scr" id="ph"></div></div><div class="stack">${K.card('How clients get it', `<p>Each client gets a link by SMS after commissioning. They log in with their phone number and a one-time code ${K.demo}.</p><p class="muted">The view shows live output, battery level, this month's savings in shillings against their Kenya Power tariff, and a one-tap problem report that opens a ticket here.</p><div class="row"><button class="btn" data-do="link">${I('send')}SMS the app link</button></div>`)}${K.card('Why it matters', '<p class="muted">Clients who can see their savings call less, pay instalments on time and refer neighbours. It also lets your team spot faults before the client does.</p>')}</div></div>`;
+      `<div class="grid g-1-2"><div class="phone"><div class="scr" id="ph"></div></div><div class="stack">${K.card('How clients get it', `<p>Each client gets a link by SMS after commissioning. They log in with their phone number and a one-time code ${K.demo}.</p><p class="muted">The view shows live output, battery level, this month's savings in shillings against their Kenya Power tariff, and a one-tap problem report that opens a ticket here.</p><div class="row"><button class="btn" data-do="link">${I('send')}SMS the app link</button></div>`)}${K.card('What the client can do', '<p class="muted">View live output, battery level and monthly savings, and report a problem. Clients cannot change any inverter or alarm settings; those stay with your technicians.</p>')}</div></div>`;
     $('#pick', el).onchange = (e) => K.go('client/' + e.target.value);
     const draw = () => {
       const v = liveOf(s), now = new Date(); const md = monthDays(s, now.getFullYear(), now.getMonth()); const mk = K.sum(md, (x) => x.kwh);

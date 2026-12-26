@@ -2,7 +2,7 @@
 
 Five ways DSS can turn the Pentarch solar tools and devices into new income. Each proposal gives the revenue model, what it costs to start, the first-year numbers and the main risks with how to handle them.
 
-The figures are planning assumptions, not DSS's own data. They use December 2026 Nairobi prices: KPLC domestic DC3 at about KES 27.46 per kWh all-in, small commercial SC3 at about KES 27.98, a 5 kW hybrid kit selling from about KES 250,000, and the device bills of materials in `solar-devices.md`. Replace them with DSS's real installed base, prices and margins before any decision. Software costs for the Pentarch tools are left out of every table; they are set in the DSS–Pentarch agreement.
+The figures are planning assumptions, not DSS's own data. They use December 2026 Nairobi prices: Kenya Power domestic DC3 at about KES 27.46 per kWh all-in, small commercial SC3 at about KES 27.98, a 5 kW hybrid kit selling from about KES 250,000, and the device bills of materials in `solar-devices.md`. Replace them with DSS's real installed base, prices and margins before any decision. Software costs for the Pentarch tools are left out of every table; they are set in the DSS–Pentarch agreement.
 
 ---
 
@@ -166,7 +166,7 @@ The PAYG price carries a mark-up of about 23–26% over cash, which pays for fin
 
 **Risks and how to handle them**
 
-- *Regulation.* Selling electricity on to others is regulated under the Energy Act, 2019. Only offer PlotMeter for cost-sharing at the landlord's own KPLC rate until EPRA confirms in writing what is allowed. This is the main risk, and it decides whether the proposal goes beyond a pilot.
+- *Regulation.* Selling electricity on to others is regulated under the Energy Act, 2019. Only offer PlotMeter for cost-sharing at the landlord's own Kenya Power rate until EPRA confirms in writing what is allowed. This is the main risk, and it decides whether the proposal goes beyond a pilot.
 - *Tampering.* Seal the board, log every door opening and use a tamper switch that sends an SMS.
 - *Tenant disputes.* Give tenants an SMS statement of every top-up and use, so the landlord is not the referee.
 
