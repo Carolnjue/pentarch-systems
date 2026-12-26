@@ -19,14 +19,14 @@ export function seedCrm(store, today = iso(new Date())) {
   const U = F.salesTeam.map((u, i) => store.insert('users', { name: u.name, role: u.role === 'Projects lead' ? 'Projects lead (site surveys)' : u.role, phone: PH[i % PH.length], access: u.role === 'Sales manager' ? 'manager' : 'agent', email: u.name.toLowerCase().split(' ')[0] + '@mvule-interiors.co.ke', oneUserId: u.id }));
   const uByName = (n) => U.find((u) => u.name === n) || U[1];
   store.setting('me', U[0].id);
-  const P = F.products.map((p) => store.insert('products', { name: p.name, cat: p.categ, price: p.salePrice, taxCode: p.saleTax || 'VAT16', sku: p.sku, oneProductId: p.id }));
+  const P = F.products.map((p) => store.insert('products', { name: p.name, cat: p.categ, price: p.salePrice, taxCode: p.saleTax || 'VAT16', sku: p.sku, oneProductId: p.id, type: p.type }));
   const pByOne = (id) => P.find((p) => p.oneProductId === id);
   [['First contact', 'whatsapp', 'Hello {first}, this is {me} from Mvule Interiors. Thank you for your enquiry about {deal}. When can we visit the site to take measurements?'], ['Quote follow-up', 'whatsapp', 'Hi {first}, following up on quotation {quote} for {deal}. Happy to adjust the specification or the delivery schedule if it helps.'], ['Site visit reminder', 'sms', 'Reminder: Mvule Interiors site visit tomorrow at {time}. Reply 1 to confirm. Thank you.'], ['Thank you for the order', 'email', 'Dear {first}, thank you for confirming {deal}. Your sales order and delivery schedule follow from our accounts team.']]
     .forEach(([name, channel, body]) => store.insert('templates', { name, channel, body }));
   // customers from One, then prospects who have not bought yet
   const PROS = [['Riverside Square Offices', 'Riverside, Nairobi'], ['Ngong Road Preparatory School', 'Ngong Road'], ['Thika Greens Apartments', 'Thika'], ['Two Rivers Co-working Hub', 'Ruaka'], ['Kileleshwa Serviced Suites', 'Kileleshwa'], ['Upper Hill Advocates LLP', 'Upper Hill'], ['Mombasa Road Logistics Park', 'Mombasa Road'], ['Karen Family Clinic', 'Karen']];
-  const CO = [...F.customers.map((p) => store.insert('companies', { name: p.name, industry: industry(p.name), city: p.city, pin: p.pin, onePartnerId: p.id, customer: true })),
-    ...PROS.map(([name, city]) => store.insert('companies', { name, industry: industry(name), city, customer: false }))];
+  const CO = [...F.customers.map((p) => store.insert('companies', { name: p.name, industry: industry(p.name), city: p.city, pin: p.pin, onePartnerId: p.id, customer: true, foreign: p.currency !== 'KES' })),
+    ...PROS.map(([name, city], i) => store.insert('companies', { name, industry: industry(name), city, pin: `P05${String(1700000 + i * 13711).slice(0, 7)}${'KMRTQ'[i % 5]}`, customer: false }))];
   const FN = ['Wanjiru', 'Otieno', 'Achieng', 'Kamau', 'Njeri', 'Mutua', 'Chebet', 'Omondi', 'Wambui', 'Kiprono', 'Akinyi', 'Mwangi', 'Nduta', 'Barasa', 'Atieno', 'Kariuki', 'Moraa', 'Kibet', 'Auma', 'Gitau', 'Nafula'];
   const LN = ['Gathoni', 'Ouma', 'Odhiambo', 'Njoroge', 'Kimani', 'Musyoka', 'Rotich', 'Owino', 'Muriuki', 'Langat', 'Adhiambo', 'Kinyua', 'Waweru', 'Wafula', 'Okello', 'Maina'];
   const TITLES = ['Procurement officer', 'Facilities manager', 'Office administrator', 'Project architect', 'Principal', 'Operations director', 'Bursar', 'Property manager'];
@@ -75,8 +75,12 @@ export function seedCrm(store, today = iso(new Date())) {
     timeline(d, per, owner, created, closed && closed < today ? closed : today, topic);
     if (!lost) store.insert('activities', { dealId: d.id, contactId: per.id, userId: owner.id, type: R.pick(['call', 'meeting', 'task', 'email', 'whatsapp']), subject: R.pick(['Confirm site visit date', 'Send revised specification', 'Call procurement about the LPO', 'Take measurements', 'Share finish samples', 'Send reference projects']), due: ts(addDays(today, R.int(-4, 8)), R.int(8, 16), R.pick([0, 30])), remind: 30, done: false });
     if (['proposal', 'negotiation'].includes(stage)) {
-      const items = [R.pick(P), R.pick(P)].filter((x, j, a) => a.indexOf(x) === j);
-      const lines = items.map((p, j) => ({ productId: p.id, desc: p.name, qty: Math.max(1, Math.round((value / items.length) / p.price)), price: p.price, discount: j === 0 ? R.pick([0, 0, 5]) : 0, taxCode: p.taxCode }));
+      // goods in quantities a site would order, and the balance as installation, as the sales team actually quotes
+      const goods = P.filter((p) => p.type === 'product' && p.price >= 300); const fit = P.find((p) => /fit-out works/i.test(p.name)) || P.find((p) => p.type === 'service');
+      const items = [R.pick(goods), R.pick(goods)].filter((x, j, a) => a.indexOf(x) === j);
+      const lines = items.map((p, j) => ({ productId: p.id, desc: p.name, qty: Math.max(1, Math.min(R.int(12, 60), Math.round((value * 0.3) / p.price))), price: p.price, discount: j === 0 ? R.pick([0, 0, 5]) : 0, taxCode: p.taxCode }));
+      const goodsVal = lines.reduce((a, l) => a + l.qty * l.price * (1 - l.discount / 100), 0);
+      if (fit && value - goodsVal > 1000) lines.push({ productId: fit.id, desc: fit.name, qty: 1, price: Math.round((value - goodsVal) / 100) * 100, discount: 0, taxCode: fit.taxCode });
       store.insert('quotes', { number: store.seq('QT-', 4), dealId: d.id, contactId: per.id, companyId: co.id, ownerId: owner.id, date: addDays(created, R.int(3, 9)) > today ? today : addDays(created, R.int(3, 9)), validDays: 30, status: lost ? 'declined' : 'sent', lines, notes: 'Prices include delivery within Nairobi. Installation quoted separately.' });
       d.value = r2(lines.reduce((s, l) => s + l.qty * l.price * (1 - l.discount / 100), 0));
     }

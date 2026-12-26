@@ -428,7 +428,7 @@ export function bankBalances(store, journalId) {
 
 // ---------- VAT ----------
 export function vatReport(store, from, to) {
-  const rows = { standard: { base: 0, tax: 0 }, zero: { base: 0, tax: 0 }, exempt: { base: 0, tax: 0 }, pstandard: { base: 0, tax: 0 }, pzero: { base: 0, tax: 0 }, pexempt: { base: 0, tax: 0 } };
+  const rows = { standard: { base: 0, tax: 0 }, zero: { base: 0, tax: 0 }, exempt: { base: 0, tax: 0 }, pstandard: { base: 0, tax: 0 }, pzero: { base: 0, tax: 0 }, pexempt: { base: 0, tax: 0 }, pnonvat: { base: 0, tax: 0 } };
   const detail = [];
   for (const m of store.all('moves')) {
     if (m.state !== 'posted' || m.date < from || m.date > to) continue;

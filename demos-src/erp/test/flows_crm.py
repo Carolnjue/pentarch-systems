@@ -39,11 +39,14 @@ async def main():
         await pg.evaluate("location.hash='#/deals'"); await pg.wait_for_timeout(400)
         did = await pg.evaluate(f"{S}.where('deals', d => d.status === 'open' && d.stage === 'lead-in')[0]?.id")
         if W >= 900:
-            card = pg.locator('.kcol').nth(0).locator('.kcard').first; target = pg.locator('.kcol').nth(2)
-            await card.drag_to(target); await pg.wait_for_timeout(300)
+            card = pg.locator(f'.kcol .kcard[data-id="{did}"]'); target = pg.locator('.kcol').nth(2)
+            await card.scroll_into_view_if_needed(); a = await card.bounding_box(); t = await target.bounding_box()
+            await pg.mouse.move(a['x'] + a['width'] / 2, a['y'] + 20); await pg.mouse.down()
+            await pg.mouse.move(a['x'] + a['width'] / 2 + 8, a['y'] + 24, steps=4)  # start the drag on this card
+            await pg.mouse.move(t['x'] + t['width'] / 2, t['y'] + 80, steps=12); await pg.mouse.up(); await pg.wait_for_timeout(300)
         else:  # phone: stage tabs, and a move-to menu on each card
             check(await pg.locator('.kb-tabs .chip').count() == 5 and await pg.locator('.kcol').count() == 0, 'phone pipeline shows stage tabs instead of a sideways board')
-            await pg.locator('.kb-mlist .kcard').first.locator('select').select_option('demo'); await pg.wait_for_timeout(300)
+            await pg.locator(f'.kb-mlist .kcard[data-id="{did}"] select').select_option('demo'); await pg.wait_for_timeout(300)
         st = await pg.evaluate(f"{S}.get('deals', {did}).stage"); check(st == 'demo', f'deal moved along the pipeline ({st})')
         await pg.screenshot(path=f'{OUT}/pipeline-moved-{W}.png')
         # inbox

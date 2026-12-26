@@ -13,6 +13,10 @@ for (const kind of ['business', 'ngo', 'chama']) {
   const st = createStore({ key: 'b', tables: op.TABLES, seed: (s) => seedBooks(s, kind, '2026-12-26') }).init(null);
   const tb = trialBalance(st, '2026-01-01', '2026-12-31'); const bs = balanceSheet(st, '2026-12-31'); const pl = profitLoss(st, '2026-01-01', '2026-12-31');
   ok(tb.totals.balanced, `${kind} trial balance`); ok(bs.balanced, `${kind} balance sheet ${bs.difference}`);
+  ok(Math.abs(bs.currentYearEarnings - pl.net) < 0.01, `${kind}: the balance sheet's surplus for the year equals the ${kind === 'business' ? 'P&L' : 'income and expenditure'} result`);
+  ok(Math.abs(bs.assets - (bs.liabilities + bs.equity)) < 0.01, `${kind}: assets = liabilities + equity`);
+  { let run = 0; for (let m = 1; m <= 12; m++) { const a = `2026-${String(m).padStart(2, '0')}-01`; const b = new Date(Date.UTC(2026, m, 0)).toISOString().slice(0, 10); run += profitLoss(st, a, b).net; } ok(Math.abs(run - pl.net) < 0.05, `${kind}: monthly results add up to the year`); }
+  { const cash = op.cashAccounts(st).reduce((a, x) => a + accountBalance(st, x.code, { to: '2026-12-31' }), 0); const moneyNet = st.all('money').reduce((a, m) => a, 0); ok(Math.abs(cash - (bs.groups.asset.bank || []).reduce((a, r) => a + r.amount, 0)) < 0.05, `${kind}: cash on the balance sheet = the cash, bank and M-Pesa ledgers`); }
   const ar = accountBalance(st, '1100'); const arSub = sum(st.where('invoices', (i) => i.type === 'out'), (i) => op.dueOf(i)); ok(Math.abs(ar - arSub) < 0.01, `${kind} debtors ${ar} vs ${arSub}`);
   const ap = -accountBalance(st, '2000'); const apSub = sum(st.where('invoices', (i) => i.type === 'in'), (i) => op.dueOf(i)); ok(Math.abs(ap - apSub) < 0.01, `${kind} creditors ${ap} vs ${apSub}`);
   for (const a of ['1000', '1010', '1020']) ok(accountBalance(st, a) >= 0, `${kind} ${a} not overdrawn (${accountBalance(st, a)})`);
@@ -48,13 +52,17 @@ for (const kind of ['business', 'ngo', 'chama']) {
   if (kind === 'chama') { const tot = sum(st.all('members'), (m) => op.memberSavings(st, m.id)); ok(Math.abs(tot - -accountBalance(st, '3000')) < 0.05, `member savings ${tot} = account 3000 ${-accountBalance(st, '3000')}`); for (const ln of st.all('loans')) { const s = op.loanState(st, ln, '2026-12-26'); console.log('loan', ln.principal, s.principalLeft, s.interestDue, s.status); } ok(Math.abs(accountBalance(st, '1150') - sum(st.all('loans'), (l) => op.loanState(st, l, '2026-12-26').principalLeft)) < 0.05, 'loan book = loans receivable'); }
 }
 
+// VAT wording: the purchase codes use KRA's terms
+{ const { TAXES } = await import('../erp/core/kenya.js');
+  ok(TAXES.ZR.name.startsWith('Zero-rated') && TAXES.EX.name === 'Exempt' && TAXES.PEX.name.startsWith('Exempt') && TAXES.PNV && TAXES.PNV.rate === 0 && TAXES.PNV.box === 'nonvat', 'VAT codes read Zero-rated, Exempt and No VAT (supplier not VAT-registered) as separate classes');
+  const vr = eop.vatReport(createStore({ key: 'v', tables: op.TABLES, seed: (s) => seedBooks(s, 'business', '2026-12-26') }).init(null), '2026-12-01', '2026-12-31'); ok('pnonvat' in vr.rows, 'the VAT report keeps purchases from non-registered suppliers apart'); }
 // one story: Pentarch One, Pentarch CRM and Pentarch Books share the same company, customers, orders and invoices
 {
   const T = '2026-12-26'; const S = oneStore(T); const F = storyFacts(T);
   const b = createStore({ key: 'sb', tables: op.TABLES, seed: (x) => seedBooks(x, 'business', T) }).init(null);
   const c = createStore({ key: 'sc', tables: CRM_TABLES, seed: (x) => seedCrm(x, T) }).init(null);
   ok(b.setting('org').name === S.setting('company').name && c.setting('company').name === S.setting('company').name, 'one company across One, CRM and Books');
-  ok(S.where('partners', (p) => p.customer).every((p) => b.find('contacts', (x) => x.name === p.name && x.type === 'customer') && c.find('companies', (x) => x.name === p.name)), 'every One customer is in Books and in CRM');
+  ok(S.where('partners', (p) => p.customer).every((p) => b.find('contacts', (x) => x.name === p.name && x.type === 'customer') && (p.cash || c.find('companies', (x) => x.name === p.name))), 'every One customer is in Books, and every account customer in CRM');
   ok(c.all('users').every((u) => S.find('users', (x) => x.name === u.name)), 'the CRM sales team are One users');
   const won = c.where('deals', (d) => d.status === 'won');
   ok(won.length === F.chains.length && won.every((d) => { const so = S.find('saleOrders', (o) => o.name === d.soRef); return so && so.state === 'sale' && Math.abs(eop.docTotals(so.lines).untaxed - d.value) < 0.01 && c.get('companies', d.companyId).name === S.get('partners', so.partnerId).name; }), `each won CRM deal (${won.length}) is a confirmed One sales order with the same customer and value`);

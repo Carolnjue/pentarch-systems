@@ -2,9 +2,9 @@
 # text cut off (clipped or ellipsis) and text spilling out of its box. Usage: layout_audit.py [app ...] [--w 390,1366]
 import asyncio, sys, json
 from playwright.async_api import async_playwright
-SIZES = {390: (390, 844), 1366: (1366, 768)}
+SIZES = {390: (390, 844), 1366: (1366, 768), 1440: (1440, 900)}
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-ws = [int(x) for x in next((a.split('=')[1] for a in sys.argv[1:] if a.startswith('--w=')), '390,1366').split(',')]
+ws = [int(x) for x in next((a.split('=')[1] for a in sys.argv[1:] if a.startswith('--w=')), '390,1366,1440').split(',')]
 ERP_JS = """(s => { s = window.pentarchDemo.store; const id = (t, f) => (s.find(t, f) || {}).id;
  const menus = %s;
  const extra = ['', 'sales/orders/' + id('saleOrders', o => o.state === 'sale'), 'sales/quotations/' + id('saleOrders', o => o.state === 'sent'), 'accounting/invoices/' + id('invoices', i => i.type === 'out' && i.state === 'posted'), 'accounting/bills/' + id('invoices', i => i.type === 'in'),

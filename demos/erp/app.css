@@ -196,6 +196,8 @@ table.dt { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .panel-h a, ul.plain a, .note a, .pagehead a.small, .pagehead .row a, label.field > a, .one-link a { display: inline-flex; align-items: center; min-height: 34px; }
 .crumbs a { min-width: 34px; justify-content: center; }
 .panel-h a { min-width: 34px; justify-content: center; }
+/* a toast never covers the buttons of an open dialog */
+body:has(.modal) .toasts { top: 12px; bottom: auto; }
 
 /* Pentarch One shell */
 @font-face { font-family: 'Schibsted Grotesk'; src: url(fonts/schibsted-grotesk-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }

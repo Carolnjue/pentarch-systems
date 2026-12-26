@@ -35,7 +35,18 @@ export function Transfers({ route }) {
 export function PickingForm({ id }) {
   const st = S.store; const pk = st.get('pickings', id); if (!pk) return html`<p>Not found.</p>`;
   const [done, setDone] = useState(pk.lines.map((l) => l.done ?? l.qty));
-  const validate = () => tryAct(() => st.tx(() => { pk.lines.forEach((l, i) => (l.done = +done[i] || 0)); op.validatePicking(st, pk.id, today()); }), `${TYPE[pk.type]} validated${pk.type === 'in' ? '; stock valued at the order price' : pk.type === 'out' || pk.type === 'issue' ? '; cost of sales posted' : ''}`);
+  const qn = (x) => num(x, Number.isInteger(+x) ? 0 : 2);
+  const validate = async () => {
+    let d = done.map((x) => +x || 0);
+    if (['out', 'issue'].includes(pk.type)) { // not enough stock: offer to send what is there and keep the rest on a backorder
+      const left = new Map(); const short = [];
+      d = d.map((q, i) => { const l = pk.lines[i]; const p0 = prod(l.productId); if (p0.type !== 'product') return q; if (!left.has(l.productId)) left.set(l.productId, Math.max(0, op.onHand(st, l.productId, pk.warehouseId))); const a = left.get(l.productId); const take = Math.min(q, a); left.set(l.productId, a - take); if (take < q) short.push(`${p0.name}: ${qn(take)} of ${qn(q)} ${p0.uom || ''}`.trim()); return take; });
+      if (short.length) { if (!(await confirmBox('Not enough stock for the full delivery', `Deliver what is in stock now and keep the rest on a backorder for when stock arrives? ${short.join('; ')}.`, 'Deliver what is in stock'))) return; setDone(d); }
+      if (d.every((q, i) => !q && prod(pk.lines[i].productId).type === 'product')) return toast('Nothing in stock to deliver yet. Receive stock first, then validate.', 'err');
+    }
+    const r = tryAct(() => st.tx(() => { pk.lines.forEach((l, i) => (l.done = d[i])); op.validatePicking(st, pk.id, today()); return true; }), `${TYPE[pk.type]} validated${pk.type === 'in' ? '; stock valued at the order price' : pk.type === 'out' || pk.type === 'issue' ? '; cost of sales posted' : ''}`);
+    if (r && st.get('pickings', pk.id).backorderId) toast(`Backorder ${st.get('pickings', st.get('pickings', pk.id).backorderId).name} holds the rest`);
+  };
   const print = () => { const c = company(); printDoc(`Delivery note ${pk.name}`, `<div class="doc-head"><div><b style="font-size:17px">${esc(c.name)}</b><br />${esc(c.address)}<br />${esc(c.phone)}</div><div><h1>${pk.type === 'in' ? 'Goods received note' : 'Delivery note'}</h1><div class="doc-meta"><span>Reference</span><b>${pk.name}</b><span>Date</span><b>${fdate(pk.doneDate || pk.scheduledDate)}</b><span>Source</span><b>${esc(pk.origin || '')}</b></div></div></div>
     <p><b>${esc(pName(pk.partnerId))}</b></p><table><thead><tr><th>Product</th><th>SKU</th><th class="r">Quantity</th><th>Unit</th></tr></thead><tbody>${pk.lines.map((l) => `<tr><td>${esc(prod(l.productId).name)}</td><td>${prod(l.productId).sku}</td><td class="r">${num(l.done ?? l.qty)}</td><td>${prod(l.productId).uom}</td></tr>`).join('')}</tbody></table>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px"><div style="border-top:1px solid #333;padding-top:4px">Issued by (name, signature)</div><div style="border-top:1px solid #333;padding-top:4px">Received by (name, ID no., signature)</div></div>`); };

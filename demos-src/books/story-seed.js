@@ -140,7 +140,7 @@ export function seedMvule(store, today) {
     if (Math.abs(diff) > 0.004) postMove(store, { date: d, journal: 'GEN', ref: `Stock at ${d.split('-').reverse().join('/')} (count from Pentarch One)`, lines: [{ account: stock, debit: Math.max(diff, 0), credit: Math.max(-diff, 0), label: 'Stock on hand' }, { account: '5000', debit: Math.max(-diff, 0), credit: Math.max(diff, 0), label: 'Change in stock' }], sourceType: 'stock' });
   }
   // which sales order each invoice came from (for the link to the deal in CRM)
-  const soBy = {}; for (const i of oneInvoices) if (i.type === 'out' && i.saleOrderId) { const o = S.get('saleOrders', i.saleOrderId); if (o && isCrmDeal(o, today)) soBy[i.name] = o.name; }
+  const soBy = {}; for (const i of oneInvoices) if (i.type === 'out' && i.saleOrderId) { const o = S.get('saleOrders', i.saleOrderId); if (o && isCrmDeal(o, today, S)) soBy[i.name] = o.name; }
   store.setting('soByInvoice', soBy);
   return { S, inv };
 }

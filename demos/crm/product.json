@@ -79,7 +79,9 @@
         "A deal won in CRM is a sales order in Pentarch One with the same number, customer and value",
         "Quotations raised in Pentarch One show as open deals at the quote stage",
         "Each won deal links to its order in One and to its invoices in Pentarch Books",
-        "Same sample company across the three demos: Mvule Interiors & Supplies, its sales team and its customers"
+        "Same sample company across the three demos: Mvule Interiors & Supplies, its sales team and its customers",
+        "Accepting a quote sends the won deal to Pentarch One as a quotation for accounts (demo sync)",
+        "The deal then shows its order, eTIMS invoice and payment status from Pentarch One"
       ]
     }
   ],
@@ -121,7 +123,7 @@
     },
     {
       "q": "Does it connect to my accounting?",
-      "a": "Yes, with Pentarch One and Pentarch Books. In the sample, every deal won is a sales order in Pentarch One with the same customer, value and order number, and its invoice is received and reconciled in Pentarch Books. Open a won deal and follow the links. In this demo the three apps are seeded from the same records; live syncing between them is simulated."
+      "a": "Yes, with Pentarch One and Pentarch Books. When a quote is accepted, the won deal goes to Pentarch One as a quotation with the same customer, lines and salesperson. Accounts confirm it and invoice it there, and the deal shows the order, the invoice and whether it is paid. In the demo the apps exchange this in your browser; in production it runs over the Pentarch API."
     },
     {
       "q": "Will it work on my phone?",
@@ -203,6 +205,9 @@
     "deal-1366.png",
     "deal-1440.png",
     "deal-390.png",
+    "handoff-deal-1366.png",
+    "handoff-deal-1440.png",
+    "handoff-deal-390.png",
     "home-1366.png",
     "home-1440.png",
     "home-390.png",

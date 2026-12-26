@@ -25,7 +25,8 @@
         "Invoices with VAT 16%, exempt or zero-rated lines and eTIMS reference (demo)",
         "Record part or full payments and print the receipt at once",
         "Supplier bills with eTIMS invoice number for VAT claims",
-        "Open, overdue and paid views, exportable to Excel"
+        "Open, overdue and paid views, exportable to Excel",
+        "Bills use KRA terms: VAT 16%, Zero-rated, Exempt, or No VAT where the supplier is not VAT-registered"
       ]
     },
     {
@@ -67,7 +68,8 @@
         "Excel exports with real formulas",
         "Aged receivables and payables in five bands, checked against the debtors and creditors accounts, with print and Excel",
         "Printable profit and loss and balance sheet with organisation name, KRA PIN and signature lines",
-        "Excel workbooks with live formulas and a balance check"
+        "Excel workbooks with live formulas and a balance check",
+        "Profit for the year on the balance sheet ties to the profit and loss, month by month"
       ]
     },
     {
@@ -218,11 +220,13 @@
     "budget-vs-actual-390.png",
     "budget-vs-actual-ngo-1366.png",
     "budget-vs-actual-ngo-1440.png",
+    "budget-vs-actual-ngo-390.png",
     "budgets-1366.png",
     "budgets-1440.png",
     "budgets-390.png",
     "budgets-ngo-1366.png",
     "budgets-ngo-1440.png",
+    "budgets-ngo-390.png",
     "cashbook-1366.png",
     "cashbook-1440.png",
     "cashbook-390.png",
@@ -232,8 +236,10 @@
     "home-390.png",
     "home-chama-1366.png",
     "home-chama-1440.png",
+    "home-chama-390.png",
     "home-ngo-1366.png",
     "home-ngo-1440.png",
+    "home-ngo-390.png",
     "invoice-1366.png",
     "invoice-1440.png",
     "invoice-390.png",
@@ -242,8 +248,10 @@
     "invoices-390.png",
     "loans-chama-1366.png",
     "loans-chama-1440.png",
+    "loans-chama-390.png",
     "members-chama-1366.png",
     "members-chama-1440.png",
+    "members-chama-390.png",
     "print-bs-1366.png",
     "print-bs-1440.png",
     "print-bs-390.png",
@@ -252,6 +260,7 @@
     "print-pl-390.png",
     "receipt-1366.png",
     "receipt-1440.png",
+    "receipt-390.png",
     "recurring-1366.png",
     "recurring-1440.png",
     "recurring-390.png",

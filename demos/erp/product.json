@@ -36,7 +36,9 @@
         "Lock date, reversals, fixed asset register and monthly depreciation",
         "Tax invoices and credit notes carry the eTIMS fields: seller and buyer PIN, tax type per line (A to E), taxable and tax per type, CU serial, CU invoice number, internal data and signature (signing simulated in the demo)",
         "Credit notes cite the original CU invoice number",
-        "Withholding VAT (2%) and withholding tax certificate numbers captured on payment, with a missing-certificate check before you claim"
+        "Withholding VAT (2%) and withholding tax certificate numbers captured on payment, with a missing-certificate check before you claim",
+        "Purchases keep zero-rated, exempt and non-VAT-registered suppliers apart on the VAT return",
+        "A draft invoice warns when a customer has no KRA PIN, so business customers get a full eTIMS invoice"
       ]
     },
     {
@@ -114,7 +116,9 @@
       "features": [
         "Orders of KES 250,000 and more are worked as deals in Pentarch CRM; the order links to its deal",
         "Invoices and bills appear in Pentarch Books with the same numbers, and receipts reconcile there against the M-Pesa and bank statements",
-        "Same sample company in all three demos, so the figures agree from deal to bank"
+        "Same sample company in all three demos, so the figures agree from deal to bank",
+        "A deal won in Pentarch CRM arrives as a quotation, with the customer, quote lines and salesperson, ready for accounts to confirm",
+        "Progress goes back to the CRM deal: order confirmed, invoiced, paid"
       ]
     }
   ],
@@ -203,6 +207,10 @@
     {
       "q": "Does it work with Pentarch CRM and Pentarch Books?",
       "a": "Yes. In the sample, the larger sales orders are deals won in Pentarch CRM, and every invoice and bill is also in Pentarch Books, where receipts are reconciled against the bank and M-Pesa statements. Revenue, profit and the bank, M-Pesa, debtors and creditors balances agree between One and Books. In this demo the apps are seeded from the same records; live syncing is simulated."
+    },
+    {
+      "q": "How does a won deal become an invoice?",
+      "a": "In Pentarch CRM, accepting the quote wins the deal and sends it to Pentarch One, where it waits as a quotation with the customer, lines and salesperson. Accounts confirm it, the store delivers, and the invoice is created from the order and signed on eTIMS. The CRM deal shows the order number, the invoice and whether it is paid. In the demo the two apps exchange this in your browser; in production it runs over the Pentarch API."
     }
   ],
   "videoScript": {
@@ -274,6 +282,9 @@
     "audit-log-1366.png",
     "audit-log-1440.png",
     "audit-log-390.png",
+    "backorder-offer-1366.png",
+    "backorder-offer-1440.png",
+    "backorder-offer-390.png",
     "balance-sheet-1366.png",
     "balance-sheet-1440.png",
     "balance-sheet-390.png",
@@ -314,6 +325,9 @@
     "fx-revaluation-1366.png",
     "fx-revaluation-1440.png",
     "fx-revaluation-390.png",
+    "handoff-quotation-1366.png",
+    "handoff-quotation-1440.png",
+    "handoff-quotation-390.png",
     "helpdesk-1366.png",
     "helpdesk-1440.png",
     "helpdesk-390.png",

@@ -85,7 +85,8 @@ export const TAXES = {
   EX: { code: 'EX', name: 'Exempt', rate: 0, use: 'sale', box: 'exempt', etims: 'A' },
   PVAT16: { code: 'PVAT16', name: 'VAT 16% (purchases)', rate: 0.16, use: 'purchase', box: 'standard' },
   PZR: { code: 'PZR', name: 'Zero-rated (purchases)', rate: 0, use: 'purchase', box: 'zero' },
-  PEX: { code: 'PEX', name: 'Exempt / not VAT-registered', rate: 0, use: 'purchase', box: 'exempt' },
+  PEX: { code: 'PEX', name: 'Exempt (purchases)', rate: 0, use: 'purchase', box: 'exempt' },
+  PNV: { code: 'PNV', name: 'No VAT: supplier not VAT-registered', rate: 0, use: 'purchase', box: 'nonvat' },
 };
 export const saleTaxes = () => Object.values(TAXES).filter((t) => t.use === 'sale');
 export const purchaseTaxes = () => Object.values(TAXES).filter((t) => t.use === 'purchase');
@@ -136,7 +137,7 @@ export function etimsSign(inv, companyPin, counter) {
   return { cuNumber: sdcId, cuSerial: sdcId, mrcNo, receiptNo: rcpt, totalReceiptNo: rcpt, cuInvoiceNo: `${sdcId}/${counter}`, signature: sig.match(/.{1,4}/g).join('-'), internalData: internal.match(/.{1,4}/g).join('-'), qrUrl: url, signedAt, demo: true, kind: inv.kind || 'invoice', originalCu: inv.originalCu || null };
 }
 export const ETIMS_TYPE = { VAT16: 'B', EX: 'A', ZR: 'C', NV: 'D', VAT8: 'E' };
-export const ETIMS_LABEL = { A: 'A-Exempt', B: 'B-16.00%', C: 'C-0%', D: 'D-Non-VAT', E: 'E-8%' };
+export const ETIMS_LABEL = { A: 'A-Exempt', B: 'B-16.00%', C: 'C-0% (Zero-rated)', D: 'D-Non-VAT', E: 'E-8%' };
 
 // Simulated M-Pesa transaction code (10 chars, like SLK4H7Q2XT)
 export function mpesaCode(r) {

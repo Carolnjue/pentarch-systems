@@ -210,6 +210,45 @@ import('../core/access.js').then(async (ac) => {
   ok(blank.all('moves').length === 0 && blank.all('accounts').length > 50 && blank.find('journals', (j) => j.code === 'TILL'), 'new company starts empty with chart, journals and till');
   const c = blank.find('partners', (p) => p.cash); const iv = op.createInvoice(blank, { type: 'out', partnerId: c.id, date: '2026-12-26', lines: [{ desc: 'Consultation', qty: 1, price: 5000, taxCode: 'VAT16', accountCode: '4020' }] }); op.postInvoice(blank, iv.id);
   ok(trialBalance(blank, '2026-01-01', '2026-12-31').totals.balanced, 'new company posts balanced entries');
+  // round five: the reports tie out end to end, for each company and each month
+  for (const [nm, st] of [['main', store], ['sister', sis]]) {
+    const tb = trialBalance(st, '2026-01-01', '2026-12-31'); const pl = profitLoss(st, '2026-01-01', '2026-12-31'); const bsx = balanceSheet(st, '2026-12-31');
+    const plFromTb = r2(tb.rows.filter((r) => ['income', 'other_income'].includes(r.account.type)).reduce((a, r) => a + (r.closeCr - r.closeDr), 0) - tb.rows.filter((r) => ['cogs', 'expense', 'depreciation', 'other_expense'].includes(r.account.type)).reduce((a, r) => a + (r.closeDr - r.closeCr), 0));
+    near(pl.net, plFromTb, `${nm}: profit in the P&L = income less costs on the trial balance`, 0.05);
+    near(bsx.currentYearEarnings, pl.net, `${nm}: profit for the year on the balance sheet = P&L net profit`, 0.01);
+    near(bsx.assets, r2(bsx.liabilities + bsx.equity), `${nm}: assets = liabilities + equity`, 0.01);
+    let run = 0; for (let m = 1; m <= 12; m++) { const a = `2026-${String(m).padStart(2, '0')}-01`; const b = new Date(Date.UTC(2026, m, 0)).toISOString().slice(0, 10); run = r2(run + profitLoss(st, a, b).net); }
+    near(run, pl.net, `${nm}: the twelve monthly P&Ls add up to the year`, 0.05);
+    const cash = ['1000', '1010', '1020', '1030', '1040'].reduce((a, c) => a + accountBalance(st, c, { to: '2026-12-31' }), 0);
+    const bsCash = bsx.groups.asset.bank ? bsx.groups.asset.bank.reduce((a, r) => a + r.amount, 0) : null;
+    near(bsCash, cash, `${nm}: cash and bank on the balance sheet = the bank, M-Pesa, till and petty cash ledgers`, 0.05);
+  }
+  // round five: pipeline-to-invoice handoff from Pentarch CRM
+  const ls = {}; globalThis.localStorage = { getItem: (k) => (k in ls ? ls[k] : null), setItem: (k, v) => { ls[k] = String(v); }, removeItem: (k) => { delete ls[k]; } };
+  const ho = await import('../core/handoff.js'); const { seedCrm, TABLES: CT } = await import('../../crm/seed.js');
+  const crm = createStore({ key: 'c', tables: CT, seed: (x) => seedCrm(x, '2026-12-26') }).init(null);
+  const deal = crm.find('deals', (d) => d.status === 'open' && !d.oneQuoteId && crm.find('quotes', (q) => q.dealId === d.id && q.status === 'sent'));
+  const qd = crm.find('quotes', (q) => q.dealId === deal.id && q.status === 'sent'); crm.update('quotes', qd.id, { status: 'accepted' }); crm.update('deals', deal.id, { status: 'won' });
+  ho.queueWonDeal(ho.wonDealPayload(crm, crm.get('deals', deal.id)));
+  ok(ho.isQueued(ho.dealKey(deal)), 'a deal won in CRM is queued for Pentarch One');
+  const one = createStore({ key: 'h', tables: op.TABLES, seed: (x) => seedErp(x, '2026-12-26') }).init(null); op.migrateErp(one);
+  const made = ho.importWonDeals(one, '2026-12-26');
+  const qn = made[0]; const crmCo = crm.get('companies', deal.companyId);
+  ok(made.length === 1 && qn.state === 'draft' && one.get('partners', qn.partnerId).name === crmCo.name, `it arrives in One as quotation ${qn?.name} for ${crmCo.name}`);
+  ok(qn.lines.length === qd.lines.length && qn.lines.every((l, i) => l.qty === qd.lines[i].qty && l.price === qd.lines[i].price && l.productId), 'the quotation has the CRM quote lines, matched to One products');
+  near(op.docTotals(qn.lines).untaxed, r2(qd.lines.reduce((a, l) => a + l.qty * l.price * (1 - (l.discount || 0) / 100), 0)), 'the value before VAT matches the CRM quote', 0.01);
+  ok(qn.validUntil === addDays('2026-12-26', 30) && qn.salespersonId && one.get('users', qn.salespersonId).name === crm.get('users', deal.ownerId).name, 'the quotation is valid for 30 days and keeps the CRM salesperson');
+  const { isKraPin } = await import('../core/util.js'); ok(crm.all('companies').filter((c) => !c.foreign).every((c) => isKraPin(c.pin)), 'every Kenyan CRM organisation, prospects included, has a KRA PIN for the eTIMS invoice');
+  ok(isKraPin(one.get('partners', qn.partnerId).pin), 'a new customer created from CRM arrives with its KRA PIN');
+  ok(ho.importWonDeals(one, '2026-12-26').length === 0, 'opening One again does not create the quotation twice');
+  op.confirmSale(one, qn.id, '2026-12-26', { override: true, by: 'Grace Atieno Ouma' });
+  for (const pk of one.get('saleOrders', qn.id).pickingIds) { const p = one.get('pickings', pk); p.lines.forEach((l) => { l.done = l.qty; }); try { op.validatePicking(one, pk, '2026-12-26'); } catch { /* services only */ } }
+  const inv5 = op.createInvoiceFromSO(one, qn.id, '2026-12-26'); op.postInvoice(one, inv5.id);
+  ho.syncStatus(one); const hs = ho.handoffStatus(ho.dealKey(deal));
+  ok(hs && hs.state === 'sale' && hs.invoices.includes(one.get('invoices', inv5.id).name) && one.get('invoices', inv5.id).etims, `CRM can see the order ${hs?.order} and its eTIMS-signed invoice ${hs?.invoices?.[0]}`);
+  op.registerPayment(one, { invoiceId: inv5.id, journal: 'MPESA', date: '2026-12-26', amount: op.invoiceResidual(one.get('invoices', inv5.id)), method: 'mpesa', ref: 'TLX000TEST' }); ho.syncStatus(one);
+  ok(ho.handoffStatus(ho.dealKey(deal)).paid, 'and sees it paid once the M-Pesa receipt is registered');
+  const tb5 = trialBalance(one, '2026-01-01', '2026-12-31'); ok(tb5.totals.balanced && balanceSheet(one, '2026-12-31').balanced, 'books still balance after the handoff, delivery, invoice and receipt');
   console.log(`\n${passes} checks passed, ${fails} failed`);
   process.exit(fails ? 1 : 0);
 });

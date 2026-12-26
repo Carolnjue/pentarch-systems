@@ -190,14 +190,14 @@ export function Kanban({ stages, items, stageOf, card, onMove, onOpen, colFoot }
     const list = items.filter((i) => stageOf(i) === tab);
     return html`<div class="kb-m"><div class="kb-tabs">${stages.map((s) => html`<button class=${'chip' + (tab === s.k ? ' on' : '')} onClick=${() => setTab(s.k)}>${s.label}<b>${items.filter((i) => stageOf(i) === s.k).length}</b></button>`)}</div>
       ${colFoot && html`<div class="kb-foot">${colFoot(tab, list)}</div>`}
-      <div class="kb-mlist">${list.length ? list.map((i) => html`<div class="kcard tap" key=${i.id} onClick=${() => onOpen && onOpen(i)}>${card(i)}
+      <div class="kb-mlist">${list.length ? list.map((i) => html`<div class="kcard tap" data-id=${i.id} key=${i.id} onClick=${() => onOpen && onOpen(i)}>${card(i)}
         ${onMove && html`<div class="kc-move" onClick=${(e) => e.stopPropagation()}><${Icon} n="i-move-right" size=${14} /><select class="inp sm" value=${stageOf(i)} onChange=${(e) => onMove(i, e.target.value)} aria-label="Move to stage">${stages.map((s) => html`<option value=${s.k}>${s.label}</option>`)}</select></div>`}</div>`) : html`<div class="empty sm"><p>No records in this stage.</p></div>`}</div></div>`;
   }
   return html`<div class="kanban">${stages.map((s) => {
     const list = items.filter((i) => stageOf(i) === s.k);
     return html`<section class=${'kcol' + (over === s.k ? ' over' : '')} onDragOver=${(e) => { e.preventDefault(); setOver(s.k); }} onDragLeave=${() => setOver(null)} onDrop=${(e) => { e.preventDefault(); setOver(null); if (drag && stageOf(drag) !== s.k) onMove && onMove(drag, s.k); setDrag(null); }}>
       <header><span>${s.label}</span><b>${list.length}</b></header>${colFoot && html`<div class="kb-foot">${colFoot(s.k, list)}</div>`}
-      <div class="kcol-body">${list.map((i) => html`<div class="kcard tap" key=${i.id} draggable=${!!onMove} onDragStart=${() => setDrag(i)} onClick=${() => onOpen && onOpen(i)}>${card(i)}</div>`)}</div></section>`;
+      <div class="kcol-body">${list.map((i) => html`<div class="kcard tap" data-id=${i.id} key=${i.id} draggable=${!!onMove} onDragStart=${() => setDrag(i)} onClick=${() => onOpen && onOpen(i)}>${card(i)}</div>`)}</div></section>`;
   })}</div>`;
 }
 

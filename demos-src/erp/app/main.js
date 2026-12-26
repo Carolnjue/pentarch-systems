@@ -5,6 +5,8 @@ import * as op from '../core/erp-ops.js';
 import { seedErp, seedErpBlank, COMPANY, SISTER } from '../core/seed-erp.js';
 import { attachAccess, ONE_ROLES, level } from '../core/access.js';
 import * as r2 from './round2.js';
+import { importWonDeals, syncStatus } from '../core/handoff.js';
+import { iso } from '../core/util.js';
 import { S, company } from './common.js';
 import * as crm from './crm.js';
 import * as sales from './sales.js';
@@ -60,6 +62,10 @@ async function openCompany(c) {
   op.migrateErp(store);
   store.setPersist((db) => persist.save(db)); if (!data) persist.save(store.db);
   store.quiet(() => store.changed());
+  if (c.id === 'main') { // won deals waiting from Pentarch CRM become quotations here
+    const made = importWonDeals(store, iso(new Date()));
+    if (made.length) { made.forEach((so) => store.log('action', { message: `Quotation ${so.name} created from the deal won in Pentarch CRM: ${so.crm.title}`, table: 'saleOrders', recId: so.id })); setTimeout(() => toast(`${made.length === 1 ? `Quotation ${made[0].name}` : `${made.length} quotations`} from deals won in Pentarch CRM, ready to confirm in Sales`), 400); }
+  }
 }
 S.companies = {
   list: () => reg, current: curCo,
@@ -101,6 +107,7 @@ function Launcher() {
 
 function Shell() {
   useStore(store);
+  useEffect(() => { if (currentId === 'main') syncStatus(store); }, [store.version]);
   const route = useRoute();
   const mobile = useMobile();
   const [menuOpen, setMenuOpen] = useState(false);

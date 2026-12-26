@@ -22,7 +22,8 @@ export function oneStore(today = iso(new Date())) {
 // Orders big enough to be worked as a deal in CRM; smaller repeat orders go straight into One.
 export const CRM_MIN_DEAL = 250000;
 export const CRM_MONTHS = 6;
-export function isCrmDeal(so, today) {
+export function isCrmDeal(so, today, store = null) {
+  if (store && store.get('partners', so.partnerId)?.cash) return false; // walk-in counter sales are not worked as deals
   return so.state === 'sale' && so.currency === 'KES' && (so.confirmDate || so.date) >= addMonths(today, -CRM_MONTHS) && op.docTotals(so.lines).untaxed >= CRM_MIN_DEAL;
 }
 
@@ -31,16 +32,16 @@ export function storyFacts(today = iso(new Date())) {
   const s = oneStore(today);
   const partner = (id) => s.get('partners', id);
   const user = (id) => s.get('users', id);
-  const chains = s.where('saleOrders', (o) => isCrmDeal(o, today)).sort((a, b) => ((a.confirmDate || a.date) < (b.confirmDate || b.date) ? -1 : 1)).map((o) => {
+  const chains = s.where('saleOrders', (o) => isCrmDeal(o, today, s)).sort((a, b) => ((a.confirmDate || a.date) < (b.confirmDate || b.date) ? -1 : 1)).map((o) => {
     const t = op.docTotals(o.lines);
     const invs = s.where('invoices', (i) => i.saleOrderId === o.id && i.state === 'posted' && i.type === 'out');
     return { soId: o.id, so: o.name, date: o.date, confirmDate: o.confirmDate || o.date, partner: partner(o.partnerId), salesperson: user(o.salespersonId)?.name || '', lines: o.lines, untaxed: t.untaxed, total: t.total,
       invoices: invs.map((i) => ({ id: i.id, number: i.name, date: i.date, total: r2(op.invoiceTotals(i).total), due: op.invoiceResidual(i), state: op.paymentState(i) })) };
   });
-  const quotes = s.where('saleOrders', (o) => ['draft', 'sent'].includes(o.state) && o.currency === 'KES').map((o) => ({ soId: o.id, name: o.name, date: o.date, partner: partner(o.partnerId), salesperson: user(o.salespersonId)?.name || '', lines: o.lines, untaxed: op.docTotals(o.lines).untaxed, state: o.state }));
+  const quotes = s.where('saleOrders', (o) => ['draft', 'sent'].includes(o.state) && o.currency === 'KES' && !partner(o.partnerId)?.cash).map((o) => ({ soId: o.id, name: o.name, date: o.date, partner: partner(o.partnerId), salesperson: user(o.salespersonId)?.name || '', lines: o.lines, untaxed: op.docTotals(o.lines).untaxed, state: o.state }));
   return { company: COMPANY, store: s, chains, quotes,
     salesTeam: s.where('users', (u) => ['sales', 'projects'].includes(u.access)).map((u) => ({ id: u.id, name: u.name, role: u.role })),
-    customers: s.where('partners', (p) => p.customer), suppliers: s.where('partners', (p) => p.supplier && !p.customer),
+    customers: s.where('partners', (p) => p.customer && !p.cash), suppliers: s.where('partners', (p) => p.supplier && !p.customer),
     products: s.where('products', (p) => p.active !== false && p.salePrice > 0) };
 }
 
