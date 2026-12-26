@@ -144,8 +144,10 @@
 
   function legCO2(kg, km, factor) { return (kg / 1000) * km * factor; }
 
-  function build(input, R) {
+  function build(input, R, road) {
     const d = DESTS[input.destination];
+    // Road legs: real roads from a provider (FarmRoads / Pentarch Route Engine) when given, else the rate-card km.
+    const rd = (from, to, mode, km, hours) => { let r = null; try { r = road ? road(from, to, mode) : null; } catch (e) { r = null; } return r && r.km > 0 ? { km: r.km, hours: r.hours, coords: r.coords, src: r.source } : { km, hours, src: 'rate card' }; };
     if (!d) throw new Error('Unknown destination ' + input.destination);
     const kg = Math.max(1, +input.weightKg || 0);
     const volKg = (+input.volumeM3 || 0) * 167; // IATA volumetric
@@ -155,14 +157,14 @@
     const phyto = Math.max(R.phytoMinKES, R.phytoBaseKES + R.phytoPerKgKES * kg);
 
     if (d.region === 'local' || d.region === 'kenya') {
-      const km = d.region === 'local' ? (d.roadKm || R.farmToNairobiKm) : d.roadKm;
-      const roadH = km / (d.region === 'local' ? 38 : 55);
+      const base = rd('farm', input.destination, 'reefer', d.region === 'local' ? (d.roadKm || R.farmToNairobiKm) : d.roadKm, (d.region === 'local' ? (d.roadKm || R.farmToNairobiKm) / 38 : d.roadKm / 55));
+      const km = base.km; const roadH = base.hours; const geo = { coords: base.coords, src: base.src };
       // Ambient van
       const vans = Math.ceil(kg / R.vanCapKg);
-      opts.push({ mode: 'van', legs: [{ mode: 'van', from: 'farm', to: input.destination, km, hours: roadH, costKES: vans * (R.vanBaseKES + R.vanPerKmKES * km), co2: legCO2(kg, km, R.co2.van), cooled: false }], units: vans + ' van' + (vans > 1 ? 's' : '') });
+      opts.push({ mode: 'van', legs: [Object.assign({ mode: 'van', from: 'farm', to: input.destination, km, hours: roadH * 1.1, costKES: vans * (R.vanBaseKES + R.vanPerKmKES * km), co2: legCO2(kg, km, R.co2.van), cooled: false }, geo)], units: vans + ' van' + (vans > 1 ? 's' : '') });
       // Reefer truck
       const trucks = Math.ceil(kg / R.reeferTruckCapKg);
-      opts.push({ mode: 'reefer', legs: [{ mode: 'reefer', from: 'farm', to: input.destination, km, hours: roadH * 1.1, costKES: trucks * (R.reeferTruckBaseKES + R.reeferTruckPerKmKES * km), co2: legCO2(kg, km, R.co2.reeferTruck), cooled: true }], units: trucks + ' truck' + (trucks > 1 ? 's' : '') });
+      opts.push({ mode: 'reefer', legs: [Object.assign({ mode: 'reefer', from: 'farm', to: input.destination, km, hours: roadH, costKES: trucks * (R.reeferTruckBaseKES + R.reeferTruckPerKmKES * km), co2: legCO2(kg, km, R.co2.reeferTruck), cooled: true }, geo)], units: trucks + ' truck' + (trucks > 1 ? 's' : '') });
       if (d.region === 'local' && kg <= 40) {
         opts.push({ mode: 'moto', legs: [{ mode: 'reefer', from: 'farm', to: 'NBO-CBD', km: R.farmToNairobiKm, hours: 1.8, costKES: 0, co2: 0, cooled: true, note: 'rides on the daily cold run' }, { mode: 'moto', from: 'NBO-CBD', to: input.destination, km: 12, hours: 0.6, costKES: 450, co2: legCO2(kg, 12, 0.25), cooled: false }], units: 'insulated box' });
       }
@@ -173,7 +175,10 @@
     // Air: farm -> JKIA reefer, JKIA -> destination
     const airCost = chargeable * (R.airUSDPerKg[reg] + R.airHandlingUSDPerKg) * usd;
     const trucksJkia = Math.ceil(kg / R.reeferTruckCapKg);
-    const firstMile = { mode: 'reefer', from: 'farm', to: 'jkia', km: R.farmToNairobiKm, hours: R.farmToNairobiKm / 40, costKES: trucksJkia * (R.reeferTruckBaseKES + R.reeferTruckPerKmKES * R.farmToNairobiKm), co2: legCO2(kg, R.farmToNairobiKm, R.co2.reeferTruck), cooled: true };
+    const fj = rd('farm', 'jkia', 'reefer', R.farmToNairobiKm, R.farmToNairobiKm / 40);
+    const fm = rd('farm', 'msa', 'reefer', R.farmToMombasaKm, 14);
+    const fi = rd('farm', 'icd', 'reefer', R.farmToNairobiKm, 2);
+    const firstMile = { mode: 'reefer', from: 'farm', to: 'jkia', km: fj.km, hours: fj.hours, coords: fj.coords, src: fj.src, costKES: trucksJkia * (R.reeferTruckBaseKES + R.reeferTruckPerKmKES * fj.km), co2: legCO2(kg, fj.km, R.co2.reeferTruck), cooled: true };
     opts.push({ mode: 'air', legs: [firstMile,
       { mode: 'handling', from: 'jkia', to: 'jkia', km: 0, hours: 6, costKES: 0, co2: 0, cooled: true, note: 'cargo acceptance cut-off, build-up, cold store' },
       { mode: 'air', from: 'jkia', to: input.destination, km: d.airKm, hours: R.airFlightHours[reg] + 10, costKES: airCost, co2: legCO2(kg, d.airKm, R.co2.air), cooled: false, note: 'includes destination handling and clearance' }],
@@ -185,14 +190,14 @@
     const ocean = ctrs * R.seaUSDPer40ft[reg] * usd;
     const port = ctrs * (R.portChargesKESPer40ft + 1000);
     opts.push({ mode: 'sea', legs: [
-      { mode: 'reefer', from: 'farm', to: 'msa', km: R.farmToMombasaKm, hours: 14, costKES: ctrs * R.roadToMombasaKESPer40ft, co2: legCO2(kg, R.farmToMombasaKm, R.co2.reeferTruck), cooled: true },
+      { mode: 'reefer', from: 'farm', to: 'msa', km: fm.km, hours: fm.hours, coords: fm.coords, src: fm.src, costKES: ctrs * R.roadToMombasaKESPer40ft, co2: legCO2(kg, fm.km, R.co2.reeferTruck), cooled: true },
       { mode: 'port', from: 'msa', to: 'msa', km: 0, hours: 72, costKES: port, co2: 0, cooled: true, note: 'gate-in, KEPHIS container inspection, loading' },
       { mode: 'sea', from: 'msa', to: input.destination, km: d.seaKm + (R.reroutingActive && reg === 'europe' ? 4500 : 0), hours: seaDays * 24, costKES: ocean, co2: legCO2(kg, d.seaKm, R.co2.sea), cooled: true },
       { mode: 'reefer', from: 'port', to: input.destination, km: 120, hours: 24, costKES: ctrs * 0, co2: legCO2(kg, 120, R.co2.reeferTruck), cooled: true, note: 'on-carriage, buyer side' }],
       units: ctrs + ' × 40 ft reefer' });
     // Rail + sea
     opts.push({ mode: 'rail_sea', legs: [
-      { mode: 'reefer', from: 'farm', to: 'icd', km: R.farmToNairobiKm, hours: 2, costKES: ctrs * R.sgrFirstMileKES, co2: legCO2(kg, R.farmToNairobiKm, R.co2.reeferTruck), cooled: true },
+      { mode: 'reefer', from: 'farm', to: 'icd', km: fi.km, hours: fi.hours, coords: fi.coords, src: fi.src, costKES: ctrs * R.sgrFirstMileKES, co2: legCO2(kg, fi.km, R.co2.reeferTruck), cooled: true },
       { mode: 'rail', from: 'icd', to: 'msa', km: 472, hours: 20, costKES: ctrs * R.sgrToMombasaKESPer40ft, co2: legCO2(kg, 472, R.co2.rail), cooled: true, note: 'SGR refrigerated wagon, plugged in' },
       { mode: 'port', from: 'msa', to: 'msa', km: 0, hours: 60, costKES: port, co2: 0, cooled: true },
       { mode: 'sea', from: 'msa', to: input.destination, km: d.seaKm + (R.reroutingActive && reg === 'europe' ? 4500 : 0), hours: seaDays * 24, costKES: ocean, co2: legCO2(kg, d.seaKm, R.co2.sea), cooled: true },
@@ -201,7 +206,7 @@
     // Sea-air via Dubai, Europe only
     if (reg === 'europe') {
       opts.push({ mode: 'sea_air', legs: [
-        { mode: 'reefer', from: 'farm', to: 'msa', km: R.farmToMombasaKm, hours: 14, costKES: ctrs * R.roadToMombasaKESPer40ft, co2: legCO2(kg, R.farmToMombasaKm, R.co2.reeferTruck), cooled: true },
+        { mode: 'reefer', from: 'farm', to: 'msa', km: fm.km, hours: fm.hours, coords: fm.coords, src: fm.src, costKES: ctrs * R.roadToMombasaKESPer40ft, co2: legCO2(kg, fm.km, R.co2.reeferTruck), cooled: true },
         { mode: 'port', from: 'msa', to: 'msa', km: 0, hours: 72, costKES: port, co2: 0, cooled: true },
         { mode: 'sea', from: 'msa', to: 'dxb', km: 4400, hours: R.seaDays.gulf * 24, costKES: ctrs * R.seaUSDPer40ft.gulf * usd, co2: legCO2(kg, 4400, R.co2.sea), cooled: true },
         { mode: 'handling', from: 'dxb', to: 'dxb', km: 0, hours: 30, costKES: kg * 0.2 * usd, co2: 0, cooled: true, note: 'de-stuff and re-palletise in Dubai cold store' },
@@ -232,15 +237,16 @@
     return { score: Math.max(2, Math.min(100, Math.round(r))), notes: [...new Set(notes)] };
   }
 
-  function analyse(input, overrides) {
+  // opts.road(from, to, mode) -> { km, hours, coords, source } supplies real road legs (see farm-shared/js/roads.js).
+  function analyse(input, overrides, opts) {
     const R = merge(DEFAULT_RATES, overrides);
     const mix = (input.crops && input.crops.length) ? input.crops : [{ id: 'sukuma', kg: input.weightKg }];
     const info = cropInfo(mix);
-    const { d, kg, chargeable, opts, phyto, docs } = build(input, R);
+    const { d, kg, chargeable, opts: built, phyto, docs } = build(input, R, opts && opts.road);
     const deadlineDays = +input.deadlineDays || null;
     const pri = PRIORITIES[input.priority] || PRIORITIES.balanced;
 
-    const rows = opts.map((o) => {
+    const rows = built.map((o) => {
       const transitH = o.legs.reduce((s, l) => s + l.hours, 0) + R.packhouseDays * 24;
       const transitDays = transitH / 24;
       const freight = o.legs.reduce((s, l) => s + l.costKES, 0);
@@ -296,7 +302,7 @@
     if (info.groups.length > 1) warnings.push('This mix spans temperature groups ' + info.groups.map((g) => g + ' (' + GROUPS[g].label + ')').join(' and ') + '. Split the load or pack the warmer group in insulated liners.');
     if (!best) warnings.push('No option meets both the deadline and the shelf-life floor. Shorten the route, remove ' + info.limiting + ' from the mix, or relax the deadline.');
     if (R.reroutingActive && d.region === 'europe') warnings.push('Sea times include ' + R.seaReroutingDays + ' extra days for vessels rerouting round the Cape.');
-    return { input: Object.assign({}, input, { weightKg: kg }), dest: d, chargeableKg: chargeable, crops: info, priority: pri.label, options: rows, best, warnings, rates: R };
+    return { input: Object.assign({}, input, { weightKg: kg }), roads: opts && opts.road ? 'Pentarch Route Engine' : 'rate card', dest: d, chargeableKg: chargeable, crops: info, priority: pri.label, options: rows, best, warnings, rates: R };
   }
 
   // Build a time plan for a chosen option, for dispatch and tracking.
@@ -304,7 +310,7 @@
     let t = new Date(startISO || Date.now()).getTime();
     return option.legs.map((l, i) => {
       const start = t; t += l.hours * 3600e3;
-      return { seq: i + 1, mode: l.mode, from: l.from, to: l.to, km: l.km, note: l.note || '', cooled: l.cooled, start: new Date(start).toISOString(), end: new Date(t).toISOString() };
+      return { seq: i + 1, mode: l.mode, from: l.from, to: l.to, km: l.km, note: l.note || '', cooled: l.cooled, coords: l.coords || null, src: l.src || null, start: new Date(start).toISOString(), end: new Date(t).toISOString() };
     });
   }
 
@@ -318,7 +324,12 @@
     for (let t = start; t <= end; t += step) {
       const leg = planLegs.find((l) => t >= new Date(l.start).getTime() && t <= new Date(l.end).getTime()) || planLegs[planLegs.length - 1];
       let v = (g.min + g.max) / 2 + (rnd() - 0.5) * (g.max - g.min) * 0.8;
-      if (!leg.cooled) v += 3 + rnd() * 6;
+      if (!leg.cooled) {
+        // Air: the hold is cool; the risk is ramp and tarmac time at each end of the flight.
+        const ls = new Date(leg.start).getTime(), le = new Date(leg.end).getTime();
+        const ramp = leg.mode !== 'air' || t - ls < 1.5 * 3600e3 || le - t < 1.5 * 3600e3;
+        v += ramp ? 3 + rnd() * 6 : rnd() * 1.2;
+      }
       if (leg.mode === 'handling' || leg.mode === 'port') v += rnd() * 2.5;
       out.push({ t: new Date(t).toISOString(), c: Math.round(v * 10) / 10, leg: leg.seq });
     }

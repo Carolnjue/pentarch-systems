@@ -51,6 +51,17 @@
    ]
   },
   {
+   "name": "Buyer portal",
+   "features": [
+    "Importers sign in with their email and order or pro-forma number",
+    "Accept a quote, then see the 50% advance due",
+    "Milestones from farm to cold store on a live map",
+    "Temperature log with band, min, max, mean and minutes outside band",
+    "PDF downloads: pro-forma, commercial invoice, packing list, phyto record, certificate of origin, airway bill or bill of lading, temperature report",
+    "Quality claims on arrival, straight into the back office"
+   ]
+  },
+  {
    "name": "Site quality",
    "features": [
     "Carousel home hero that fits the screen, a different hero style on each page",
@@ -78,9 +89,9 @@
   },
   {
    "tier": "Exporter",
-   "setup_kes": 320000,
+   "setup_kes": 340000,
    "monthly_kes": 16000,
-   "includes": "Grower plus export pro-formas, export documents, the logistics analyser and shipment tracking",
+   "includes": "Grower plus export pro-formas, the buyer portal, export documents, the logistics analyser and shipment tracking",
    "reasoning": "One avoided air-freight mistake on a 1,200 kg shipment is worth more than a year of the subscription."
   }
  ],
@@ -119,6 +130,10 @@
   {
    "q": "Can we use our own photos?",
    "a": "Yes, and we recommend it. Every image is a marked slot; licensed stock is only a placeholder."
+  },
+  {
+   "q": "What does an importer see after paying?",
+   "a": "The buyer portal: every milestone from the farm to their cold store, the temperature log, and PDF copies of the invoice, packing list, phytosanitary certificate record, certificate of origin and airway bill or bill of lading as soon as each is issued."
   }
  ],
  "video_script": [
@@ -160,17 +175,23 @@
   }
  ],
  "screenshots": [
+  "shots/boxes-1440.png",
+  "shots/buyer-1440.png",
+  "shots/buyer-documents-1440.png",
+  "shots/buyer-orders-1440.png",
+  "shots/buyer-orders-390.png",
+  "shots/buyer-tracking-1440.png",
+  "shots/buyer-tracking-390.png",
+  "shots/checkout-mpesa-1440.png",
+  "shots/export-1440.png",
+  "shots/export-390.png",
   "shots/home-1440.png",
   "shots/home-390.png",
-  "shots/shop-1440.png",
   "shots/product-1440.png",
-  "shots/boxes-1440.png",
-  "shots/trace-1440.png",
-  "shots/wholesale-1440.png",
-  "shots/export-1440.png",
-  "shots/checkout-mpesa-1440.png",
+  "shots/shop-1440.png",
   "shots/shop-390.png",
+  "shots/trace-1440.png",
   "shots/trace-390.png",
-  "shots/export-390.png"
+  "shots/wholesale-1440.png"
  ]
 }

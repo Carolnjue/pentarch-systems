@@ -88,6 +88,15 @@
       + '</div></div></div>';
   }
 
+  function megaExport() {
+    return '<div class="mega"><div class="wrap"><div class="mega-intro"><span class="kicker">Export</span><h4>For importers in Europe, the Gulf and Asia</h4><p>Prices in your currency, Incoterm-correct pro-formas, and a portal that tracks every shipment to your cold store.</p></div><div class="mega-links">'
+      + '<a class="mega-link" href="' + B + 'export.html#quote"><span class="ic">' + ico('doc') + '</span><div><b>Build a pro-forma</b><span>FCA, CPT, FOB or CIF, in EUR, USD, AED or GBP</span></div></a>'
+      + '<a class="mega-link" href="' + B + 'buyer.html"><span class="ic">' + ico('pin') + '</span><div><b>Buyer portal</b><span>Milestones, temperature log and documents</span></div></a>'
+      + '<a class="mega-link" href="' + B + 'export.html#lanes"><img src="img/port.jpg" alt="" loading="lazy"><div><b>Lanes and transit times</b><span>Air from JKIA, sea reefer from Mombasa</span></div></a>'
+      + '<a class="mega-link" href="' + B + 'export.html#compliance"><span class="ic">' + ico('shield') + '</span><div><b>Compliance</b><span>Phyto, spray log, MRL testing, certification status</span></div></a>'
+      + '</div></div></div>';
+  }
+
   function header() {
     const cur = (p) => (here === p ? ' aria-current="page"' : '');
     return '<header class="site-header"><div class="wrap">'
@@ -97,7 +106,7 @@
       + '<div class="item"><a href="' + B + 'boxes.html"' + cur('boxes') + '>Veg boxes</a></div>'
       + '<div class="item"><a href="' + B + 'farm.html"' + cur('farm') + '>How we grow ' + ico('chev', 'chev') + '</a>' + megaFarm() + '</div>'
       + '<div class="item"><a href="' + B + 'wholesale.html"' + cur('wholesale') + '>Trade ' + ico('chev', 'chev') + '</a>' + megaTrade() + '</div>'
-      + '<div class="item"><a href="' + B + 'export.html"' + cur('export') + '>Export</a></div>'
+      + '<div class="item"><a href="' + B + 'export.html"' + cur('export') + '>Export ' + ico('chev', 'chev') + '</a>' + megaExport() + '</div>'
       + '</nav>'
       + '<div class="header-actions">'
       + '<a class="icon-btn" href="' + B + 'trace.html" title="Trace a batch" aria-label="Trace a batch">' + ico('qr') + '</a>'
@@ -113,7 +122,7 @@
       + '<a href="' + B + 'boxes.html">Veg boxes ' + ico('right') + '</a>'
       + '<details><summary>How we grow ' + ico('chev') + '</summary><a href="' + B + 'farm.html">Solar-powered irrigation</a><a href="' + B + 'farm.html#sprays">What we spray</a><a href="' + B + 'farm.html#cold">Cold chain</a><a href="' + B + 'trace.html">Trace your batch</a><a href="../farm-grow/index.html">Start a farm like ours</a></details>'
       + '<details><summary>Trade ' + ico('chev') + '</summary><a href="' + B + 'wholesale.html">Hotels, restaurants and schools</a><a href="' + B + 'wholesale.html#apply">Open a trade account</a></details>'
-      + '<a href="' + B + 'export.html">Export ' + ico('right') + '</a>'
+      + '<details><summary>Export ' + ico('chev') + '</summary><a href="' + B + 'export.html#quote">Build a pro-forma</a><a href="' + B + 'buyer.html">Buyer portal</a><a href="' + B + 'export.html#compliance">Compliance</a></details>'
       + '<div class="m-contacts"><a class="btn btn-primary" href="tel:' + c.phoneIntl + '">' + ico('phone') + ico('wa') + c.phone + '</a><a class="btn btn-ghost" href="mailto:' + c.email + '">' + ico('mail') + 'Email us</a></div>'
       + '</nav></div></div>';
   }
@@ -128,7 +137,7 @@
       + '<div><span class="brand-word">Sheejec <i>Ventures</i></span><p style="margin-top:12px;max-width:340px">' + c.line + '. Picked to order and delivered across Nairobi on Tuesdays and Fridays.</p>'
       + '<div class="call-pair">' + ico('phone') + ico('wa') + '<a href="tel:' + c.phoneIntl + '">' + c.phone + '</a></div><div>' + c.hours + '</div></div>'
       + '<div><h4>Shop</h4><ul><li><a href="' + B + 'shop.html">This week\u2019s harvest</a></li><li><a href="' + B + 'boxes.html">Veg boxes</a></li><li><a href="' + B + 'trace.html">Trace a batch</a></li><li><a href="' + B + 'cart.html">Basket and checkout</a></li></ul></div>'
-      + '<div><h4>Trade</h4><ul><li><a href="' + B + 'wholesale.html">Wholesale</a></li><li><a href="' + B + 'export.html">Export</a></li><li><a href="../farm-grow/index.html">Start a farm like ours</a></li><li><a href="' + B + 'farm.html">How we grow</a></li></ul></div>'
+      + '<div><h4>Trade</h4><ul><li><a href="' + B + 'wholesale.html">Wholesale</a></li><li><a href="' + B + 'export.html">Export</a></li><li><a href="' + B + 'buyer.html">Buyer portal</a></li><li><a href="../farm-grow/index.html">Start a farm like ours</a></li><li><a href="' + B + 'farm.html">How we grow</a></li></ul></div>'
       + '<div><h4>Visit and collect</h4><ul><li>' + ico('pin') + ' ' + c.collection + '</li><li>' + c.farmLocation + '</li><li><a href="mailto:' + c.email + '">' + c.email + '</a></li></ul></div>'
       + '</div><div class="legal"><span>\u00a9 ' + new Date().getFullYear() + ' Sheejec Ventures. Sample site with demo data. <button data-tour-restart>Restart the guided tour</button> \u00b7 <button data-theme-toggle>Dark mode</button> \u00b7 <button data-reset>Reset demo data</button></span>'
       + '<span class="pss">Built on Pentarch FarmGate, <b>by Pentarch Systems</b></span></div></div></footer>';

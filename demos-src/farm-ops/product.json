@@ -39,13 +39,14 @@
     "Shelf-life margin per crop at its storage temperature",
     "Cold-chain risk score and mixed-load temperature warnings",
     "CO2 per kg from UK Government freight factors",
-    "Five priority presets and one-click dispatch"
+    "Five priority presets and one-click dispatch",
+    "Road legs from the shared Pentarch Route Engine on OpenStreetMap roads"
    ]
   },
   {
    "name": "Dispatch and tracking",
    "features": [
-    "Delivery rounds by zone with driver and vehicle",
+    "Delivery rounds by zone, drop order by nearest neighbour and 2-opt on real Nairobi roads",
     "Leaflet map with route, numbered drops and a moving van (demo GPS)",
     "Proof of delivery and SMS to customers (demo)",
     "Export shipments tracked leg by leg on a world map",
@@ -57,7 +58,8 @@
    "features": [
     "Checklist per shipment: AFA licence, PHI check, MRL test, KEPHIS phyto, certificate of origin, invoice, packing list, AWB or B/L, importer pre-notification, GLOBALG.A.P.",
     "Printable templates: commercial invoice, packing list, phyto and origin application data, shipper's instructions",
-    "Progress bar and 'documents complete' gate before shipping"
+    "Progress bar and 'documents complete' gate before shipping",
+    "Same milestones and PDFs the buyer sees in the portal"
    ]
   },
   {
@@ -81,9 +83,9 @@
   },
   {
    "tier": "Exporter",
-   "setup_kes": 320000,
+   "setup_kes": 340000,
    "monthly_kes": 16000,
-   "includes": "Grower plus logistics analyser, export documents, pro-formas and shipment tracking",
+   "includes": "Grower plus logistics analyser, export documents, pro-formas, the buyer portal and shipment tracking",
    "reasoning": "Air freight to Europe runs at US$3.10 to 5.00 a kg; choosing sea or air correctly on a single container or one bad flight pays for the year."
   },
   {

@@ -10,17 +10,17 @@ HEAD = '''<!doctype html>
 <meta name="theme-color" content="#12301c">
 <link rel="preload" href="fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-</head>
+{xhead}</head>
 <body data-page="{page}">
 <main id="main">
 '''
 FOOT = '''</main>
 <script src="vendor/qrcode.js"></script>
-<script src="js/logistics.js"></script>
+{xpre}<script src="js/logistics.js"></script>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
 <script src="js/pages.js"></script>
-</body>
+{xfoot}</body>
 </html>
 '''
 def I(n): return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="%s"></svg>' % n
@@ -155,8 +155,8 @@ pages['farm'] = ('How we grow | Sheejec Ventures', 'Solar-powered drip irrigatio
 </section>
 
 <section class="sec-tight sec-mist" style="padding-bottom:80px">
-  <div class="wrap"><div class="sec-head"><div><span class="kicker">Photo slots</span><h2>The farm, in the farm&rsquo;s own photos</h2><p>These licensed stock images hold the places for the farm&rsquo;s own photography: the array, the packhouse, the team at work.</p></div></div>
-  <div class="grid g3"><figure style="margin:0"><img src="img/drip-pots.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Slot: drip lines in the net-house</figcaption></figure><figure style="margin:0"><img src="img/farmer-field.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Slot: the team in the open field</figcaption></figure><figure style="margin:0"><img src="img/greenhouse-tablet.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Slot: scouting in the greenhouse</figcaption></figure></div></div>
+  <div class="wrap"><div class="sec-head"><div><span class="kicker">On the farm</span><h2>Where your vegetables start</h2><p>Drip lines in the net-house, the open field and scouting in the greenhouse.</p></div></div>
+  <div class="grid g3"><figure style="margin:0"><img src="img/drip-pots.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Drip lines in the net-house</figcaption></figure><figure style="margin:0"><img src="img/farmer-field.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">The open field</figcaption></figure><figure style="margin:0"><img src="img/greenhouse-tablet.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Scouting in the greenhouse</figcaption></figure></div></div>
 </section>
 ''')
 
@@ -192,7 +192,7 @@ pages['export'] = ('Export orders | Sheejec Ventures', 'Kenyan vegetables for im
 <section class="hero-photo has-facts"><img src="img/port.jpg" alt="Container port with cranes"><div class="wrap"><div class="in"><span class="kicker">Export</span><h1>Kenyan vegetables, landed on your terms</h1><p>Air from JKIA for beans, peas and peppers; sea reefer from Mombasa for avocados, onions and cabbage. Priced in euros, dirhams, dollars or pounds, with the paperwork done before the truck leaves the farm.</p><a class="btn btn-light" href="#quote">Build a pro-forma</a></div></div>
 <div class="facts"><div class="wrap"><div><b>3 lanes</b><span>Europe, the Middle East, Asia</span></div><div><b>300&ndash;500 kg</b><span>Minimum air shipment</span></div><div><b>1&ndash;2 days</b><span>JKIA to Europe door to door</span></div><div><b>Phyto + origin</b><span>Certificates with every shipment</span></div></div></div></section>
 
-<section class="sec">
+<section class="sec" id="lanes">
   <div class="wrap">
     <div class="sec-head"><div><span class="kicker">Lanes</span><h2>How we ship</h2></div></div>
     <div class="boxes" id="lanes">
@@ -203,7 +203,7 @@ pages['export'] = ('Export orders | Sheejec Ventures', 'Kenyan vegetables for im
   </div>
 </section>
 
-<section class="sec-tight" style="padding-top:0">
+<section class="sec-tight" style="padding-top:0" id="compliance">
   <div class="wrap"><div class="panel comp">
     <div><span class="kicker">Compliance</span><h3>What comes with every consignment</h3><p class="muted" style="margin:0">We say plainly what is in place and what is still in preparation, so your QA team can decide before the first order.</p></div>
     <ul class="comp-list">
@@ -250,10 +250,21 @@ pages['cart'] = ('Basket and checkout | Sheejec Ventures', 'Review your basket, 
 </section>
 ''')
 
+
+pages['buyer'] = ('Buyer portal | Sheejec Ventures', 'Order tracking, shipment milestones, temperature logs and export documents for overseas buyers.', '''
+<section class="hero-portal"><div class="wrap"><div><span class="kicker">For importers</span><h1 id="portal-hero-title">Buyer portal</h1><p id="portal-hero-sub"></p><div class="btns-row" id="portal-hero-actions"></div></div><div class="hp-facts"><div>''' + I('pin') + '''<span><b>Live milestones</b><small>Farm to your cold store</small></span></div><div>''' + I('therm') + '''<span><b>Temperature log</b><small>Readings all the way</small></span></div><div>''' + I('doc') + '''<span><b>Documents as PDF</b><small>Invoice, packing list, phyto, origin, AWB</small></span></div></div></div></section>
+<section class="sec" style="padding-top:36px"><div class="wrap" id="portal"></div></section>
+''')
+ROADS = '<script src="vendor/pc-routes.js"></script>\n<script src="js/route-engine.js"></script>\n<script src="js/roads.js"></script>\n'
+EXTRA = {
+  'export': ('', '', ROADS),
+  'buyer': ('<link rel="stylesheet" href="vendor/leaflet.css">\n', '<script src="vendor/leaflet.js"></script>\n<script src="vendor/jspdf.umd.min.js"></script>\n<script src="vendor/jspdf.plugin.autotable.min.js"></script>\n<script src="vendor/onest-pdf.js"></script>\n<script src="js/exportdocs.js"></script>\n<script src="js/portal.js"></script>\n', ROADS),
+}
 def fill_icons(html):
     import re
     return html
 for name, (title, desc, body) in pages.items():
-    html = HEAD.format(title=title, desc=desc, page=name if name != 'index' else 'home') + body + FOOT
+    xh, xf, xp = EXTRA.get(name, ('', '', ''))
+    html = HEAD.replace('{xhead}', xh).format(title=title, desc=desc, page=name if name != 'index' else 'home') + body + FOOT.replace('{xfoot}', xf).replace('{xpre}', xp)
     open(os.path.join(OUT, name + '.html'), 'w').write(html)
 print('ok', list(pages))

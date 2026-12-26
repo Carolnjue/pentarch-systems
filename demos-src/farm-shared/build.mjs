@@ -17,6 +17,14 @@ for (const slug of ['farm-shop', 'farm-ops', 'farm-grow']) {
   cp(src('farm-ops', 'engine', 'logistics.js'), path.join(o, 'js', 'logistics.js'));
   cp(path.join(shared, 'vendor', 'qrcode.js'), path.join(o, 'vendor', 'qrcode.js'));
   cp(path.join(shared, 'js', 'site.js'), path.join(o, 'js', 'site.js'));
+  if (slug !== 'farm-grow') {
+    for (const f of ['roads.js', 'exportdocs.js']) cp(path.join(shared, 'js', f), path.join(o, 'js', f));
+    for (const v of ['leaflet.js', 'leaflet.css', 'images', 'jspdf.umd.min.js', 'jspdf.plugin.autotable.min.js', 'onest-pdf.js']) cp(path.join(shared, 'vendor', v), path.join(o, 'vendor', v));
+    // shared Pentarch Route Engine and Courier's OSM road set (live copies, so their fixes flow through)
+    const eng = src('logistics', 'engine', 'pentarch-route-engine.js'); const rts = path.join(root, 'demos', 'logistics', 'js', 'routes.js');
+    if (fs.existsSync(eng)) cp(eng, path.join(o, 'js', 'route-engine.js'));
+    if (fs.existsSync(rts)) cp(rts, path.join(o, 'vendor', 'pc-routes.js')); else fs.writeFileSync(path.join(o, 'vendor', 'pc-routes.js'), 'window.PC_ROUTES = window.PC_ROUTES || {};\n');
+  }
   if (slug !== 'farm-ops') cp(path.join(shared, 'css', 'site.css'), path.join(o, 'css', 'site.css'));
   else { for (const v of ['leaflet.js', 'leaflet.css', 'exceljs.min.js', 'images']) cp(path.join(shared, 'vendor', v), path.join(o, 'vendor', v)); }
   console.log('built', slug);

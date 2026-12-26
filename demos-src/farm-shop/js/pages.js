@@ -15,10 +15,10 @@
   function home() {
     const crops = new Set(SJ.db.batches.filter((b) => SJ.daysSince(b.harvested) <= 1).map((b) => b.product)).size;
     const slides = [
-      { img: 'hero-greens.jpg', pos: '78% 40%', k: 'Picked to order', h: 'Cut this morning.<br><em>On your table tonight.</em>', p: 'Sukuma, spinach, tomatoes and more from our farm, cooled within hours of cutting and delivered across Nairobi on Tuesdays and Fridays.', c: '<a class="btn btn-light" href="shop.html">Shop this week\u2019s harvest</a><a class="btn btn-line-light" href="boxes.html">See veg boxes</a>' },
-      { img: 'hero-drip.jpg', k: 'Solar-powered drip', h: 'The sun pumps<br><em>every drop.</em>', p: 'Our borehole pump and drip lines run on solar panels. Water goes to the roots, not the paths, and no diesel is burnt to grow your greens.', c: '<a class="btn btn-light" href="farm.html">How we grow</a><a class="btn btn-line-light" href="trace.html">Trace a batch</a>' },
-      { img: 'hero-box.jpg', k: 'Veg boxes', h: 'One box.<br><em>A week of cooking.</em>', p: 'Small, medium or large, every week or every other week. Swap what you don\u2019t eat and skip a week when you travel.', c: '<a class="btn btn-light" href="boxes.html">Choose your box</a>', right: true },
-      { img: 'port.jpg', k: 'For importers', h: 'From our farm<br><em>to your market.</em>', p: 'Europe, the Middle East and Asia, by air from JKIA or sea reefer from Mombasa. Phytosanitary certificate and full batch records with every shipment.', c: '<a class="btn btn-light" href="export.html#quote">Request a pro-forma</a><a class="btn btn-line-light" href="wholesale.html">Local trade accounts</a>' },
+      { img: 'hero-greens.jpg', pos: '78% 40%', k: 'Picked to order', h: 'Cut this morning. <br><em>On your table tonight.</em>', p: 'Sukuma, spinach, tomatoes and more from our farm, cooled within hours of cutting and delivered across Nairobi on Tuesdays and Fridays.', c: '<a class="btn btn-light" href="shop.html">Shop this week\u2019s harvest</a><a class="btn btn-line-light" href="boxes.html">See veg boxes</a>' },
+      { img: 'hero-drip.jpg', k: 'Solar-powered drip', h: 'The sun pumps <br><em>every drop.</em>', p: 'Our borehole pump and drip lines run on solar panels. Water goes to the roots, not the paths, and no diesel is burnt to grow your greens.', c: '<a class="btn btn-light" href="farm.html">How we grow</a><a class="btn btn-line-light" href="trace.html">Trace a batch</a>' },
+      { img: 'hero-box.jpg', k: 'Veg boxes', h: 'One box. <br><em>A week of cooking.</em>', p: 'Small, medium or large, every week or every other week. Swap what you don\u2019t eat and skip a week when you travel.', c: '<a class="btn btn-light" href="boxes.html">Choose your box</a>', right: true },
+      { img: 'port.jpg', k: 'For importers', h: 'From our farm <br><em>to your market.</em>', p: 'Europe, the Middle East and Asia, by air from JKIA or sea reefer from Mombasa. Phytosanitary certificate and full batch records with every shipment.', c: '<a class="btn btn-light" href="export.html#quote">Request a pro-forma</a><a class="btn btn-line-light" href="wholesale.html">Local trade accounts</a>' },
     ];
     const hero = $('#hero');
     hero.innerHTML = slides.map((s, i) => '<div class="slide' + (i === 0 ? ' on' : '') + (s.right ? ' right' : '') + '" aria-hidden="' + (i ? 'true' : 'false') + '"><img src="img/' + s.img + '" alt="" style="object-position:' + (s.pos || '50% 50%') + '" ' + (i ? 'loading="lazy"' : 'fetchpriority="high"') + '><div class="wrap copy"><div class="copy-in"><span class="kicker">' + s.k + '</span><h1>' + s.h + '</h1><p>' + s.p + '</p><div class="ctas">' + s.c + '</div></div></div></div>').join('')
@@ -109,7 +109,7 @@
     document.title = p.name + ' \u00b7 Sheejec Ventures';
     const trace = location.href.replace(/[^/]*$/, '') + 'trace.html?b=' + b.code;
     const cat = SJ.CATS.find((x) => x.id === p.cat);
-    $('#pdp').innerHTML = '<div class="gal"><div class="main"><img src="img/' + p.img + '" alt="' + E(p.name) + '"></div><div class="slot">' + ico('leaf') + 'Photo slot: replace with the farm\u2019s own shot of this crop, square, at least 1200 px.</div></div>'
+    $('#pdp').innerHTML = '<div class="gal"><div class="main"><img src="img/' + p.img + '" alt="' + E(p.name) + '"></div><div class="slot">' + ico('leaf') + E(p.grown) + ' \u00b7 batch ' + b.code + '</div></div>'
       + '<div><div class="crumbs"><a href="shop.html">Shop</a> / <a href="shop.html#' + cat.id + '">' + cat.name + '</a></div><h1>' + E(p.name) + '</h1><div class="alt">' + E(p.alt) + ' \u00b7 ' + E(p.unit) + '</div>'
       + '<div class="pill-row"><span class="pill">' + ico('leaf') + UI.freshLabel(b.harvested) + '</span><span class="pill sun">' + ico('sun') + 'Solar drip irrigated</span><span class="pill">' + ico('snow') + 'Cold room ' + b.roomTemp + ' \u00b0C</span></div>'
       + '<div class="pp">' + SJ.money(p.price) + '</div><small class="muted">' + SJ.money(p.price / p.kgPerUnit) + ' per kg</small>'
@@ -274,7 +274,7 @@
       const deadline = Math.max(1, Math.round((new Date($('#x-date').value) - Date.now()) / 864e5));
       let res = null, freightKES = 0, note = '', opt = null;
       if (kg > 0) {
-        res = L.analyse({ destination: $('#x-dest').value, weightKg: kg, crops: lines.map((x) => ({ id: x.p.crop, kg: x.kg })), deadlineDays: deadline }, SJ.db.rateOverrides);
+        res = L.analyse({ destination: $('#x-dest').value, weightKg: kg, crops: lines.map((x) => ({ id: x.p.crop, kg: x.kg })), deadlineDays: deadline }, SJ.db.rateOverrides, SJ.roadOpts());
         const air = res.options.find((o) => o.mode === 'air'); const sea = res.options.find((o) => o.mode === 'sea' || o.mode === 'rail_sea');
         const seaOK = res.options.some((o) => (o.mode === 'sea' || o.mode === 'rail_sea') && o.viable);
         $$('input[name=inc]').forEach((i) => { const t = SJ.INCOTERMS.find((x) => x.id === i.value); i.disabled = t.sea && !seaOK; });
@@ -300,7 +300,16 @@
         + '<button class="btn btn-primary btn-block" id="x-pf"' + (kg && kg >= lane.moqKg ? '' : ' disabled') + '>' + ico('doc') + 'Prepare pro-forma invoice</button><small class="muted" style="display:block;margin-top:8px">Rates are indicative and confirmed on the pro-forma. Exchange rates: demo values.</small>';
       $('#x-pf') && ($('#x-pf').onclick = () => proforma({ lines, kg, goodsKES, freightKES, docsKES, total, cur, d, inc: $('input[name=inc]:checked').value, note, res }));
     };
-    $('#x-form').addEventListener('input', calc); $('#x-form').addEventListener('change', calc);
+    const ro = qs.get('reorder') && SJ.db.orders.find((o) => o.id === qs.get('reorder') && o.channel === 'export');
+    if (ro) {
+      const f = $('#x-form'); f.company.value = ro.customer || ''; f.contact.value = ro.contact || ''; f.email.value = ro.email || '';
+      $('#x-dest').value = ro.dest; $('#x-cur').value = ro.currency; $('#x-cur').dataset.touched = 1;
+      const r = $('input[name=inc][value=' + ro.incoterm + ']'); if (r) r.checked = true;
+      $$('#x-lines tr').forEach((tr) => { const l = ro.lines.find((x) => x.id === tr.dataset.id); tr.querySelector('input').value = l ? l.qty : ''; });
+      UI.toast('Filled in from ' + ro.id + '. Change anything before you send.');
+    }
+    const priceField = (e) => !['company', 'contact', 'email'].includes(e.target.name);
+    $('#x-form').addEventListener('input', (e) => priceField(e) && calc()); $('#x-form').addEventListener('change', (e) => priceField(e) && calc());
     calc();
   }
   const HS = { cabbage: 'HS 0704.90', capsicum: 'HS 0709.60', cucumber: 'HS 0707.00', courgette: 'HS 0709.93', beans: 'HS 0708.20', snowpeas: 'HS 0708.10', carrots: 'HS 0706.10', onion: 'HS 0703.10', avocado: 'HS 0804.40' };
@@ -320,10 +329,10 @@
       + '<div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-primary" id="pf-send">' + ico('check') + 'Send enquiry with this pro-forma</button><button class="btn btn-ghost" onclick="window.print()">' + ico('print') + 'Print or save as PDF</button></div>';
     const box = UI.modal(html, true);
     box.querySelector('#pf-send').onclick = () => {
-      const id = 'SJX-' + num.slice(-4);
+      const id = 'SJX-' + (+num.slice(-4));
       SJ.db.orders.unshift({ id, channel: 'export', customer: f.get('company') || 'New importer', contact: f.get('contact'), email: f.get('email'), area: q.d.name, dest: $('#x-dest').value, lines: q.lines.map((x) => ({ id: x.p.id, name: x.p.name, qty: x.kg, unit: 'kg', priceUSD: x.p.exp })), incoterm: q.inc, currency: q.cur, subtotalUSD: q.goodsKES / fx.USD, freightUSD: q.freightKES / fx.USD, totalUSD: q.total / fx.USD, total: Math.round(q.total), stage: 'enquiry', ship: { by: f.get('date') }, created: new Date().toISOString(), pay: { method: '50% advance / LC', status: 'pending' }, proforma: num });
       SJ.save(); UI.closeModal();
-      UI.modal('<span class="kicker">Enquiry sent</span><h3>' + num + '</h3><p class="muted">Thank you. We confirm availability and space on the next ' + (q.inc === 'CPT' || q.inc === 'FCA' ? 'flight' : 'vessel') + ' within one working day, usually by WhatsApp or email.</p><a class="btn btn-primary" href="../farm-ops/index.html#orders">See it in the back office</a>');
+      UI.modal('<span class="kicker">Enquiry sent</span><h3>' + num + '</h3><p class="muted">Thank you. We confirm availability and space on the next ' + (q.inc === 'CPT' || q.inc === 'FCA' ? 'flight' : 'vessel') + ' within one working day, by email.</p><div class="panel" style="padding:14px;margin:0 0 16px"><b>Follow it in the buyer portal</b><p class="muted" style="margin:4px 0 0;font-size:.9rem">Sign in with <b>' + E(f.get('email') || 'your email') + '</b> and <b class="mono">' + id + '</b> to see the quote, accept it, then track the shipment and download every document.</p></div><a class="btn btn-primary" href="buyer.html">Open the buyer portal</a> <a class="btn btn-ghost" href="../farm-ops/index.html#orders">Back office</a>');
     };
   }
 

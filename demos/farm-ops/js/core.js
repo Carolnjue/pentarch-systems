@@ -30,20 +30,10 @@
     d.vehicles = [{ id: 'V1', plate: 'KDK 412M', kind: '3 t refrigerated truck', cooled: true }, { id: 'V2', plate: 'KCZ 908A', kind: '800 kg insulated van', cooled: true }, { id: 'V3', plate: 'KMFB 271K', kind: 'Motorbike, cool box', cooled: false }];
     d.rounds = {};
     d.gradingLog = [];
-    d.docs = {};
     // invoices for trade orders and delivered shop orders
     d.orders.filter((o) => o.channel === 'b2b' || (o.channel === 'local' && o.stage === 'delivered')).slice(0, 9).forEach((o, i) => makeInvoice(o, i));
-    // one export already in documents, one shipped by air with live tracking
-    const x = d.orders.find((o) => o.id === 'SJX-101');
-    if (x) {
-      x.stage = 'shipped';
-      d.docs[x.id] = { licence: true, phi: true, mrl: true, phyto: 'KEPHIS/PC/2026/' + (48210 + 7), origin: true, invoice: true, packing: true, awb: true, prenotify: true, gap: false };
-      const r = L.analyse({ destination: x.dest, weightKg: x.lines.reduce((s, l) => s + l.qty, 0), crops: x.lines.map((l) => ({ id: SJ.product(l.id).crop, kg: l.qty })) }, d.rateOverrides);
-      const opt = r.options.find((o) => o.mode === 'air');
-      d.shipments.push(makeShipment(opt, r, x.id, new Date(Date.now() - 9.5 * 3600e3).toISOString()));
-    }
-    const y = d.orders.find((o) => o.id === 'SJX-103');
-    if (y) { y.stage = 'confirmed'; d.docs[y.id] = { licence: true, phi: true, mrl: false, origin: false }; }
+    d.orders.filter((o) => o.channel === 'export' && o.stage === 'delivered').forEach((o) => { const inv = makeInvoice(o, 1); inv.status = 'paid'; inv.paidRef = 'SWIFT ' + o.id; });
+    d.docs = d.docs || {}; d.shipments = d.shipments || [];
     d.opsSeeded = true; SJ.save();
   }
   function makeInvoice(o, i) {
@@ -57,11 +47,8 @@
     d.invoices.unshift(inv); o.invoice = id; return inv;
   }
   function invStatus(inv) { return inv.status === 'paid' ? 'paid' : new Date(inv.due) < today0() ? 'overdue' : inv.status; }
-  function makeShipment(opt, res, orderId, startISO) {
-    const legs = L.plan(opt, startISO);
-    const g = res.crops.groups[0] || 'A';
-    return { id: 'SHP-' + SJ.nextId('shp'), orderId: orderId || null, dest: res.input.destination, destName: res.dest.name, mode: opt.mode, label: opt.label, units: opt.units, kg: res.input.weightKg, crops: res.input.crops, group: g, costKES: opt.costKES, transitDays: opt.transitDays, legs, created: new Date().toISOString(), seed: Math.floor(Math.random() * 1000) + 3 };
-  }
+  function makeShipment(opt, res, orderId, startISO) { return SJ.makeShipment(opt, res, orderId, startISO); }
+
 
   // ---------- shared ui ----------
   let toastT;

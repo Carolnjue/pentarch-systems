@@ -31,7 +31,15 @@ Other functions:
 
 Sources and estimates are listed in `out/farm/research.md`.
 
-## Relation to Pentarch Route Engine
-`demos-src/logistics/engine/pentarch-route-engine.js` (Courier) is a separate engine that handles real road geometry, ETAs and rider assignment. This engine handles the decision about which mode to use for perishables, based on shelf life, temperature groups, container fill, Incoterm-relevant costs and air chargeable weight. The two could be merged later: use PentarchRoute for road legs and geometry, and keep the perishables scoring here.
+## Road legs from the Pentarch Route Engine
+`analyse(input, overrides, { road })` takes an optional road provider. The apps pass `SJ.roadOpts()`, which wraps `farm-shared/js/roads.js` (FarmRoads). FarmRoads builds a Pentarch Route Engine (`demos-src/logistics/engine/pentarch-route-engine.js`) over Courier's OpenStreetMap road set (`demos/logistics/js/routes.js`).
+
+- **Real roads:** Nairobi hub-to-area roads and the Industrial Area linehaul to Mombasa, Nakuru and Kisumu come from that road set.
+- **The farm's first mile:** this is estimated (straight line times circuity) until the farm's position is set.
+- **On each leg:** road legs carry `km`, `hours`, `coords` and `src` (`road`, `mixed`, `estimate` or `rate card`). The maps draw these coordinates.
+- **Delivery rounds:** drops are sequenced with the engine's nearest-neighbour plus 2-opt.
+- **What stays here:** the perishables scoring (shelf life, temperature groups, container fill, chargeable weight).
+
+Both copies are made at build time (`farm-shared/build.mjs`), so any fix to the shared engine flows through on the next build.
 
 Quick test: `node -e "const L=require('./logistics.js');console.log(L.analyse({destination:'AMS',weightKg:18000,crops:[{id:'avocado',kg:18000}]}).best.label)"`. The expected output is `SGR rail + sea reefer`.

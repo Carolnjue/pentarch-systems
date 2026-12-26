@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  const KEY = 'sj.farmgate.v1';
+  const KEY = 'sj.farmgate.v2';
   const DAY = 864e5;
   const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
   const iso = (d) => new Date(d).toISOString();
@@ -160,17 +160,37 @@
         slot: { date: iso(nextWorkDays(2)[i % 2]), window: '6am–8am (receiving dock)' }, stage: ['confirmed', 'picking', 'new', 'packed'][i], created: iso(ago(1 + i, 10)), po: 'PO-' + (5520 + i * 13), sample: true });
     });
     // export
+    // Export: one past air shipment delivered, one in the air now, one quoted, one confirmed with papers in progress.
     const ex = [
-      { c: 0, lines: [['beans', 800], ['snowpeas', 400]], inc: 'CPT', stage: 'confirmed', dest: 'AMS', cur: 'EUR' },
-      { c: 1, lines: [['cabbage', 1200], ['carrots', 800], ['capsicum', 300]], inc: 'FCA', stage: 'enquiry', dest: 'DXB', cur: 'AED' },
-      { c: 2, lines: [['onion', 16000]], inc: 'CIF', stage: 'quoted', dest: 'SIN', cur: 'USD' },
+      { id: 'SJX-100', c: 0, lines: [['beans', 600], ['snowpeas', 300]], inc: 'CPT', stage: 'delivered', dest: 'AMS', cur: 'EUR', created: 24, ship: -12, start: 13 },
+      { id: 'SJX-101', c: 0, lines: [['beans', 800], ['snowpeas', 400]], inc: 'CPT', stage: 'shipped', dest: 'AMS', cur: 'EUR', created: 6, ship: 1, startH: 9.5 },
+      { id: 'SJX-102', c: 1, lines: [['cabbage', 1200], ['carrots', 800], ['capsicum', 300]], inc: 'FCA', stage: 'quoted', dest: 'DXB', cur: 'AED', created: 3, ship: 9 },
+      { id: 'SJX-103', c: 2, lines: [['onion', 16000]], inc: 'CIF', stage: 'confirmed', dest: 'SIN', cur: 'USD', created: 5, ship: 14 },
     ];
+    const docs = {}; const shipments = []; let shpN = 501;
     ex.forEach((e, i) => {
       const lines = e.lines.map(([id, kg]) => { const p = PRODUCTS.find((x) => x.id === id); return { id, name: p.name, qty: kg, unit: 'kg', priceUSD: p.exp }; });
       const subUSD = lines.reduce((s, l) => s + l.qty * l.priceUSD, 0);
-      orders.push({ id: 'SJX-' + (101 + i), channel: 'export', customerId: 'E' + (301 + i), customer: EXP[e.c].name, area: EXP[e.c].city + ', ' + EXP[e.c].country, dest: e.dest,
-        lines, incoterm: e.inc, currency: e.cur, subtotalUSD: subUSD, freightUSD: 0, totalUSD: subUSD, total: Math.round(subUSD * FX.USD), stage: e.stage,
-        ship: { by: iso(ago(-6 - i * 4)) }, created: iso(ago(3 + i * 2, 11)), pay: { method: 'Letter of credit / 50% advance', status: 'pending' }, sample: true });
+      const o = { id: e.id, channel: 'export', customerId: 'E' + (301 + e.c), customer: EXP[e.c].name, contact: EXP[e.c].contact, email: EXP[e.c].email, area: EXP[e.c].city + ', ' + EXP[e.c].country, dest: e.dest,
+        lines, incoterm: e.inc, currency: e.cur, subtotalUSD: subUSD, freightUSD: 0, totalUSD: subUSD, total: Math.round(subUSD * FX.USD), stage: e.stage, proforma: 'PF-' + new Date().getFullYear() + '-' + String(90 + i).padStart(4, '0'),
+        ship: { by: iso(ago(-e.ship)) }, created: iso(ago(e.created, 11)), pay: { method: '50% advance, balance against documents', status: e.stage === 'delivered' ? 'paid' : e.stage === 'shipped' ? 'advance received' : 'pending' }, sample: true };
+      // freight priced by the engine for CPT and CIF
+      const FL = window.FarmLogistics;
+      if (FL && (e.inc === 'CPT' || e.inc === 'CIF')) {
+        const kg = e.lines.reduce((s, l) => s + l[1], 0);
+        const r = FL.analyse({ destination: e.dest, weightKg: kg, crops: lines.map((l) => ({ id: PRODUCTS.find((p) => p.id === l.id).crop, kg: l.qty })) });
+        const opt = e.inc === 'CPT' ? r.options.find((x) => x.mode === 'air') : r.options.filter((x) => x.mode === 'sea' || x.mode === 'rail_sea').sort((a, b) => a.costKES - b.costKES)[0];
+        const fr = opt.legs.filter((l) => (e.inc === 'CPT' ? l.mode === 'air' : ['sea', 'rail', 'port'].includes(l.mode))).reduce((s, l) => s + l.costKES, 0) / FX.USD;
+        o.freightUSD = Math.round(fr); o.totalUSD = Math.round(subUSD + fr + 60); o.total = Math.round(o.totalUSD * FX.USD);
+        if (e.start != null || e.startH != null) {
+          const start = e.startH != null ? new Date(Date.now() - e.startH * 3600e3) : (() => { const d = ago(e.start); d.setHours(5, 30, 0, 0); return d; })();
+          shipments.push(makeShipment(opt, r, e.id, start.toISOString(), 'SHP-' + (shpN++)));
+          o.shipment = 'SHP-' + (shpN - 1);
+        }
+      }
+      if (e.stage === 'delivered' || e.stage === 'shipped') docs[e.id] = { licence: true, phi: true, mrl: true, phyto: 'KEPHIS/PC/' + new Date().getFullYear() + '/' + (48190 + i * 27), origin: true, invoice: true, packing: true, awb: true, prenotify: true, gap: false };
+      if (e.stage === 'confirmed') docs[e.id] = { licence: true, phi: true, mrl: false, origin: false };
+      orders.push(o);
     });
     const subs = [
       { id: 'S-301', customerId: 'C1001', customer: 'Wanjiru Kamau', box: 'box-m', freq: 'weekly', day: 2, slot: SLOTS[0], zone: 'a', status: 'active', skip: [], dislikes: ['courgette'], since: iso(ago(60)), sample: true },
@@ -182,23 +202,32 @@
     const harvest = [];
     PRODUCTS.forEach((p, i) => { for (let d = 0; d < 14; d++) if ((d + i) % 3 !== 1) harvest.push({ date: iso(ago(-d)), product: p.id, kg: 20 + ((i * 13 + d * 7) % 70) * (p.id === 'onion' ? 4 : 1) }); });
     return {
-      v: 1, created: iso(new Date()), config: Object.assign({}, CONFIG), fx: Object.assign({}, FX),
-      customers, orders, subs, batches, harvest, invoices: [], shipments: [], bookings: [],
+      v: 2, created: iso(new Date()), config: Object.assign({}, CONFIG), fx: Object.assign({}, FX),
+      customers, orders, subs, batches, harvest, invoices: [], bookings: [],
       enquiries: [
         { id: 'ENQ-S1', kind: 'Trade account', name: 'Savannah Grill, Kilimani', contact: 'Kevin Otieno', phone: '0722 610 384', detail: 'Restaurant, 80 kg a week, Kilimani', created: iso(ago(1, 15)), status: 'new', sample: true },
         { id: 'ENQ-S2', kind: 'Site assessment', name: 'Mary Wambui', phone: '0713 205 776', detail: 'Quarter to half an acre, Borehole, Kiambu', created: iso(ago(2, 11)), status: 'contacted', sample: true },
       ],
       assessments: [{ id: 'SA-100', name: 'Mary Wambui', phone: '0713 205 776', county: 'Kiambu', town: 'Limuru', land: 'Quarter to half an acre', water: 'Borehole', power: 'None', budget: 'KES 300,000 to 1 million', crops: 'Tomatoes, capsicum', date: iso(ago(-4)), created: iso(ago(2, 11)), status: 'contacted', sample: true }],
-      cart: [], rateOverrides: {}, seq: { order: n, exp: 104, inv: 1001, shp: 501 },
+      cart: [], rateOverrides: {}, docs, shipments, seq: { order: n, exp: 104, inv: 1001, shp: shpN },
     };
   }
+
+  // A tracked shipment from an analyser option (shared by the back office and the buyer portal).
+  function makeShipment(opt, res, orderId, startISO, id) {
+    const FL = window.FarmLogistics; const legs = FL.plan(opt, startISO);
+    return { id: id || 'SHP-' + nextId('shp'), orderId: orderId || null, dest: res.input.destination, destName: res.dest.name, region: res.dest.region, mode: opt.mode, label: opt.label, units: opt.units, kg: res.input.weightKg, crops: res.input.crops, group: res.crops.groups[0] || 'A', costKES: opt.costKES, transitDays: opt.transitDays, legs, created: new Date().toISOString(), seed: (orderId || 'x').split('').reduce((a, c) => a + c.charCodeAt(0), 7) };
+  }
+
+  // Real road legs for the logistics engine when the shared route engine is loaded.
+  function roadOpts() { if (!window.FarmRoads) return {}; const c = load().config; const farm = { lat: c.lat || -1.52, lng: c.lng || 37.26 }; return { road: (a, b, m) => window.FarmRoads.road(a, b, m, farm) }; }
 
   // ---------- store ----------
   let db = null;
   function load() {
     if (db) return db;
     try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) { db = null; }
-    if (!db || db.v !== 1) { db = seed(); save(); }
+    if (!db || db.v !== 2) { db = seed(); save(); }
     return db;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* storage full or blocked */ } }
@@ -236,5 +265,5 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
   window.SJ = { KEY, CONFIG, CATS, PRODUCTS, BOXES, ZONES, SLOTS, LANES, INCOTERMS, FX, SYM, FREE_DELIVERY_OVER, MIN_DELIVERY_ORDER, DELIVERY_DAYS,
-    load, save, reset, nextId, isHoliday, nextWorkDays, money, convert, fmtDate, fmtDay, daysSince, product, box, latestBatch, batch, nextDeliveryDays, esc, iso, ago, ymd, get db() { return load(); } };
+    load, save, reset, nextId, isHoliday, nextWorkDays, makeShipment, roadOpts, money, convert, fmtDate, fmtDay, daysSince, product, box, latestBatch, batch, nextDeliveryDays, esc, iso, ago, ymd, get db() { return load(); } };
 })();

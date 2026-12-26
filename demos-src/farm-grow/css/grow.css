@@ -61,4 +61,5 @@
   .role { grid-template-columns: 40px 1fr; }
   .role .rate { grid-column: 2; text-align: left; }
   .roi-out .big { grid-template-columns: 1fr 1fr; }
+  .roi-out .big b { font-size: 1.2rem; }
 }
