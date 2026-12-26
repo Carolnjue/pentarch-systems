@@ -154,12 +154,14 @@ P['contact'] = {
     {"shot": 8, "seconds": "66–80", "screen": "Agents and performance, then Excel", "action": "Open the workbook's Agents sheet with AVERAGEIFS showing.", "voiceover": "Service levels and satisfaction you can prove. Pentarch Contact Centre, by Pentarch Systems."}
   ]
 }
-for slug, data in P.items():
-    shots = sorted(f for f in os.listdir(os.path.join(ROOT, 'demos', slug, 'shots')) if f.endswith('.png'))
-    data['screenshots'] = shots
-    data['by'] = 'Pentarch Systems'
-    data['demo_url'] = f'https://pentarchsystemssolutions.co.ke/demo/{slug}/'
-    src = os.path.join(ROOT, 'demos-src', 'isp', 'app' if slug == 'isp' else '', 'product.json') if slug == 'isp' else os.path.join(ROOT, 'demos-src', slug, 'product.json')
-    for path in (src, os.path.join(ROOT, 'demos', slug, 'product.json')):
-        with open(path, 'w') as f: json.dump(data, f, indent=2, ensure_ascii=False)
-    print(slug, len(shots), 'screenshots')
+# Product pages show no Pentarch pricing (owner's rule). The JSON files in demos/<slug>/ are the
+# source of truth now (they carry later copy edits); this script only refreshes their screenshot lists.
+for slug in P:
+    path = os.path.join(ROOT, 'demos', slug, 'product.json')
+    with open(path) as f: data = json.load(f)
+    data.pop('pricing', None)
+    data['screenshots'] = sorted(x for x in os.listdir(os.path.join(ROOT, 'demos', slug, 'shots')) if x.endswith('.png'))
+    src = os.path.join(ROOT, 'demos-src', 'isp', 'app', 'product.json') if slug == 'isp' else os.path.join(ROOT, 'demos-src', slug, 'product.json')
+    for p in (path, src):
+        with open(p, 'w') as f: json.dump(data, f, indent=2, ensure_ascii=False)
+    print(slug, len(data['screenshots']), 'screenshots')

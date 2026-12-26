@@ -89,46 +89,6 @@
       ]
     }
   ],
-  "pricing": {
-    "currency": "KES",
-    "trial": "One month free. Migration from spreadsheets or another system included on Growth and above.",
-    "tiers": [
-      {
-        "name": "Starter",
-        "price": "KES 3,500 a month",
-        "for": "Up to 150 active subscribers",
-        "includes": [
-          "Customers, map and billing",
-          "Paybill matching and auto suspend/reconnect",
-          "Tickets and SMS rules"
-        ]
-      },
-      {
-        "name": "Growth",
-        "price": "KES 25 per active subscriber a month (minimum KES 8,000)",
-        "for": "150 to 2,000 subscribers",
-        "includes": [
-          "Everything in Starter",
-          "Leads, surveys and field jobs",
-          "WhatsApp groups, reminder calls and IVR",
-          "Offers, referrals and loyalty",
-          "Excel reporting"
-        ]
-      },
-      {
-        "name": "Enterprise",
-        "price": "From KES 18 per active subscriber a month",
-        "for": "2,000+ subscribers or several towns",
-        "includes": [
-          "Everything in Growth",
-          "Multiple companies and branches",
-          "Dedicated onboarding and API access",
-          "Service level agreement"
-        ]
-      }
-    ],
-    "reasoning": "Local ISP billing is priced per active PPPoE subscriber (a widely used Kenyan product charges US$0.25, about KES 32). Growth comes in below that at KES 25 while adding field jobs, WhatsApp and voice automation that ISPs usually pay for separately. Starter gives small estate networks a flat, predictable fee, and Enterprise rewards scale. Messaging and call minutes are billed at cost-plus on top."
-  },
   "emulates": {
     "company": "Splynx (with Sonar as a second reference for maps and field work)",
     "simplified": [
@@ -242,6 +202,7 @@
   "screenshots": [
     "automation-1440.png",
     "automation-390.png",
+    "billing-1366.png",
     "billing-1440.png",
     "billing-390.png",
     "billing-suspend-1440.png",
@@ -250,8 +211,10 @@
     "customer-messages-1440.png",
     "customer-new-1440.png",
     "customer-suspended-1440.png",
+    "customers-1366.png",
     "customers-1440.png",
     "customers-390.png",
+    "dashboard-1366.png",
     "dashboard-1440.png",
     "dashboard-390.png",
     "dashboard-dark-1440.png",
@@ -259,6 +222,7 @@
     "invoice-print.png",
     "invoices-1440.png",
     "ivr-1440.png",
+    "jobs-1366.png",
     "jobs-1440.png",
     "jobs-390.png",
     "jobs-map-1440.png",
@@ -268,12 +232,14 @@
     "leads-1440.png",
     "leads-390.png",
     "loyalty-1440.png",
+    "map-1366.png",
     "map-1440.png",
     "map-390.png",
     "map-dark-1440.png",
     "map-filtered-1440.png",
     "map-popup-1440.png",
     "message-log-1440.png",
+    "network-1366.png",
     "network-1440.png",
     "network-390.png",
     "network-cpe-1440.png",
@@ -282,6 +248,7 @@
     "network-test-1440.png",
     "offers-1440.png",
     "outage-area-1440.png",
+    "outages-1366.png",
     "outages-1440.png",
     "outages-390.png",
     "plans-1440.png",
@@ -290,6 +257,7 @@
     "reminder-calls-running-1440.png",
     "reports-1440.png",
     "reports-390.png",
+    "selfcare-1366.png",
     "selfcare-1440.png",
     "selfcare-390.png",
     "selfcare-account-1440.png",

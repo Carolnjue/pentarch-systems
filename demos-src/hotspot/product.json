@@ -184,6 +184,7 @@
     }
   ],
   "screenshots": [
+    "agent-1366.png",
     "agent-390.png",
     "agent-commission-1440.png",
     "agent-home-1440.png",
@@ -194,6 +195,7 @@
     "agent-stock-1440.png",
     "buyer-drawer-1440.png",
     "buyers-390.png",
+    "dashboard-1366.png",
     "dashboard-1440.png",
     "dashboard-390.png",
     "dashboard-dark-1440.png",
@@ -204,6 +206,7 @@
     "offers-390.png",
     "packages-1440.png",
     "packages-390.png",
+    "portal-1366.png",
     "portal-1440.png",
     "portal-390.png",
     "portal-fullscreen-390.png",
@@ -212,6 +215,7 @@
     "portal-points-1440.png",
     "portal-stk-1440.png",
     "print-chooser-1440.png",
+    "reports-1366.png",
     "reports-1440.png",
     "reports-390.png",
     "resellers-1440.png",
@@ -221,6 +225,7 @@
     "sessions-1440.png",
     "sessions-390.png",
     "settings-390.png",
+    "sites-1366.png",
     "sites-1440.png",
     "sites-390.png",
     "sms-1440.png",
@@ -230,6 +235,7 @@
     "voucher-a4-sheet.png",
     "voucher-cards-print.png",
     "voucher-codes-1440.png",
+    "vouchers-1366.png",
     "vouchers-1440.png",
     "vouchers-390.png"
   ],

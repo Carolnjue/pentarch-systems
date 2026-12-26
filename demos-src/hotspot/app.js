@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { $, $$, esc, ic, uid, num, kes, D, H, M, sod, date, dshort, time, when, ago, dur, mmss, phone, okPhone, sum, groupBy, pct, act } = K;
-  K.db = K.store('pentarch-hotspot', HS_SEED, 11);
+  K.db = K.store('pentarch-hotspot', HS_SEED, 12);
   const d = () => K.db.data;
   const save = () => { K.db.save(); memo = null; };
   const P = (id) => d().packages.find((p) => p.id === id) || { name: 'Removed package', price: 0, mins: 0, down: 0, up: 0 };
@@ -108,7 +108,7 @@
     const off = d().routers.filter((r) => r.status !== 'online');
     const feed = d().tx.slice(-30).sort((a, c) => c.t - a.t).slice(0, 9);
     return K.ph('Today at a glance', `${esc(d().settings.biz)} · ${d().sites.length} sites · live figures update as vouchers sell`, `<a class="btn" href="#/portal">${ic('smartphone')}Open captive portal</a><button class="btn pri" data-a="sell">${ic('plus')}Sell a package</button>`) +
-      (off.length ? `<div class="note warn mb">${ic('triangle-alert')}<div><b>${off.map((r) => esc(r.name)).join(', ')}</b> ${off.length > 1 ? 'need' : 'needs'} attention: ${off.map((r) => `${esc(S(r.site).name)} is ${r.status}${r.status === 'offline' ? ' since ' + time(r.since) : ' (CPU ' + r.cpu + '%)'}`).join('; ')}. <a href="#/sites">Open sites and routers</a></div></div>` : '') +
+      (off.length ? `<div class="note warn mb">${ic('triangle-alert')}<div><b>${off.map((r) => esc(r.name)).join(', ')}</b> ${off.length > 1 ? 'need' : 'needs'} attention: ${off.map((r) => `${esc(S(r.site).name)} is ${r.status}${r.status === 'offline' ? ' since ' + time(r.since) + (r.note ? ' (' + esc(r.note.split(' (')[0]) + ')' : '') : ' (CPU ' + r.cpu + '%)'}`).join('; ')}. <a href="#/sites">Open sites and routers</a></div></div>` : '') +
       K.kpis([
         { l: 'Revenue today', v: num(rev), u: 'KES', d: delta(rev, rv) },
         { l: 'Packages sold today', v: num(today.length), d: delta(today.length, yest.length) },
@@ -424,7 +424,7 @@
   const sms = () => {
     const s = d().sms, a = s.auto; const tab = K.tabv.sms || 'auto'; const today = s.log.filter((x) => x.t > sod());
     return K.ph('SMS', `Automatic messages from sender ID <b class="mono">${esc(d().settings.sender)}</b>. Edit the wording, switch each rule on or off and see every message sent. ${K.DEMO}`, `<button class="btn" data-a="smsTopup">${ic('coins')}Buy credits</button>`) +
-      K.kpis([{ l: 'Credits left', v: num(s.credits), d: `KES ${s.rate.toFixed(2)} per SMS` }, { l: 'Sent today', v: num(sum(today, (x) => x.parts)) }, { l: 'Delivery rate (log)', v: pct(s.log.filter((x) => x.status === 'Delivered').length, s.log.length) }, { l: 'Automations on', v: Object.entries(a).filter(([k, v]) => v === true).length + ' of 5' }]) +
+      K.kpis([{ l: 'Credits left', v: num(s.credits), d: `provider rate KES ${s.rate.toFixed(2)} per SMS` }, { l: 'Sent today', v: num(sum(today, (x) => x.parts)) }, { l: 'Delivery rate (log)', v: pct(s.log.filter((x) => x.status === 'Delivered').length, s.log.length) }, { l: 'Automations on', v: Object.entries(a).filter(([k, v]) => v === true).length + ' of 5' }]) +
       K.tabs('sms', [['auto', 'Automations'], ['log', 'Message log', s.log.length]], tab) +
       (tab === 'auto' ? `<div class="grid g2">${TPL.map(([k, l, h, vars]) => `<div class="panel"><header><h3>${l}</h3><label class="switch"><input type="checkbox" data-ch="smsAuto" data-k="${k}" ${a[k] ? 'checked' : ''}><i></i></label></header><div class="body"><p class="small muted" style="margin:0 0 8px">${h}${k === 'warning' ? ` <label>Minutes before: <input class="in" style="width:64px;height:28px;display:inline-block" type="number" min="1" max="60" value="${a.warnMins}" data-ch="smsWarn"></label>` : ''}</p>
         <textarea class="in" rows="3" data-tpl="${k}" data-in="tplLive">${esc(s.tpl[k])}</textarea>
@@ -442,7 +442,7 @@
   act.tplSave = (el) => { const k = el.dataset.k; d().sms.tpl[k] = $(`[data-tpl="${k}"]`).value; save(); K.toast('Template saved'); };
   act.tplTest = (el) => { const k = el.dataset.k; const txt = K.fill($(`[data-tpl="${k}"]`).value, { amount: 50, ref: mref(), package: 'Daily', expiry: '18:40', code: code6(), support: d().settings.support, mins: d().sms.auto.warnMins, offer: 'Night Owl KES 30 from 10 pm.', ssid: S(d().portal.site).ssid, points: 84 }); K.notify(d().settings.sender, txt); K.toast('Test sent to your admin phone ' + K.DEMO); };
   act.smsCsv = () => K.csv('sms-log.csv', K.tfiltered('smslog'), [{ label: 'Sent', v: (x) => new Date(x.t).toISOString() }, { label: 'To', k: 'to' }, { label: 'Type', k: 'type' }, { label: 'Message', k: 'text' }, { label: 'Parts', k: 'parts' }, { label: 'Status', k: 'status' }]);
-  act.smsTopup = () => K.formModal({ title: 'Buy SMS credits ' + K.DEMO, fields: [{ k: 'n', label: 'Bundle', type: 'select', options: [[5000, '5,000 SMS · KES 3,000'], [10000, '10,000 SMS · KES 6,000'], [25000, '25,000 SMS · KES 13,750 (0.55 each)']] }, { k: 'ph', label: 'Pay from M-Pesa number', value: '0722 418 093', type: 'tel' }], save: (v) => { d().sms.credits += Number(v.n); save(); K.toast(num(v.n) + ' credits added'); K.refresh(); } });
+  act.smsTopup = () => K.formModal({ title: 'Buy SMS credits ' + K.DEMO, fields: [{ k: 'n', label: 'Bundle', type: 'select', options: [[5000, '5,000 SMS'], [10000, '10,000 SMS'], [25000, '25,000 SMS']], hint: 'Billed by your SMS provider at your agreed rate' }, { k: 'ph', label: 'Pay from M-Pesa number', value: '0722 418 093', type: 'tel' }], save: (v) => { d().sms.credits += Number(v.n); save(); K.toast(num(v.n) + ' credits added'); K.refresh(); } });
 
   /* ====================================================================== */
   /*  OFFERS                                                                 */
@@ -547,7 +547,7 @@
   act.rtTest = (el) => {
     const r = d().routers.find((x) => x.id === el.dataset.id);
     const m = K.modal({ title: 'Testing ' + esc(r.name) + ' ' + K.DEMO, size: 'narrow', body: `<div class="code" id="rtLog">Connecting to ${esc(r.ip)}:8728 over WireGuard…</div>` });
-    const lines = r.status === 'offline' ? ['ping ' + r.ip + ': 4 packets sent, 0 received (100% loss)', 'Last RADIUS accounting packet ' + ago(r.since), 'Likely cause: power or upstream link at ' + S(r.site).name, '→ An SMS alert was sent to the site technician.'] : ['ping ' + r.ip + ': 4/4 received, avg ' + (8 + Math.round(Math.random() * 30)) + ' ms', 'API login: ok (user pentarch-api)', 'RADIUS: 10.255.0.1 reachable, secret matches', `Hotspot active users: ${d().sessions.filter((s) => s.site === r.site).length}`, `CPU ${r.cpu}% · RouterOS ${r.ros}` + (r.cpu > 80 ? ' · high load: consider moving queues to the RB4011' : ''), '✓ Router healthy'];
+    const lines = r.status === 'offline' ? ['ping ' + r.ip + ': 4 packets sent, 0 received (100% loss)', 'Last RADIUS accounting packet ' + ago(r.since), (r.note ? 'Known cause: ' + r.note : 'Likely cause: power or upstream link at ' + S(r.site).name), '→ An SMS alert was sent to the site technician.'] : ['ping ' + r.ip + ': 4/4 received, avg ' + (8 + Math.round(Math.random() * 30)) + ' ms', 'API login: ok (user pentarch-api)', 'RADIUS: 10.255.0.1 reachable, secret matches', `Hotspot active users: ${d().sessions.filter((s) => s.site === r.site).length}`, `CPU ${r.cpu}% · RouterOS ${r.ros}` + (r.cpu > 80 ? ' · high load: consider moving queues to the RB4011' : ''), '✓ Router healthy'];
     let i = 0; const iv = setInterval(() => { const lg = $('#rtLog', m); if (!lg) return clearInterval(iv); lg.textContent += '\n' + lines[i++]; if (i >= lines.length) { clearInterval(iv); if (r.status === 'offline') { d().routers.find((x) => x.id === r.id).alerted = Date.now(); save(); } } }, 450);
   };
   act.rtScript = (el) => {

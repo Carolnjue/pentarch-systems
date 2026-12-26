@@ -74,6 +74,8 @@
         if (pays) { let t = due + r.int(-5, behaviour < 0.62 ? 1 : 9) * D + r.int(7, 21) * H + r.int(0, 59) * M; if (t > now) t = now - r.int(1, 30) * H; if (t < issued) t = issued + r.int(2, 30) * H; const byPhone = r.chance(0.1); payments.push({ id: 'pm' + payments.length, t, ref: mref(), amount: plan.price, phone: c.phones[0], billRef: byPhone ? r.pick(['wifi', 'internet', c.name.split(' ')[0].toLowerCase(), '']) : c.acc, cust: c.id, method: 'M-Pesa Paybill', match: byPhone ? 'phone' : 'account' }); inv.paid = plan.price; }
       });
     }
+    // ZuriNet Hotspots buys business fibre for its Kitengela Bus Park Wi-Fi site (see Pentarch Hotspot)
+    { const z = zones[2]; const c = { id: 'c' + (customers.length + 1), acc: 'TF' + ++accNo, name: 'ZuriNet Hotspots', contact: 'Joyce Wanjiru', kind: 'Business', phones: ['0712640220'], email: 'ops@zurinet.co.ke', zone: z.id, lat: -1.474, lng: 36.959, address: 'Kitengela Bus Park, off Namanga Rd', plan: 'pl6', status: 'active', installed: now - 400 * D, pppoe: { user: '', pass: 'zu' + r.int(100000, 999999) }, ip: '102.217.44.18', pop: 'pop3', equip: [{ type: 'ONU', model: 'Huawei EG8145X6', serial: ser('HWTC') }, { type: 'Router', model: 'MikroTik hAP ac³ (hotspot)', serial: 'HF31P0AB27' }], wa: true, waGroup: true, points: 0, tags: ['Reseller ISP'], notes: 'Hotspot backhaul for ZuriNet Kitengela Bus Park', churned: 0, beh: 0.1, ref: '' }; c.pppoe.user = c.acc.toLowerCase() + '@tandaza'; customers.push(c); months.forEach((m) => { const inv = { id: 'i' + invN, no: `INV-${new Date(m).getFullYear().toString().slice(2)}${K.pad(new Date(m).getMonth() + 1)}-${K.pad(invN++, 4)}`, cust: c.id, period: `${new Date(m).getFullYear()}-${K.pad(new Date(m).getMonth() + 1)}`, issued: m, due: m + 5 * D, amount: 7500, paid: 7500 }; invoices.push(inv); payments.push({ id: 'pm' + payments.length, t: Math.min(now - H, m + 3 * D + 10 * H), ref: mref(), amount: 7500, phone: '0712640220', billRef: c.acc, cust: c.id, method: 'M-Pesa Paybill', match: 'account' }); }); }
     // churned customers (disconnected) in recent months
     customers.filter((c) => c.beh > 0.965).forEach((c, i) => { c.status = 'disconnected'; c.churned = now - r.int(3, 120) * D; c.notes = r.pick(['Moved to Nakuru', 'Switched provider', 'Relocated: no coverage at new address', 'Cost: moved to mobile data']); });
     // disconnected accounts: no invoices after churn; earlier ones were settled or written off
@@ -131,7 +133,7 @@
       { id: 'ru5', event: 'Suspended', when: 0, ch: 'SMS', on: true, tpl: 'Tandaza: internet paused on {{acc}} for KES {{balance}} unpaid. Pay via Paybill {{paybill}} and you reconnect automatically within 2 minutes.' },
       { id: 'ru6', event: 'Payment received', when: 0, ch: 'SMS', on: true, tpl: 'Tandaza: KES {{amount}} received ({{ref}}). Balance KES {{balance}}. Thank you, {{first}}.' },
       { id: 'ru7', event: 'Reconnected', when: 0, ch: 'SMS', on: true, tpl: 'Tandaza: welcome back {{first}}, your {{plan}} is active again.' },
-      { id: 'ru8', event: 'Welcome', when: 0, ch: 'WhatsApp', on: true, tpl: 'Karibu Tandaza Fibre, {{first}}! Account {{acc}}, plan {{plan}}. Support: 0709 811 400 or reply here.' },
+      { id: 'ru8', event: 'Welcome', when: 0, ch: 'WhatsApp', on: true, tpl: 'Karibu Tandaza Fibre, {{first}}! Account {{acc}}, plan {{plan}}. Support: 0709 455 100 or reply here.' },
       { id: 'ru9', event: 'Outage notice', when: 0, ch: 'Both', on: true, tpl: 'Tandaza: service interruption in {{zone}}: {{cause}}. Expected back by {{eta}}. Sorry for the inconvenience.' },
     ];
     const waGroups = zones.map((z) => ({ zone: z.id, name: `Tandaza ${z.name} Updates`, autoAdd: z.id !== 'z7', admins: 2, created: now - r.int(100, 400) * D }));
@@ -148,7 +150,7 @@
       { key: '2', label: 'Technical support', action: 'queue', target: 'Support queue', prompt: 'If your ONU shows a red light, press 1 to report a line fault.' },
       { key: '3', label: 'New connection', action: 'queue', target: 'Sales', prompt: 'Connecting you to our sales team.' },
       { key: '4', label: 'Outage information', action: 'outage', prompt: 'Reads active outages in your zone.' },
-      { key: '0', label: 'Speak to an agent', action: 'queue', target: 'Support queue', prompt: '' },
+      { key: '0', label: 'Speak to an agent', action: 'queue', target: 'Helpline (Msaada Support)', prompt: 'Transferring you to the helpline on 0709 455 100.' },
     ] };
     const offers = [
       { id: 'of1', code: 'KARIBU50', desc: '50% off the first month for new home connections', type: 'pct', value: 50, uses: 14, max: 100, active: true, expires: today + 20 * D },
@@ -162,7 +164,7 @@
     customers.filter((c) => c.status === 'suspended' && c.suspendedAt > now - 25 * D).forEach((c) => { sms.push({ id: 'ms' + sms.length, t: c.suspendedAt, cust: c.id, to: c.phones[0], ch: 'SMS', ev: 'Suspended', text: `Tandaza: internet paused on ${c.acc} for unpaid balance. Pay via Paybill 4092170 and you reconnect automatically within 2 minutes.`, status: r.chance(0.95) ? 'Delivered' : 'Failed' }); sms.push({ id: 'ms' + sms.length, t: c.suspendedAt - 3 * D, cust: c.id, to: c.phones[0], ch: c.wa ? 'WhatsApp' : 'SMS', ev: 'Overdue', text: `Tandaza: your account ${c.acc} is overdue. Pay by ${K.date(c.suspendedAt)} to avoid suspension.`, status: 'Delivered' }); });
     sms.sort((a, b) => b.t - a.t);
     return {
-      settings: { company: 'Tandaza Fibre Ltd', short: 'Tandaza', paybill: '4092170', support: '0709 811 400', grace: 5, autoSuspend: true, autoReconnect: true, installFee: 3500, vat: 16, kraPin: 'P051987620K', sender: 'TANDAZA', invoiceDay: 1, dueDays: 5 },
+      settings: { company: 'Tandaza Fibre Ltd', short: 'Tandaza', paybill: '4092170', support: '0709 455 100', ivrLine: '0709 811 400', grace: 5, autoSuspend: true, autoReconnect: true, installFee: 3500, vat: 16, kraPin: 'P051987620K', sender: 'TANDAZA', invoiceDay: 1, dueDays: 5 },
       sla: { P1: { resp: 30, res: 240, name: 'Critical: no service' }, P2: { resp: 60, res: 480, name: 'Degraded service' }, P3: { resp: 240, res: 1440, name: 'Request or query' } },
       loyalty: { per: 100, redeemAt: 500, value: 500, tenure: 50 },
       zones, pops, plans, techs, customers, invoices, payments, leads, jobs, tickets, outages, rules, waGroups, broadcasts, campaigns, ivr, offers, referrals, messages: sms, callLog: [], activity: [],

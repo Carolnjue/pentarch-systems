@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { $, $$, esc, ic, uid, num, kes, D, H, M, sod, date, dshort, time, when, ago, dur, phone, okPhone, sum, groupBy, pct, act } = K;
-  K.db = K.store('pentarch-isp', ISP_SEED, 8);
+  K.db = K.store('pentarch-isp', ISP_SEED, 9);
   const d = () => K.db.data;
   let memo = null;
   const save = () => { K.db.save(); memo = null; };
@@ -84,7 +84,7 @@
     return K.ph('Network and revenue', `${esc(d().settings.company)} · ${num(act_.length)} live subscribers in ${d().zones.length} zones`, `<a class="btn" href="#/map">${ic('map')}Customer map</a><button class="btn pri" data-a="leadNew">${ic('user-plus')}New lead</button>`) +
       (out.length ? `<div class="note warn mb">${ic('triangle-alert')}<div><b>Outage in ${out.map((o) => esc(areaLabel(o))).join('; ')}:</b> ${esc(out[0].cause)} · ETA ${time(out[0].eta)}. <a href="#/outages">Manage and notify customers</a></div></div>` : '') +
       K.kpis([
-        { l: 'Monthly recurring revenue', v: num(mrr()), u: 'KES', d: `${num(act_.length + sus.length)} billable accounts` },
+        { l: 'Monthly recurring (MRR)', v: num(mrr()), u: 'KES', d: `${num(act_.length + sus.length)} billable accounts` },
         { l: 'ARPU', v: num(mrr() / ((act_.length + sus.length) || 1)), u: 'KES' },
         { l: 'Collected this month', v: num(collected), u: 'KES', d: `${pct(collected, billedM, 0)} of ${kes(billedM)} billed` },
         { l: 'Outstanding', v: num(owed), u: 'KES', d: `${sus.length} suspended` },
@@ -437,7 +437,7 @@
       const lg = $('#cpLog'); if (lg) { lg.textContent += `${c.acc} ${phone(c.phones[0])}: ${res}\n`; lg.scrollTop = 1e6; $('#cpBar').style.width = (i / aud.length) * 100 + '%'; $('#cpStat').innerHTML = `<span>Called <b>${run.called}</b></span><span>Answered <b>${run.answered}</b></span><span>Paid <b>${run.paid}</b></span><span>Promised <b>${run.promised}</b></span>`; }
     }, 260);
   };
-  const ivrView = () => { const v = d().ivr; return `<div class="grid g-3-2"><div class="panel"><header><h3>Call flow for ${esc(d().settings.support)}</h3><button class="btn sm" data-a="ivrAdd">${ic('plus')}Add option</button></header><div class="body"><div class="ivr-tree"><div class="ivr-node root"><span class="ivr-k">${ic('phone-incoming')}</span><div><b>Greeting</b><div class="small muted">${esc(v.greeting)}</div></div><button class="btn xs ghost" data-a="ivrGreet">${ic('pencil')}</button></div>
+  const ivrView = () => { const v = d().ivr; return `<div class="grid g-3-2"><div class="panel"><header><h3>Self-service line ${esc(d().settings.ivrLine || '0709 811 400')}<span class="sub">24/7 balance and outage line; option 0 reaches the helpline ${esc(d().settings.support)}</span></h3><button class="btn sm" data-a="ivrAdd">${ic('plus')}Add option</button></header><div class="body"><div class="ivr-tree"><div class="ivr-node root"><span class="ivr-k">${ic('phone-incoming')}</span><div><b>Greeting</b><div class="small muted">${esc(v.greeting)}</div></div><button class="btn xs ghost" data-a="ivrGreet">${ic('pencil')}</button></div>
       ${v.nodes.map((n, i) => `<div class="ivr-node"><span class="ivr-k mono">${esc(n.key)}</span><div><b>${esc(n.label)}</b><div class="small muted">${{ balance: 'Reads account balance by caller number, offers M-Pesa prompt', queue: 'Transfers to ' + esc(n.target || 'queue'), outage: 'Reads active outages for the caller’s zone', message: 'Plays a message', voicemail: 'Takes a voicemail' }[n.action]}${n.prompt ? ' · “' + esc(n.prompt) + '”' : ''}</div></div><span class="row" style="gap:2px"><button class="btn xs ghost" data-a="ivrEdit" data-i="${i}" aria-label="Edit">${ic('pencil')}</button><button class="btn xs ghost" data-a="ivrDel" data-i="${i}" aria-label="Delete">${ic('trash-2')}</button></span></div>`).join('')}
       <div class="ivr-node dim"><span class="ivr-k">${ic('clock')}</span><div><b>No key in 8 s</b><div class="small muted">Repeat once, then transfer to the support queue</div></div></div></div></div></div>
       <div class="panel"><header><h3>Test the IVR ${K.DEMO}</h3></header><div class="body"><p class="small muted" style="margin-top:0">Call as a customer. The flow uses live data: balance, outages and queues.</p><label class="field"><span>Calling from</span><select class="sel" id="ivrFrom">${d().customers.filter((c) => c.status !== 'disconnected').slice(0, 40).map((c) => `<option value="${c.id}">${esc(c.name)} · ${esc(phone(c.phones[0]))} · ${esc(Z(c.zone).name)}</option>`).join('')}</select></label>

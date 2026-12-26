@@ -12,7 +12,7 @@
       { id: 's3', name: 'Juja Hostels Gate C', type: 'Campus', area: 'Juja, Thika Rd', ssid: 'ZuriNet Campus', gps: '-1.1027, 37.0144', weight: 1.6 },
       { id: 's4', name: 'Kilimani Corner Café', type: 'Café', area: 'Argwings Kodhek Rd, Kilimani', ssid: 'Corner Café Free+', gps: '-1.2921, 36.7856', weight: 0.6 },
       { id: 's5', name: 'Kahawa Sukari Block C', type: 'Estate', area: 'Kahawa Sukari, Thika Rd', ssid: 'ZuriNet Kahawa', gps: '-1.1951, 36.9330', weight: 0.9 },
-      { id: 's6', name: 'Rongai Terminus', type: 'Matatu stage', area: 'Ongata Rongai, Magadi Rd', ssid: 'ZuriNet Rongai', gps: '-1.3964, 36.7593', weight: 0.8 },
+      { id: 's6', name: 'Kitengela Bus Park', type: 'Matatu stage', area: 'Kitengela, Namanga Rd', ssid: 'ZuriNet Kitengela', gps: '-1.4740, 36.9590', weight: 0.8 },
     ];
     const routers = [
       { id: 'r1', site: 's1', name: 'GTH-STAGE-01', model: 'hAP ac²', ip: '10.10.1.1', ros: '7.16.2', serial: 'HE20A1B7KQ', status: 'online', cpu: 31, since: now - 9 * D - 4 * H },
@@ -21,7 +21,7 @@
       { id: 'r4', site: 's3', name: 'JUJA-GATEC-01', model: 'CCR2004-1G-12S+2XS', ip: '10.10.3.1', ros: '7.15.3', serial: 'HE7121PQ0A', status: 'online', cpu: 44, since: now - 4 * D - 2 * H },
       { id: 'r5', site: 's4', name: 'KLM-CAFE-01', model: 'hAP ax²', ip: '10.10.4.1', ros: '7.16.2', serial: 'HGQ2210ZZT', status: 'online', cpu: 9, since: now - 41 * D },
       { id: 'r6', site: 's5', name: 'KHW-BLKC-01', model: 'hEX S', ip: '10.10.5.1', ros: '7.14.3', serial: 'C8A12E09D1', status: 'degraded', cpu: 87, since: now - 2 * D - 7 * H },
-      { id: 'r7', site: 's6', name: 'RNG-TERM-01', model: 'hAP ac³', ip: '10.10.6.1', ros: '7.16.2', serial: 'HF31P0AB27', status: 'offline', cpu: 0, since: now - 47 * M },
+      { id: 'r7', site: 's6', name: 'KTG-BUSPARK-01', model: 'hAP ac³', ip: '10.10.6.1', ros: '7.16.2', serial: 'HF31P0AB27', status: 'offline', cpu: 0, since: now - 95 * M, note: 'Upstream fibre cut: Tandaza Fibre, Namanga Rd (Tandaza account TF1361)' },
     ];
     const packages = [
       { id: 'p1', name: '30 Minutes', price: 5, mins: 30, mb: 0, down: 2, up: 1, devices: 1, visible: true, tag: 'Quick' },
@@ -36,7 +36,7 @@
     const resellers = [
       { id: 'g1', name: 'Joseph Mwaura', phone: '0722418093', area: 'Githurai 45 Stage', commission: 12, tierOver: 12000, tierRate: 15, active: true, payouts: [{ t: now - 8 * D, amount: 980, ref: 'SLK4R2T9QA' }] },
       { id: 'g2', name: 'Esther Akinyi', phone: '0711903264', area: 'Juja Hostels Gate C', commission: 10, tierOver: 8000, tierRate: 12, active: true, payouts: [{ t: now - 15 * D, amount: 410, ref: 'SLB7H1X0PD' }] },
-      { id: 'g3', name: 'Daniel Kiplagat', phone: '0790235117', area: 'Rongai Terminus', commission: 10, active: true, payouts: [] },
+      { id: 'g3', name: 'Daniel Kiplagat', phone: '0790235117', area: 'Kitengela Bus Park', commission: 10, active: true, payouts: [] },
       { id: 'g4', name: 'Grace Wairimu', phone: '0748120556', area: 'Utawala Greens Estate', commission: 8, active: false, payouts: [] },
     ];
     // buyers pool
@@ -98,11 +98,11 @@
     // SMS log
     const smsLog = [];
     const recent = tx.filter((x) => x.status === 'paid' && x.ch === 'M-Pesa').slice(-40);
-    recent.forEach((x) => { const p = packages.find((q) => q.id === x.pkg); smsLog.push({ id: uid('m'), t: x.t + 4000, to: x.phone, type: 'Purchase', text: `ZuriNet: KES ${x.amount} received (${x.ref}). ${p.name} active until ${K.time(x.t + p.mins * M)}. Reconnect code ${code()}. Help 0709 640 220`, status: r() < 0.96 ? 'Delivered' : 'Failed', parts: 1 }); });
+    recent.forEach((x) => { const p = packages.find((q) => q.id === x.pkg); smsLog.push({ id: uid('m'), t: x.t + 4000, to: x.phone, type: 'Purchase', text: `ZuriNet: KES ${x.amount} received (${x.ref}). ${p.name} active until ${K.time(x.t + p.mins * M)}. Reconnect code ${code()}. Help 0709 455 100`, status: r() < 0.96 ? 'Delivered' : 'Failed', parts: 1 }); });
     recent.slice(-14).forEach((x) => { smsLog.push({ id: uid('m'), t: x.t + 50 * M, to: x.phone, type: 'Expiry warning', text: 'ZuriNet: your Wi-Fi time ends in 10 min. Open the portal to top up. Night Owl KES 30 from 10 pm.', status: 'Delivered', parts: 1 }); });
     smsLog.sort((a, b) => b.t - a.t);
     return {
-      settings: { biz: 'ZuriNet Hotspots', legal: 'ZuriNet Communications Ltd', till: '5203148', paybill: '', sender: 'ZURINET', support: '0709 640 220', pinMinutes: 10, currency: 'KES', kraPin: 'P052118734X', radius: '10.255.0.1', tz: 'Africa/Nairobi' },
+      settings: { biz: 'ZuriNet Hotspots', legal: 'ZuriNet Communications Ltd', till: '5203148', paybill: '', sender: 'ZURINET', support: '0709 455 100', backhaul: 'Tandaza Fibre · Biashara 50 · account TF1361', pinMinutes: 10, currency: 'KES', kraPin: 'P052118734X', radius: '10.255.0.1', tz: 'Africa/Nairobi' },
       portal: { site: 's3', headline: 'Fast Wi-Fi from KES 5', sub: 'Pay with M-Pesa. Connected in seconds.', showLoyalty: true, showVoucher: true, terms: 'Fair use applies. No refunds once a session starts.' },
       sites, routers, packages, resellers, tx, sessions, batches, vouchers,
       sms: {
