@@ -72,3 +72,4 @@
 .cp-frame .screen{height:auto;min-height:100%;position:relative}
 .cp-x{position:fixed;top:10px;right:10px;z-index:181;width:38px;height:38px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-lg);color:#1d1c18}
 .cp-frame .stk{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,100%)}
+.cp-full .cp-head{padding-right:58px}

@@ -39,7 +39,8 @@
         "Print voucher cards with QR codes, cut-ready, 12 per A4 page",
         "Void lost batches; search any code and see who used it",
         "Reseller commission rates, sales, balance due and M-Pesa B2C payout (demo)",
-        "Commission statement in Excel with COUNTIFS/SUMIFS formulas"
+        "Commission statement in Excel with COUNTIFS/SUMIFS formulas",
+        "Agent phone app: sell codes for cash, see commission, request stock and withdraw to M-Pesa, with admin approval"
       ]
     },
     {
@@ -225,6 +226,13 @@
     }
   ],
   "screenshots": [
+    "agent-390.png",
+    "agent-commission-1440.png",
+    "agent-home-1440.png",
+    "agent-home-390.png",
+    "agent-login-1440.png",
+    "agent-sold-1440.png",
+    "agent-stock-1440.png",
     "buyer-drawer-1440.png",
     "buyers-390.png",
     "dashboard-1440.png",
@@ -239,6 +247,7 @@
     "packages-390.png",
     "portal-1440.png",
     "portal-390.png",
+    "portal-fullscreen-390.png",
     "portal-online-1440.png",
     "portal-online-390.png",
     "portal-points-1440.png",
@@ -247,6 +256,7 @@
     "reports-390.png",
     "resellers-1440.png",
     "resellers-390.png",
+    "resellers-requests-1440.png",
     "router-test-1440.png",
     "sessions-1440.png",
     "sessions-390.png",

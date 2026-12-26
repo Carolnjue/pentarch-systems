@@ -1,0 +1,284 @@
+{
+  "slug": "logistics",
+  "name": "Pentarch Courier",
+  "byline": "by Pentarch Systems",
+  "tagline": "Book it, route it, prove it. Courier software built for Nairobi roads and M-Pesa.",
+  "summary": "Pentarch Courier runs a parcel business from the counter to the doorstep. Staff book parcels with a price worked out from zone, road distance and weight, and print a barcoded waybill and a 100 × 150 mm label. Dispatchers assign riders on a live board, and auto-dispatch picks the nearest rider by road ETA when nobody acts. Every rider, shuttle van and linehaul truck shows on a map, moving along real roads. At the door, the rider app captures the receiver's one-time code, a photo, a signature and the cash-on-delivery payment by M-Pesa. Customers follow their parcel on a public tracking page and get WhatsApp or SMS updates at each stage. Finance reconciles COD from rider to merchant, invoices business accounts monthly with VAT, and exports Excel workbooks that recalculate.",
+  "target_buyers": [
+    "Kenyan courier and last-mile delivery companies with 5–200 riders",
+    "E-commerce sellers and retailers running their own delivery fleet (fashion, electronics, pharmacy, groceries)",
+    "Bus and shuttle companies with a parcel desk and upcountry branches",
+    "Distributors and wholesalers delivering to shops around Nairobi and between towns",
+    "Pharmacies and labs that need proof of delivery and cash-on-delivery control"
+  ],
+  "feature_groups": [
+    {
+      "name": "Booking and pricing",
+      "features": [
+        "Counter booking for walk-in customers, or credit booking for business accounts with their own discount",
+        "Price from a zone matrix plus road distance and weight, using the higher of actual and volumetric weight",
+        "Express 3 h, same-day, next-day and upcountry services, each with its own promised time",
+        "Cash on delivery, declared value with insurance, fragile handling and a fuel surcharge on the quote",
+        "Walk-in payment by M-Pesa STK push or cash, with the M-Pesa reference saved on the waybill",
+        "Prints a barcoded consignment note (sender and POD copies) and 100 × 150 mm thermal labels, one at a time or in bulk"
+      ]
+    },
+    {
+      "name": "Dispatch and live tracking",
+      "features": [
+        "Dispatch board covering unassigned pickups, pickups in progress, hub and transit, ready for delivery, out for delivery and exceptions",
+        "Rider suggestions ranked by road ETA and current load; auto-dispatch takes over after a set wait",
+        "Live map of riders, shuttle vans and linehaul trucks following real road geometry, with the selected route drawn",
+        "Hub sorting with shuttle runs between branches and linehaul to Nakuru, Mombasa, Kisumu, Eldoret and Nyeri",
+        "Delivery drops re-ordered by road time so each rider takes the shortest round"
+      ]
+    },
+    {
+      "name": "Rider app and proof of delivery",
+      "features": [
+        "A phone app for every rider: jobs, navigation and one-tap calls",
+        "Scan the waybill barcode or QR code to collect, with a typed fallback",
+        "At the door: the receiver's 4-digit one-time code, a photo stamped with time and GPS, and a finger signature",
+        "COD collected by an M-Pesa prompt to the receiver or as cash, with a rider cash wallet and remittance",
+        "Failed attempts recorded with a reason, then rescheduled or returned to the sender"
+      ]
+    },
+    {
+      "name": "Customers and notifications",
+      "features": [
+        "Public tracking page with status, live rider position, ETA and history, with phone numbers masked",
+        "Receivers can leave delivery instructions that reach the rider",
+        "WhatsApp or SMS at booking, out for delivery (with the code), delivery (with proof), failed attempt and COD collection",
+        "Message templates you can edit, switch off or route to the sender or the receiver"
+      ]
+    },
+    {
+      "name": "Money and reporting",
+      "features": [
+        "COD reconciliation: to collect, held by riders, remitted, owed to merchants, paid out by M-Pesa B2B",
+        "Monthly invoices for business accounts with 16% VAT, ready for an eTIMS submission, and payments recorded",
+        "Reports on on-time rate, first-attempt success, time to deliver, revenue, zones, areas and riders",
+        "Excel workbooks that recalculate in Excel, built with VLOOKUP, COUNTIFS, SUMIFS and IF formulas, plus CSV export",
+        "Branches, riders, accounts and the rate card can all be edited from the app"
+      ]
+    }
+  ],
+  "pricing": {
+    "currency": "KES",
+    "billing": "Monthly subscription, VAT exclusive. Includes a one-month free trial. Set-up is free on your own devices, or you can buy a hardware bundle.",
+    "tiers": [
+      {
+        "name": "Starter",
+        "price_month": 4500,
+        "for": "Up to 5 riders, 1 branch and 1,500 parcels a month",
+        "includes": [
+          "Booking with labels and waybills",
+          "Dispatch board and live map",
+          "Rider app with OTP, photo and signature",
+          "Public tracking",
+          "SMS at pass-through cost"
+        ]
+      },
+      {
+        "name": "Business",
+        "price_month": 12500,
+        "for": "Up to 25 riders, 5 branches and 8,000 parcels a month",
+        "includes": [
+          "Everything in Starter",
+          "COD reconciliation and merchant payouts",
+          "Business accounts with monthly invoicing",
+          "Auto-dispatch",
+          "WhatsApp notifications",
+          "Excel reports"
+        ]
+      },
+      {
+        "name": "Network",
+        "price_month": 29000,
+        "for": "Unlimited riders and branches, with upcountry linehaul",
+        "includes": [
+          "Everything in Business",
+          "Linehaul and branch-to-branch transfers",
+          "Merchant booking API",
+          "eTIMS integration",
+          "Priority support and on-site training"
+        ]
+      }
+    ],
+    "hardware_bundle": {
+      "price_once": 38000,
+      "contents": "Thermal label printer (100 × 150 mm), handheld barcode scanner, 2 rolls of labels and set-up at your counter"
+    },
+    "reasoning": "Kenyan courier operators run on thin margins and price parcels at KES 250–650 within Nairobi. We pegged Starter at roughly the margin on 30–40 parcels a month, so a 5-rider outfit recovers the fee in its first week. Business is priced below one dispatcher's monthly wage: auto-dispatch and COD reconciliation save at least that much in clerical time and cash leakage. Network targets operators with upcountry branches, who otherwise pay for international platforms in dollars per driver. Per-rider pricing from international tools (USD 15–40 per driver) is KES 2,000–5,000 a rider, so 25 riders on a foreign tool cost KES 50,000–125,000 a month against KES 12,500 here. SMS and WhatsApp are billed at cost because volumes vary widely."
+  },
+  "emulates": {
+    "modelled_on": [
+      {
+        "company": "Onfleet",
+        "what": "The dispatcher dashboard, the driver app with photo, signature and barcode proof of delivery, and customer SMS with a live ETA link. We copied the clarity of its dispatch view and its proof-of-delivery flow."
+      },
+      {
+        "company": "Fargo Courier and G4S Courier (Kenya)",
+        "what": "Countrywide branch networks with waybills, counter booking, COD and upcountry linehaul. We followed their branch-to-branch model and paper consignment notes."
+      },
+      {
+        "company": "Sendy",
+        "what": "Distance-based pricing by vehicle type and business accounts for Kenyan SMEs."
+      },
+      {
+        "company": "Shipday, Tookan and Bringg",
+        "what": "Auto-dispatch rules (nearest driver, assign after a timeout), editable notification templates, and multi-leg orchestration in Bringg's case."
+      }
+    ],
+    "why_this_mix": "Onfleet has the best dispatcher and driver experience but no branch network, COD or Kenyan payments. Fargo and G4S have the network but little software the customer can see. Pentarch Courier joins the two.",
+    "simplified": [
+      "One web app for counter, dispatch, finance and the rider, rather than separate products",
+      "No route-optimisation add-on: drop sequencing is built in"
+    ],
+    "added_for_kenya": [
+      "M-Pesa STK push for walk-ins and COD, an M-Pesa Till on tracking pages, rider remittance and B2B merchant payouts",
+      "Cash-on-delivery reconciliation from rider to company to merchant",
+      "16% VAT invoices with KRA PIN and an eTIMS hook",
+      "WhatsApp first, with SMS as the fallback",
+      "Nairobi zones and upcountry branches, priced in KES",
+      "A receiver OTP as proof, because many buyers pay on delivery and disputes are common"
+    ],
+    "improved": [
+      "Prices are worked out from real road distance, not straight lines",
+      "The routing and costing engine is shared with Pentarch's farm-export product. The same core plans van, reefer truck, air freight and sea reefer legs with cold-chain checks."
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Do riders need a special phone?",
+      "a": "No. The rider app runs in the browser of any Android phone with a camera. It uses the camera for barcode scans and proof photos, and GPS for location."
+    },
+    {
+      "q": "How does cash on delivery work?",
+      "a": "The receiver pays by M-Pesa to your Till through a prompt on the rider's app, or in cash. Cash stays on the rider's wallet until it is remitted at a branch or by M-Pesa, and merchants are paid out daily or weekly. Each shilling can be traced through collected, remitted and paid out."
+    },
+    {
+      "q": "Can our merchants book from their own online shop?",
+      "a": "Yes, on the Network plan through the booking API. Smaller merchants can book in the app on their business account and are invoiced monthly."
+    },
+    {
+      "q": "Is the map live GPS?",
+      "a": "In production, rider positions come from the rider app's GPS every few seconds. In this demo, positions are simulated along real OpenStreetMap road geometry, and the clock runs faster than real time."
+    },
+    {
+      "q": "Do you send real SMS and WhatsApp messages?",
+      "a": "In production, yes: SMS goes through a local aggregator and WhatsApp through the WhatsApp Business API, billed at cost. The demo only shows the messages it would send."
+    },
+    {
+      "q": "Does it work with KRA eTIMS?",
+      "a": "Invoices carry your KRA PIN and VAT, and the Network plan submits them to eTIMS through your integrator. The demo shows a simulated control-unit number."
+    },
+    {
+      "q": "Can we use our own rates?",
+      "a": "Yes. The zone matrix, included km and kg, per-km and per-kg rates, service multipliers, surcharges, COD and insurance fees, and upcountry prices can all be edited. Changes apply to new bookings straight away."
+    },
+    {
+      "q": "What happens when a delivery fails?",
+      "a": "The rider records the reason, and the receiver is told and can reply to reschedule. The parcel then appears under Exceptions on the dispatch board, where it can be reattempted or returned to the sender."
+    },
+    {
+      "q": "Can we try it before paying?",
+      "a": "Yes. Every plan includes a one-month free trial, and we set it up on your own computers at no charge."
+    }
+  ],
+  "video_script": {
+    "length_seconds": 80,
+    "shots": [
+      {
+        "t": "0–6 s",
+        "shot": "Overview at 1440 px. The live fleet map is moving and the KPIs are visible.",
+        "voice": "This is a courier business on one screen: every parcel, every rider, live."
+      },
+      {
+        "t": "6–18 s",
+        "shot": "New booking. Pick Zuri Naturals, type the receiver in Upper Hill, set 2.6 kg, choose Express and add COD of 3,500. The quote updates line by line.",
+        "voice": "Book a parcel and the price is worked out from zone, road distance and weight, with COD and insurance on top."
+      },
+      {
+        "t": "18–24 s",
+        "shot": "The Parcel booked modal appears with the waybill and label preview. Click Print label.",
+        "voice": "A barcoded label and waybill print straight away."
+      },
+      {
+        "t": "24–34 s",
+        "shot": "Dispatch board. Click Assign: riders are ranked by road ETA. Pick Brian.",
+        "voice": "Dispatch picks the nearest rider by road time, or auto-dispatch does it for you."
+      },
+      {
+        "t": "34–44 s",
+        "shot": "Live map. Click Brian in the fleet list; his route draws and the marker moves along the road.",
+        "voice": "Riders, shuttle vans and linehaul trucks move on real Nairobi roads."
+      },
+      {
+        "t": "44–60 s",
+        "shot": "Rider app. Scan to collect. Then at the door, enter the OTP, take a sample photo, sign, send the M-Pesa prompt and tap Complete delivery.",
+        "voice": "At the door the rider takes the receiver's code, a photo and a signature, and collects COD by M-Pesa."
+      },
+      {
+        "t": "60–68 s",
+        "shot": "Public tracking page for an out-for-delivery parcel, with the rider moving on the map.",
+        "voice": "Customers follow their parcel live and get WhatsApp updates at every step."
+      },
+      {
+        "t": "68–76 s",
+        "shot": "COD reconciliation, then Reports, then click Excel workbook.",
+        "voice": "Finance reconciles every shilling of COD, invoices accounts monthly and exports Excel with live formulas."
+      },
+      {
+        "t": "76–80 s",
+        "shot": "End card: the Pentarch Courier wordmark, by Pentarch Systems, and Start your free month.",
+        "voice": "Pentarch Courier, by Pentarch Systems. Start your free month."
+      }
+    ]
+  },
+  "screenshots": [
+    "shots/accounts-1440.png",
+    "shots/accounts-390.png",
+    "shots/assign-rider-1440.png",
+    "shots/book-390.png",
+    "shots/booked-waybill-1440.png",
+    "shots/booking-1440.png",
+    "shots/branches-1440.png",
+    "shots/branches-390.png",
+    "shots/cod-1440.png",
+    "shots/cod-390.png",
+    "shots/dispatch-1440.png",
+    "shots/dispatch-390.png",
+    "shots/dispatch-dark-1440.png",
+    "shots/invoice-1440.png",
+    "shots/invoice-print.png",
+    "shots/label-print.png",
+    "shots/live-map-1440.png",
+    "shots/map-390.png",
+    "shots/menu-390.png",
+    "shots/messages-1440.png",
+    "shots/messages-390.png",
+    "shots/overview-1440.png",
+    "shots/overview-390.png",
+    "shots/parcel-detail-1440.png",
+    "shots/parcels-1440.png",
+    "shots/parcels-390.png",
+    "shots/rates-1440.png",
+    "shots/rates-390.png",
+    "shots/reports-1440.png",
+    "shots/reports-390.png",
+    "shots/rider-R-01-390.png",
+    "shots/rider-at-door-1440.png",
+    "shots/rider-enroute-1440.png",
+    "shots/rider-proof-of-delivery-1440.png",
+    "shots/riders-1440.png",
+    "shots/riders-390.png",
+    "shots/settings-390.png",
+    "shots/tour-1440.png",
+    "shots/track-KSC2612053805-390.png",
+    "shots/tracking-delivered-1440.png",
+    "shots/tracking-live-1440.png",
+    "shots/waybill-print.png"
+  ],
+  "demo_notes": "Sample data is for a fictional company, Kasi Couriers Ltd, and is stored in the browser. Reset it from Settings and help. M-Pesa, SMS, WhatsApp, eTIMS and GPS are simulated and labelled demo."
+}

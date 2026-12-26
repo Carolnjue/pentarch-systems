@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pentarch Maintain · by Pentarch Systems</title>
+<meta name="description" content="Pentarch Maintain: work orders, QR fault reporting, preventive maintenance, calibration and spare parts for Kenyan plants and workshops. By Pentarch Systems.">
+<meta name="theme-color" content="#11191b">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="wordmark" href="#/overview" aria-label="Pentarch Maintain home"><b>Pentarch <span>Maintain</span></b></a>
+    <div class="tenant"><strong id="tenantName">Savanna Dairies Ltd</strong><span class="muted">Sample company · demo data</span></div>
+    <nav class="nav" id="nav">
+      <a href="#/overview" data-route="overview"><svg class="ic"><use href="#i-layout-dashboard"/></svg>Overview</a>
+      <a href="#/work" data-route="work" id="navWork"><svg class="ic"><use href="#i-clipboard-list"/></svg>Work orders<span class="count" id="cntWork">0</span></a>
+      <a href="#/assets" data-route="assets" id="navAssets"><svg class="ic"><use href="#i-factory"/></svg>Assets<span class="count" id="cntDown">0</span></a>
+      <div class="grp">Planned work</div>
+      <a href="#/pm" data-route="pm" id="navPm"><svg class="ic"><use href="#i-calendar-clock"/></svg>PM schedules</a>
+      <a href="#/calibration" data-route="calibration" id="navCal"><svg class="ic"><use href="#i-ruler"/></svg>Calibration<span class="count" id="cntCal">0</span></a>
+      <div class="grp">Stores</div>
+      <a href="#/parts" data-route="parts"><svg class="ic"><use href="#i-box"/></svg>Spare parts<span class="count" id="cntLow">0</span></a>
+      <a href="#/orders" data-route="orders" id="navOrders"><svg class="ic"><use href="#i-shopping-cart"/></svg>Parts orders<span class="count" id="cntPo">0</span></a>
+      <div class="grp">People and insight</div>
+      <a href="#/team" data-route="team"><svg class="ic"><use href="#i-hard-hat"/></svg>Team and escalation</a>
+      <a href="#/alerts" data-route="alerts" id="navAlerts"><svg class="ic"><use href="#i-bell"/></svg>Alerts<span class="count" id="cntAl">0</span></a>
+      <a href="#/reports" data-route="reports"><svg class="ic"><use href="#i-chart-column"/></svg>KPIs and reports</a>
+      <a href="#/settings" data-route="settings"><svg class="ic"><use href="#i-settings"/></svg>Settings and help</a>
+      <div class="grp">Other views</div>
+      <a href="#/tech/T-03" data-route="tech" id="navTech"><svg class="ic"><use href="#i-smartphone"/></svg>Technician app</a>
+      <a href="#/report/SD-FIL-001" data-route="report"><svg class="ic"><use href="#i-qr-code"/></svg>QR fault report</a>
+    </nav>
+    <div class="side-foot">
+      <div class="row"><button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Dark/light"><svg class="ic"><use href="#i-moon"/></svg></button><button class="icon-btn" id="helpBtn" aria-label="Restart tour" title="Restart the guided tour"><svg class="ic"><use href="#i-circle-help"/></svg></button></div>
+      Pentarch Maintain 1.0<br>by Pentarch Systems
+    </div>
+  </aside>
+  <div class="body">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg><input type="search" id="gsearch" placeholder="WO number, asset tag or name" aria-label="Search"></div>
+      <span class="sp"></span>
+      <span class="clock" id="clock"></span>
+      <button class="btn primary sm" id="topNew" aria-label="New work order"><svg class="ic"><use href="#i-plus"/></svg><span class="hide-s">New work order</span></button>
+    </header>
+    <main id="main"></main>
+  </div>
+</div>
+<script src="js/icons.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/exceljs.min.js" defer></script>
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/docs.js"></script>
+<script src="js/screens-work.js"></script>
+<script src="js/screens-assets.js"></script>
+<script src="js/screens-stores.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

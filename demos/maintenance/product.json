@@ -1,0 +1,290 @@
+{
+  "slug": "maintenance",
+  "name": "Pentarch Maintain",
+  "byline": "by Pentarch Systems",
+  "tagline": "Every breakdown timed, every service on schedule, every instrument in tolerance.",
+  "summary": "Pentarch Maintain is maintenance software for plants, workshops and fleets in Kenya. Each asset carries a QR tag. An operator scans the tag, describes the fault and adds a photo, and the on-shift technician with the right skills is alerted by WhatsApp or SMS straight away. If nobody accepts, the alert escalates to the supervisor and then the manager. Every work order keeps a full time log: reported, assigned, arrival logged by scanning the tag, repair started, parts needed, ordered and received, completed with a failure report, then verified and closed. Labour, parts, downtime and cost are added up as the job runs. Calendar and meter-based PM plans raise their own work orders before they fall due. Calibration records as-found and as-left readings against tolerance and prints certificates in the ISO/IEC 17025 reporting format. Stores track reorder levels and every parts order from request to issue. Managers get MTTR, MTBF, PM compliance, backlog and cost, with Excel workbooks built on live formulas.",
+  "target_buyers": [
+    "Food, beverage and dairy processors",
+    "Manufacturing plants and engineering workshops",
+    "Hospitals and labs that need calibration evidence for audits (KEBS, KENAS, ISO 9001/22000)",
+    "Fleet operators, transporters and county works departments",
+    "Facilities managers for hotels, malls, universities and estates",
+    "Solar, power and water utilities with field assets (including DSS solar O&M)"
+  ],
+  "feature_groups": [
+    {
+      "name": "Fault reporting and alerts",
+      "features": [
+        "A QR tag on every asset, printed as a sheet of labels from the register",
+        "A scan-to-report page for any phone, with no app or login: symptom, description, photo and whether the machine is stopped",
+        "The technician is assigned automatically by skill, site, shift and workload",
+        "Escalation by priority: technician, then supervisor, then manager with a voice call",
+        "An alert log showing who was told, by which channel, and when they accepted"
+      ]
+    },
+    {
+      "name": "Work orders",
+      "features": [
+        "A nine-stage flow with every step timed and signed: reported, assigned, arrival logged, repair started, parts needed, ordered and received, completed, verified and closed",
+        "Arrival is proven by scanning the asset tag; repair time is clocked automatically per technician",
+        "Failure report with problem, root cause, remedy, and notes on damage, after ISO 14224 classes",
+        "Downtime starts when the asset is marked down and stops when it is fixed; asset status updates itself",
+        "List and board views, CSV export, and a printable job card for signatures"
+      ]
+    },
+    {
+      "name": "Preventive maintenance",
+      "features": [
+        "Calendar plans (every N days, weeks or months) and meter plans (hours, km, cycles)",
+        "Work orders are raised a set lead time before due, with the checklist attached",
+        "Meter readings entered on the asset trigger due plans straight away",
+        "A calendar view of PM and calibration due dates, past and future",
+        "PM compliance tracked against the due date"
+      ]
+    },
+    {
+      "name": "Calibration",
+      "features": [
+        "An instrument register with range, tolerance, uncertainty, interval and in-house or external provider",
+        "As-found and as-left readings per test point, with pass, fail or adjusted worked out automatically",
+        "Certificate content follows ISO/IEC 17025:2017 clause 7.8: traceability, method, environment, decision rule and U at k = 2",
+        "Reference standards tracked; an expired standard is blocked",
+        "Overdue and due-soon alerts; a failed calibration raises a corrective work order"
+      ]
+    },
+    {
+      "name": "Stores and parts orders",
+      "features": [
+        "Spare parts with bins, reorder levels, stock value and movement history",
+        "A parts order runs request, approve, PO, deliver, issue; each step is timed and has an approver",
+        "Approval limit: above it, the manager approves",
+        "Delivery updates stock, the job moves to Parts received, and the technician is told",
+        "A printable PO with VAT, and one click to request every part at or below its reorder level"
+      ]
+    },
+    {
+      "name": "KPIs and reporting",
+      "features": [
+        "MTTR, MTBF of critical assets, mean time to respond, PM compliance, downtime and cost",
+        "Backlog in crew-weeks at a set wrench time, and the share of labour spent on planned work",
+        "Root causes, cost by asset, and the reliability of each critical asset",
+        "An Excel workbook built with COUNTIFS, SUMIFS, AVERAGEIFS, IF and TODAY: work orders, asset KPIs, a reorder sheet and a calibration register"
+      ]
+    }
+  ],
+  "pricing": {
+    "currency": "KES",
+    "billing": "Monthly subscription, VAT exclusive. Includes a one-month free trial. Set-up is free on your own devices, and printing the first QR tag set is included.",
+    "tiers": [
+      {
+        "name": "Workshop",
+        "price_month": 6500,
+        "for": "1 site, up to 150 assets and 5 technician log-ins",
+        "includes": [
+          "Work orders with a full time log",
+          "QR fault reporting",
+          "PM by calendar and meter",
+          "Spare parts",
+          "SMS alerts at pass-through cost"
+        ]
+      },
+      {
+        "name": "Plant",
+        "price_month": 16500,
+        "for": "Up to 3 sites, 1,000 assets and 25 log-ins",
+        "includes": [
+          "Everything in Workshop",
+          "Calibration with certificates",
+          "Parts-order approvals and POs",
+          "WhatsApp alerts and escalation",
+          "KPI reports and Excel"
+        ]
+      },
+      {
+        "name": "Enterprise",
+        "price_month": 38000,
+        "for": "Unlimited sites and assets",
+        "includes": [
+          "Everything in Plant",
+          "Voice-call escalation",
+          "Meter feeds from PLC or IoT gateways",
+          "ERP and accounting export",
+          "SSO",
+          "Priority support and on-site training"
+        ]
+      }
+    ],
+    "hardware_bundle": {
+      "price_once": 24000,
+      "contents": "Rugged Android phone for the technician, 200 polyester QR asset tags, and set-up"
+    },
+    "reasoning": "A single P1 breakdown on a Kenyan processing line typically costs KES 50,000–300,000 in lost output and spoiled product. Workshop is priced so that cutting one hour of downtime a month pays for it. Plant sits below the monthly cost of one technician and adds calibration, which customers would otherwise pay an external lab to document for audits. International tools such as MaintainX, UpKeep, Limble and Fiix charge USD 20–75 a user per month: KES 2,600–9,700 a user, or KES 65,000+ for 25 users. Our site-based tiers also let operators and QA staff report faults without a paid licence."
+  },
+  "emulates": {
+    "modelled_on": [
+      {
+        "company": "MaintainX",
+        "what": "A mobile-first work order with photos and a checklist, and a chat-like technician experience. We copied the simplicity of its technician view."
+      },
+      {
+        "company": "Limble CMMS",
+        "what": "Meter-based PM triggers, KPI dashboards (MTTR, MTBF, PM compliance), and QR codes for reporting."
+      },
+      {
+        "company": "Fiix and UpKeep",
+        "what": "Parts inventory with reorder points, purchase approvals, and asset hierarchy and history."
+      },
+      {
+        "company": "ISO/IEC 17025 calibration practice (UKAS LAB 5, NIST SOP 1 guidance)",
+        "what": "Certificate content: identification, traceability, method, environment, as-found and as-left results, uncertainty and decision rule."
+      }
+    ],
+    "why_this_mix": "MaintainX and Limble are strongest on work orders and PM but treat calibration as an add-on. Kenyan food, pharma and lab buyers face KEBS and KENAS audits that ask for calibration evidence, so calibration is core here.",
+    "simplified": [
+      "One app for desk, technician and operator; operators report faults without a licence",
+      "A fixed nine-stage flow instead of custom workflow builders"
+    ],
+    "added_for_kenya": [
+      "WhatsApp-first alerts with SMS fallback, and voice-call escalation",
+      "KPLC power fluctuation as a root-cause class, since it is a leading cause of electrical failures",
+      "VAT on POs and eTIMS invoice references at goods receipt",
+      "Statutory boiler examination prep under OSHA 2007 as a PM template",
+      "Multi-site, for plants with remote collection centres"
+    ],
+    "improved": [
+      "Arrival is proven by scanning the asset tag, not self-reported",
+      "Downtime, labour and parts cost are captured automatically from the time log",
+      "A failed calibration automatically raises a corrective job and flags the instrument"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Do operators need an account to report a fault?",
+      "a": "No. They scan the QR tag with any phone camera and fill in a short form. The report goes to the right technician and the operator gets SMS updates."
+    },
+    {
+      "q": "What happens if a technician ignores an alert?",
+      "a": "Each priority has its own escalation times. For P1 the default is 10 minutes to the supervisor and 25 minutes to the manager, with a voice call at level 2. Every alert and acceptance is logged."
+    },
+    {
+      "q": "Are your calibration certificates accredited?",
+      "a": "No. Accreditation belongs to a laboratory, not to software. Pentarch Maintain records calibrations and prints certificates with the content ISO/IEC 17025 clause 7.8 requires. Your accredited lab, or your own accredited lab, signs them. External lab certificates can be recorded against the same instrument."
+    },
+    {
+      "q": "How are MTTR and MTBF calculated?",
+      "a": "MTTR is the average time from repair start to completion for corrective work orders. MTBF for critical assets is operating hours (period hours minus downtime) divided by the number of breakdowns. Both are shown per asset and plant-wide, and the Excel workbook shows the formulas."
+    },
+    {
+      "q": "Can PM run on engine hours or kilometres?",
+      "a": "Yes. Plans can trigger on hours, kilometres or cycles. The work order is raised when a meter reading comes within the lead you set. Readings come from technicians, operators or, on Enterprise, a PLC or telematics feed."
+    },
+    {
+      "q": "Does it work without internet?",
+      "a": "The technician app keeps working on poor connections and syncs when it is back online. Alerts need mobile network or WhatsApp data."
+    },
+    {
+      "q": "Can we import our asset list?",
+      "a": "Yes. Send a spreadsheet of tags, names, locations and makes, and we load it during set-up and print the QR tags."
+    },
+    {
+      "q": "Is there a free trial?",
+      "a": "Yes. Every plan includes a one-month free trial."
+    }
+  ],
+  "video_script": {
+    "length_seconds": 85,
+    "shots": [
+      {
+        "t": "0–6 s",
+        "shot": "Overview at 1440 px: assets down, MTTR, MTBF, PM compliance; the Needs attention list shows a P1 not acknowledged.",
+        "voice": "This is your plant's maintenance on one screen."
+      },
+      {
+        "t": "6–18 s",
+        "shot": "Phone view: scan-to-report page for SD-CMP-002. Tap Leaking, type the fault and send.",
+        "voice": "An operator scans the QR tag on the machine and reports the fault in seconds, with no app or login."
+      },
+      {
+        "t": "18–28 s",
+        "shot": "Technician app: Accept job, then Scan tag on arrival, then Start repair; the timer runs.",
+        "voice": "The right technician is alerted at once. Arrival is proven by scanning the tag, and repair time clocks itself."
+      },
+      {
+        "t": "28–40 s",
+        "shot": "Tap Parts, choose Mechanical seal 35 mm, request. Cut to Parts orders: Approve, Raise PO, Receive.",
+        "voice": "Parts are requested, approved, ordered and received, and the job waits on parts while that happens."
+      },
+      {
+        "t": "40–52 s",
+        "shot": "Complete with problem, cause and remedy. Supervisor verifies and closes. The drawer shows the nine-stage flow and the time log.",
+        "voice": "Every step is timed and signed, from report to verified close, with downtime and cost added up."
+      },
+      {
+        "t": "52–62 s",
+        "shot": "PM calendar month view, then add a forklift meter reading; a PM work order appears.",
+        "voice": "Calendar and meter plans raise their own work orders before they fall due."
+      },
+      {
+        "t": "62–74 s",
+        "shot": "Calibration: record the pH meter, as found out, as left in. The certificate prints.",
+        "voice": "Calibrate against tolerance and print a certificate in the ISO 17025 format."
+      },
+      {
+        "t": "74–82 s",
+        "shot": "KPIs page, then click Excel workbook; the asset KPI sheet shows formulas.",
+        "voice": "MTTR, MTBF, PM compliance and backlog, exported to Excel with live formulas."
+      },
+      {
+        "t": "82–85 s",
+        "shot": "End card: the Pentarch Maintain wordmark, by Pentarch Systems, and Start your free month.",
+        "voice": "Pentarch Maintain, by Pentarch Systems."
+      }
+    ]
+  },
+  "screenshots": [
+    "shots/alerts-1440.png",
+    "shots/alerts-390.png",
+    "shots/asset-detail-1440.png",
+    "shots/assets-1440.png",
+    "shots/assets-390.png",
+    "shots/calibration-1440.png",
+    "shots/calibration-390.png",
+    "shots/calibration-certificate.png",
+    "shots/calibration-record-1440.png",
+    "shots/complete-failure-report-1440.png",
+    "shots/menu-390.png",
+    "shots/orders-390.png",
+    "shots/overview-1440.png",
+    "shots/overview-390.png",
+    "shots/overview-dark-1440.png",
+    "shots/parts-1440.png",
+    "shots/parts-390.png",
+    "shots/parts-order-flow-1440.png",
+    "shots/parts-orders-1440.png",
+    "shots/pm-1440.png",
+    "shots/pm-390.png",
+    "shots/pm-cal-1440.png",
+    "shots/pm-cal-390.png",
+    "shots/qr-asset-tags.png",
+    "shots/qr-report-1440.png",
+    "shots/qr-report-sent-1440.png",
+    "shots/report-SD-FIL-001-390.png",
+    "shots/reports-1440.png",
+    "shots/reports-390.png",
+    "shots/settings-1440.png",
+    "shots/settings-390.png",
+    "shots/team-1440.png",
+    "shots/team-390.png",
+    "shots/tech-T-03-390.png",
+    "shots/tech-alert-1440.png",
+    "shots/tech-repairing-1440.png",
+    "shots/tour-1440.png",
+    "shots/work-390.png",
+    "shots/work-board-1440.png",
+    "shots/work-list-1440.png",
+    "shots/work-order-print.png",
+    "shots/work-order-time-log-1440.png"
+  ],
+  "demo_notes": "Sample data is a fictional plant, Savanna Dairies Ltd, stored in the browser. Reset it from Settings and help. WhatsApp, SMS, voice and supplier email are simulated and labelled demo. The escalation clock runs 30× faster."
+}

@@ -16,3 +16,7 @@
 .leaflet-popup-content-wrapper{border-radius:6px}
 [data-theme=dark] .leaflet-tile-pane{filter:brightness(.8) contrast(1.1) saturate(.6)}
 @media (max-width:860px){.map{height:62vh;min-height:360px}}
+
+.portal-wrap{align-items:start}
+.portal-wrap .phone{position:sticky;top:76px}
+@media (max-width:860px){.portal-wrap .phone{position:static}}

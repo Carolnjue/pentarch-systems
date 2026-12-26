@@ -1,0 +1,64 @@
+@font-face { font-family: 'Hanken Grotesk'; src: url(../fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Hanken Grotesk'; src: url(../fonts/hanken-grotesk-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Hanken Grotesk'; src: url(../fonts/hanken-grotesk-latin-800-normal.woff2) format('woff2'); font-weight: 800; }
+@font-face { font-family: 'JetBrains Mono'; src: url(../fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
+@font-face { font-family: 'JetBrains Mono'; src: url(../fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
+/* Print documents — Pentarch Maintain */
+* { box-sizing: border-box; }
+body { margin: 0; font: 11px/1.35 'Hanken Grotesk', sans-serif; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+svg { display: block; }
+/* 100 x 150 mm thermal label */
+.label { width: 100mm; height: 150mm; padding: 4mm; border: 0.3mm solid #000; display: flex; flex-direction: column; page-break-after: always; overflow: hidden; }
+.label:last-child { page-break-after: auto; }
+.label .hd { display: flex; justify-content: space-between; align-items: center; border-bottom: 0.6mm solid #000; padding-bottom: 2mm; }
+.label .co { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
+.label .svc { font: 600 20px 'JetBrains Mono', monospace; border: 0.6mm solid #000; padding: 0 2mm; }
+.label .svc.inv { background: #000; color: #fff; }
+.label .route { display: grid; grid-template-columns: 1fr auto; align-items: center; border-bottom: 0.3mm solid #000; padding: 2mm 0; gap: 2mm; }
+.label .sort { font: 600 34px 'JetBrains Mono', monospace; letter-spacing: -0.02em; line-height: 1; }
+.label .blk { padding: 2mm 0; border-bottom: 0.3mm solid #000; }
+.label .blk .k { font: 600 8px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .06em; }
+.label .blk .n { font-weight: 700; font-size: 13px; }
+.label .blk .a { font-size: 11px; }
+.label .bar { padding-top: 2mm; text-align: center; }
+.label .bar svg { width: 100%; height: 22mm; }
+.label .ft { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 2mm; font-size: 9px; }
+.label .cod { font: 600 16px 'JetBrains Mono', monospace; border: 0.6mm solid #000; padding: 1mm 2mm; }
+.label .qr svg { width: 24mm; height: 24mm; }
+/* A4 documents */
+.a4 { width: 190mm; margin: 0 auto; padding: 6mm 0; page-break-after: always; }
+.a4:last-child { page-break-after: auto; }
+.a4 .hd { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 0.6mm solid #111; padding-bottom: 4mm; margin-bottom: 5mm; }
+.a4 .co { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+.a4 .co span { color: #0e6e63; }
+.a4 h1 { font-size: 18px; margin: 0; text-align: right; }
+.a4 .meta { text-align: right; font-size: 11px; }
+.a4 table { width: 100%; border-collapse: collapse; margin: 3mm 0; }
+.a4 th { text-align: left; font: 600 9px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .05em; border-bottom: 0.4mm solid #111; padding: 2mm 1.5mm; }
+.a4 td { padding: 1.8mm 1.5mm; border-bottom: 0.2mm solid #ccc; vertical-align: top; }
+.a4 td.r, .a4 th.r { text-align: right; }
+.a4 .tot td { border: 0; font-weight: 700; }
+.a4 .tot.big td { font-size: 14px; border-top: 0.4mm solid #111; }
+.a4 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.a4 .box { border: 0.3mm solid #999; padding: 3mm; }
+.a4 .box .k { font: 600 8.5px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .06em; color: #555; margin-bottom: 1mm; }
+.a4 .foot { margin-top: 8mm; font-size: 9.5px; color: #555; border-top: 0.2mm solid #ccc; padding-top: 3mm; }
+.a4 .demo { display: inline-block; font: 600 8px 'JetBrains Mono', monospace; border: 0.3mm solid #a35200; color: #a35200; padding: 0.3mm 1mm; text-transform: uppercase; }
+.copy-tag { font: 600 9px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .08em; background: #111; color: #fff; display: inline-block; padding: 0.6mm 2mm; }
+.waybill { border: 0.4mm solid #111; padding: 4mm; margin-bottom: 5mm; }
+.waybill .grid { display: grid; grid-template-columns: 1fr 1fr 62mm; gap: 4mm; }
+.sig-img { height: 16mm; border-bottom: 0.2mm solid #999; }
+@page { margin: 8mm; }
+@page label { size: 100mm 150mm; margin: 0; }
+.labels { page: label; }
+
+.tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.atag { border: 0.4mm solid #111; border-radius: 2mm; padding: 3mm; display: grid; grid-template-columns: 24mm 1fr; gap: 3mm; align-items: center; page-break-inside: avoid; }
+.atag svg { width: 24mm; height: 24mm; }
+.atag .co { font-weight: 800; font-size: 10px; }
+.atag .tg { font: 600 13px 'JetBrains Mono', monospace; }
+.atag .nm { font-size: 10px; }
+.atag .hint { font-size: 8px; color: #444; margin-top: 1mm; }
+.cert .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.cert .pass { color: #18794e; font-weight: 700; } .cert .fail { color: #c4320a; font-weight: 700; }

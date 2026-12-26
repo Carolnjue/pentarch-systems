@@ -26,7 +26,8 @@
         "Caller recognised by number with history and open tickets before answering",
         "Hold, mute, warm or cold transfer to an agent or ring group, DTMF keypad",
         "Notes during the call, wrap-up outcome, ticket and call-back in one step",
-        "Click-to-call from call-back tasks and tickets"
+        "Click-to-call from call-back tasks and tickets",
+        "Keyboard shortcuts: A to answer, H to hang up, M to mute"
       ]
     },
     {

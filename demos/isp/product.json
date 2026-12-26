@@ -59,6 +59,17 @@
       ]
     },
     {
+      "name": "Customer self-care app",
+      "features": [
+        "Phone login by SMS code, no passwords (demo)",
+        "Balance, due date and M-Pesa STK payment that reconnects suspended accounts automatically (demo)",
+        "Daily data usage for the month and connection status",
+        "Report a fault (with outage notice for the zone) that opens a ticket with the right priority",
+        "Upgrade or downgrade plan, and refer a friend for KES 500 bill credit",
+        "Bills, payments and account details; every action shows in the admin"
+      ]
+    },
+    {
       "name": "Growth and reports",
       "features": [
         "Promo codes, referral rewards credited to the bill, loyalty points redeemable as credit",
@@ -258,6 +269,18 @@
     "reminder-calls-running-1440.png",
     "reports-1440.png",
     "reports-390.png",
+    "selfcare-1440.png",
+    "selfcare-390.png",
+    "selfcare-account-1440.png",
+    "selfcare-fullscreen-390.png",
+    "selfcare-home-1440.png",
+    "selfcare-login-1440.png",
+    "selfcare-paid-1440.png",
+    "selfcare-refer-1440.png",
+    "selfcare-stk-1440.png",
+    "selfcare-support-1440.png",
+    "selfcare-upgrade-1440.png",
+    "selfcare-usage-1440.png",
     "settings-1440.png",
     "settings-390.png",
     "ticket-drawer-1440.png",

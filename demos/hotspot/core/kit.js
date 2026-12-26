@@ -308,7 +308,7 @@
     setTimeout(() => document.addEventListener('click', function f(e) { if (!e.target.closest('.menu.help') || e.target.closest('button')) { m.remove(); document.removeEventListener('click', f); } }), 0);
   };
   K.act.tourStart = () => { location.hash = '#/' + K.cfg.home; setTimeout(() => K.tour(K.cfg.tour), 150); };
-  K.act.shortcuts = () => K.modal({ title: 'Keyboard shortcuts', size: 'narrow', body: `<dl class="dl"><dt><span class="kbd">/</span></dt><dd>Search everything</dd><dt><span class="kbd">Esc</span></dt><dd>Close a dialog or panel</dd><dt><span class="kbd">Enter</span></dt><dd>Save the open form</dd></dl>` });
+  K.act.shortcuts = () => K.modal({ title: 'Keyboard shortcuts', size: 'narrow', body: `<dl class="dl"><dt><span class="kbd">/</span></dt><dd>Search everything</dd><dt><span class="kbd">Esc</span></dt><dd>Close a dialog or panel</dd><dt><span class="kbd">Enter</span></dt><dd>Save the open form</dd>${(K.cfg.keys || []).map(([k, l]) => `<dt><span class="kbd">${k}</span></dt><dd>${l}</dd>`).join('')}</dl>` });
   K.act.about = () => K.modal({ title: K.cfg.name, size: 'narrow', body: `<p style="margin-top:0">${esc(K.cfg.about)}</p><p class="muted small">by Pentarch Systems · Nairobi, Kenya. Payments, SMS, WhatsApp, voice and router connections in this demo are simulated and marked ${K.DEMO}. Your changes are saved in this browser only.</p>` });
   K.act.resetDemo = async () => { if (await K.confirm('Reset demo data?', 'All changes you made in this browser are replaced with fresh sample data.', 'Reset', true)) { K.db.reset(); Object.keys(K.tstate).forEach((k) => delete K.tstate[k]); K.tabv = {}; K.cfg.onReset && K.cfg.onReset(); location.hash = '#/' + K.cfg.home; K.render(); K.toast('Demo data reset'); } };
 
