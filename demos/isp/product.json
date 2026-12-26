@@ -89,46 +89,6 @@
       ]
     }
   ],
-  "pricing": {
-    "currency": "KES",
-    "trial": "One month free. Migration from spreadsheets or another system included on Growth and above.",
-    "tiers": [
-      {
-        "name": "Starter",
-        "price": "KES 3,500 a month",
-        "for": "Up to 150 active subscribers",
-        "includes": [
-          "Customers, map and billing",
-          "Paybill matching and auto suspend/reconnect",
-          "Tickets and SMS rules"
-        ]
-      },
-      {
-        "name": "Growth",
-        "price": "KES 25 per active subscriber a month (minimum KES 8,000)",
-        "for": "150 to 2,000 subscribers",
-        "includes": [
-          "Everything in Starter",
-          "Leads, surveys and field jobs",
-          "WhatsApp groups, reminder calls and IVR",
-          "Offers, referrals and loyalty",
-          "Excel reporting"
-        ]
-      },
-      {
-        "name": "Enterprise",
-        "price": "From KES 18 per active subscriber a month",
-        "for": "2,000+ subscribers or several towns",
-        "includes": [
-          "Everything in Growth",
-          "Multiple companies and branches",
-          "Dedicated onboarding and API access",
-          "Service level agreement"
-        ]
-      }
-    ],
-    "reasoning": "Local ISP billing is priced per active PPPoE subscriber (a widely used Kenyan product charges US$0.25, about KES 32). Growth comes in below that at KES 25 while adding field jobs, WhatsApp and voice automation that ISPs usually pay for separately. Starter gives small estate networks a flat, predictable fee, and Enterprise rewards scale. Messaging and call minutes are billed at cost-plus on top."
-  },
   "emulates": {
     "company": "Splynx (with Sonar as a second reference for maps and field work)",
     "simplified": [

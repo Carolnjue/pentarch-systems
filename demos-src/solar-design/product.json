@@ -10,18 +10,55 @@
     "NGO and county energy programmes that size institutional systems"
   ],
   "feature_groups": [
-    { "group": "Load audit", "features": ["Appliance library with typical watts, hours, night share and start-up surge", "Editable lines with live Wh per day, night energy, connected load and peak", "Ready templates for a 3-bedroom home, a salon and a day school", "Day and night energy split chart that drives battery sizing"] },
-    { "group": "System sizing", "features": ["Off-grid, hybrid and grid-tie sizing from county peak sun hours", "Inverter chosen from your catalogue with surge and parallel checks", "String design against inverter Voc limit and MPPT start voltage", "Battery bank in series and parallel to match the 24 V or 48 V bus", "Cable sizes from voltage drop and ampacity; breaker and fuse ratings", "Full workings for the engineer's file and net-metering cap warnings"] },
-    { "group": "Bill of materials and pricing", "features": ["BOM built automatically from the design and your price list", "Edit quantities and prices, add catalogue or custom lines", "VAT per line: standard 16%, exempt or zero-rated", "Discount, cost of goods and gross margin shown as you edit", "Warning when the design has changed since the BOM was built"] },
-    { "group": "Quotes and savings", "features": ["Branded A4 quotation with deposit and balance schedule", "Savings and payback against Kenya Power DC/SC bands or a generator", "15-year cash position with tariff rise, panel ageing and battery replacement", "Send by WhatsApp (demo) and track Draft, Sent, Won and Lost"] },
-    { "group": "Exports and data", "features": ["Excel workbook with live formulas: load audit, sizing, BOM with VAT and margin, payback", "Price list export with margin and VAT-inclusive price formulas", "Project list to CSV", "Editable sun hours per county with a map"] }
+    {
+      "group": "Load audit",
+      "features": [
+        "Appliance library with typical watts, hours, night share and start-up surge",
+        "Editable lines with live Wh per day, night energy, connected load and peak",
+        "Ready templates for a 3-bedroom home, a salon and a day school",
+        "Day and night energy split chart that drives battery sizing"
+      ]
+    },
+    {
+      "group": "System sizing",
+      "features": [
+        "Off-grid, hybrid and grid-tie sizing from county peak sun hours",
+        "Inverter chosen from your catalogue with surge and parallel checks",
+        "String design against inverter Voc limit and MPPT start voltage",
+        "Battery bank in series and parallel to match the 24 V or 48 V bus",
+        "Cable sizes from voltage drop and ampacity; breaker and fuse ratings",
+        "Full workings for the engineer's file and net-metering cap warnings"
+      ]
+    },
+    {
+      "group": "Bill of materials and pricing",
+      "features": [
+        "BOM built automatically from the design and your price list",
+        "Edit quantities and prices, add catalogue or custom lines",
+        "VAT per line: standard 16%, exempt or zero-rated",
+        "Discount, cost of goods and gross margin shown as you edit",
+        "Warning when the design has changed since the BOM was built"
+      ]
+    },
+    {
+      "group": "Quotes and savings",
+      "features": [
+        "Branded A4 quotation with deposit and balance schedule",
+        "Savings and payback against Kenya Power DC/SC bands or a generator",
+        "15-year cash position with tariff rise, panel ageing and battery replacement",
+        "Send by WhatsApp (demo) and track Draft, Sent, Won and Lost"
+      ]
+    },
+    {
+      "group": "Exports and data",
+      "features": [
+        "Excel workbook with live formulas: load audit, sizing, BOM with VAT and margin, payback",
+        "Price list export with margin and VAT-inclusive price formulas",
+        "Project list to CSV",
+        "Editable sun hours per county with a map"
+      ]
+    }
   ],
-  "pricing": [
-    { "tier": "Starter", "price_kes": 2500, "period": "per month", "for": "One designer, up to 30 quotes a month", "includes": ["Load audit, sizing and BOM", "Printable quotes", "Excel exports"] },
-    { "tier": "Business", "price_kes": 6500, "period": "per month", "for": "Up to 5 users, unlimited quotes", "includes": ["Everything in Starter", "Shared catalogue and price list", "WhatsApp quote sending", "Sales pipeline overview"] },
-    { "tier": "Enterprise", "price_kes": 15000, "period": "per month", "for": "Distributors and EPCs with branches", "includes": ["Everything in Business", "Multiple branches and price lists", "Link to Pentarch Solar Field and Solar Monitor", "Set-up and staff training"] }
-  ],
-  "pricing_reasoning": "Aurora Solar and OpenSolar-style tools are priced in dollars per user or are free with lead fees, which does not suit Kenyan installers who quote 10–60 jobs a month at KES 150,000–1,500,000 each. One won 5 kW hybrid job carries a gross margin of roughly KES 60,000–90,000, so Business at KES 6,500 a month pays for itself with a single extra win every few months. A one-month free trial applies to every tier, and annual payment earns two months free.",
   "emulates": {
     "modelled_on": "Aurora Solar, OpenSolar and Solargraf (design-to-proposal software)",
     "simplified": "No 3D roof modelling or LIDAR shading: Kenyan installers mostly survey on site, so the tool works from the load audit and county sun hours, which is what drives most off-grid and hybrid jobs.",
@@ -29,22 +66,91 @@
     "improved": "Every formula is visible in the Workings panel and preserved in Excel, so an engineer can audit a quote. That is rarely possible in the closed tools."
   },
   "faqs": [
-    { "q": "Where do the sun hours come from?", "a": "Each county has an indicative long-term peak sun hour value. You can replace it with your own measured or atlas data at any time on the Sun hours page." },
-    { "q": "Can I use my own prices and brands?", "a": "Yes. The catalogue holds your SKUs, costs, selling prices and VAT treatment. New designs use them straight away." },
-    { "q": "Does it handle three-phase and large commercial systems?", "a": "Yes. Choose three-phase supply and a three-phase inverter. Inverters are paralleled automatically when one unit is not enough." },
-    { "q": "How is VAT handled on solar equipment?", "a": "Each line carries its own VAT class: standard 16%, exempt or zero-rated. Set it in the catalogue to match the current VAT schedule and your tax adviser's guidance." },
-    { "q": "Is the savings figure a guarantee?", "a": "No. It is an estimate from the tariff you choose, expected yield and typical losses. The quote says so in plain words." },
-    { "q": "Can my engineer check the design?", "a": "Yes. The Workings panel shows each step, and the Excel export keeps every formula live." },
-    { "q": "Does it work offline?", "a": "The app runs in the browser and keeps data locally, so a designer can work at a site with weak signal. Maps show the county outline when tiles cannot load." }
+    {
+      "q": "Where do the sun hours come from?",
+      "a": "Each county has an indicative long-term peak sun hour value. You can replace it with your own measured or atlas data at any time on the Sun hours page."
+    },
+    {
+      "q": "Can I use my own prices and brands?",
+      "a": "Yes. The catalogue holds your SKUs, costs, selling prices and VAT treatment. New designs use them straight away."
+    },
+    {
+      "q": "Does it handle three-phase and large commercial systems?",
+      "a": "Yes. Choose three-phase supply and a three-phase inverter. Inverters are paralleled automatically when one unit is not enough."
+    },
+    {
+      "q": "How is VAT handled on solar equipment?",
+      "a": "Each line carries its own VAT class: standard 16%, exempt or zero-rated. Set it in the catalogue to match the current VAT schedule and your tax adviser's guidance."
+    },
+    {
+      "q": "Is the savings figure a guarantee?",
+      "a": "No. It is an estimate from the tariff you choose, expected yield and typical losses. The quote says so in plain words."
+    },
+    {
+      "q": "Can my engineer check the design?",
+      "a": "Yes. The Workings panel shows each step, and the Excel export keeps every formula live."
+    },
+    {
+      "q": "Does it work offline?",
+      "a": "The app runs in the browser and keeps data locally, so a designer can work at a site with weak signal. Maps show the county outline when tiles cannot load."
+    }
   ],
   "video_script": [
-    { "shot": 1, "seconds": "0–8", "screen": "Overview dashboard", "voice": "This is Pentarch Solar Design. Every quote your team has open, won or lost, in one view." },
-    { "shot": 2, "seconds": "8–18", "screen": "New design dialog: client, county, home template", "voice": "Start a design for a client in Kitengela. Pick the county and the sun hours are set." },
-    { "shot": 3, "seconds": "18–30", "screen": "Load audit: add a fridge and a pump from the library", "voice": "List what they run: bulbs, TV, fridge, the water pump. Daily and night energy update as you type." },
-    { "shot": 4, "seconds": "30–45", "screen": "System design tab: switch hybrid to off-grid, workings panel", "voice": "Switch from hybrid to off-grid. Panels, strings, inverter, battery bank, cables and breakers are re-sized, with the workings shown." },
-    { "shot": 5, "seconds": "45–57", "screen": "Bill of materials: edit a price, add a discount", "voice": "The bill of materials comes from your own price list. Change a price or add a discount and the margin updates." },
-    { "shot": 6, "seconds": "57–68", "screen": "Savings tab chart", "voice": "Show the client what they save against their Kenya Power band, and when the system pays for itself." },
-    { "shot": 7, "seconds": "68–80", "screen": "Quote preview, then Print and Excel buttons", "voice": "Print a branded quotation with the deposit schedule, or export to Excel with every formula kept. Pentarch Solar Design, by Pentarch Systems." }
+    {
+      "shot": 1,
+      "seconds": "0–8",
+      "screen": "Overview dashboard",
+      "voice": "This is Pentarch Solar Design. Every quote your team has open, won or lost, in one view."
+    },
+    {
+      "shot": 2,
+      "seconds": "8–18",
+      "screen": "New design dialog: client, county, home template",
+      "voice": "Start a design for a client in Kitengela. Pick the county and the sun hours are set."
+    },
+    {
+      "shot": 3,
+      "seconds": "18–30",
+      "screen": "Load audit: add a fridge and a pump from the library",
+      "voice": "List what they run: bulbs, TV, fridge, the water pump. Daily and night energy update as you type."
+    },
+    {
+      "shot": 4,
+      "seconds": "30–45",
+      "screen": "System design tab: switch hybrid to off-grid, workings panel",
+      "voice": "Switch from hybrid to off-grid. Panels, strings, inverter, battery bank, cables and breakers are re-sized, with the workings shown."
+    },
+    {
+      "shot": 5,
+      "seconds": "45–57",
+      "screen": "Bill of materials: edit a price, add a discount",
+      "voice": "The bill of materials comes from your own price list. Change a price or add a discount and the margin updates."
+    },
+    {
+      "shot": 6,
+      "seconds": "57–68",
+      "screen": "Savings tab chart",
+      "voice": "Show the client what they save against their Kenya Power band, and when the system pays for itself."
+    },
+    {
+      "shot": 7,
+      "seconds": "68–80",
+      "screen": "Quote preview, then Print and Excel buttons",
+      "voice": "Print a branded quotation with the deposit schedule, or export to Excel with every formula kept. Pentarch Solar Design, by Pentarch Systems."
+    }
   ],
-  "screenshots": ["shots/overview-1440.png", "shots/projects-1440.png", "shots/loads-1440.png", "shots/design-1440.png", "shots/bom-1440.png", "shots/quote-1440.png", "shots/roi-1440.png", "shots/catalogue-1440.png", "shots/sun-1440.png", "shots/overview-390.png", "shots/loads-390.png", "shots/quote-390.png"]
+  "screenshots": [
+    "shots/overview-1440.png",
+    "shots/projects-1440.png",
+    "shots/loads-1440.png",
+    "shots/design-1440.png",
+    "shots/bom-1440.png",
+    "shots/quote-1440.png",
+    "shots/roi-1440.png",
+    "shots/catalogue-1440.png",
+    "shots/sun-1440.png",
+    "shots/overview-390.png",
+    "shots/loads-390.png",
+    "shots/quote-390.png"
+  ]
 }

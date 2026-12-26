@@ -73,48 +73,6 @@
       ]
     }
   ],
-  "pricing": {
-    "currency": "KES",
-    "trial": "One month free on every plan; set-up on your own router or with a Pentarch-supplied MikroTik.",
-    "tiers": [
-      {
-        "name": "Kiosk",
-        "price": "2.5% of hotspot revenue, minimum KES 500 a month",
-        "for": "One café, stage or small estate (up to 2 routers)",
-        "includes": [
-          "Captive portal and M-Pesa checkout",
-          "Vouchers",
-          "SMS automation (SMS at KES 0.60 each)",
-          "Basic reports"
-        ]
-      },
-      {
-        "name": "Growth",
-        "price": "KES 4,500 a month flat",
-        "for": "Operators with several sites (up to 15 routers)",
-        "includes": [
-          "Everything in Kiosk",
-          "Resellers and commissions",
-          "Offers and loyalty points",
-          "Excel exports",
-          "Priority WhatsApp support"
-        ]
-      },
-      {
-        "name": "Network",
-        "price": "KES 12,000 a month flat",
-        "for": "ISPs and estate networks (unlimited routers)",
-        "includes": [
-          "Everything in Growth",
-          "Multiple branches and staff roles",
-          "API and webhooks",
-          "Custom portal domain",
-          "Hardware bundle option (MikroTik + set-up)"
-        ]
-      }
-    ],
-    "reasoning": "Kenyan hotspot operators compare against revenue-share billing (a widely used Kenyan product charges 3% of hotspot revenue). Kiosk undercuts that at 2.5% with a small floor so tiny sites start cheaply. Growth switches to a flat fee once a network earns about KES 180,000 a month, the point where a percentage starts to hurt. Network covers ISPs who want branches, API access and hardware. SMS is passed through at cost-plus so the platform fee stays predictable."
-  },
   "emulates": {
     "company": "Centipid Billing (Kenya), with Splynx's hotspot module as the global benchmark",
     "simplified": [

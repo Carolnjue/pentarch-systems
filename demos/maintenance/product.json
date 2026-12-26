@@ -83,54 +83,6 @@
       ]
     }
   ],
-  "pricing": {
-    "currency": "KES",
-    "billing": "Monthly subscription, VAT exclusive. Includes a one-month free trial. Set-up is free on your own devices, and printing the first QR tag set is included.",
-    "tiers": [
-      {
-        "name": "Workshop",
-        "price_month": 6500,
-        "for": "1 site, up to 150 assets and 5 technician log-ins",
-        "includes": [
-          "Work orders with a full time log",
-          "QR fault reporting",
-          "PM by calendar and meter",
-          "Spare parts",
-          "SMS alerts at pass-through cost"
-        ]
-      },
-      {
-        "name": "Plant",
-        "price_month": 16500,
-        "for": "Up to 3 sites, 1,000 assets and 25 log-ins",
-        "includes": [
-          "Everything in Workshop",
-          "Calibration with certificates",
-          "Parts-order approvals and POs",
-          "WhatsApp alerts and escalation",
-          "KPI reports and Excel"
-        ]
-      },
-      {
-        "name": "Enterprise",
-        "price_month": 38000,
-        "for": "Unlimited sites and assets",
-        "includes": [
-          "Everything in Plant",
-          "Voice-call escalation",
-          "Meter feeds from PLC or IoT gateways",
-          "ERP and accounting export",
-          "SSO",
-          "Priority support and on-site training"
-        ]
-      }
-    ],
-    "hardware_bundle": {
-      "price_once": 24000,
-      "contents": "Rugged Android phone for the technician, 200 polyester QR asset tags, and set-up"
-    },
-    "reasoning": "A single P1 breakdown on a Kenyan processing line typically costs KES 50,000–300,000 in lost output and spoiled product. Workshop is priced so that cutting one hour of downtime a month pays for it. Plant sits below the monthly cost of one technician and adds calibration, which customers would otherwise pay an external lab to document for audits. International tools such as MaintainX, UpKeep, Limble and Fiix charge USD 20–75 a user per month: KES 2,600–9,700 a user, or KES 65,000+ for 25 users. Our site-based tiers also let operators and QA staff report faults without a paid licence."
-  },
   "emulates": {
     "modelled_on": [
       {

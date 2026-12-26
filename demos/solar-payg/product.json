@@ -3,36 +3,148 @@
   "name": "Pentarch PayGo",
   "tagline": "Sell solar for a daily payment and stay in control of every device.",
   "summary": "Pentarch PayGo is the back office for selling solar on pay-as-you-go. Agents sign customers up with their national ID, an ID photo and a quick credit check. Each kit is tied to a device with its own secret key. When a customer pays by M-Pesa, the platform works out the days bought, makes a one-time 9-digit token and sends it by SMS; the customer types it on the device keypad, and no internet is needed on the device. When credit runs out the device locks itself, the account shows in the arrears list for the right agent to visit, and the portfolio-at-risk figures that lenders ask for (PAR 1 to PAR 90, ageing, collection rate) are always current and export to Excel with live formulas.",
-  "target_buyers": ["Solar distributors starting a PAYG or lease-to-own line", "SACCOs, microfinance banks and chamas financing solar for members", "Agri-input and water-pump dealers selling irrigation kits on credit", "NGO and county programmes running results-based financing for solar"],
+  "target_buyers": [
+    "Solar distributors starting a PAYG or lease-to-own line",
+    "SACCOs, microfinance banks and chamas financing solar for members",
+    "Agri-input and water-pump dealers selling irrigation kits on credit",
+    "NGO and county programmes running results-based financing for solar"
+  ],
   "feature_groups": [
-    { "group": "Customers and KYC", "features": ["National ID, phone, next of kin, occupation and income", "ID photo from the agent's phone camera", "Credit score with risk band (demo)", "Verify or reject before any device is released", "Duplicate ID number check"] },
-    { "group": "Plans and accounts", "features": ["Plans with price, deposit, daily rate and grace days", "Account progress, balance, credit days and expected payoff", "Free days for downtime or goodwill", "Repossession and refurbishment status"] },
-    { "group": "Payments and tokens", "features": ["M-Pesa STK push and Paybill C2B (demo)", "Agent cash collections", "Counter-based 9-digit tokens, one device each, one use each", "Permanent unlock code when fully paid", "Device keypad simulator to test tokens"] },
-    { "group": "Collections", "features": ["Arrears list by bucket and agent", "Reminder SMS one by one or in bulk", "Agent phone view: who to visit today, collect, sign up", "Agent commission tracking and M-Pesa B2C payout (demo)"] },
-    { "group": "Portfolio reporting", "features": ["PAR 1, 7, 30, 60 and 90", "Ageing of outstanding balance", "Monthly collections and 30-day collection rate", "Excel workbook with SUMIFS and COUNTIFS formulas", "CSV exports of customers and payments"] }
+    {
+      "group": "Customers and KYC",
+      "features": [
+        "National ID, phone, next of kin, occupation and income",
+        "ID photo from the agent's phone camera",
+        "Credit score with risk band (demo)",
+        "Verify or reject before any device is released",
+        "Duplicate ID number check"
+      ]
+    },
+    {
+      "group": "Plans and accounts",
+      "features": [
+        "Plans with price, deposit, daily rate and grace days",
+        "Account progress, balance, credit days and expected payoff",
+        "Free days for downtime or goodwill",
+        "Repossession and refurbishment status"
+      ]
+    },
+    {
+      "group": "Payments and tokens",
+      "features": [
+        "M-Pesa STK push and Paybill C2B (demo)",
+        "Agent cash collections",
+        "Counter-based 9-digit tokens, one device each, one use each",
+        "Permanent unlock code when fully paid",
+        "Device keypad simulator to test tokens"
+      ]
+    },
+    {
+      "group": "Collections",
+      "features": [
+        "Arrears list by bucket and agent",
+        "Reminder SMS one by one or in bulk",
+        "Agent phone view: who to visit today, collect, sign up",
+        "Agent commission tracking and M-Pesa B2C payout (demo)"
+      ]
+    },
+    {
+      "group": "Portfolio reporting",
+      "features": [
+        "PAR 1, 7, 30, 60 and 90",
+        "Ageing of outstanding balance",
+        "Monthly collections and 30-day collection rate",
+        "Excel workbook with SUMIFS and COUNTIFS formulas",
+        "CSV exports of customers and payments"
+      ]
+    }
   ],
-  "pricing": [
-    { "tier": "Launch", "price_kes": 4500, "period": "per month", "for": "Up to 300 active accounts", "includes": ["KYC, plans, accounts", "M-Pesa and token generation", "Arrears and PAR reports"] },
-    { "tier": "Growth", "price_kes": 35, "period": "per active account per month (minimum KES 10,500)", "for": "300–5,000 accounts", "includes": ["Everything in Launch", "Agent app and commissions", "SMS reminders bundle", "Lender-ready Excel exports"] },
-    { "tier": "Partner", "price_kes": 25000, "period": "from, per month (custom)", "for": "SACCOs and lenders with several distributors", "includes": ["Multi-distributor portfolio", "Custom token hardware integration", "Data room exports for investors"] }
-  ],
-  "pricing_reasoning": "International PAYG platforms charge in dollars per active account and are built for companies with thousands of units. A Kenyan distributor starting with 50–300 kits needs a flat, low entry price. At a KES 25–85 daily rate, one account brings in KES 750–2,500 a month, so KES 35 per account is under 5% of collections. A one-month free trial applies.",
-  "emulates": { "modelled_on": "Angaza, PaygOps and the M-KOPA model", "simplified": "No in-house device firmware: the token scheme follows the open counter-based approach used by OpenPAYGO Token, so it works with locks from several hardware makers.", "added_for_kenya": "M-Pesa STK and Paybill flows, national ID KYC, agent cash with commission, SMS tokens, arrears buckets that match how SACCOs and microfinance lenders report PAR.", "improved": "One screen shows the lender view (PAR, ageing, collection rate) and the field view (who to visit today) from the same data, with Excel formulas a lender can audit." },
+  "emulates": {
+    "modelled_on": "Angaza, PaygOps and the M-KOPA model",
+    "simplified": "No in-house device firmware: the token scheme follows the open counter-based approach used by OpenPAYGO Token, so it works with locks from several hardware makers.",
+    "added_for_kenya": "M-Pesa STK and Paybill flows, national ID KYC, agent cash with commission, SMS tokens, arrears buckets that match how SACCOs and microfinance lenders report PAR.",
+    "improved": "One screen shows the lender view (PAR, ageing, collection rate) and the field view (who to visit today) from the same data, with Excel formulas a lender can audit."
+  },
   "faqs": [
-    { "q": "Does the device need internet?", "a": "No. The customer types a 9-digit token from the SMS. The device checks it against its own secret key and counter." },
-    { "q": "Can a token be reused or shared?", "a": "No. Each token works once, on one device. Older tokens are rejected after a newer one is entered." },
-    { "q": "Which hardware does it work with?", "a": "Any PAYG lock or controller that supports a counter-based keypad token, including OpenPAYGO-compatible devices. Pentarch also sells a PAYG lock module." },
-    { "q": "How is PAR worked out?", "a": "PAR n is the outstanding balance of live accounts more than n days in arrears, divided by the outstanding balance of all live accounts. The Excel export shows the formula." },
-    { "q": "Is the M-Pesa flow real in the demo?", "a": "No. The STK push, Paybill callbacks and SMS are simulated and marked demo. The live product uses Safaricom Daraja and a bulk SMS provider." },
-    { "q": "Can we run cash plans and PAYG together?", "a": "Yes. A cash sale is a plan with the full price as deposit and an immediate unlock code." }
+    {
+      "q": "Does the device need internet?",
+      "a": "No. The customer types a 9-digit token from the SMS. The device checks it against its own secret key and counter."
+    },
+    {
+      "q": "Can a token be reused or shared?",
+      "a": "No. Each token works once, on one device. Older tokens are rejected after a newer one is entered."
+    },
+    {
+      "q": "Which hardware does it work with?",
+      "a": "Any PAYG lock or controller that supports a counter-based keypad token, including OpenPAYGO-compatible devices. Pentarch also sells a PAYG lock module."
+    },
+    {
+      "q": "How is PAR worked out?",
+      "a": "PAR n is the outstanding balance of live accounts more than n days in arrears, divided by the outstanding balance of all live accounts. The Excel export shows the formula."
+    },
+    {
+      "q": "Is the M-Pesa flow real in the demo?",
+      "a": "No. The STK push, Paybill callbacks and SMS are simulated and marked demo. The live product uses Safaricom Daraja and a bulk SMS provider."
+    },
+    {
+      "q": "Can we run cash plans and PAYG together?",
+      "a": "Yes. A cash sale is a plan with the full price as deposit and an immediate unlock code."
+    }
   ],
   "video_script": [
-    { "shot": 1, "seconds": "0–10", "screen": "Portfolio dashboard", "voice": "Pentarch PayGo. Collections, locked devices and portfolio at risk, live." },
-    { "shot": 2, "seconds": "10–24", "screen": "Agent signs up a customer, adds ID photo, verifies KYC", "voice": "An agent signs up a customer with their ID and a photo. A quick credit check suggests the right kit." },
-    { "shot": 3, "seconds": "24–40", "screen": "Collect via M-Pesa: STK prompt, receipt, token dialog", "voice": "The customer pays by M-Pesa. PayGo works out the days and sends a 9-digit token by SMS." },
-    { "shot": 4, "seconds": "40–52", "screen": "Keypad simulator entering the token", "voice": "They type it on the device. Seven days added, no internet needed." },
-    { "shot": 5, "seconds": "52–66", "screen": "Arrears list, bulk SMS, agent phone view", "voice": "When credit runs out the device locks, and the agent sees who to visit today." },
-    { "shot": 6, "seconds": "66–80", "screen": "Reports: PAR tiles, Excel export", "voice": "Give your lender PAR 1 to PAR 90 in one click. Pentarch PayGo, by Pentarch Systems." }
+    {
+      "shot": 1,
+      "seconds": "0–10",
+      "screen": "Portfolio dashboard",
+      "voice": "Pentarch PayGo. Collections, locked devices and portfolio at risk, live."
+    },
+    {
+      "shot": 2,
+      "seconds": "10–24",
+      "screen": "Agent signs up a customer, adds ID photo, verifies KYC",
+      "voice": "An agent signs up a customer with their ID and a photo. A quick credit check suggests the right kit."
+    },
+    {
+      "shot": 3,
+      "seconds": "24–40",
+      "screen": "Collect via M-Pesa: STK prompt, receipt, token dialog",
+      "voice": "The customer pays by M-Pesa. PayGo works out the days and sends a 9-digit token by SMS."
+    },
+    {
+      "shot": 4,
+      "seconds": "40–52",
+      "screen": "Keypad simulator entering the token",
+      "voice": "They type it on the device. Seven days added, no internet needed."
+    },
+    {
+      "shot": 5,
+      "seconds": "52–66",
+      "screen": "Arrears list, bulk SMS, agent phone view",
+      "voice": "When credit runs out the device locks, and the agent sees who to visit today."
+    },
+    {
+      "shot": 6,
+      "seconds": "66–80",
+      "screen": "Reports: PAR tiles, Excel export",
+      "voice": "Give your lender PAR 1 to PAR 90 in one click. Pentarch PayGo, by Pentarch Systems."
+    }
   ],
-  "screenshots": ["shots/portfolio-1440.png", "shots/customers-1440.png", "shots/kyc-1440.png", "shots/accounts-1440.png", "shots/account-1440.png", "shots/stk-1440.png", "shots/keypad-1440.png", "shots/payments-1440.png", "shots/arrears-1440.png", "shots/agents-1440.png", "shots/devices-1440.png", "shots/plans-1440.png", "shots/reports-1440.png", "shots/portfolio-390.png", "shots/keypad-390.png", "shots/agents-390.png"]
+  "screenshots": [
+    "shots/portfolio-1440.png",
+    "shots/customers-1440.png",
+    "shots/kyc-1440.png",
+    "shots/accounts-1440.png",
+    "shots/account-1440.png",
+    "shots/stk-1440.png",
+    "shots/keypad-1440.png",
+    "shots/payments-1440.png",
+    "shots/arrears-1440.png",
+    "shots/agents-1440.png",
+    "shots/devices-1440.png",
+    "shots/plans-1440.png",
+    "shots/reports-1440.png",
+    "shots/portfolio-390.png",
+    "shots/keypad-390.png",
+    "shots/agents-390.png"
+  ]
 }

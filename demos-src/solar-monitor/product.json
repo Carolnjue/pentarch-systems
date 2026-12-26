@@ -3,36 +3,142 @@
   "name": "Pentarch Solar Monitor",
   "tagline": "Know about a fault before your client calls.",
   "summary": "Pentarch Solar Monitor puts every system an installer has commissioned on one live map. Loggers on each inverter send solar output, battery level, load and grid status every minute, and the platform raises alarms for offline loggers, low batteries, battery faults, grid outages and arrays that under-perform against their expected yield. An alarm becomes a service ticket with a technician and an SMS to the client in two clicks. Each client gets a phone view of their live system and the shillings they saved this month, and the business gets branded monthly reports and a fleet workbook in Excel. It is built for Kenyan installers who look after a mixed fleet of Deye, Growatt, Felicity and Victron inverters, not a single brand.",
-  "target_buyers": ["Solar installers and EPCs with a growing base of commissioned systems", "Operations and maintenance (O&M) contractors for schools, clinics and C&I rooftops", "PAYG and lease-to-own solar providers who need to know each asset is working", "Facility managers with several sites (school groups, hospital networks, SACCO buildings)"],
+  "target_buyers": [
+    "Solar installers and EPCs with a growing base of commissioned systems",
+    "Operations and maintenance (O&M) contractors for schools, clinics and C&I rooftops",
+    "PAYG and lease-to-own solar providers who need to know each asset is working",
+    "Facility managers with several sites (school groups, hospital networks, SACCO buildings)"
+  ],
   "feature_groups": [
-    { "group": "Fleet view", "features": ["Live map of every site coloured by status", "Fleet KPIs: online, solar now, energy today, CO₂ avoided, active alarms", "Needs-attention list ranked by severity", "Fleet output chart, solar against load per site"] },
-    { "group": "Site detail", "features": ["Animated power flow: solar, battery, loads and grid", "Today's solar and load curve, last 30 days of yield", "Equipment register: inverter model and serial, battery, logger", "Inverter temperature and battery state of charge"] },
-    { "group": "Alarms and service", "features": ["Rules for offline logger, low battery, BMS faults, grid loss, temperature and low yield", "Acknowledge, clear or turn an alarm into a ticket", "Tickets with priority, technician, due date and activity log", "SMS to technicians and clients (demo)", "Late tickets highlighted"] },
-    { "group": "Client app", "features": ["Monthly savings in KES against the client's Kenya Power tariff", "Live output, battery level and hours of backup left", "Day-by-day yield chart and CO₂ avoided", "One-tap problem report that opens a ticket"] },
-    { "group": "Reports", "features": ["Branded monthly report per client, printable to PDF", "Fleet workbook with yield, performance ratio and savings formulas", "Daily generation sheet with monthly SUM per site", "CSV export of sites"] }
+    {
+      "group": "Fleet view",
+      "features": [
+        "Live map of every site coloured by status",
+        "Fleet KPIs: online, solar now, energy today, CO₂ avoided, active alarms",
+        "Needs-attention list ranked by severity",
+        "Fleet output chart, solar against load per site"
+      ]
+    },
+    {
+      "group": "Site detail",
+      "features": [
+        "Animated power flow: solar, battery, loads and grid",
+        "Today's solar and load curve, last 30 days of yield",
+        "Equipment register: inverter model and serial, battery, logger",
+        "Inverter temperature and battery state of charge"
+      ]
+    },
+    {
+      "group": "Alarms and service",
+      "features": [
+        "Rules for offline logger, low battery, BMS faults, grid loss, temperature and low yield",
+        "Acknowledge, clear or turn an alarm into a ticket",
+        "Tickets with priority, technician, due date and activity log",
+        "SMS to technicians and clients (demo)",
+        "Late tickets highlighted"
+      ]
+    },
+    {
+      "group": "Client app",
+      "features": [
+        "Monthly savings in KES against the client's Kenya Power tariff",
+        "Live output, battery level and hours of backup left",
+        "Day-by-day yield chart and CO₂ avoided",
+        "One-tap problem report that opens a ticket"
+      ]
+    },
+    {
+      "group": "Reports",
+      "features": [
+        "Branded monthly report per client, printable to PDF",
+        "Fleet workbook with yield, performance ratio and savings formulas",
+        "Daily generation sheet with monthly SUM per site",
+        "CSV export of sites"
+      ]
+    }
   ],
-  "pricing": [
-    { "tier": "Starter", "price_kes": 150, "period": "per site per month", "for": "Up to 25 sites", "includes": ["Fleet map and site dashboards", "Alarms and tickets", "Client app"] },
-    { "tier": "Professional", "price_kes": 110, "period": "per site per month (minimum KES 5,500)", "for": "26–300 sites", "includes": ["Everything in Starter", "Monthly client reports", "SMS alerts bundle (500 a month)", "Excel fleet reports"] },
-    { "tier": "Hardware bundle", "price_kes": 7500, "period": "once per site, plus the plan", "for": "Sites without a vendor logger", "includes": ["Pentarch SolarLink ESP32 logger (RS485 Modbus)", "Safaricom M2M SIM set-up", "12-month replacement warranty"] }
-  ],
-  "pricing_reasoning": "Victron VRM, FusionSolar and SolarMan are free but each works for one brand only, so installers end up with three or four apps and no shared alarms, tickets or client reporting. Per-site pricing lines up with what installers can charge clients for an annual service plan (KES 6,000–15,000 a year), so a KES 150 monthly fee is recovered many times over. The logger is priced near cost to remove the hardware barrier, with one free month on every plan.",
-  "emulates": { "modelled_on": "Victron VRM, Huawei FusionSolar and Deye/SolarMan portals", "simplified": "No firmware updates or remote inverter settings: those stay in the vendor apps for safety.", "added_for_kenya": "One fleet across inverter brands, Kenya Power outage detection, savings in KES at the client's tariff band, Safaricom M2M GSM logging where there is no Wi-Fi, SMS alerts, service tickets for local technicians with EPRA class.", "improved": "Alarms flow straight into tickets and client SMS, and each client gets a savings view, which vendor portals do not offer installers." },
+  "emulates": {
+    "modelled_on": "Victron VRM, Huawei FusionSolar and Deye/SolarMan portals",
+    "simplified": "No firmware updates or remote inverter settings: those stay in the vendor apps for safety.",
+    "added_for_kenya": "One fleet across inverter brands, Kenya Power outage detection, savings in KES at the client's tariff band, Safaricom M2M GSM logging where there is no Wi-Fi, SMS alerts, service tickets for local technicians with EPRA class.",
+    "improved": "Alarms flow straight into tickets and client SMS, and each client gets a savings view, which vendor portals do not offer installers."
+  },
   "faqs": [
-    { "q": "Which inverters work with it?", "a": "Any inverter with an RS485 Modbus port through the SolarLink logger, including Deye, Growatt, Felicity and most hybrids sold in Kenya. Linking existing SolarMan or VRM accounts by API key is on the roadmap." },
-    { "q": "What happens when there is no Wi-Fi on site?", "a": "The logger uses a Safaricom M2M SIM. Readings are buffered in the logger and sent when signal returns." },
-    { "q": "How are savings worked out?", "a": "Solar energy used on site multiplied by the client's Kenya Power all-in rate, plus a 50% credit on exported energy where the site is net-metered." },
-    { "q": "Can clients change settings?", "a": "No. The client app is view-only plus a problem report. Settings stay with your technicians." },
-    { "q": "Is the data in this demo real?", "a": "No. Telemetry, SMS and maps are simulated and marked demo. The live product reads real loggers." },
-    { "q": "Can we brand the client app?", "a": "Yes. The client app and the reports carry your company name and phone number." }
+    {
+      "q": "Which inverters work with it?",
+      "a": "Any inverter with an RS485 Modbus port through the SolarLink logger, including Deye, Growatt, Felicity and most hybrids sold in Kenya. Linking existing SolarMan or VRM accounts by API key is on the roadmap."
+    },
+    {
+      "q": "What happens when there is no Wi-Fi on site?",
+      "a": "The logger uses a Safaricom M2M SIM. Readings are buffered in the logger and sent when signal returns."
+    },
+    {
+      "q": "How are savings worked out?",
+      "a": "Solar energy used on site multiplied by the client's Kenya Power all-in rate, plus a 50% credit on exported energy where the site is net-metered."
+    },
+    {
+      "q": "Can clients change settings?",
+      "a": "No. The client app is view-only plus a problem report. Settings stay with your technicians."
+    },
+    {
+      "q": "Is the data in this demo real?",
+      "a": "No. Telemetry, SMS and maps are simulated and marked demo. The live product reads real loggers."
+    },
+    {
+      "q": "Can we brand the client app?",
+      "a": "Yes. The client app and the reports carry your company name and phone number."
+    }
   ],
   "video_script": [
-    { "shot": 1, "seconds": "0–10", "screen": "Fleet map with KPIs updating", "voice": "Every system you have installed, live on one map. Green is fine, red needs you." },
-    { "shot": 2, "seconds": "10–22", "screen": "Needs attention list, click a dairy with low yield", "voice": "Pentarch Solar Monitor spots what the client has not noticed yet, like an array giving 22% less because it needs cleaning." },
-    { "shot": 3, "seconds": "22–36", "screen": "Site detail power flow animation", "voice": "Open any site and see where the power is going right now: panels, battery, loads and the grid." },
-    { "shot": 4, "seconds": "36–50", "screen": "Alarms page, Ticket button, assign technician, SMS", "voice": "Turn an alarm into a ticket, assign a technician and let the client know, in two clicks." },
-    { "shot": 5, "seconds": "50–64", "screen": "Client app phone frame", "voice": "Your clients get their own view: what the sun saved them this month, in shillings." },
-    { "shot": 6, "seconds": "64–80", "screen": "Monthly report preview, Excel export", "voice": "Send a branded report every month and keep the whole fleet in one workbook. Pentarch Solar Monitor, by Pentarch Systems." }
+    {
+      "shot": 1,
+      "seconds": "0–10",
+      "screen": "Fleet map with KPIs updating",
+      "voice": "Every system you have installed, live on one map. Green is fine, red needs you."
+    },
+    {
+      "shot": 2,
+      "seconds": "10–22",
+      "screen": "Needs attention list, click a dairy with low yield",
+      "voice": "Pentarch Solar Monitor spots what the client has not noticed yet, like an array giving 22% less because it needs cleaning."
+    },
+    {
+      "shot": 3,
+      "seconds": "22–36",
+      "screen": "Site detail power flow animation",
+      "voice": "Open any site and see where the power is going right now: panels, battery, loads and the grid."
+    },
+    {
+      "shot": 4,
+      "seconds": "36–50",
+      "screen": "Alarms page, Ticket button, assign technician, SMS",
+      "voice": "Turn an alarm into a ticket, assign a technician and let the client know, in two clicks."
+    },
+    {
+      "shot": 5,
+      "seconds": "50–64",
+      "screen": "Client app phone frame",
+      "voice": "Your clients get their own view: what the sun saved them this month, in shillings."
+    },
+    {
+      "shot": 6,
+      "seconds": "64–80",
+      "screen": "Monthly report preview, Excel export",
+      "voice": "Send a branded report every month and keep the whole fleet in one workbook. Pentarch Solar Monitor, by Pentarch Systems."
+    }
   ],
-  "screenshots": ["shots/fleet-1440.png", "shots/sites-1440.png", "shots/site-1440.png", "shots/alarms-1440.png", "shots/ticket-1440.png", "shots/client-1440.png", "shots/reports-1440.png", "shots/report-1440.png", "shots/loggers-1440.png", "shots/fleet-390.png", "shots/site-390.png", "shots/client-390.png"]
+  "screenshots": [
+    "shots/fleet-1440.png",
+    "shots/sites-1440.png",
+    "shots/site-1440.png",
+    "shots/alarms-1440.png",
+    "shots/ticket-1440.png",
+    "shots/client-1440.png",
+    "shots/reports-1440.png",
+    "shots/report-1440.png",
+    "shots/loggers-1440.png",
+    "shots/fleet-390.png",
+    "shots/site-390.png",
+    "shots/client-390.png"
+  ]
 }

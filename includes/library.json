@@ -12,7 +12,7 @@
    "title": "Pentarch One",
    "doc_title": "Pentarch One: run the whole business on one set of books",
    "description": "Run the whole business on one set of books. Pentarch One is a modular ERP for Kenyan SMEs that sell goods, deliver jobs and employ staff. CRM, sales, a…",
-   "og": "assets/img/pss-shot-lib-erp-accounting-overview-16c539.jpg",
+   "og": "assets/img/pss-shot-lib-erp-accounting-overview-388631.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -22,7 +22,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch One is a modular ERP for Kenyan SMEs that sell goods, deliver jobs and employ staff. CRM, sales, a showroom till, accounting, inventory with light manufacturing, purchasing, projects, HR, payroll, expenses and helpdesk share one database, so a confirmed order becomes a delivery, an…",
      "url": "https://pentarchsystemssolutions.co.ke/products/erp/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-erp-accounting-overview-16c539.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-erp-accounting-overview-388631.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -30,13 +30,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "9900",
-      "highPrice": "59000",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/erp/"
      ]
@@ -160,7 +153,7 @@
    "title": "Pentarch Books",
    "doc_title": "Pentarch Books: simple books for shops, NGOs and chamas",
    "description": "Simple books for shops, NGOs and chamas. Pentarch Books keeps proper double-entry accounts without asking anyone to learn accounting. Record money in and…",
-   "og": "assets/img/pss-shot-lib-books-audit-log-9aacd7.jpg",
+   "og": "assets/img/pss-shot-lib-books-aged-ap-bdf841.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -170,7 +163,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Books keeps proper double-entry accounts without asking anyone to learn accounting. Record money in and money out from bank, M-Pesa and cash, send invoices and receipts, pay bills, reconcile the M-Pesa statement and produce a profit and loss (or income and expenditure), balance sheet and…",
      "url": "https://pentarchsystemssolutions.co.ke/products/books/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-books-audit-log-9aacd7.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-books-aged-ap-bdf841.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -178,13 +171,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "990",
-      "highPrice": "4900",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/books/"
      ]
@@ -288,6 +274,14 @@
         "@type": "Answer",
         "text": "Yes. Give board members, donors or the auditor the view-only role. Everything they open is visible; anything they try to change is refused, and the audit log shows every entry by user."
        }
+      },
+      {
+       "@type": "Question",
+       "name": "Can I import my M-Pesa statement?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Download the statement as CSV from the M-Pesa app or business portal and import it under Bank and M-Pesa. Pentarch Books reads the Receipt No., Completion Time, Details, Paid In and Withdrawn columns, skips failed transactions and lines already imported, and matches the obvious ones for you. Bank CSV exports work the same way."
+       }
       }
      ]
     }
@@ -300,7 +294,7 @@
    "title": "Pentarch CRM",
    "doc_title": "Pentarch CRM: every lead followed up. Every deal on the board",
    "description": "Every lead followed up. Every deal on the board. Pentarch CRM is a sales pipeline for Kenyan teams that sell by phone, WhatsApp and site visits. Leads from…",
-   "og": "assets/img/pss-shot-lib-crm-activities-831f8d.jpg",
+   "og": "assets/img/pss-shot-lib-crm-activities-645970.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -310,7 +304,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch CRM is a sales pipeline for Kenyan teams that sell by phone, WhatsApp and site visits. Leads from the website, WhatsApp click-to-chat and referrals land with the right agent, deals move across a drag-and-drop pipeline with weighted forecasts, and every call, WhatsApp, SMS and email is…",
      "url": "https://pentarchsystemssolutions.co.ke/products/crm/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-crm-activities-831f8d.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-crm-activities-645970.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -318,13 +312,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "900",
-      "highPrice": "2900",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/crm/"
      ]
@@ -432,7 +419,7 @@
    "title": "Pentarch ISP",
    "doc_title": "Pentarch ISP: run a fibre or fixed-wireless ISP from one place",
    "description": "Run a fibre or fixed-wireless ISP from one place: map, billing, field jobs and support. Pentarch ISP is the operating system for a growing Kenyan internet…",
-   "og": "assets/img/pss-shot-lib-isp-automation-32649e.jpg",
+   "og": "assets/img/pss-shot-lib-isp-automation-c09f60.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -442,7 +429,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch ISP is the operating system for a growing Kenyan internet provider. Every subscriber sits on a map at their GPS position with their phones, WhatsApp, address landmarks, equipment serials, PPPoE login and plan. Leads move through site survey and installation, and the finished job creates…",
      "url": "https://pentarchsystemssolutions.co.ke/products/isp/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-isp-automation-32649e.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-isp-automation-c09f60.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -450,13 +437,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "3500",
-      "highPrice": "8000",
-      "offerCount": "2"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/isp/"
      ]
@@ -564,7 +544,7 @@
    "title": "Pentarch Hotspot",
    "doc_title": "Pentarch Hotspot: pay-to-browse Wi-Fi from KES 5",
    "description": "Pay-to-browse Wi-Fi from KES 5, paid by M-Pesa, run from one screen. Pentarch Hotspot turns a MikroTik router into a Wi-Fi business. Buyers join your…",
-   "og": "assets/img/pss-shot-lib-hotspot-agent-commission-aa450e.jpg",
+   "og": "assets/img/pss-shot-lib-hotspot-agent-commission-e1ce8c.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -574,7 +554,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Hotspot turns a MikroTik router into a Wi-Fi business. Buyers join your network, pick a package from KES 5 for 30 minutes up to a monthly pass, pay with an M-Pesa prompt and are online in seconds, with an SMS receipt and a reconnect code. You see every site, router and online device live…",
      "url": "https://pentarchsystemssolutions.co.ke/products/hotspot/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-hotspot-agent-commission-aa450e.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-hotspot-agent-commission-e1ce8c.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -582,13 +562,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "500",
-      "highPrice": "12000",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/hotspot/"
      ]
@@ -696,7 +669,7 @@
    "title": "Pentarch Contact Centre",
    "doc_title": "Pentarch Contact Centre: system for ISPs and professional services in Kenya",
    "description": "One public number, answered by your whole team. Pentarch Contact Centre gives a Kenyan business one number customers can remember, and routes every call to…",
-   "og": "assets/img/pss-shot-lib-contact-agents-a6b999.jpg",
+   "og": "assets/img/pss-shot-lib-contact-agents-bbf2d0.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -706,7 +679,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Contact Centre gives a Kenyan business one number customers can remember, and routes every call to the right person. An IVR greets callers in English or Kiswahili and sends them to ring groups that ring everyone at once, in turn, or whoever has been idle longest. Agents answer in a browser…",
      "url": "https://pentarchsystemssolutions.co.ke/products/contact/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-contact-agents-a6b999.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-contact-agents-bbf2d0.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -714,13 +687,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "1800",
-      "highPrice": "2900",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/contact/"
      ]
@@ -803,14 +769,6 @@
       },
       {
        "@type": "Question",
-       "name": "How much will calls cost?",
-       "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Use the estimator on Numbers and pricing. Figures are indicative carrier rates; we confirm a quote before you commit."
-       }
-      },
-      {
-       "@type": "Question",
        "name": "Can a support company run several clients?",
        "acceptedAnswer": {
         "@type": "Answer",
@@ -828,7 +786,7 @@
    "title": "Pentarch Courier",
    "doc_title": "Pentarch Courier: book it, route it, prove it",
    "description": "Book it, route it, prove it. Courier software built for Nairobi roads and M-Pesa. Pentarch Courier runs a parcel business from the counter to the doorstep.…",
-   "og": "assets/img/pss-shot-lib-logistics-accounts-d59f07.jpg",
+   "og": "assets/img/pss-shot-lib-logistics-accounts-eb9d7c.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -838,7 +796,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "Pentarch Courier runs a parcel business from the counter to the doorstep. Staff book parcels with a price worked out from zone, road distance and weight, and print a barcoded waybill and a 100 × 150 mm label. Dispatchers assign riders on a live board, and auto-dispatch picks the nearest rider by…",
      "url": "https://pentarchsystemssolutions.co.ke/products/logistics/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-logistics-accounts-d59f07.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-logistics-accounts-eb9d7c.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -846,13 +804,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "4500",
-      "highPrice": "29000",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/logistics/"
      ]
@@ -956,6 +907,14 @@
         "@type": "Answer",
         "text": "Yes. Every plan includes a one-month free trial, and we set it up on your own computers at no charge."
        }
+      },
+      {
+       "@type": "Question",
+       "name": "How are riders paid?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each job earns pay by the rate card: pickup, delivery, km over the free distance, an express bonus, COD handling and a 5-star bonus. Payouts go weekly by M-Pesa B2C. Any COD cash the rider has not handed in can be deducted, and every payout has a statement."
+       }
       }
      ]
     }
@@ -986,13 +945,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "6500",
-      "highPrice": "38000",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/maintenance/"
      ]
@@ -1088,6 +1040,22 @@
         "@type": "Answer",
         "text": "Yes. Every plan includes a one-month free trial."
        }
+      },
+      {
+       "@type": "Question",
+       "name": "Does the technician app work in the plant basement with no signal?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Once opened, the app is stored on the phone. Accepting, arriving, step photos and readings, parts requests and completion are all saved with their real time, and synced to the desk when the signal returns. The desk shows which steps were recorded offline."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can meters come from our PLCs or vehicle trackers?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. On Enterprise, run hours, km or cycles come from an IoT gateway or telematics feed, and meter-based PM triggers automatically. Condition sensors can raise work orders when a value stays beyond its alarm limit. The demo simulates the feeds."
+       }
       }
      ]
     }
@@ -1118,13 +1086,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "2500",
-      "highPrice": "15000",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/solar-design/"
      ]
@@ -1242,13 +1203,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "3500",
-      "highPrice": "18000",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/solar-field/"
      ]
@@ -1358,13 +1312,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "5500",
-      "highPrice": "5500",
-      "offerCount": "1"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/solar-monitor/"
      ]
@@ -1474,13 +1421,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "4500",
-      "highPrice": "25000",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/solar-payg/"
      ]
@@ -1590,13 +1530,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "1200",
-      "highPrice": "18500",
-      "offerCount": "2"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/solar-irrigation/"
      ]
@@ -1688,7 +1621,7 @@
    "title": "Pentarch FarmGate Storefront",
    "doc_title": "Pentarch FarmGate Storefront: a farm shop that sells by the harvest",
    "description": "A farm shop that sells by the harvest, not by the shelf. A storefront built for a single farm or a small group of growers. Every product carries its harvest…",
-   "og": "assets/img/pss-shot-lib-farm-shop-boxes-a04d86.jpg",
+   "og": "assets/img/pss-shot-lib-farm-shop-boxes-8ced5a.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1698,7 +1631,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "A storefront built for a single farm or a small group of growers. Every product carries its harvest date and batch code, customers pick a Nairobi delivery slot and pay with M-Pesa, and weekly veg boxes can be skipped, paused or resized without a phone call. The same site takes trade orders from…",
      "url": "https://pentarchsystemssolutions.co.ke/products/farm-shop/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-shop-boxes-a04d86.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-shop-boxes-8ced5a.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1706,13 +1639,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "4500",
-      "highPrice": "16000",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/farm-shop/"
      ]
@@ -1820,7 +1746,7 @@
    "title": "Pentarch FarmGate",
    "doc_title": "Pentarch FarmGate: the back office for a farm that sells fresh",
    "description": "The back office for a farm that sells fresh, at home and abroad. FarmGate runs everything behind a fresh-produce shop: one order pipeline for shop, trade and…",
-   "og": "assets/img/pss-shot-lib-farm-ops-dashboard-bc6819.jpg",
+   "og": "assets/img/pss-shot-lib-farm-ops-dashboard-b9b396.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1830,7 +1756,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "FarmGate runs everything behind a fresh-produce shop: one order pipeline for shop, trade and export customers; a harvest plan checked against orders and box subscriptions; packhouse pick lists, grading and crate labels; cold-room stock with shelf-life countdowns; invoices with VAT handled as…",
      "url": "https://pentarchsystemssolutions.co.ke/products/farm-ops/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-ops-dashboard-bc6819.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-ops-dashboard-b9b396.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1838,13 +1764,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "9500",
-      "highPrice": "28000",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/farm-ops/"
      ]
@@ -1944,7 +1863,7 @@
    "title": "Pentarch FarmGate Grow",
    "doc_title": "Pentarch FarmGate Grow: sell the set-up, not just the vegetables",
    "description": "Sell the set-up, not just the vegetables. A small offer page for farms that want to help others start: greenhouse, net-house and open-field solar-drip…",
-   "og": "assets/img/pss-shot-lib-farm-grow-grow-4fdb4e.jpg",
+   "og": "assets/img/pss-shot-lib-farm-grow-grow-99d827.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -1954,7 +1873,7 @@
      "operatingSystem": "Web browser; Windows, macOS, Android",
      "description": "A small offer page for farms that want to help others start: greenhouse, net-house and open-field solar-drip packages with sourced indicative prices, day-rate booking for agronomists, technicians and trained farm hands, a site-assessment request, and a return calculator that shows sales, profit and…",
      "url": "https://pentarchsystemssolutions.co.ke/products/farm-grow/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-grow-grow-4fdb4e.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-farm-grow-grow-99d827.jpg",
      "publisher": {
       "@type": "Organization",
       "name": "Pentarch Systems Solutions",
@@ -1962,13 +1881,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "2000",
-      "highPrice": "3500",
-      "offerCount": "2"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/farm-grow/"
      ]
@@ -2078,13 +1990,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "3500",
-      "highPrice": "18000",
-      "offerCount": "3"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/ai-agent/"
      ]
@@ -2210,13 +2115,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "14",
-      "highPrice": "12000",
-      "offerCount": "2"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/ai-label/"
      ]
@@ -2334,13 +2232,6 @@
      },
      "countriesSupported": "KE",
      "inLanguage": "en-GB",
-     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "KES",
-      "lowPrice": "22000",
-      "highPrice": "380000",
-      "offerCount": "4"
-     },
      "sameAs": [
       "https://pentarchsystemssolutions.co.ke/demo/ai-academy/"
      ]
@@ -2449,13 +2340,7 @@
       "url": "https://pentarchsystemssolutions.co.ke/"
      },
      "countriesSupported": "KE",
-     "inLanguage": "en-GB",
-     "offers": {
-      "@type": "Offer",
-      "priceCurrency": "KES",
-      "price": "0",
-      "description": "First month free; a written quote after the demo"
-     }
+     "inLanguage": "en-GB"
     },
     {
      "@context": "https://schema.org",

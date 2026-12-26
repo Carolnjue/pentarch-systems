@@ -420,55 +420,7 @@ def _features(raw):
     return groups
 
 
-def _pricing(raw):
-    pr = _get(raw, "pricing", "pricing_tiers", "tiers", "plans", "price", default=None)
-    tiers, note, hw = [], _txt(_get(raw, "pricing_notes", "pricing_note", default="")), ""
-    if isinstance(pr, dict):
-        note = note or " ".join(x for x in (_txt(_get(pr, "note", "notes", "footnote", "billing", default="")), _txt(_get(pr, "trial", default=""))) if x)
-        b = _get(pr, "hardware_bundle", "hardware", "bundle", default=None)
-        if isinstance(b, dict):
-            bp = _kes(_get(b, "price_once", "price_kes", "price", default=""))
-            hw = (_txt(_get(b, "contents", "items", "description", default="")) + (f" ({bp} once)" if bp else "")).strip()
-        elif b:
-            hw = _txt(b)
-        pr = _get(pr, "tiers", "plans", "options", default=[])
-    for t in _list(pr):
-        if not isinstance(t, dict):
-            continue
-        name = _txt(_get(t, "name", "tier", "plan", "title", default=""))
-        price = _get(t, "price_kes", "monthly_kes", "price_month", "month_kes", "monthly_price", "kes_per_month", "price_monthly_kes", "monthly", "price", "amount", "kes", default=None)
-        period = _txt(_get(t, "period", "billing", "per", "unit", default=""))
-        period = {"month": "per month", "monthly": "per month", "year": "per year", "annual": "per year", "yearly": "per year"}.get(period.lower(), period)
-        if not period:
-            period = "per month" if any(k in t for k in ("monthly_kes", "price_month", "month_kes", "monthly_price", "kes_per_month", "price_monthly_kes", "monthly")) else ""
-        setup = _get(t, "setup_kes", "setup", "one_off_kes", "one_off", "setup_fee_kes", "price_once", default=None)
-        yearly = _get(t, "annual_kes", "yearly_kes", "price_annual_kes", "price_year", default=None)
-        who = _txt(_get(t, "for", "best_for", "who", "audience", "ideal_for", "summary", "description", default=""))
-        rawinc = _get(t, "includes", "features", "items", "limits", default=[])
-        inc = _split_top(rawinc) if isinstance(rawinc, str) else [_item(x)[0] if isinstance(x, dict) else _txt(x) for x in _list(rawinc)]
-        if not name:
-            continue
-        p_txt = _kes(price)
-        if isinstance(price, str) and not re.search(r"\d", price) and price.strip():
-            p_txt = price.strip()  # "On quote", "Custom"
-        tiers.append({"name": name, "price": p_txt, "num": _num(price) if p_txt and re.search(r"\d", p_txt) else None,
-                      "period": period, "setup": _kes(setup) if setup not in (None, "") else "",
-                      "yearly": _kes(yearly) if yearly not in (None, "") else "", "who": who, "inc": [x for x in inc if x],
-                      "hi": bool(_get(t, "popular", "recommended", "highlight", "featured", default=False)),
-                      "unit": bool(re.search(r"\bper\s+(?!month|year)\w+", f"{price} {period}", re.I) and not re.search(r"minimum", f"{price} {period}", re.I)),
-                      "once": bool(re.search(r"\bonce\b|one-off", period, re.I)) and not re.search(r"a month|per month|monthly", period, re.I)})
-        t_ = tiers[-1]
-        mn = re.search(r"minimum\s+(?:of\s+)?KES\s*([\d,]+)", period, re.I)
-        if mn and t_["num"]:
-            t_["num"] = float(mn.group(1).replace(",", ""))
-        if _get(t, "from", default=False) and t_["price"] and not t_["price"].lower().startswith("from"):
-            t_["price"] = "From " + t_["price"]
-    if tiers and not any(t["hi"] for t in tiers) and len(tiers) >= 3:
-        tiers[1]["hi"] = True
-    if hw:
-        note = (note + " Hardware bundle: " + hw.rstrip(".") + ".").strip()
-    return tiers, note
-
+# Pricing tiers are no longer read: no Pentarch prices are published (owner decision, Dec 2026).
 
 def _emulates(raw):
     em = _get(raw, "emulates", "modelled_on", "modeled_on", "inspired_by", "benchmark", default=None)
@@ -511,6 +463,16 @@ def _emulates(raw):
     return out if out["model"] else None
 
 
+# FAQs about what Pentarch itself charges (never published). Matched on the question.
+PRICE_FAQ = re.compile(r"^(how much (does|do|will|is)|what does .* cost|what (are|is) the (price|pricing|cost|fee)|is there a (setup|set-up) fee|how (is|are) .* (priced|billed)\b)", re.I)
+PRICE_FAQ_ANSWER = re.compile(r"numbers and pricing|our (plans|pricing)|per month on|KES\s*[\d,]+\s*(a|per)\s*month", re.I)
+
+
+def pentarch_price(q, a=""):
+    """True for a question or answer about what Pentarch charges."""
+    return bool(PRICE_FAQ.search(q.strip()) or PRICE_FAQ_ANSWER.search(a))
+
+
 def _faqs(raw):
     out = []
     for f in _list(_get(raw, "faqs", "faq", "questions", default=[])):
@@ -521,7 +483,7 @@ def _faqs(raw):
             q, a = _txt(f[0]), _txt(f[1])
         else:
             continue
-        if q and a:
+        if q and a and not pentarch_price(q, a):
             out.append((q, a))
     return out
 
@@ -579,7 +541,7 @@ def normalise(slug, raw, from_fixture=False):
     purpose = _txt(_get(raw, "one_line", "oneLine", "purpose", "short", "short_description", default="")) or tagline or _sentence(summary, 110)
     buyers = [_item(x) for x in _list(_get(raw, "target_buyers", "targetBuyers", "buyers", "audience", "who_for", "for", "customers", default=[]))]
     feats = _features(raw)
-    tiers, pnote = _pricing(raw)
+    tiers, pnote = [], ""  # no Pentarch prices are published; product.json pricing is ignored
     emu = _emulates(raw)
     faqs = _faqs(raw)
     stitle, script = _script(raw)
@@ -703,7 +665,7 @@ def library_page(prods):
     hero = f'''<section class="hero lb-hero t-paper"><div class="wrap">
 {crumb("Products")}
 <div class="lb-hg"><div><h1>The Pentarch product library</h1>
-<p class="hero-p">{n} products for Kenyan shops, clinics, schools, farms, solar installers, internet providers, couriers and programmes. Each one has a live demo or a walk-through, prices in shillings and a free first month.</p></div>
+<p class="hero-p">{n} products for Kenyan shops, clinics, schools, farms, solar installers, internet providers, couriers and programmes. Each one has a live demo or a walk-through, and a free first month.</p></div>
 <dl class="lb-stats"><div><dt>Products</dt><dd>{n}</dd></div><div><dt>Live demos</dt><dd>{live}</dd></div><div><dt>Industries</dt><dd>{sum(1 for k in counts if counts[k])}</dd></div></dl></div>
 <form class="lb-search" role="search" action="/products/" data-lb-form><label for="lb-q" class="sr">Search products</label>{ic("search")}
 <input id="lb-q" name="q" type="search" autocomplete="off" placeholder="Search, for example M-Pesa till, school fees, hotspot, courier" data-lb-q>
@@ -781,13 +743,7 @@ def product_page(p, prods):
     pts = []
     if has_demo:
         pts.append("Live demo, no sign-up")
-    if p.get("tiers"):
-        lows = _prices(p["tiers"])
-        flat_ok = any(t.get("num") and not t.get("unit") and not t.get("once") for t in p["tiers"])
-        if any(t["price"] == "Free" for t in p["tiers"]):
-            pts.append("Free plan available")
-        elif lows and flat_ok:
-            pts.append(f"From KES {min(lows):,.0f} a month")
+    pts.append("Set up and trained by our Nairobi team")
     pts.append("First month free")
     tl_parts = re.split(r"(?<=[.!?])\s+(?=[A-Z])", p["tagline"].strip(), maxsplit=1)
     if len(tl_parts) == 2 and len(p["tagline"]) > 60:
@@ -797,7 +753,7 @@ def product_page(p, prods):
     hero = f'''<section class="hero pd-hero t-white"><div class="wrap pd-hg{"" if vis else " pd-solo"}"><div class="pd-ht">
 {crumb(("Products", "/products/"), short)}<p class="hs-k pd-k">{e(name)} · {e(p.get("category") or kicker)}</p>
 <h1{" class=pd-xlong" if len(h1) > 90 else (" class=pd-long" if len(h1) > 52 else "")}>{e(h1)}</h1><p class="hero-p">{e(lede)}</p>
-<div class="btns">{demo_btn}{btn("#pricing", "Start a free month", "g", "arrow")}</div>
+<div class="btns">{demo_btn}{btn("#start", "Start a free month", "g", "arrow")}</div>
 <ul class="pd-pts">{"".join(f"<li>{ic('check')}{x}</li>" for x in pts)}</ul></div>{vis}</div></section>'''
 
     nav_items = [("overview", "Overview"), ("features", "Features")]
@@ -805,7 +761,7 @@ def product_page(p, prods):
         nav_items.append(("watch", "How it works"))
     if p.get("emulates"):
         nav_items.append(("model", "Compare"))
-    nav_items += [("pricing", "Pricing"), ("faqs", "FAQs")]
+    nav_items += [("start", "Get started"), ("faqs", "FAQs")]
     subnav = '<nav class="pd-nav" aria-label="On this page"><div class="wrap"><b>' + e(short) + '</b><ul>' + "".join(
         f'<li><a href="#{k}">{v}</a></li>' for k, v in nav_items) + f'</ul>{btn(p["demo"] if has_demo else "#demo", "Live demo" if has_demo else "Book a demo", "d", "", attrs=" data-pd-cta")}</div></nav>'
 
@@ -936,35 +892,16 @@ def product_page(p, prods):
 {f'<div class="pd-mg">{cols}</div>' if cols else ""}
 <p class="small pd-tm">Company and product names on this page belong to their owners and are used only to describe what {e(name)} is modelled on. {e(name)} is an independent product by Pentarch Systems, not affiliated with or endorsed by any of them.</p></div>''', sid="model", tone="paper", cls="sec-pdm")
 
-    # pricing
-    tiers = p.get("tiers") or []
-    pr_rows = ""
+    # getting started (no prices are shown anywhere: a written quote follows the demo)
     wa_try = wa_link(f"Hello Pentarch Systems, I would like to start a free month of {name}.")
-    for t in tiers:
-        per = f'<small>{e(t["period"])}</small>' if t["period"] and t["price"] not in ("Free",) and re.search(r"\d", t["price"]) else ""
-        extra = ""
-        if t["yearly"]:
-            extra += f'<p class="pd-py">{e(t["yearly"])} a year</p>'
-        if t["setup"]:
-            extra += f'<p class="pd-py">Set-up {e(t["setup"])} once</p>'
-        inc = "".join(f'<li>{ic("check")}<span>{e(x)}</span></li>' for x in t["inc"][:8])
-        wa_t = wa_link(f"Hello Pentarch Systems, I would like to start a free month of {name} on the {t['name']} plan.")
-        pr_rows += (f'<div class="pd-tier{" hi" if t["hi"] else ""}">{"<p class=pd-pop>Most chosen</p>" if t["hi"] else ""}<h3>{e(t["name"])}</h3>'
-                    f'{("<p class=pd-who2>" + e(_sentence(t["who"], 120)) + "</p>") if t["who"] else ""}<p class="pd-pr{" pd-prl" if len(t["price"] or "") > 16 else ""}"><b>{e(t["price"] or "On quote")}</b>{per}</p>{extra}'
-                    f'<ul>{inc}</ul><div class="pd-tb"><a class="btn {"btn-p" if t["hi"] else "btn-d"}" href="{e(wa_t)}" target="_blank" rel="noopener">{ic("wa")}Start a free month</a>'
-                    f'<a class="pd-bd" href="#demo">Book a demo</a></div></div>')
-    if not pr_rows:
-        pr_rows = (f'<div class="pd-tier hi"><h3>Priced for your set-up</h3><p class="pd-who2">A one-off set-up, then a monthly plan for support and updates. You get a written quote in shillings after the demo.</p>'
-                   f'<div class="pd-tb"><a class="btn btn-p" href="{e(wa_try)}" target="_blank" rel="noopener">{ic("wa")}Start a free month</a><a class="pd-bd" href="#demo">Book a demo</a></div></div>')
-    pn = p.get("pnote") or ""
-    hw = "Prices are in Kenya shillings."
-    if not re.search(r"free (month|trial)|one-month|first month|month free|months? free", pn, re.I):
-        hw += " The first month is free on every plan."
-    if p["type"] in ("system", "device") and not re.search(r"hardware|bundle|printer", pn, re.I):
-        hw += " Use your own devices, or ask about a hardware bundle we supply and set up."
-    pr_s = section(head("Pricing", "Start free for a month, then pay monthly. No contract and no card needed to begin.", "plans") +
-                   f'<div class="pd-tiers n{min(len(tiers), 4) or 1}">{pr_rows}</div><p class="small pd-hw">{e(hw)}{(" " + e(pn)) if pn else ""} Talk to us on <a href="{WA}" target="_blank" rel="noopener">WhatsApp {PHONE}</a> or <a href="mailto:{MAIL}">{MAIL}</a>.</p>',
-                   sid="pricing", tone="white", cls="sec-pdp")
+    hwline = " Use your own devices, or ask about a hardware bundle we supply and set up." if p["type"] in ("system", "device") else ""
+    pr_s = section(head("Getting started", f"Try {short} for a month before you decide. No contract and no card needed to begin.", "get started") +
+                   f'''<ol class="lb-steps pd-start"><li><b class="mono">01</b><h3>Try the demo</h3><p>{"Open the live demo with sample Kenyan data, or ask us for a walk-through." if has_demo else "Ask us for a walk-through with sample data."}</p></li>
+<li><b class="mono">02</b><h3>Start a free month</h3><p>We set {e(short)} up with your own details and train your team. The first month is free.</p></li>
+<li><b class="mono">03</b><h3>Get a written quote</h3><p>After the demo you receive a written quote in shillings for your set-up and support plan.{e(hwline)}</p></li></ol>
+<div class="btns"><a class="btn btn-p" href="{e(wa_try)}" target="_blank" rel="noopener">{ic("wa")}Start a free month</a>{btn("#demo", "Book a demo", "g", "cal")}</div>
+<p class="small pd-hw">Talk to us on <a href="{WA}" target="_blank" rel="noopener">WhatsApp {PHONE}</a> or <a href="mailto:{MAIL}">{MAIL}</a>.</p>''',
+                   sid="start", tone="white", cls="sec-pdp")
 
     # FAQs
     fq = list(p.get("faqs") or [])
@@ -1016,17 +953,11 @@ def page_meta(p):
 
 
 def jsonld(p, img_url):
-    tiers = p.get("tiers") or []
-    nums = _prices(tiers)
     d = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": p["name"],
          "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser; Windows, macOS, Android",
          "description": _sentence(p["summary"], 300), "url": SITE + p["page"], "image": img_url,
          "publisher": {"@type": "Organization", "name": "Pentarch Systems Solutions", "url": SITE + "/"},
          "countriesSupported": "KE", "inLanguage": "en-GB"}
-    if nums:
-        d["offers"] = {"@type": "AggregateOffer", "priceCurrency": "KES", "lowPrice": f"{min(nums):.0f}", "highPrice": f"{max(nums):.0f}", "offerCount": str(len(nums))}
-    else:
-        d["offers"] = {"@type": "Offer", "priceCurrency": "KES", "price": "0", "description": "First month free; a written quote after the demo"}
     if p.get("demo"):
         d["sameAs"] = [SITE + p["demo"]] if p["demo"].startswith("/") else [p["demo"]]
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

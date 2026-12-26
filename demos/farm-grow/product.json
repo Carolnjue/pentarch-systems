@@ -1,129 +1,112 @@
 {
- "name": "Pentarch FarmGate Grow",
- "slug": "farm-grow",
- "tagline": "Sell the set-up, not just the vegetables.",
- "summary": "A small offer page for farms that want to help others start: greenhouse, net-house and open-field solar-drip packages with sourced indicative prices, day-rate booking for agronomists, technicians and trained farm hands, a site-assessment request, and a return calculator that shows sales, profit and payback month by month. Bookings and requests go into the FarmGate back office.",
- "target_buyers": [
-  "Solar companies selling irrigation, such as Dynamic Smart Systems",
-  "Successful farms adding a training and set-up line",
-  "Agri-input dealers and greenhouse installers",
-  "NGO and county programmes placing greenhouses with youth and women's groups"
- ],
- "feature_groups": [
-  {
-   "name": "Packages",
-   "features": [
-    "Four packages with what is included",
-    "Indicative KES ranges with the source of each figure",
-    "Estimates labelled as estimates",
-    "Links to the calculator and assessment from each package"
-   ]
+  "name": "Pentarch FarmGate Grow",
+  "slug": "farm-grow",
+  "tagline": "Sell the set-up, not just the vegetables.",
+  "summary": "A small offer page for farms that want to help others start: greenhouse, net-house and open-field solar-drip packages with sourced indicative prices, day-rate booking for agronomists, technicians and trained farm hands, a site-assessment request, and a return calculator that shows sales, profit and payback month by month. Bookings and requests go into the FarmGate back office.",
+  "target_buyers": [
+    "Solar companies selling irrigation, such as Dynamic Smart Systems",
+    "Successful farms adding a training and set-up line",
+    "Agri-input dealers and greenhouse installers",
+    "NGO and county programmes placing greenhouses with youth and women's groups"
+  ],
+  "feature_groups": [
+    {
+      "name": "Packages",
+      "features": [
+        "Four packages with what is included",
+        "Indicative KES ranges with the source of each figure",
+        "Estimates labelled as estimates",
+        "Links to the calculator and assessment from each package"
+      ]
+    },
+    {
+      "name": "People",
+      "features": [
+        "Agronomist, greenhouse technician, irrigation and solar technician, trained farm hand",
+        "Day rates with a live booking total",
+        "Requests saved to the back office enquiries inbox"
+      ]
+    },
+    {
+      "name": "Return calculator",
+      "features": [
+        "Plants, yield, price, cycles, costs and losses all editable",
+        "Honest defaults from published Kenyan budgets",
+        "24-month cumulative cash chart with payback month",
+        "Clear note that it is a planning aid, not a promise"
+      ]
+    },
+    {
+      "name": "Site assessment",
+      "features": [
+        "Land, water source, power and budget captured",
+        "Proposed fee credited against a package",
+        "Confirmation with what to prepare for the visit"
+      ]
+    }
+  ],
+  "emulates": {
+    "company": "SunCulture's product pages and instalment offer, plus a services marketplace booking flow",
+    "simplified": "No online payment for packages; a site visit fixes the quote.",
+    "added": "Return calculator, workforce booking and an optional offtake promise that links growers back to the shop.",
+    "improved_for_kenya": "KES pricing from Kenyan suppliers, bank horticulture-loan paperwork, county and water-source fields."
   },
-  {
-   "name": "People",
-   "features": [
-    "Agronomist, greenhouse technician, irrigation and solar technician, trained farm hand",
-    "Day rates with a live booking total",
-    "Requests saved to the back office enquiries inbox"
-   ]
-  },
-  {
-   "name": "Return calculator",
-   "features": [
-    "Plants, yield, price, cycles, costs and losses all editable",
-    "Honest defaults from published Kenyan budgets",
-    "24-month cumulative cash chart with payback month",
-    "Clear note that it is a planning aid, not a promise"
-   ]
-  },
-  {
-   "name": "Site assessment",
-   "features": [
-    "Land, water source, power and budget captured",
-    "Proposed fee credited against a package",
-    "Confirmation with what to prepare for the visit"
-   ]
-  }
- ],
- "pricing": [
-  {
-   "tier": "Add-on to FarmGate Storefront",
-   "setup_kes": 45000,
-   "monthly_kes": 2000,
-   "includes": "Grow page, booking and assessment forms, calculator, enquiries inbox",
-   "reasoning": "Small extra: shares the shop's brand, chrome and back office."
-  },
-  {
-   "tier": "Standalone",
-   "setup_kes": 95000,
-   "monthly_kes": 3500,
-   "includes": "Grow page as its own site with the enquiries inbox",
-   "reasoning": "For installers without a produce shop."
-  }
- ],
- "pricing_notes": "Prices shown to visitors are indicative and must be confirmed with current supplier quotes before publishing.",
- "emulates": {
-  "company": "SunCulture's product pages and instalment offer, plus a services marketplace booking flow",
-  "simplified": "No online payment for packages; a site visit fixes the quote.",
-  "added": "Return calculator, workforce booking and an optional offtake promise that links growers back to the shop.",
-  "improved_for_kenya": "KES pricing from Kenyan suppliers, bank horticulture-loan paperwork, county and water-source fields."
- },
- "faqs": [
-  {
-   "q": "Are the prices final?",
-   "a": "No. They are indicative ranges from published Kenyan supplier lists in December 2026. A site visit fixes the quote."
-  },
-  {
-   "q": "Can I pay in instalments?",
-   "a": "Solar pumps are available on supplier instalment plans, and we prepare papers for bank horticulture loans."
-  },
-  {
-   "q": "Who are the trained farm hands?",
-   "a": "People trained on the farm's own beds in planting, pruning, harvesting and record keeping, placed by the day or for a season."
-  },
-  {
-   "q": "Will you buy my produce?",
-   "a": "Optionally, grade-A crop at an agreed price, once it passes the spray-log and quality checks."
-  },
-  {
-   "q": "How accurate is the calculator?",
-   "a": "It is a simple model. Yields depend on management and pests, and prices move: Kenyan tomato prices swung 45% in 2026."
-  },
-  {
-   "q": "How long does installation take?",
-   "a": "Two to seven days for most packages, after the site assessment."
-  }
- ],
- "video_script": [
-  {
-   "t": "0-8s",
-   "shot": "Hero: grower in a greenhouse; card 'Grow like we do. We'll set you up.'"
-  },
-  {
-   "t": "8-22s",
-   "shot": "Packages: hover each, show the source line under the price."
-  },
-  {
-   "t": "22-36s",
-   "shot": "Book a person: choose agronomist, two days, total updates."
-  },
-  {
-   "t": "36-58s",
-   "shot": "Return calculator: switch to two-house unit, change price from 80 to 100 KES; payback month moves earlier on the chart."
-  },
-  {
-   "t": "58-72s",
-   "shot": "Site assessment form filled, confirmation modal."
-  },
-  {
-   "t": "72-80s",
-   "shot": "Back office Enquiries inbox shows the new requests. End card: 'Pentarch FarmGate Grow, by Pentarch Systems'."
-  }
- ],
- "screenshots": [
-  "shots/grow-1440.png",
-  "shots/grow-390.png",
-  "shots/grow-roi-1440.png",
-  "shots/grow-booking-390.png"
- ]
+  "faqs": [
+    {
+      "q": "Are the prices final?",
+      "a": "No. They are indicative ranges from published Kenyan supplier lists in December 2026. A site visit fixes the quote."
+    },
+    {
+      "q": "Can I pay in instalments?",
+      "a": "Solar pumps are available on supplier instalment plans, and we prepare papers for bank horticulture loans."
+    },
+    {
+      "q": "Who are the trained farm hands?",
+      "a": "People trained on the farm's own beds in planting, pruning, harvesting and record keeping, placed by the day or for a season."
+    },
+    {
+      "q": "Will you buy my produce?",
+      "a": "Optionally, grade-A crop at an agreed price, once it passes the spray-log and quality checks."
+    },
+    {
+      "q": "How accurate is the calculator?",
+      "a": "It is a simple model. Yields depend on management and pests, and prices move: Kenyan tomato prices swung 45% in 2026."
+    },
+    {
+      "q": "How long does installation take?",
+      "a": "Two to seven days for most packages, after the site assessment."
+    }
+  ],
+  "video_script": [
+    {
+      "t": "0-8s",
+      "shot": "Hero: grower in a greenhouse; card 'Grow like we do. We'll set you up.'"
+    },
+    {
+      "t": "8-22s",
+      "shot": "Packages: hover each, show the source line under the price."
+    },
+    {
+      "t": "22-36s",
+      "shot": "Book a person: choose agronomist, two days, total updates."
+    },
+    {
+      "t": "36-58s",
+      "shot": "Return calculator: switch to two-house unit, change price from 80 to 100 KES; payback month moves earlier on the chart."
+    },
+    {
+      "t": "58-72s",
+      "shot": "Site assessment form filled, confirmation modal."
+    },
+    {
+      "t": "72-80s",
+      "shot": "Back office Enquiries inbox shows the new requests. End card: 'Pentarch FarmGate Grow, by Pentarch Systems'."
+    }
+  ],
+  "screenshots": [
+    "shots/grow-1440.png",
+    "shots/grow-390.png",
+    "shots/grow-roi-1440.png",
+    "shots/grow-booking-390.png"
+  ]
 }

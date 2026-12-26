@@ -81,57 +81,6 @@
       ]
     }
   ],
-  "pricing": {
-    "currency": "KES",
-    "billing": "Monthly, VAT exclusive. One-month free trial; no card needed.",
-    "tiers": [
-      {
-        "name": "Mwanzo",
-        "price": 0,
-        "period": "month",
-        "includes": [
-          "1 user",
-          "Up to 40 transactions a month",
-          "Cashbook, invoices and receipts",
-          "Basic reports"
-        ]
-      },
-      {
-        "name": "Biashara",
-        "price": 990,
-        "period": "month",
-        "includes": [
-          "3 users, unlimited transactions",
-          "VAT summary and eTIMS references",
-          "Bank and M-Pesa reconciliation",
-          "Project codes and budgets"
-        ],
-        "highlight": true
-      },
-      {
-        "name": "Shirika (NGO and chama)",
-        "price": 1490,
-        "period": "month",
-        "includes": [
-          "5 users",
-          "Donor codes with budget versus actual and donor workbooks",
-          "Chama members, contributions, loans and statements",
-          "Board-ready reports"
-        ]
-      },
-      {
-        "name": "Accountant",
-        "price": 4900,
-        "period": "month",
-        "includes": [
-          "Up to 20 client organisations",
-          "Switch between clients in one login",
-          "All Shirika features"
-        ]
-      }
-    ],
-    "reasoning": "A free tier lets a kiosk or a new chama start without risk. Biashara is priced below a single bundle of airtime and data per week, which is the comparison small traders make, and below the cost of an hour of a bookkeeper's time. NGOs and chamas pay a little more because budgets, donor reports and loan books replace hours of spreadsheet work before every board or AGM. The accountant plan is priced per firm so bookkeepers can serve many small clients profitably."
-  },
   "emulates": {
     "company": "Zoho Books and Wave, with a cashbook first approach like many Kenyan bookkeepers use",
     "simplified": [

@@ -207,7 +207,7 @@ V.analytics=function(el){
 /* ---------- Settings & help ---------- */
 V.settings=function(el){
   const b=biz();
-  el.innerHTML=`<div class="page-h"><div class="t"><h1>Settings and help</h1><p>Business details, handover rules, channels and plan.</p></div></div>
+  el.innerHTML=`<div class="page-h"><div class="t"><h1>Settings and help</h1><p>Business details, handover rules and channels.</p></div></div>
   <div class="grid2"><div class="panel"><div class="panel-h"><h3>Business profile</h3></div><div class="panel-b stack">
    <label class="f">Business name<input type="text" id="bn" value="${esc(b.name)}"></label>
    <label class="f">Location shown to customers<input type="text" id="bl" value="${esc(b.location)}"></label>
@@ -220,7 +220,7 @@ V.settings=function(el){
    <label class="f">Trigger words <small>Comma-separated. Any of these hands the chat to your team.</small><textarea id="hk" rows="3">${esc(b.handover.keywords.join(', '))}</textarea></label>
    <div class="grid2"><label class="f">Hand over after unclear messages<select id="hm">${[1,2,3].map(n=>`<option ${b.handover.maxFallbacks===n?'selected':''}>${n}</option>`).join('')}</select></label><label class="f">Answer only when match is at least<select id="ht">${[[0.25,'Loose (0.25)'],[0.34,'Balanced (0.34)'],[0.45,'Strict (0.45)']].map(([v,l])=>`<option value="${v}" ${b.handover.threshold===v?'selected':''}>${l}</option>`).join('')}</select></label></div></div></div>
    <div class="panel"><div class="panel-h"><h3>Channels</h3></div><div class="panel-b"><dl class="kv"><dt>WhatsApp</dt><dd>${esc(b.phone)} <span class="demo-tag">demo</span></dd><dt>M-Pesa</dt><dd>Daraja payment request to till ${esc(b.till)} <span class="demo-tag">demo</span></dd><dt>SMS fallback</dt><dd>Order confirmations by SMS <span class="demo-tag">demo</span></dd></dl><p class="small muted" style="margin:10px 0 0">From October 2026 Meta bills each business reply (reported at about KES 0.52). Pentarch passes it through at cost.</p></div></div>
-   <div class="panel"><div class="panel-h"><h3>Plan</h3></div><div class="panel-b"><dl class="kv"><dt>Plan</dt><dd>Biashara · KES 8,500 per month</dd><dt>Includes</dt><dd>3,000 replies, orders and M-Pesa, 3 staff seats</dd><dt>Trial</dt><dd>One month free</dd></dl></div></div></div></div>
+</div></div>
   <div class="row" style="margin-top:16px"><button class="btn primary" id="sv">Save settings</button><span class="spacer"></span><button class="btn" id="tour">Restart tour</button><button class="btn" id="th">${S.settings.theme==='dark'?'Light mode':'Dark mode'}</button><button class="btn" id="rs">${ic('reset')}Reset demo data</button><button class="btn danger" id="em">Clear sample conversations</button></div>`;
   $('#sv').onclick=()=>{const name=$('#bn').value.trim();if(!name){toast('Business name is required.');return}
     Object.assign(b,{name,location:$('#bl').value.trim(),greeting:$('#bg').value.trim(),staff:$('#bs').value.trim()||'our team',till:$('#bt').value.trim(),hours:{wk:$('#h1').value,sat:$('#h2').value,sun:$('#h3').value}});

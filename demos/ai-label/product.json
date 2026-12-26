@@ -1,199 +1,181 @@
 {
- "name": "Pentarch Label",
- "slug": "ai-label",
- "tagline": "Labelling and evaluation for Kenyan-language AI data, with quality and fair pay built in.",
- "summary": "Pentarch Label is the workbench Pentarch Systems uses to run data projects for AI teams: Swahili and Sheng text classification, named entities, image boxes, audio transcription and pairwise preference ranking for RLHF. Every task flows through a queue, a reviewer check and an agreement score, and every hour an annotator works is paid at a guaranteed floor in KES. Clients see progress, quality and cost on their own dashboard and download data as JSONL, CSV or an Excel QA report.",
- "target_buyers": [
-  "AI teams building Swahili and Kenyan-language models (health, fintech, agriculture, telco)",
-  "Research groups and grant-funded dataset projects (Lacuna, LINGUA Africa, Masakhane)",
-  "Data vendors subcontracting Kenyan-language work",
-  "Universities running annotation for theses and benchmarks"
- ],
- "feature_groups": [
-  {
-   "name": "Five task types",
-   "features": [
-    "Text classification with keyboard shortcuts",
-    "Named-entity spans by drag or tap",
-    "Image bounding boxes with classes",
-    "Audio transcription with speed control, replay and tags",
-    "Pairwise preference ranking with rubric and written reason"
-   ]
+  "name": "Pentarch Label",
+  "slug": "ai-label",
+  "tagline": "Labelling and evaluation for Kenyan-language AI data, with quality and fair pay built in.",
+  "summary": "Pentarch Label is the workbench Pentarch Systems uses to run data projects for AI teams: Swahili and Sheng text classification, named entities, image boxes, audio transcription and pairwise preference ranking for RLHF. Every task flows through a queue, a reviewer check and an agreement score, and every hour an annotator works is paid at a guaranteed floor in KES. Clients see progress, quality and cost on their own dashboard and download data as JSONL, CSV or an Excel QA report.",
+  "target_buyers": [
+    "AI teams building Swahili and Kenyan-language models (health, fintech, agriculture, telco)",
+    "Research groups and grant-funded dataset projects (Lacuna, LINGUA Africa, Masakhane)",
+    "Data vendors subcontracting Kenyan-language work",
+    "Universities running annotation for theses and benchmarks"
+  ],
+  "feature_groups": [
+    {
+      "name": "Five task types",
+      "features": [
+        "Text classification with keyboard shortcuts",
+        "Named-entity spans by drag or tap",
+        "Image bounding boxes with classes",
+        "Audio transcription with speed control, replay and tags",
+        "Pairwise preference ranking with rubric and written reason"
+      ]
+    },
+    {
+      "name": "Quality",
+      "features": [
+        "Configurable overlap per task",
+        "Reviewer queue sorted by disagreement",
+        "Accept, return with note, or correct",
+        "Gold answers and accuracy per annotator",
+        "Cohen's κ, span F1, box IoU and WER"
+      ]
+    },
+    {
+      "name": "Fair pay",
+      "features": [
+        "Piece rate per task with a guaranteed hourly floor",
+        "Time logged per task",
+        "Floor top-ups calculated automatically",
+        "M-Pesa payout run (simulated in the demo)",
+        "Pay statements and payroll export to Excel"
+      ]
+    },
+    {
+      "name": "Clients",
+      "features": [
+        "Client dashboard with progress, agreement and billing",
+        "Read-only agreement reports with anonymised annotators",
+        "Exports: JSONL, CSV, RLHF pairs, Excel QA report with formulas"
+      ]
+    },
+    {
+      "name": "Operations",
+      "features": [
+        "Projects with guidelines, labels, due dates and rates",
+        "Import text, CSV, images and audio",
+        "Workers with languages, counties and M-Pesa numbers",
+        "Four roles: operations lead, reviewer, annotator, client"
+      ]
+    }
+  ],
+  "emulates": {
+    "company": "Label Studio (HumanSignal) and Scale Rapid",
+    "simplified": "No ML-assisted pre-labelling backend or plugin system in the demo; one workspace.",
+    "added": "Worker pay tracking in KES with an hourly floor, M-Pesa payouts, Swahili and Sheng sample projects, RLHF pair export, client billing view.",
+    "improved_for_kenya": "Works on phones and low bandwidth, Kenyan phone validation, language skills per worker, worker-rights notice on every earnings screen."
   },
-  {
-   "name": "Quality",
-   "features": [
-    "Configurable overlap per task",
-    "Reviewer queue sorted by disagreement",
-    "Accept, return with note, or correct",
-    "Gold answers and accuracy per annotator",
-    "Cohen's κ, span F1, box IoU and WER"
-   ]
-  },
-  {
-   "name": "Fair pay",
-   "features": [
-    "Piece rate per task with a guaranteed hourly floor",
-    "Time logged per task",
-    "Floor top-ups calculated automatically",
-    "M-Pesa payout run (simulated in the demo)",
-    "Pay statements and payroll export to Excel"
-   ]
-  },
-  {
-   "name": "Clients",
-   "features": [
-    "Client dashboard with progress, agreement and billing",
-    "Read-only agreement reports with anonymised annotators",
-    "Exports: JSONL, CSV, RLHF pairs, Excel QA report with formulas"
-   ]
-  },
-  {
-   "name": "Operations",
-   "features": [
-    "Projects with guidelines, labels, due dates and rates",
-    "Import text, CSV, images and audio",
-    "Workers with languages, counties and M-Pesa numbers",
-    "Four roles: operations lead, reviewer, annotator, client"
-   ]
-  }
- ],
- "pricing": [
-  {
-   "tier": "Managed service",
-   "price": "From KES 14 per classified item, KES 18,000 per transcribed Swahili audio hour",
-   "notes": "Pentarch runs the work with its own trained team; the workbench is included."
-  },
-  {
-   "tier": "Team licence",
-   "price": "KES 12,000 per month for up to 15 workers, then KES 600 per worker",
-   "notes": "For universities and NGOs running their own annotators. Priced under Label Studio Starter Cloud (about USD 99 a month for 12 users) for Kenyan budgets."
-  },
-  {
-   "tier": "Enterprise",
-   "price": "Quoted",
-   "notes": "On-premise install, single sign-on, audit logs and data residency in Kenya."
-  }
- ],
- "pricing_reasoning": "Most revenue comes from managed data work, so the licence is priced to win university and NGO teams and bring them to Pentarch services. Managed prices are built bottom-up from a KES 350 hourly floor, two-person overlap and review time.",
- "emulates": {
-  "company": "Label Studio (HumanSignal) and Scale Rapid",
-  "simplified": "No ML-assisted pre-labelling backend or plugin system in the demo; one workspace.",
-  "added": "Worker pay tracking in KES with an hourly floor, M-Pesa payouts, Swahili and Sheng sample projects, RLHF pair export, client billing view.",
-  "improved_for_kenya": "Works on phones and low bandwidth, Kenyan phone validation, language skills per worker, worker-rights notice on every earnings screen."
- },
- "faqs": [
-  {
-   "q": "Is the demo data real?",
-   "a": "No. Clients, workers, texts and payments are fictional samples, and the audio clips are synthetic voices. Reset or empty the workspace from Help and settings."
-  },
-  {
-   "q": "Are M-Pesa payouts real?",
-   "a": "Not in the demo. The payout run simulates an M-Pesa B2C bulk payment. The live product connects to Daraja under Pentarch's own paybill."
-  },
-  {
-   "q": "How is agreement measured?",
-   "a": "Two independent annotators label each task. Classification and preference use Cohen's κ, entities use span F1, boxes use matched IoU and transcription uses word error rate."
-  },
-  {
-   "q": "How do you make sure workers are paid fairly?",
-   "a": "Each task has a piece rate, and every logged hour is paid at no less than the floor (KES 350 in the demo). Returned tasks still count their time towards the floor."
-  },
-  {
-   "q": "Do you take content moderation work?",
-   "a": "No graphic or violent content. Projects with sensitive text are opt-in, time-limited and supported."
-  },
-  {
-   "q": "What export formats are supported?",
-   "a": "JSONL, CSV, RLHF preference pairs (prompt, chosen, rejected) and an Excel QA report with live formulas."
-  },
-  {
-   "q": "Where is data stored?",
-   "a": "In the demo, only in your browser. The live product stores data on Pentarch servers with role-based access and deletion logs, and Pentarch is registering with the ODPC."
-  }
- ],
- "video_script": [
-  {
-   "shot": 1,
-   "seconds": "0–8",
-   "visual": "Overview dashboard, cursor moves over the KPI row",
-   "voiceover": "Pentarch Label runs AI data projects in Kenyan languages, from Swahili customer messages to voice clips."
-  },
-  {
-   "shot": 2,
-   "seconds": "8–20",
-   "visual": "Annotator view: classify a Sheng message with key 1, then mark entities by dragging across 'Benki Kuu ya Kenya'",
-   "voiceover": "Annotators get the next task automatically, with the guidelines beside it."
-  },
-  {
-   "shot": 3,
-   "seconds": "20–30",
-   "visual": "Draw a box on the shelf image; play an audio clip at 0.75 speed and type the transcript",
-   "voiceover": "Images, audio and preference ranking work the same way, on a laptop or a phone."
-  },
-  {
-   "shot": 4,
-   "seconds": "30–42",
-   "visual": "Reviewer opens the lowest-agreement task, compares two labels, returns one with a note",
-   "voiceover": "Reviewers see disagreements first, and every decision is explained."
-  },
-  {
-   "shot": 5,
-   "seconds": "42–52",
-   "visual": "Agreement page: κ 0.76, confusion matrix",
-   "voiceover": "Clients get agreement scores they can trust: κ, span F1, IoU and word error rate."
-  },
-  {
-   "shot": 6,
-   "seconds": "52–64",
-   "visual": "Workforce page: floor top-up highlighted, run payout with M-Pesa refs appearing",
-   "voiceover": "And every hour worked is paid at a guaranteed floor, by M-Pesa, every two weeks."
-  },
-  {
-   "shot": 7,
-   "seconds": "64–75",
-   "visual": "Exports: JSONL preview of RLHF pairs, download",
-   "voiceover": "Download clean data as JSONL, CSV or an Excel QA report. Pentarch Label, by Pentarch Systems."
-  }
- ],
- "screenshots": [
-  "agreement-1440.png",
-  "agreement-390.png",
-  "client-dashboard-1440.png",
-  "client-dashboard-390.png",
-  "earnings-1440.png",
-  "earnings-390.png",
-  "exports-1440.png",
-  "exports-390.png",
-  "label-audio-1440.png",
-  "label-audio-390.png",
-  "label-boxes-1440.png",
-  "label-boxes-390.png",
-  "label-classify-1440.png",
-  "label-classify-390.png",
-  "label-ner-1440.png",
-  "label-ner-390.png",
-  "label-preference-1440.png",
-  "label-preference-390.png",
-  "new-project-1440.png",
-  "overview-1440.png",
-  "overview-390.png",
-  "overview-dark-1440.png",
-  "overview-dark-390.png",
-  "payout-1440.png",
-  "project-1440.png",
-  "project-390.png",
-  "project-sla-1440.png",
-  "project-sla-390.png",
-  "projects-1440.png",
-  "projects-390.png",
-  "review-item-1440.png",
-  "review-item-390.png",
-  "review-queue-1440.png",
-  "review-queue-390.png",
-  "tour-1440.png",
-  "tour-390.png",
-  "workforce-1440.png",
-  "workforce-390.png"
- ]
+  "faqs": [
+    {
+      "q": "Is the demo data real?",
+      "a": "No. Clients, workers, texts and payments are fictional samples, and the audio clips are synthetic voices. Reset or empty the workspace from Help and settings."
+    },
+    {
+      "q": "Are M-Pesa payouts real?",
+      "a": "Not in the demo. The payout run simulates an M-Pesa B2C bulk payment. The live product connects to Daraja under Pentarch's own paybill."
+    },
+    {
+      "q": "How is agreement measured?",
+      "a": "Two independent annotators label each task. Classification and preference use Cohen's κ, entities use span F1, boxes use matched IoU and transcription uses word error rate."
+    },
+    {
+      "q": "How do you make sure workers are paid fairly?",
+      "a": "Each task has a piece rate, and every logged hour is paid at no less than the floor (KES 350 in the demo). Returned tasks still count their time towards the floor."
+    },
+    {
+      "q": "Do you take content moderation work?",
+      "a": "No graphic or violent content. Projects with sensitive text are opt-in, time-limited and supported."
+    },
+    {
+      "q": "What export formats are supported?",
+      "a": "JSONL, CSV, RLHF preference pairs (prompt, chosen, rejected) and an Excel QA report with live formulas."
+    },
+    {
+      "q": "Where is data stored?",
+      "a": "In the demo, only in your browser. The live product stores data on Pentarch servers with role-based access and deletion logs, and Pentarch is registering with the ODPC."
+    }
+  ],
+  "video_script": [
+    {
+      "shot": 1,
+      "seconds": "0–8",
+      "visual": "Overview dashboard, cursor moves over the KPI row",
+      "voiceover": "Pentarch Label runs AI data projects in Kenyan languages, from Swahili customer messages to voice clips."
+    },
+    {
+      "shot": 2,
+      "seconds": "8–20",
+      "visual": "Annotator view: classify a Sheng message with key 1, then mark entities by dragging across 'Benki Kuu ya Kenya'",
+      "voiceover": "Annotators get the next task automatically, with the guidelines beside it."
+    },
+    {
+      "shot": 3,
+      "seconds": "20–30",
+      "visual": "Draw a box on the shelf image; play an audio clip at 0.75 speed and type the transcript",
+      "voiceover": "Images, audio and preference ranking work the same way, on a laptop or a phone."
+    },
+    {
+      "shot": 4,
+      "seconds": "30–42",
+      "visual": "Reviewer opens the lowest-agreement task, compares two labels, returns one with a note",
+      "voiceover": "Reviewers see disagreements first, and every decision is explained."
+    },
+    {
+      "shot": 5,
+      "seconds": "42–52",
+      "visual": "Agreement page: κ 0.76, confusion matrix",
+      "voiceover": "Clients get agreement scores they can trust: κ, span F1, IoU and word error rate."
+    },
+    {
+      "shot": 6,
+      "seconds": "52–64",
+      "visual": "Workforce page: floor top-up highlighted, run payout with M-Pesa refs appearing",
+      "voiceover": "And every hour worked is paid at a guaranteed floor, by M-Pesa, every two weeks."
+    },
+    {
+      "shot": 7,
+      "seconds": "64–75",
+      "visual": "Exports: JSONL preview of RLHF pairs, download",
+      "voiceover": "Download clean data as JSONL, CSV or an Excel QA report. Pentarch Label, by Pentarch Systems."
+    }
+  ],
+  "screenshots": [
+    "agreement-1440.png",
+    "agreement-390.png",
+    "client-dashboard-1440.png",
+    "client-dashboard-390.png",
+    "earnings-1440.png",
+    "earnings-390.png",
+    "exports-1440.png",
+    "exports-390.png",
+    "label-audio-1440.png",
+    "label-audio-390.png",
+    "label-boxes-1440.png",
+    "label-boxes-390.png",
+    "label-classify-1440.png",
+    "label-classify-390.png",
+    "label-ner-1440.png",
+    "label-ner-390.png",
+    "label-preference-1440.png",
+    "label-preference-390.png",
+    "new-project-1440.png",
+    "overview-1440.png",
+    "overview-390.png",
+    "overview-dark-1440.png",
+    "overview-dark-390.png",
+    "payout-1440.png",
+    "project-1440.png",
+    "project-390.png",
+    "project-sla-1440.png",
+    "project-sla-390.png",
+    "projects-1440.png",
+    "projects-390.png",
+    "review-item-1440.png",
+    "review-item-390.png",
+    "review-queue-1440.png",
+    "review-queue-390.png",
+    "tour-1440.png",
+    "tour-390.png",
+    "workforce-1440.png",
+    "workforce-390.png"
+  ]
 }

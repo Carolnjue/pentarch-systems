@@ -68,47 +68,6 @@
       ]
     }
   ],
-  "pricing": {
-    "currency": "KES",
-    "trial": "One month free for up to 3 agents. Numbers and call minutes are billed at the carrier's rate plus a small handling fee.",
-    "tiers": [
-      {
-        "name": "Team",
-        "price": "KES 1,800 per agent a month",
-        "for": "2 to 10 agents on one number",
-        "includes": [
-          "IVR and ring groups",
-          "Softphone and call log",
-          "Call backs",
-          "Wallboard"
-        ]
-      },
-      {
-        "name": "Plus",
-        "price": "KES 2,900 per agent a month",
-        "for": "Support teams that also chat",
-        "includes": [
-          "Everything in Team",
-          "WhatsApp and SMS inbox",
-          "Tickets and CSAT",
-          "Recordings kept 12 months",
-          "Excel reports"
-        ]
-      },
-      {
-        "name": "Centre",
-        "price": "From KES 2,400 per agent a month (20+ agents)",
-        "for": "Outsourced centres serving several clients",
-        "includes": [
-          "Everything in Plus",
-          "Several companies, numbers and IVRs",
-          "Supervisor roles and API",
-          "Desk-phone and headset bundles"
-        ]
-      }
-    ],
-    "reasoning": "Line costs in Kenya are fixed by carriers (indicatively KES 2,000 a month for a regular number, KES 15,000 for toll-free, KES 2.50 a minute outbound, excluding VAT), so the platform is priced per seat in shillings, well below international per-user tools billed in US dollars. Team covers voice only; Plus adds the WhatsApp inbox and tickets that most Kenyan support teams need; Centre gives volume pricing for outsourced support companies."
-  },
   "emulates": {
     "company": "Aircall (softphone, ring groups, wallboard), with Freshdesk as the reference for tickets and the inbox",
     "simplified": [
@@ -151,10 +110,6 @@
     {
       "q": "Does WhatsApp work with our current number?",
       "a": "WhatsApp Business Platform needs a number registered to it; we help with verification. It is simulated in this demo."
-    },
-    {
-      "q": "How much will calls cost?",
-      "a": "Use the estimator on Numbers and pricing. Figures are indicative carrier rates; we confirm a quote before you commit."
     },
     {
       "q": "Can a support company run several clients?",
@@ -207,7 +162,7 @@
     {
       "shot": 7,
       "seconds": "56–66",
-      "screen": "Numbers and pricing",
+      "screen": "Numbers",
       "action": "Switch the estimator from regular to toll-free; total updates.",
       "voiceover": "Choose a Kenyan number and know the monthly cost up front."
     },

@@ -73,54 +73,6 @@
       ]
     }
   ],
-  "pricing": {
-    "currency": "KES",
-    "billing": "Monthly subscription, VAT exclusive. Includes a one-month free trial. Set-up is free on your own devices, or you can buy a hardware bundle.",
-    "tiers": [
-      {
-        "name": "Starter",
-        "price_month": 4500,
-        "for": "Up to 5 riders, 1 branch and 1,500 parcels a month",
-        "includes": [
-          "Booking with labels and waybills",
-          "Dispatch board and live map",
-          "Rider app with OTP, photo and signature",
-          "Public tracking",
-          "SMS at pass-through cost"
-        ]
-      },
-      {
-        "name": "Business",
-        "price_month": 12500,
-        "for": "Up to 25 riders, 5 branches and 8,000 parcels a month",
-        "includes": [
-          "Everything in Starter",
-          "COD reconciliation and merchant payouts",
-          "Business accounts with monthly invoicing",
-          "Auto-dispatch",
-          "WhatsApp notifications",
-          "Excel reports"
-        ]
-      },
-      {
-        "name": "Network",
-        "price_month": 29000,
-        "for": "Unlimited riders and branches, with upcountry linehaul",
-        "includes": [
-          "Everything in Business",
-          "Linehaul and branch-to-branch transfers",
-          "Merchant booking API",
-          "eTIMS integration",
-          "Priority support and on-site training"
-        ]
-      }
-    ],
-    "hardware_bundle": {
-      "price_once": 38000,
-      "contents": "Thermal label printer (100 × 150 mm), handheld barcode scanner, 2 rolls of labels and set-up at your counter"
-    },
-    "reasoning": "Kenyan courier operators run on thin margins and price parcels at KES 250–650 within Nairobi. We pegged Starter at roughly the margin on 30–40 parcels a month, so a 5-rider outfit recovers the fee in its first week. Business is priced below one dispatcher's monthly wage: auto-dispatch and COD reconciliation save at least that much in clerical time and cash leakage. Network targets operators with upcountry branches, who otherwise pay for international platforms in dollars per driver. Per-rider pricing from international tools (USD 15–40 per driver) is KES 2,000–5,000 a rider, so 25 riders on a foreign tool cost KES 50,000–125,000 a month against KES 12,500 here. SMS and WhatsApp are billed at cost because volumes vary widely."
-  },
   "emulates": {
     "modelled_on": [
       {

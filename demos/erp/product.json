@@ -110,58 +110,6 @@
       ]
     }
   ],
-  "pricing": {
-    "currency": "KES",
-    "billing": "Monthly per company, VAT exclusive. One-month free trial on every plan.",
-    "tiers": [
-      {
-        "name": "Essentials",
-        "price": 9900,
-        "period": "month",
-        "includes": [
-          "Accounting, Sales, Purchase and Inventory",
-          "Up to 5 users and 1 warehouse",
-          "eTIMS and M-Pesa integration set up",
-          "Email support"
-        ]
-      },
-      {
-        "name": "Business",
-        "price": 24900,
-        "period": "month",
-        "includes": [
-          "All 11 apps including Payroll, Projects and Helpdesk",
-          "Up to 15 users, 3 warehouses, payroll for up to 30 employees",
-          "Multi-currency and job costing",
-          "Phone and WhatsApp support"
-        ],
-        "highlight": true
-      },
-      {
-        "name": "Enterprise",
-        "price": 59000,
-        "period": "month",
-        "from": true,
-        "includes": [
-          "Unlimited users and warehouses",
-          "Payroll above 30 employees",
-          "Custom reports and approval rules",
-          "Named account manager and quarterly review"
-        ]
-      },
-      {
-        "name": "Set-up and migration",
-        "price": 45000,
-        "period": "once",
-        "includes": [
-          "Chart of accounts, opening balances and stock import",
-          "Two training sessions on site in Nairobi or online",
-          "Optional hardware bundle: barcode scanner, receipt printer, desktop"
-        ]
-      }
-    ],
-    "reasoning": "Flat company pricing rather than per-user fees, because Kenyan SMEs share logins when every seat is charged and then lose the audit trail. Essentials is priced below a part-time bookkeeper's monthly cost and close to what businesses already pay for separate accounting and stock apps. Business is the plan for firms that run payroll and jobs: it replaces a payroll bureau (typically KES 300 to 600 per payslip) plus an accounting subscription. Set-up is charged once because opening balances and stock migration are real work and are where most failed ERP projects go wrong."
-  },
   "emulates": {
     "company": "Odoo (Community and Enterprise apps), with ideas from Zoho One and Zoho Books",
     "simplified": [

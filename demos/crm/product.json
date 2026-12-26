@@ -74,45 +74,6 @@
       ]
     }
   ],
-  "pricing": {
-    "currency": "KES",
-    "billing": "Per user per month, VAT exclusive. One-month free trial for the whole team.",
-    "tiers": [
-      {
-        "name": "Starter",
-        "price": 900,
-        "period": "user / month",
-        "includes": [
-          "Leads, pipeline, activities and quotes",
-          "Email logging",
-          "Up to 5 users"
-        ]
-      },
-      {
-        "name": "Growth",
-        "price": 1900,
-        "period": "user / month",
-        "includes": [
-          "WhatsApp Business and bulk SMS (messages billed at cost)",
-          "Targets, leaderboard and reports",
-          "Unlimited users and pipelines"
-        ],
-        "highlight": true
-      },
-      {
-        "name": "Field sales",
-        "price": 2900,
-        "period": "user / month",
-        "includes": [
-          "Everything in Growth",
-          "Check-in visits with GPS and photos",
-          "Agent commission statements",
-          "Pentarch One sync for invoices and stock"
-        ]
-      }
-    ],
-    "reasoning": "CRM is the one product where per-user pricing is fair: value grows with each agent. Starter is priced below a single lunch per agent per week. Growth adds WhatsApp and SMS, which carry real per-message costs, so messages are passed through at cost rather than bundled with a hidden margin. Field sales adds the visit tracking that solar, insurance and distribution teams ask for."
-  },
   "emulates": {
     "company": "Zoho CRM and Pipedrive",
     "simplified": [
