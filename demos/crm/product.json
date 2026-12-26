@@ -1,0 +1,55 @@
+{
+  "slug": "crm",
+  "name": "Pentarch CRM",
+  "tagline": "Every lead followed up. Every deal on the board.",
+  "summary": "Pentarch CRM is a sales pipeline for Kenyan teams that sell by phone, WhatsApp and site visits. Leads from the website, WhatsApp click-to-chat and referrals land with the right agent, deals move across a drag-and-drop pipeline with weighted forecasts, and every call, WhatsApp, SMS and email is logged on the deal timeline. Reminders keep next steps from slipping, quotes with VAT go out as PDFs by WhatsApp or email, and monthly targets and a leaderboard show who is on pace.",
+  "targetBuyers": ["B2B sales teams of 3 to 50 people: office equipment, solar, insurance, real estate, logistics, training", "Sales managers who need to see every agent's pipeline and activity", "Businesses that sell over WhatsApp and need a record of conversations", "Companies moving from Excel trackers or a personal phone book"],
+  "featureGroups": [
+    { "name": "Leads", "features": ["Capture from web forms and WhatsApp click-to-chat (demo), with source and score", "Assign to an agent with an SMS alert (demo)", "First-contact WhatsApp in one tap", "Convert to contact, organisation and deal in one click"] },
+    { "name": "Pipeline", "features": ["Drag-and-drop board with stage probabilities and weighted totals", "Deals without a next step or gone idle are flagged", "Won and lost with reasons; reopen if a client comes back", "List view and Excel export with weighted pipeline formulas"] },
+    { "name": "Conversations", "features": ["Unified inbox for WhatsApp, SMS and email (simulated)", "Send or log messages from the deal with templates and placeholders", "Calls, meetings and notes on the same timeline", "Unread counts on the menu"] },
+    { "name": "Activities and reminders", "features": ["Calls, meetings, tasks, emails and WhatsApps scheduled with a reminder", "My day: overdue, today and coming up", "Push and SMS reminders to the agent (demo)", "Completed activities feed the leaderboard"] },
+    { "name": "Quotes", "features": ["Quotes from the price list with discounts and VAT 16%", "PDF and send by WhatsApp or email (demo)", "Accepted quotes win the deal and update its value", "Expired quotes are flagged"] },
+    { "name": "Targets and leaderboard", "features": ["Monthly targets per agent for value, deals and activities", "On-pace marker based on days gone in the month", "Leaderboard ranked by won value, deals, activities or win rate", "Funnel, forecast, lead source and lost-reason reports"] }
+  ],
+  "pricing": {
+    "currency": "KES",
+    "billing": "Per user per month, VAT exclusive. One-month free trial for the whole team.",
+    "tiers": [
+      { "name": "Starter", "price": 900, "period": "user / month", "includes": ["Leads, pipeline, activities and quotes", "Email logging", "Up to 5 users"] },
+      { "name": "Growth", "price": 1900, "period": "user / month", "includes": ["WhatsApp Business and bulk SMS (messages billed at cost)", "Targets, leaderboard and reports", "Unlimited users and pipelines"], "highlight": true },
+      { "name": "Field sales", "price": 2900, "period": "user / month", "includes": ["Everything in Growth", "Check-in visits with GPS and photos", "Agent commission statements", "Pentarch One sync for invoices and stock"] }
+    ],
+    "reasoning": "CRM is the one product where per-user pricing is fair: value grows with each agent. Starter is priced below a single lunch per agent per week. Growth adds WhatsApp and SMS, which carry real per-message costs, so messages are passed through at cost rather than bundled with a hidden margin. Field sales adds the visit tracking that solar, insurance and distribution teams ask for."
+  },
+  "emulates": {
+    "company": "Zoho CRM and Pipedrive",
+    "simplified": ["One pipeline in the demo (more in Growth)", "No marketing automation or email campaigns", "No custom modules or workflow builder"],
+    "addedForKenya": ["WhatsApp first: click-to-chat leads, templates and WhatsApp quote sending", "SMS in the Africa's Talking style with segment count and sender ID", "KES pricing with VAT 16% on quotes and KRA PIN on the organisation", "Phone numbers in Kenyan format with click-to-call"],
+    "improved": ["Idle-deal and no-next-step flags on every card", "Targets show an on-pace marker, not just a percentage", "Phone layout with a bottom tab bar; boards become stage tabs instead of scrolling sideways"]
+  },
+  "faqs": [
+    { "q": "Does it really send WhatsApp messages?", "a": "The production version connects to the WhatsApp Business API through an approved provider. In this demo sending is simulated and marked “demo”; messages are logged exactly as they would be." },
+    { "q": "Can managers see everyone's deals?", "a": "Yes. Managers see the whole team and can switch to any agent's view. Agents see their own leads, deals and activities." },
+    { "q": "How are targets measured?", "a": "Each agent has a monthly target for won value, deals won and activities. Progress is compared with the share of the month gone, so you can see who is on pace mid-month." },
+    { "q": "Can I import my existing contacts?", "a": "Yes, from Excel or CSV, including phone numbers in 07xx or +254 format." },
+    { "q": "Does it connect to my accounting?", "a": "Pentarch CRM works on its own. On the Field sales plan, accepted quotes become invoices in Pentarch One and stock levels show on the quote." },
+    { "q": "Will it work on my phone?", "a": "Yes. The phone layout uses a bottom tab bar, the pipeline becomes stage tabs with a move-to menu, and the inbox opens one conversation at a time." },
+    { "q": "Is the sample data real?", "a": "No. The company, agents and clients are fictional and the data stays in your browser. Reset it from Settings." }
+  ],
+  "videoScript": {
+    "duration": "75 seconds",
+    "shots": [
+      { "t": "0–8 s", "screen": "Home, My day", "action": "Overdue and today's activities; leaderboard mini panel.", "voice": "Pentarch CRM starts each day with what needs doing." },
+      { "t": "8–18 s", "screen": "Leads", "action": "WhatsApp a new lead, then Convert.", "voice": "Leads from WhatsApp and the website get a reply in one tap and become deals in one click." },
+      { "t": "18–32 s", "screen": "Deal page", "action": "Send WhatsApp from a template; schedule a site visit with a reminder.", "voice": "Every conversation sits on the deal, and every deal has a next step." },
+      { "t": "32–44 s", "screen": "Pipeline board", "action": "Drag a deal from Qualified to Demo; weighted totals update.", "voice": "Drag deals along the pipeline and see a forecast you can believe." },
+      { "t": "44–56 s", "screen": "Quote", "action": "Add laptops, send the quote by WhatsApp, mark it accepted; deal shows Won.", "voice": "Quotes with VAT go out as a PDF, and an accepted quote wins the deal." },
+      { "t": "56–68 s", "screen": "Targets and leaderboard", "action": "On-pace markers; podium.", "voice": "Targets and a leaderboard keep the whole team moving." },
+      { "t": "68–75 s", "screen": "Reports", "action": "Funnel and won-versus-forecast bars.", "voice": "Pentarch CRM, by Pentarch Systems. Try it free for a month." }
+    ]
+  },
+  "screenshots": ["home-1440.png", "home-390.png", "leads-1440.png", "leads-390.png", "pipeline-1440.png", "pipeline-390.png", "deal-1440.png", "deal-390.png", "inbox-1440.png", "inbox-390.png", "activities-1440.png", "activities-390.png", "quote-1440.png", "quote-390.png", "quote-sent-1440.png", "targets-1440.png", "targets-390.png", "leaderboard-1440.png", "leaderboard-390.png", "reports-1440.png", "reports-390.png"],
+  "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/crm/",
+  "brandLine": "by Pentarch Systems"
+}

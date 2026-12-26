@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basket and checkout | Sheejec Ventures</title>
+<meta name="description" content="Review your basket, pick a delivery slot and pay with M-Pesa.">
+<meta name="theme-color" content="#12301c">
+<link rel="preload" href="fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="cart">
+<main id="main">
+
+<section class="hero-slim"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Basket</div><h1>Basket and checkout</h1></div></section>
+<section class="sec" style="padding-top:36px">
+  <div class="wrap two-col">
+    <div>
+      <div id="cart-page"></div>
+      <form id="co-form" class="panel" style="margin-top:26px">
+        <h3>Delivery</h3>
+        <div class="form-grid"><div class="field"><label for="co-date">Day</label><select class="input" id="co-date" name="date"></select></div><div class="field"><label for="co-slot">Time</label><select class="input" id="co-slot" name="slot"></select></div><div class="field full"><label for="co-zone">Area or collection</label><select class="input" id="co-zone" name="zone"></select></div>
+        <div class="field full" id="addr-wrap"><label>Address and directions</label><input class="input" name="address" placeholder="Building, floor, gate colour, landmark"><div class="form-grid" style="margin-top:10px"><input class="input" name="area" placeholder="Estate or area, e.g. Kilimani"></div></div></div>
+        <h3 style="margin-top:26px">Your details</h3>
+        <div class="form-grid"><div class="field"><label>Name</label><input class="input" name="name" required autocomplete="name"></div><div class="field"><label>M-Pesa phone number</label><input class="input" name="phone" required inputmode="tel" placeholder="0712 345 678" autocomplete="tel"></div><div class="field"><label>Email for the receipt (optional)</label><input class="input" type="email" name="email"></div><div class="field"><label>Notes for the driver</label><input class="input" name="notes" placeholder="e.g. call on arrival"></div></div>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:22px;flex-wrap:wrap"><button class="btn btn-primary">Pay with M-Pesa</button><span class="tag-demo">demo</span><small class="muted">You&rsquo;ll get a prompt on your phone to enter your PIN.</small></div>
+      </form>
+    </div>
+    <aside class="panel summary" id="co-sum"></aside>
+  </div>
+</section>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="js/logistics.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

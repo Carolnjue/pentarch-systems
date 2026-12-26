@@ -1,0 +1,59 @@
+{
+  "slug": "erp",
+  "name": "Pentarch One",
+  "tagline": "Run the whole business on one set of books.",
+  "summary": "Pentarch One is a modular ERP for Kenyan SMEs that sell goods, deliver jobs and employ staff. CRM, sales, accounting, inventory, purchasing, projects, HR, payroll, expenses and helpdesk share one database, so a confirmed order becomes a delivery, an eTIMS-signed invoice and a double-entry ledger posting without re-typing. It handles VAT at 16%, zero-rated and exempt, withholding income tax and withholding VAT, M-Pesa Paybill and bank reconciliation, KES/USD/UGX, FIFO and average stock costing, job costing, and payroll with PAYE, NSSF Year 4 tiers, SHIF, Housing Levy, NITA, P10 and P9.",
+  "targetBuyers": ["Building, interiors and hardware suppliers that also run installation jobs", "Distributors and wholesalers with one or more stores", "Contractors and service firms that need job costing", "SMEs with 5 to 100 staff moving off spreadsheets, QuickBooks or several disconnected apps", "Accountants and outsourced bookkeepers who manage SME books"],
+  "featureGroups": [
+    { "name": "Sales and CRM", "features": ["Pipeline board with expected revenue, probability and next activities", "Quotation to sales order to invoice, with deliveries created for stocked items", "Quote conversion, sales by month, top customers and products, salesperson analysis", "Customer statements, credit limits by payment terms and overdue reminders (demo)", "Sales in KES, USD and UGX at dated exchange rates"] },
+    { "name": "Accounting and tax", "features": ["Chart of accounts and double-entry journals for every document", "Customer invoices, supplier bills, credit notes and payments with withholding", "eTIMS signing with control unit number and QR on the invoice (simulated)", "VAT3 workbook: standard, zero-rated, exempt, input VAT and withholding VAT credits; bills missing a supplier eTIMS number are flagged", "Profit and loss, balance sheet, trial balance, general ledger, aged receivables and payables, cash summary", "Lock date, reversals, fixed asset register and monthly depreciation"] },
+    { "name": "Bank and M-Pesa", "features": ["Paybill statement lines matched to the invoice number the customer quoted", "STK push payment request from an invoice (simulated Daraja flow)", "One-click clearing of bank and M-Pesa charges to the right expense", "Internal transfers, petty cash book and cash counts", "Unpresented items listed so statement and book balances reconcile"] },
+    { "name": "Inventory and purchasing", "features": ["Warehouses, receipts, deliveries, internal transfers and stock counts with backorders", "FIFO and average (AVCO) valuation layers that always agree with the inventory account", "Reorder rules with forecast and one-click RFQs to the preferred vendor", "RFQ to purchase order to receipt to bill, with goods-received-not-invoiced and price differences", "Materials issued to a job at cost"] },
+    { "name": "Projects and job costing", "features": ["Jobs linked to the sales order and customer", "Tasks board, timesheets and labour costed at employer cost per hour", "Subcontractor bills and expenses charged to a job", "Margin per job: revenue, materials, subcontract, labour, expenses and budget used"] },
+    { "name": "People and payroll", "features": ["Employee records with KRA PIN, NSSF and SHA numbers", "Leave requests, approvals and balances (21 days annual accrual)", "Monthly pay runs: PAYE bands, personal and insurance relief, NSSF Tier I and II, SHIF 2.75%, Housing Levy 1.5% + 1.5%, NITA", "Payslips, net-pay bank and M-Pesa file, statutory remittance posting", "P10 return (Excel and CSV) and P9A cards with live formulas", "Expense claims, petty cash vouchers and salary advances recovered through payroll"] },
+    { "name": "Helpdesk", "features": ["Ticket board by stage with SLA timers by priority", "Replies by WhatsApp, SMS or email from the ticket (simulated) and internal notes", "SLA report: breaches and solved-in-time rate"] }
+  ],
+  "pricing": {
+    "currency": "KES",
+    "billing": "Monthly per company, VAT exclusive. One-month free trial on every plan.",
+    "tiers": [
+      { "name": "Essentials", "price": 9900, "period": "month", "includes": ["Accounting, Sales, Purchase and Inventory", "Up to 5 users and 1 warehouse", "eTIMS and M-Pesa integration set up", "Email support"] },
+      { "name": "Business", "price": 24900, "period": "month", "includes": ["All 11 apps including Payroll, Projects and Helpdesk", "Up to 15 users, 3 warehouses, payroll for up to 30 employees", "Multi-currency and job costing", "Phone and WhatsApp support"], "highlight": true },
+      { "name": "Enterprise", "price": 59000, "period": "month", "from": true, "includes": ["Unlimited users and warehouses", "Payroll above 30 employees", "Custom reports and approval rules", "Named account manager and quarterly review"] },
+      { "name": "Set-up and migration", "price": 45000, "period": "once", "includes": ["Chart of accounts, opening balances and stock import", "Two training sessions on site in Nairobi or online", "Optional hardware bundle: barcode scanner, receipt printer, desktop"] }
+    ],
+    "reasoning": "Flat company pricing rather than per-user fees, because Kenyan SMEs share logins when every seat is charged and then lose the audit trail. Essentials is priced below a part-time bookkeeper's monthly cost and close to what businesses already pay for separate accounting and stock apps. Business is the plan for firms that run payroll and jobs: it replaces a payroll bureau (typically KES 300 to 600 per payslip) plus an accounting subscription. Set-up is charged once because opening balances and stock migration are real work and are where most failed ERP projects go wrong."
+  },
+  "emulates": {
+    "company": "Odoo (Community and Enterprise apps), with ideas from Zoho One and Zoho Books",
+    "simplified": ["One company per database, no multi-company consolidation", "Analytic accounting is by job only, not multi-plan", "No manufacturing, e-commerce or point of sale (Pentarch POS covers retail)", "Unrealised exchange revaluation at period end is not automated"],
+    "addedForKenya": ["KRA eTIMS signing flow and QR on invoices; supplier eTIMS number tracked on bills and flagged on the VAT report", "Withholding VAT (2%) and withholding income tax on payments, with remittance posting", "M-Pesa Paybill reconciliation by invoice number and STK push requests", "Payroll with current Kenyan statutory rules, P10 and P9A out of the box, editable bands for Finance Act changes", "KES, USD and UGX with dated rates for Uganda exports and donor-funded clients"],
+    "improved": ["Every Excel export carries live formulas (PAYE bands, NSSF tiers, VAT checks, trial balance checks) so accountants can audit the numbers", "A built-in accounting checks page proves the trial balance, control accounts and stock valuation agree", "Phone layouts stack every table and board; nothing scrolls sideways"]
+  },
+  "faqs": [
+    { "q": "Is Pentarch One connected to KRA eTIMS?", "a": "The production version signs invoices through the eTIMS OSCU integration and prints the control unit number and QR code. In this demo the signing is simulated and marked “demo”." },
+    { "q": "Which payroll rules does it use?", "a": "PAYE bands of 10%, 25%, 30%, 32.5% and 35% with KES 2,400 personal relief, NSSF Year 4 limits (LEL 9,000, UEL 108,000 from February 2026), SHIF at 2.75% with a KES 300 minimum, the Affordable Housing Levy at 1.5% from employee and employer, and NITA. SHIF and the Housing Levy are deducted before PAYE. Bands can be edited if the law changes." },
+    { "q": "Can it handle VAT-exempt and zero-rated sales?", "a": "Yes. Each product carries a tax code. The VAT return separates standard-rated, zero-rated (for example exports to Uganda) and exempt sales, and nets off input VAT and VAT withheld by appointed agents." },
+    { "q": "How does M-Pesa reconciliation work?", "a": "Paybill transactions come in as statement lines. When the customer quotes the invoice number as the account, the line is matched to that invoice and the payment posts. Charges are cleared to bank and M-Pesa charges in one click." },
+    { "q": "Do I need to know accounting?", "a": "No. Sales, purchases, payroll and expenses post their own journal entries. An accountant can still see and export every entry, the trial balance and the general ledger." },
+    { "q": "Can I import my data from QuickBooks, Sage or Excel?", "a": "Yes, as part of set-up: chart of accounts, customers, vendors, products, opening balances and open invoices are imported from Excel or CSV." },
+    { "q": "Does it work offline or on a phone?", "a": "It runs in the browser on desktop and phone. Every screen is laid out for phones without sideways scrolling. Offline use is planned for the stores app." },
+    { "q": "Is my data safe?", "a": "In the production service each company has its own database with daily backups. This demo keeps your changes only in your own browser, and you can reset it at any time." }
+  ],
+  "videoScript": {
+    "duration": "80 seconds",
+    "shots": [
+      { "t": "0–6 s", "screen": "Launcher", "action": "Cursor rests on the app grid showing open counts.", "voice": "This is Pentarch One: one system for sales, stock, accounts, payroll and jobs." },
+      { "t": "6–18 s", "screen": "Sales quotation", "action": "Pick a customer, add LED panels, confirm the order; the Delivery button appears.", "voice": "A quotation becomes an order, and the store gets a delivery straight away." },
+      { "t": "18–28 s", "screen": "Delivery, then invoice", "action": "Validate the delivery, create and confirm the invoice; eTIMS strip shows.", "voice": "Deliver, invoice, and the invoice is signed for eTIMS with its QR code." },
+      { "t": "28–38 s", "screen": "M-Pesa request", "action": "Send STK push; phone mock shows the PIN prompt then the confirmation.", "voice": "Ask the customer to pay by M-Pesa. The payment posts itself." },
+      { "t": "38–48 s", "screen": "Bank and M-Pesa reconciliation", "action": "Click “Match obvious items”; four lines clear.", "voice": "Paybill receipts that quote the invoice number reconcile in one click." },
+      { "t": "48–58 s", "screen": "Job costing", "action": "Scroll the job: materials, subcontract, labour, margin and budget bar.", "voice": "Every job shows what it really cost, down to the hours on site." },
+      { "t": "58–70 s", "screen": "Payroll run and P10", "action": "Open November payroll, then P10; export to Excel and show formulas.", "voice": "Payroll uses this year's PAYE, NSSF, SHIF and Housing Levy rules, with P10 ready for iTax." },
+      { "t": "70–80 s", "screen": "Trial balance and checks page", "action": "Green “Balanced” banner, then all checks ticked.", "voice": "And the books always balance. Pentarch One, by Pentarch Systems. Start your free month." }
+    ]
+  },
+  "screenshots": ["launcher-1440.png", "launcher-390.png", "crm-pipeline-1440.png", "crm-pipeline-390.png", "sales-order-1440.png", "sales-order-390.png", "invoice-1440.png", "invoice-390.png", "flow-stk-push-1440.png", "reconcile-mpesa-1440.png", "reconcile-mpesa-390.png", "accounting-overview-1440.png", "profit-loss-1440.png", "balance-sheet-1440.png", "trial-balance-1440.png", "trial-balance-390.png", "vat-return-1440.png", "vat-return-390.png", "aged-receivables-1440.png", "inventory-valuation-1440.png", "products-1440.png", "job-costing-1440.png", "payroll-run-1440.png", "payroll-run-390.png", "p10-1440.png", "expenses-1440.png", "helpdesk-1440.png", "checks-1440.png", "checks-after-flows-1440.png"],
+  "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/erp/",
+  "brandLine": "by Pentarch Systems"
+}

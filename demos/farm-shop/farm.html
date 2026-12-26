@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we grow | Sheejec Ventures</title>
+<meta name="description" content="Solar-powered drip irrigation, a logged spray programme and a cold chain from the first hour.">
+<meta name="theme-color" content="#12301c">
+<link rel="preload" href="fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="farm">
+<main id="main">
+
+<section class="hero-split"><div class="l"><div><span class="kicker">How we grow</span><h1>Sun on the panels. <em>Water at the root.</em></h1><p>Our pumps, drip lines and cold room are built around solar power. It keeps running costs steady, uses less water and leaves no diesel smell on your spinach.</p><div class="pill-row" style="margin-top:20px"><a class="btn btn-light" href="#sprays">See our spray log</a><a class="btn btn-line-light" href="trace.html">Trace a batch</a></div></div></div><div class="r"><img src="img/greenhouse-walk.jpg" alt="Grower walking between rows of plants in a greenhouse"></div></section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">The water</span><h2>From borehole to leaf, on sunlight</h2></div></div>
+    <div class="grid g4 rv">
+      <div class="panel"><span class="pill sun"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="sun"></svg>Step 1</span><h3 style="margin-top:12px">Solar array</h3><p class="muted">Panels feed a solar pump controller. The pump runs while the sun is up and fills a raised tank for the evening.</p></div>
+      <div class="panel"><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="drop"></svg>Step 2</span><h3 style="margin-top:12px">Filtered and dosed</h3><p class="muted">A disc filter keeps emitters clear. Fertiliser is dosed through the line in small amounts, little and often.</p></div>
+      <div class="panel"><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="leaf"></svg>Step 3</span><h3 style="margin-top:12px">Drip at each plant</h3><p class="muted">Emitters every 30 cm put water at the root. Leaves stay dry, so we spray less for fungal disease.</p></div>
+      <div class="panel"><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="chart"></svg>Step 4</span><h3 style="margin-top:12px">Logged per bed</h3><p class="muted">Litres and solar kWh are logged against each batch. This week: <b id="f-water">0</b> litres and <b id="f-kwh">0</b> kWh.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-mist" id="sprays">
+  <div class="wrap two-col">
+    <div class="rv"><span class="kicker">What we spray, and when</span><h2>Every application logged, every interval respected</h2><p class="muted">We start with biological and botanical controls and reach for a conventional product only when scouting shows we must. Each spray is logged with its pre-harvest interval, and nothing is cut until that interval has passed. The same log travels with export shipments, because European buyers test for residues on every lot.</p><p class="muted">Sample entries from current batches:</p></div>
+    <div class="panel rv" style="padding:8px 18px;overflow-x:auto"><table class="table"><thead><tr><th>Crop</th><th>Product</th><th>Applied</th><th class="num">Interval</th><th class="num">Gap to harvest</th></tr></thead><tbody id="spray-rows"></tbody></table></div>
+  </div>
+</section>
+
+<section class="sec" id="cold">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">The cold chain</span><h2>Field heat out within five hours</h2><p>Greens wilt fastest in the first hours after cutting. Our routine is built around that.</p></div></div>
+    <ol class="timeline rv" style="max-width:760px">
+      <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="scissors"></svg></span><h4>6am to 9am: cut in the cool</h4><p>Harvest runs before the day heats up. Crates stay in the shade of the packhouse veranda.</p></li>
+      <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="box"></svg></span><h4>Grade and pack</h4><p>Grade A goes to customers. Grade B goes to processors, schools and staff, so very little is wasted.</p></li>
+      <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="snow"></svg></span><h4>Into the cold room by 11am</h4><p>Leafy greens, carrots and peas at 0&ndash;2 &deg;C. Beans, peppers, cucumbers and avocados at 7 &deg;C. Tomatoes at 13 &deg;C, because colder spoils their flavour.</p></li>
+      <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="truck"></svg></span><h4>Refrigerated van to Nairobi</h4><p>Temperatures are logged every 30 minutes from cold room to your door.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec-tight sec-mist" style="padding-bottom:80px">
+  <div class="wrap"><div class="sec-head"><div><span class="kicker">Photo slots</span><h2>The farm, in the farm&rsquo;s own photos</h2><p>These licensed stock images hold the places for the farm&rsquo;s own photography: the array, the packhouse, the team at work.</p></div></div>
+  <div class="grid g3"><figure style="margin:0"><img src="img/drip-pots.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Slot: drip lines in the net-house</figcaption></figure><figure style="margin:0"><img src="img/farmer-field.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Slot: the team in the open field</figcaption></figure><figure style="margin:0"><img src="img/greenhouse-tablet.jpg" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="muted" style="font-size:.85rem;margin-top:8px">Slot: scouting in the greenhouse</figcaption></figure></div></div>
+</section>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="js/logistics.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

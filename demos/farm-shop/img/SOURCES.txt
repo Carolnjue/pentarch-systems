@@ -1,0 +1,34 @@
+Photographs in this folder are from Pexels (https://www.pexels.com), used under the Pexels licence:
+free for commercial use, no attribution required, may be modified. https://www.pexels.com/license/
+They are placeholders: every slot is ready to be swapped for the farm's own photographs.
+
+hero-greens.jpg  <-  https://www.pexels.com/photo/15897036/
+hero-drip.jpg  <-  https://www.pexels.com/photo/30839537/
+hero-box.jpg  <-  https://www.pexels.com/photo/6994271/
+hero-tomato-harvest.jpg  <-  https://www.pexels.com/photo/34705725/
+solar-field.jpg  <-  https://www.pexels.com/photo/6876536/
+greenhouse-walk.jpg  <-  https://www.pexels.com/photo/6511170/
+greenhouse-tablet.jpg  <-  https://www.pexels.com/photo/6508542/
+farmer-field.jpg  <-  https://www.pexels.com/photo/11588042/
+farmer-inspect.jpg  <-  https://www.pexels.com/photo/34411687/
+market-tomatoes.jpg  <-  https://www.pexels.com/photo/3213283/
+delivery-box.jpg  <-  https://www.pexels.com/photo/6994261/
+chef.jpg  <-  https://www.pexels.com/photo/6126975/
+port.jpg  <-  https://www.pexels.com/photo/5468003/
+drip-pots.jpg  <-  https://www.pexels.com/photo/7299933/
+tea-harvest.jpg  <-  https://www.pexels.com/photo/30541315/
+p-tomato.jpg  <-  https://www.pexels.com/photo/4022091/
+p-tomato-vine.jpg  <-  https://www.pexels.com/photo/33560890/
+p-sukuma.jpg  <-  https://www.pexels.com/photo/2095569/
+p-spinach.jpg  <-  https://www.pexels.com/photo/2325843/
+p-cabbage.jpg  <-  https://www.pexels.com/photo/134877/
+p-beans.jpg  <-  https://www.pexels.com/photo/20010803/
+p-snowpeas.jpg  <-  https://www.pexels.com/photo/185473/
+p-capsicum.jpg  <-  https://www.pexels.com/photo/594137/
+p-cucumber.jpg  <-  https://www.pexels.com/photo/2329440/
+p-carrots.jpg  <-  https://www.pexels.com/photo/34936603/
+p-avocado.jpg  <-  https://www.pexels.com/photo/3850652/
+p-onion.jpg  <-  https://www.pexels.com/photo/7890176/
+p-coriander.jpg  <-  https://www.pexels.com/photo/606540/
+p-courgette.jpg  <-  https://www.pexels.com/photo/128420/
+p-box.jpg  <-  https://www.pexels.com/photo/6994271/

@@ -1,0 +1,188 @@
+{
+ "name": "Pentarch FarmGate",
+ "slug": "farm-ops",
+ "tagline": "The back office for a farm that sells fresh, at home and abroad.",
+ "summary": "FarmGate runs everything behind a fresh-produce shop: one order pipeline for shop, trade and export customers; a harvest plan checked against orders and box subscriptions; packhouse pick lists, grading and crate labels; cold-room stock with shelf-life countdowns; invoices with VAT handled as Exempt; export documents per shipment; Nairobi delivery rounds on a live map with proof of delivery; and a logistics analyser that compares van, refrigerated truck, air, sea reefer and combined routes on cost per kg, transit time, cold-chain risk, shelf life on arrival and CO2, then dispatches and tracks the one it recommends.",
+ "target_buyers": [
+  "Horticulture farms selling to Nairobi households, hotels and supermarkets",
+  "Small and mid-size exporters and consolidators shipping from JKIA or Mombasa",
+  "Farmer groups and outgrower schemes that need traceability for buyers",
+  "Cold-chain and agri-logistics operators"
+ ],
+ "feature_groups": [
+  {
+   "name": "Sales",
+   "features": [
+    "Kanban and table pipeline for shop, trade and export orders",
+    "Orders from the storefront arrive instantly",
+    "Enquiries inbox for trade applications, site assessments and bookings",
+    "Customers with lifetime value, terms and price tiers",
+    "Invoices from orders, payment recording, ageing and eTIMS-ready fields (demo)"
+   ]
+  },
+  {
+   "name": "Farm floor",
+   "features": [
+    "Seven-day harvest plan against orders and box subscriptions, shortfalls in red",
+    "Pick lists that pick the oldest batch first",
+    "Grading intake: field weight, grade A, grade B, rejects",
+    "Per-order packing lists and QR crate labels",
+    "Cold rooms by temperature group with 24-hour temperature traces",
+    "Batch stock with shelf-life countdown, sell-first, grade B and write-off actions"
+   ]
+  },
+  {
+   "name": "Logistics analyser",
+   "features": [
+    "Van, reefer truck, air, sea reefer by road or SGR, and sea-air via Dubai",
+    "Cost per kg with chargeable air weight and container fill",
+    "Shelf-life margin per crop at its storage temperature",
+    "Cold-chain risk score and mixed-load temperature warnings",
+    "CO2 per kg from UK Government freight factors",
+    "Five priority presets and one-click dispatch"
+   ]
+  },
+  {
+   "name": "Dispatch and tracking",
+   "features": [
+    "Delivery rounds by zone with driver and vehicle",
+    "Leaflet map with route, numbered drops and a moving van (demo GPS)",
+    "Proof of delivery and SMS to customers (demo)",
+    "Export shipments tracked leg by leg on a world map",
+    "Temperature logger chart with excursions flagged (demo logger)"
+   ]
+  },
+  {
+   "name": "Export documents",
+   "features": [
+    "Checklist per shipment: AFA licence, PHI check, MRL test, KEPHIS phyto, certificate of origin, invoice, packing list, AWB or B/L, importer pre-notification, GLOBALG.A.P.",
+    "Printable templates: commercial invoice, packing list, phyto and origin application data, shipper's instructions",
+    "Progress bar and 'documents complete' gate before shipping"
+   ]
+  },
+  {
+   "name": "Data",
+   "features": [
+    "Excel exports with live formulas (SUM, SUMIFS, COUNTIF, VLOOKUP, IF, TODAY)",
+    "CSV and print or PDF everywhere",
+    "Editable rate card and exchange rates",
+    "JSON export and one-click demo reset",
+    "Guided tour, light mode by default"
+   ]
+  }
+ ],
+ "pricing": [
+  {
+   "tier": "Grower",
+   "setup_kes": 180000,
+   "monthly_kes": 9500,
+   "includes": "Storefront plus orders, customers, invoices, harvest plan, packhouse, cold room and delivery rounds",
+   "reasoning": "Priced against Odoo or Zoho per-user plans plus the cost of setting them up for produce, which few Kenyan farms can do alone."
+  },
+  {
+   "tier": "Exporter",
+   "setup_kes": 320000,
+   "monthly_kes": 16000,
+   "includes": "Grower plus logistics analyser, export documents, pro-formas and shipment tracking",
+   "reasoning": "Air freight to Europe runs at US$3.10 to 5.00 a kg; choosing sea or air correctly on a single container or one bad flight pays for the year."
+  },
+  {
+   "tier": "Consolidator",
+   "setup_kes": 550000,
+   "monthly_kes": 28000,
+   "includes": "Exporter plus multiple farms or outgrowers, per-grower batches and payments, and API access for forwarders",
+   "reasoning": "For exporters buying from many growers, where NHTS traceability and grower payments are the main work."
+  }
+ ],
+ "pricing_notes": "One-month free trial. Live M-Pesa, SMS, eTIMS and GPS integrations are configured on the client's own accounts; SMS and GPS hardware at cost. Hardware bundle available: packhouse tablet, label printer, temperature loggers.",
+ "emulates": {
+  "company": "Odoo (Sales, Inventory, Invoicing) with a Freightos-style freight comparison",
+  "simplified": "One screen per job instead of configurable modules; no accounting ledger (exports go to the accountant or to Pentarch's accounting product).",
+  "added": "Shelf life and cold-chain risk in the freight decision, export document checklist for Kenya, harvest-versus-orders planning, veg-box demand.",
+  "improved_for_kenya": "KEPHIS, AFA and NHTS fields, Mombasa and SGR routes, JKIA cut-offs, KES with M-Pesa references, VAT Exempt produce, Kenyan public holidays."
+ },
+ "faqs": [
+  {
+   "q": "Where do the freight rates come from?",
+   "a": "Published figures where they exist (for example Kenya Flower Council air rates to Europe, about US$3.10 to 5.00 a kg) and marked estimates elsewhere. Every rate is editable in Settings, so you can paste in your forwarder's quote."
+  },
+  {
+   "q": "Why did the analyser reject sea freight for my beans?",
+   "a": "French beans keep about nine days at 4 to 7 °C. Sea to Europe takes four to six weeks door to door, so they would arrive past their shelf life. Avocados, onions and cabbage pass."
+  },
+  {
+   "q": "Is the map tracking real?",
+   "a": "In the demo the van and shipment positions are simulated along real routes. Live, they come from the drivers' phones or a GPS tracker and from airline and shipping-line status feeds."
+  },
+  {
+   "q": "Does it file my phytosanitary certificate?",
+   "a": "It prepares the application data and records the certificate number. Filing stays with KEPHIS through KenTrade."
+  },
+  {
+   "q": "Can several people use it?",
+   "a": "Yes. Roles for packhouse, dispatch, sales and accounts are part of the live set-up."
+  },
+  {
+   "q": "What happens to the sample data?",
+   "a": "It is labelled and can be wiped from Settings with Reset demo data, or replaced with your own customers and products."
+  },
+  {
+   "q": "Does it work offline?",
+   "a": "The demo runs entirely in the browser. The live packhouse screens are built to keep working on a weak connection and sync when it returns."
+  }
+ ],
+ "video_script": [
+  {
+   "t": "0-8s",
+   "shot": "Dashboard: KPI row, sales chart, Needs attention list with an overdue invoice and a batch near expiry."
+  },
+  {
+   "t": "8-18s",
+   "shot": "Orders board: a shop order from the storefront appears in New. Open it, move to Confirmed, create invoice."
+  },
+  {
+   "t": "18-26s",
+   "shot": "Harvest plan: red cell for capsicum on Tuesday. Type a higher planned figure; the cell turns green."
+  },
+  {
+   "t": "26-34s",
+   "shot": "Packhouse: pick list oldest-batch-first, print crate labels with QR codes."
+  },
+  {
+   "t": "34-40s",
+   "shot": "Cold room: shelf-life bars, click Grade B on a batch with one day left."
+  },
+  {
+   "t": "40-58s",
+   "shot": "Logistics analyser: 1,200 kg of beans and snow peas to Amsterdam. Five options compared. Air recommended; sea rejected for shelf life. Switch to 18 t of avocados: SGR plus sea wins. Dispatch."
+  },
+  {
+   "t": "58-70s",
+   "shot": "Tracking: world map with the flight leg, temperature log with excursions on the tarmac flagged."
+  },
+  {
+   "t": "70-80s",
+   "shot": "Delivery rounds: Nairobi map, van moving, tap Delivered, SMS customers."
+  },
+  {
+   "t": "80-88s",
+   "shot": "Export documents checklist reaching 100%, packing-list template. End card: 'Pentarch FarmGate, by Pentarch Systems'."
+  }
+ ],
+ "screenshots": [
+  "shots/dashboard-1440.png",
+  "shots/orders-1440.png",
+  "shots/analyser-1440.png",
+  "shots/analyser-avocado-1440.png",
+  "shots/rounds-1440.png",
+  "shots/tracking-1440.png",
+  "shots/docs-1440.png",
+  "shots/coldroom-1440.png",
+  "shots/harvest-1440.png",
+  "shots/packhouse-1440.png",
+  "shots/invoices-1440.png",
+  "shots/dashboard-390.png",
+  "shots/analyser-390.png",
+  "shots/rounds-390.png"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "books",
+  "name": "Pentarch Books",
+  "tagline": "Simple books for shops, NGOs and chamas.",
+  "summary": "Pentarch Books keeps proper double-entry accounts without asking anyone to learn accounting. Record money in and money out from bank, M-Pesa and cash, send invoices and receipts, pay bills, reconcile the M-Pesa statement and produce a profit and loss (or income and expenditure), balance sheet and trial balance. VAT-registered businesses get a VAT3-ready summary with exempt and zero-rated sales. NGOs track every shilling against donor and project codes with budget versus actual reports. Chamas keep member contributions, fines, loans with interest on the reducing balance and member statements.",
+  "targetBuyers": ["Micro and small businesses: agrovets, salons, hardware shops, clinics, consultants", "Community-based organisations, youth groups and NGOs with donor grants", "Chamas, investment groups and self-help groups", "Bookkeepers serving several small clients"],
+  "featureGroups": [
+    { "name": "Everyday money", "features": ["Money in, money out and transfers between bank, M-Pesa and cash", "Cashbook with search, filters and running balance per account", "Official receipts and payment vouchers ready to print or share", "Items list so invoices fill prices and VAT for you"] },
+    { "name": "Invoices and bills", "features": ["Invoices with VAT 16%, exempt or zero-rated lines and eTIMS reference (demo)", "Record part or full payments and print the receipt at once", "Supplier bills with eTIMS invoice number for VAT claims", "Open, overdue and paid views, exportable to Excel"] },
+    { "name": "Bank and M-Pesa", "features": ["Statement lines matched to cashbook entries or the invoice they quote", "Record unmatched lines as new entries in one step", "Fetch the M-Pesa statement and import bank CSV (simulated)", "Statement versus book balance at a glance"] },
+    { "name": "Budgets and donor codes", "features": ["Donor and project codes on every line", "Budget lines per code with variance and percentage used", "Time elapsed versus money spent to spot over- and under-spending", "Donor report workbook with live formulas and transaction listing"] },
+    { "name": "Chama tools", "features": ["Member register with roles and contact details", "Monthly contributions with who has and has not paid, and SMS reminders (demo)", "Member loans with monthly interest on the reducing balance, repayments split into interest and principal", "Fines, investment income and member statements"] },
+    { "name": "Reports", "features": ["Profit and loss, or income and expenditure for non-profits", "Balance sheet or statement of financial position", "Trial balance and VAT summary", "Excel exports with real formulas"] }
+  ],
+  "pricing": {
+    "currency": "KES",
+    "billing": "Monthly, VAT exclusive. One-month free trial; no card needed.",
+    "tiers": [
+      { "name": "Mwanzo", "price": 0, "period": "month", "includes": ["1 user", "Up to 40 transactions a month", "Cashbook, invoices and receipts", "Basic reports"] },
+      { "name": "Biashara", "price": 990, "period": "month", "includes": ["3 users, unlimited transactions", "VAT summary and eTIMS references", "Bank and M-Pesa reconciliation", "Project codes and budgets"], "highlight": true },
+      { "name": "Shirika (NGO and chama)", "price": 1490, "period": "month", "includes": ["5 users", "Donor codes with budget versus actual and donor workbooks", "Chama members, contributions, loans and statements", "Board-ready reports"] },
+      { "name": "Accountant", "price": 4900, "period": "month", "includes": ["Up to 20 client organisations", "Switch between clients in one login", "All Shirika features"] }
+    ],
+    "reasoning": "A free tier lets a kiosk or a new chama start without risk. Biashara is priced below a single bundle of airtime and data per week, which is the comparison small traders make, and below the cost of an hour of a bookkeeper's time. NGOs and chamas pay a little more because budgets, donor reports and loan books replace hours of spreadsheet work before every board or AGM. The accountant plan is priced per firm so bookkeepers can serve many small clients profitably."
+  },
+  "emulates": {
+    "company": "Zoho Books and Wave, with a cashbook first approach like many Kenyan bookkeepers use",
+    "simplified": ["No stock tracking or payroll (Pentarch One covers both)", "One currency (KES)", "Cash-basis grant income rather than deferred income", "No recurring invoices yet"],
+    "addedForKenya": ["M-Pesa Till and Paybill as first-class accounts with statement matching", "VAT summary that separates exempt agricultural inputs from standard-rated goods", "Donor and project codes with budget versus actual for NGOs", "Chama module: contributions, fines and member loans with reducing-balance interest"],
+    "improved": ["Plain words (money in, money out) with full double-entry underneath", "Three sample organisations to try in one click", "Every table stacks on a phone; nothing scrolls sideways"]
+  },
+  "faqs": [
+    { "q": "Is this real accounting or just a cashbook?", "a": "Real double-entry. Each entry posts balanced debits and credits, so the trial balance and balance sheet always agree. You just do not have to see the debits unless you want to." },
+    { "q": "Can a chama use it without an accountant?", "a": "Yes. The treasurer records contributions, fines, loans and repayments. Interest is worked out on the reducing balance at the rate the group sets, and each member can get a statement." },
+    { "q": "How do NGOs report to donors?", "a": "Tag every income and expense line with a donor or project code. The budget page shows budget, actual, variance and percentage used, and exports a donor workbook with formulas and a transaction listing." },
+    { "q": "Does it file VAT for me?", "a": "It prepares the figures for the VAT3 return: standard-rated, zero-rated and exempt sales and input VAT. You file on iTax. Bills need the supplier's eTIMS invoice number for the input VAT to count." },
+    { "q": "Can I use M-Pesa as my main account?", "a": "Yes. M-Pesa Till or Paybill, bank and cash are separate accounts with their own balances, transfers between them and statement reconciliation." },
+    { "q": "Can my accountant see the books?", "a": "Yes. Invite them as a user, or give them Excel exports of the cashbook, reports and trial balance." },
+    { "q": "What happens to the data in this demo?", "a": "It stays in your browser only. Switch sample organisations or reset from Settings at any time." }
+  ],
+  "videoScript": {
+    "duration": "70 seconds",
+    "shots": [
+      { "t": "0–8 s", "screen": "Home (agrovet sample)", "action": "Balances strip for bank, M-Pesa and cash; total in green.", "voice": "Pentarch Books shows exactly where your money is: bank, M-Pesa and cash." },
+      { "t": "8–18 s", "screen": "Money out dialog", "action": "Record KES 2,450 fuel from M-Pesa; it appears in the cashbook.", "voice": "Record money in or out in seconds. The proper books are done for you." },
+      { "t": "18–30 s", "screen": "Invoice", "action": "Pick a customer, type the item, issue the invoice, record payment, receipt pops up.", "voice": "Send an invoice, take payment by M-Pesa and print the receipt." },
+      { "t": "30–40 s", "screen": "Bank and M-Pesa", "action": "Match a Till line to its cashbook entry.", "voice": "Match the M-Pesa statement line by line." },
+      { "t": "40–52 s", "screen": "Settings, then NGO budget page", "action": "Switch to Tumaini Youth Trust; open the donor code with budget bars; export the donor report.", "voice": "For NGOs, every shilling sits on a donor code, with budget versus actual ready for the donor." },
+      { "t": "52–64 s", "screen": "Chama members and loans", "action": "Switch to Umoja Women Investment Group; show contributions, then record a loan repayment.", "voice": "Chamas track contributions, fines and loans, with interest worked out for them." },
+      { "t": "64–70 s", "screen": "Reports", "action": "Income and expenditure, then the balanced balance sheet.", "voice": "Reports your accountant trusts. Pentarch Books, by Pentarch Systems." }
+    ]
+  },
+  "screenshots": ["home-1440.png", "home-390.png", "cashbook-1440.png", "cashbook-390.png", "invoice-1440.png", "invoice-390.png", "receipt-1440.png", "bank-1440.png", "bank-390.png", "budgets-1440.png", "budget-vs-actual-1440.png", "budget-vs-actual-390.png", "budgets-ngo-1440.png", "budget-vs-actual-ngo-1440.png", "home-ngo-1440.png", "home-chama-1440.png", "members-chama-1440.png", "loans-chama-1440.png", "vat-1440.png", "vat-390.png", "reports-1440.png", "reports-390.png", "settings-1440.png", "settings-390.png"],
+  "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/books/",
+  "brandLine": "by Pentarch Systems"
+}

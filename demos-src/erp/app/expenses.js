@@ -1,0 +1,51 @@
+// Expenses: employee claims, petty cash book and salary advances.
+import { html, Icon, useState, PageHead, Badge, DataTable, Stat, go, toast, tryAct, editRecord, num, fdate } from '../shared/ui.js';
+import { ListPage, exportXlsx } from './list.js';
+import { S, empName, today, company, journalOptions, accountOptions, projectOptions, projName, StateBadge } from './common.js';
+import * as op from '../core/erp-ops.js';
+import { accountBalance, generalLedger, postMove } from '../core/ledger.js';
+import { r2, sum } from '../core/util.js';
+
+const acName = (code) => S.store.find('accounts', (a) => a.code === code)?.name || code;
+async function newClaim(kind = 'expense', paidBy = 'employee') {
+  const st = S.store;
+  const fields = kind === 'advance' ? [{ k: 'employeeId', label: 'Employee', type: 'select', num: true, req: true, options: () => st.all('employees').map((e) => ({ value: e.id, label: e.name })) }, { k: 'amount', label: 'Amount (KES)', type: 'number', req: true, hint: 'Recovered in full from the next pay run' }, { k: 'desc', label: 'Reason', req: true, span: 2 }, { k: 'date', label: 'Date', type: 'date', req: true }]
+    : [{ k: 'employeeId', label: 'Employee', type: 'select', num: true, req: true, options: () => st.all('employees').map((e) => ({ value: e.id, label: e.name })) }, { k: 'date', label: 'Date', type: 'date', req: true }, { k: 'desc', label: 'What was it for?', req: true, span: 2 }, { k: 'accountCode', label: 'Category', type: 'select', req: true, options: accountOptions((a) => ['expense', 'cogs'].includes(a.type) && !['6000', '6010', '6020', '6030', '6800', '6900'].includes(a.code)) }, { k: 'amount', label: 'Amount paid, incl. VAT (KES)', type: 'number', req: true },
+      { k: 'vat', label: 'VAT', type: 'check', text: 'Receipt is an eTIMS tax invoice with 16% VAT' }, { k: 'receiptRef', label: 'eTIMS / receipt number', show: (v) => v.vat }, { k: 'projectId', label: 'Charge to job', type: 'select', num: true, options: projectOptions }, { k: 'paidBy', label: 'Paid by', type: 'select', placeholder: null, options: [{ value: 'employee', label: 'Employee (to reimburse)' }, { value: 'petty', label: 'Petty cash' }, { value: 'company', label: 'Company M-Pesa' }] }];
+  const v = await editRecord({ title: kind === 'advance' ? 'Salary advance request' : paidBy === 'petty' ? 'Petty cash voucher' : 'New expense claim', fields, value: { date: today(), paidBy, accountCode: '6130' }, validate: (v) => (+v.amount <= 0 ? 'Enter an amount' : '') });
+  if (!v) return;
+  st.insert('expenses', { name: st.seq('EXP/', 4), employeeId: v.employeeId, date: v.date, desc: v.desc, accountCode: kind === 'advance' ? '1110' : v.accountCode, taxCode: v.vat ? 'PVAT16' : null, amount: +v.amount, paidBy: kind === 'advance' ? 'company' : v.paidBy, kind, state: 'submitted', projectId: v.projectId || null, receiptRef: v.receiptRef || '' });
+  toast(kind === 'advance' ? 'Advance requested' : 'Submitted for approval');
+}
+const xState = (x) => (x.state === 'submitted' ? 'submitted' : x.state === 'posted' ? 'approved' : x.state === 'approved' ? 'approved' : x.state === 'refused' ? 'refused' : 'paid');
+export function Claims() {
+  const st = S.store; const rows = st.where('expenses', (x) => x.kind !== 'advance').slice().reverse();
+  const approve = (x) => tryAct(() => op.approveExpense(st, x.id, today()), x.paidBy === 'employee' ? 'Approved and posted; ready to reimburse' : 'Approved and posted');
+  const pay = async (x) => { const v = await editRecord({ title: `Reimburse ${empName(x.employeeId)}`, fields: [{ k: 'journal', label: 'Pay from', type: 'select', options: journalOptions(), req: true }], value: { journal: 'MPESA' }, okLabel: `Pay KES ${num(x.amount)}` }); if (v) tryAct(() => op.reimburseExpense(st, x.id, v.journal, today()), v.journal === 'MPESA' ? 'Sent by M-Pesa B2C (demo)' : 'Reimbursed'); };
+  const xlsx = (r) => exportXlsx('expense-claims.xlsx', [{ name: 'Claims', title: 'Expense claims', subtitle: company().name, columns: [{ header: 'Ref', width: 11 }, { header: 'Date', fmt: 'date', width: 12 }, { header: 'Employee', width: 24 }, { header: 'Description', width: 38 }, { header: 'Category', width: 28 }, { header: 'Job', width: 30 }, { header: 'Amount', fmt: 'money', sum: true }, { header: 'VAT claimable', fmt: 'money', sum: true }, { header: 'Net cost', fmt: 'money', sum: true }, { header: 'Status', width: 12 }],
+    rows: r.map((x) => [x.name, x.date, empName(x.employeeId), x.desc, acName(x.accountCode), projName(x.projectId), x.amount, x.taxCode ? { f: 'ROUND(G{r}-G{r}/1.16,2)' } : 0, { f: 'G{r}-H{r}' }, xState(x)]), total: 'Total' }]);
+  return html`<${ListPage} title="Expense claims" rows=${rows} search=${(x) => `${x.name} ${empName(x.employeeId)} ${x.desc}`} xlsx=${xlsx} defaultFilter=${rows.some((x) => x.state === 'submitted') ? 'sub' : ''}
+    filters=${[{ value: 'sub', label: 'To approve', fn: (x) => x.state === 'submitted' }, { value: 'pay', label: 'To reimburse', fn: (x) => x.state === 'posted' }, { value: 'paid', label: 'Paid', fn: (x) => x.state === 'paid' }]}
+    actions=${html`<button class="btn primary" onClick=${() => newClaim()}><${Icon} n="i-plus" /> New claim</button>`}
+    columns=${[{ k: 'name', label: 'Ref', m: 'sub', render: (x) => html`<span class="mono">${x.name}</span>` }, { k: 'date', label: 'Date', fmt: 'date', m: 'meta' }, { k: 'e', label: 'Employee', val: (x) => empName(x.employeeId), m: 'sub' }, { k: 'desc', label: 'Description', m: 'title' }, { k: 'c', label: 'Category', val: (x) => acName(x.accountCode) }, { k: 'by', label: 'Paid by', val: (x) => ({ employee: 'Employee', petty: 'Petty cash', company: 'Company' }[x.paidBy]) }, { k: 'amount', label: 'Amount', align: 'r', fmt: 'money', sum: true, m: 'right' },
+      { k: 's', label: 'Status', render: (x) => (x.state === 'submitted' ? html`<span class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm primary" onClick=${() => approve(x)}>Approve</button><button class="btn sm" onClick=${() => { st.update('expenses', x.id, { state: 'refused' }); toast('Refused'); }}>Refuse</button></span>` : x.state === 'posted' ? html`<button class="btn sm" onClick=${() => pay(x)}>Reimburse</button>` : html`<${StateBadge} s=${xState(x)} />`) }]} />`;
+}
+export function Petty() {
+  const st = S.store; const a = st.find('accounts', (x) => x.code === '1030');
+  const from = today().slice(0, 7) + '-01';
+  const g = generalLedger(st, a.id, '0000-01-01', today());
+  const bal = accountBalance(st, '1030');
+  const topUp = async () => { const v = await editRecord({ title: 'Top up petty cash', fields: [{ k: 'amount', label: 'Amount (KES)', type: 'number', req: true }, { k: 'journal', label: 'From', type: 'select', options: journalOptions().filter((j) => j.value !== 'PETTY'), req: true }], value: { amount: Math.max(0, 30000 - bal), journal: 'BNK1' } }); if (v) tryAct(() => op.topUpPetty(st, +v.amount, v.journal, today()), 'Petty cash topped up'); };
+  const count = async () => { const v = await editRecord({ title: 'Cash count', fields: [{ k: 'counted', label: 'Cash counted in the box (KES)', type: 'number', req: true }], value: { counted: bal } }); if (!v) return; const d = r2(+v.counted - bal); if (!d) return toast('Count agrees with the book balance'); tryAct(() => postMove(st, { date: today(), journal: 'PETTY', ref: 'Petty cash count difference', lines: d > 0 ? [{ account: '1030', debit: d, label: 'Cash over' }, { account: '6900', credit: d, label: 'Cash over' }] : [{ account: '6900', debit: -d, label: 'Cash short' }, { account: '1030', credit: -d, label: 'Cash short' }], sourceType: 'petty' }), `Difference of ${num(d)} posted`); };
+  return html`<${PageHead} title="Petty cash" actions=${html`<button class="btn" onClick=${count}><${Icon} n="i-calculator" /> Cash count</button><button class="btn" onClick=${topUp}>Top up</button><button class="btn primary" onClick=${() => newClaim('expense', 'petty')}><${Icon} n="i-plus" /> Voucher</button>`} />
+    <div class="stats"><${Stat} label="Cash in the box (books)" value=${num(bal)} tone=${bal < 5000 ? 'warn' : ''} sub=${bal < 5000 ? 'Below the KES 5,000 float' : 'Float KES 30,000'} /><${Stat} label="Spent this month" value=${num(sum(g.lines.filter((l) => l.date >= from), (l) => l.credit))} /><${Stat} label="Vouchers to approve" value=${st.where('expenses', (x) => x.paidBy === 'petty' && x.state === 'submitted').length} /></div>
+    <${DataTable} rows=${g.lines.slice().reverse().map((l, i) => ({ ...l, id: i }))} sortable=${false} columns=${[{ k: 'date', label: 'Date', fmt: 'date', m: 'meta' }, { k: 'ref', label: 'Voucher / reference', m: 'title' }, { k: 'label', label: 'Detail', m: 'sub' }, { k: 'debit', label: 'In', align: 'r', fmt: 'money' }, { k: 'credit', label: 'Out', align: 'r', fmt: 'money' }, { k: 'running', label: 'Balance', align: 'r', fmt: 'money', m: 'right' }]} />`;
+}
+export function Advances() {
+  const st = S.store; const rows = st.where('expenses', (x) => x.kind === 'advance').slice().reverse();
+  const approve = (x) => tryAct(() => op.approveExpense(st, x.id), 'Advance approved');
+  const pay = (x) => tryAct(() => op.reimburseExpense(st, x.id, 'MPESA', today()), 'Advance sent by M-Pesa (demo); it will be recovered in the next pay run');
+  return html`<${PageHead} title="Salary advances" actions=${html`<button class="btn primary" onClick=${() => newClaim('advance')}><${Icon} n="i-plus" /> New advance</button>`} />
+    <div class="stats"><${Stat} label="Outstanding advances" value=${num(accountBalance(st, '1110'))} sub="Staff advances account 1110" /></div>
+    <${DataTable} rows=${rows} empty="No salary advances." columns=${[{ k: 'date', label: 'Date', fmt: 'date', m: 'meta' }, { k: 'e', label: 'Employee', val: (x) => empName(x.employeeId), m: 'title' }, { k: 'desc', label: 'Reason', m: 'sub' }, { k: 'amount', label: 'Amount', align: 'r', fmt: 'money', m: 'right' }, { k: 's', label: 'Status', render: (x) => (x.state === 'submitted' ? html`<button class="btn sm primary" onClick=${() => approve(x)}>Approve</button>` : x.state === 'approved' ? html`<button class="btn sm" onClick=${() => pay(x)}>Pay by M-Pesa</button>` : x.recovered ? html`<${Badge} tone="green">Recovered<//>` : html`<${Badge} tone="amber">Paid, to recover<//>`) }]} />`;
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veg boxes | Sheejec Ventures</title>
+<meta name="description" content="Weekly or fortnightly vegetable boxes in three sizes, delivered across Nairobi.">
+<meta name="theme-color" content="#12301c">
+<link rel="preload" href="fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="boxes">
+<main id="main">
+
+<section class="hero-photo"><img src="img/hero-box.jpg" alt="Cardboard box packed with greens, peppers and a pineapple"><div class="wrap"><div class="in"><span class="kicker">Veg boxes</span><h1>Seasonal, sized by meals, yours to change</h1><p>Pick a size and a day. We fill it with what&rsquo;s best in the beds that week, minus anything you&rsquo;d rather not get. Subscribers save 5% on every box.</p><a class="btn btn-light" href="#builder">Build your box</a></div></div></section>
+<section class="sec" id="builder-sec">
+  <div class="wrap two-col">
+    <form class="panel" id="builder" onsubmit="return false">
+      <h3>1. Size</h3><div class="choice-grid" id="size"></div>
+      <h3 style="margin-top:28px">2. How often</h3><div class="choice-grid" style="grid-template-columns:1fr 1fr"><label class="choice"><input type="radio" name="freq" value="weekly" checked><span><b>Every week</b><small>Steady supply for the week</small></span></label><label class="choice"><input type="radio" name="freq" value="fortnightly"><span><b>Every other week</b><small>For smaller kitchens</small></span></label></div>
+      <h3 style="margin-top:28px">3. Delivery</h3><div class="form-grid"><div class="field"><label for="start">First delivery</label><select class="input" id="start"></select></div><div class="field"><label for="slot">Time</label><select class="input" id="slot"></select></div><div class="field full"><label for="zone">Area</label><select class="input" id="zone"></select></div></div>
+      <h3 style="margin-top:28px">4. Anything you don&rsquo;t eat?</h3><p class="muted" style="font-size:.9rem">Pick up to three. We swap them for something else from that week&rsquo;s harvest.</p><div class="choice-grid" id="dislikes"></div>
+    </form>
+    <aside class="panel summary" id="sum"></aside>
+  </div>
+</section>
+<section class="sec-tight sec-mist" style="padding-bottom:80px">
+  <div class="wrap"><div class="sec-head"><div><span class="kicker">Already subscribed?</span><h2>Manage your box</h2><p>Skip, pause or change size up to noon the day before delivery. In the live shop each customer sees only their own box, after signing in with their phone number.</p></div></div>
+  <div class="panel" style="padding:8px 20px;overflow-x:auto"><table class="table"><thead><tr><th>Subscriber</th><th>Box</th><th>Status</th><th class="num">Change</th></tr></thead><tbody id="my-subs"></tbody></table></div></div>
+</section>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="js/logistics.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

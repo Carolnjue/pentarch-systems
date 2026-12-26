@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export orders | Sheejec Ventures</title>
+<meta name="description" content="Kenyan vegetables for importers in Europe, the Middle East and Asia. FCA, CPT, FOB and CIF pro-formas in your currency.">
+<meta name="theme-color" content="#12301c">
+<link rel="preload" href="fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="export">
+<main id="main">
+
+<section class="hero-photo has-facts"><img src="img/port.jpg" alt="Container port with cranes"><div class="wrap"><div class="in"><span class="kicker">Export</span><h1>Kenyan vegetables, landed on your terms</h1><p>Air from JKIA for beans, peas and peppers; sea reefer from Mombasa for avocados, onions and cabbage. Priced in euros, dirhams, dollars or pounds, with the paperwork done before the truck leaves the farm.</p><a class="btn btn-light" href="#quote">Build a pro-forma</a></div></div>
+<div class="facts"><div class="wrap"><div><b>3 lanes</b><span>Europe, the Middle East, Asia</span></div><div><b>300&ndash;500 kg</b><span>Minimum air shipment</span></div><div><b>1&ndash;2 days</b><span>JKIA to Europe door to door</span></div><div><b>Phyto + origin</b><span>Certificates with every shipment</span></div></div></div></section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">Lanes</span><h2>How we ship</h2></div></div>
+    <div class="boxes" id="lanes">
+      <div class="box-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="plane"></svg><h3>Europe and the UK</h3><span class="who">Amsterdam, Li&egrave;ge, London, Frankfurt</span><p class="muted">Air, FCA JKIA or CPT to your airport, for fine beans, snow peas and peppers. Sea reefer FOB Mombasa or CIF Rotterdam for avocados and onions.</p><small class="muted">Minimum 500 kg by air, one 40 ft reefer by sea</small></div>
+      <div class="box-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="plane"></svg><h3>Middle East</h3><span class="who">Dubai, Sharjah, Doha, Riyadh, Muscat</span><p class="muted">Daily freighters, about five hours&rsquo; flying. Cabbage, carrots, capsicum and courgettes for wholesale markets and hotel groups.</p><small class="muted">Minimum 300 kg by air</small></div>
+      <div class="box-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="ship"></svg><h3>Asia</h3><span class="who">Mumbai, Singapore, Guangzhou</span><p class="muted">Sea reefer for onions and avocados; air through Mumbai for short-life crops in smaller volumes.</p><small class="muted">Minimum 500 kg by air, one 40 ft reefer by sea</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-tight" style="padding-top:0">
+  <div class="wrap"><div class="panel comp">
+    <div><span class="kicker">Compliance</span><h3>What comes with every consignment</h3><p class="muted" style="margin:0">We say plainly what is in place and what is still in preparation, so your QA team can decide before the first order.</p></div>
+    <ul class="comp-list">
+      <li><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="check"></svg>In place</span><b>KEPHIS phytosanitary certificate</b><small>Issued per consignment, within 14 days of dispatch</small></li>
+      <li><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="check"></svg>In place</span><b>Spray log with harvest intervals</b><small>Every batch, shared with the packing list</small></li>
+      <li><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="check"></svg>In place</span><b>Batch traceability</b><small>Plot to pallet, on the national traceability system&rsquo;s fields</small></li>
+      <li><span class="pill sun">Per order</span><b>Residue (MRL) test</b><small>Accredited lab result per lot on request</small></li>
+      <li><span class="pill sun">In preparation</span><b>GLOBALG.A.P.</b><small>Audit planned. Until then we supply buyers who accept non-certified produce</small></li>
+      <li><span class="pill sun">In preparation</span><b>AFA export licence number</b><small>Shown on the pro-forma once issued</small></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="sec sec-mist" id="quote">
+  <div class="wrap two-col">
+    <form class="panel" id="x-form" onsubmit="return false">
+      <span class="kicker">Pro-forma builder</span><h3>Your shipment</h3>
+      <div class="form-grid"><div class="field"><label>Company</label><input class="input" name="company" placeholder="Importer name"></div><div class="field"><label>Contact</label><input class="input" name="contact"></div><div class="field"><label>Email</label><input class="input" name="email" type="email"></div><div class="field"><label for="x-dest">Destination</label><select class="input" id="x-dest" name="dest"></select></div><div class="field"><label for="x-cur">Currency</label><select class="input" id="x-cur" name="cur"></select></div><div class="field"><label for="x-date">Needed at destination by</label><input class="input" type="date" id="x-date" name="date"></div></div>
+      <h3 style="margin-top:26px">Incoterm</h3><p class="muted" style="font-size:.88rem">FCA and CPT are the correct terms for air freight. FOB and CIF are sea terms and open up only when the mix can survive the sea transit.</p><div class="choice-grid" style="grid-template-columns:1fr 1fr" id="x-inc"></div>
+      <h3 style="margin-top:26px">Crops and quantities</h3><div style="overflow-x:auto"><table class="table stack"><thead><tr><th></th><th>Product</th><th class="num c-hide">Price</th><th class="num">kg</th></tr></thead><tbody id="x-lines"></tbody></table></div>
+    </form>
+    <aside class="panel summary"><h3>Estimate</h3><div id="x-sum"></div></aside>
+  </div>
+</section>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="js/logistics.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+{
+ "name": "Pentarch FarmGate Storefront",
+ "slug": "farm-shop",
+ "tagline": "A farm shop that sells by the harvest, not by the shelf.",
+ "summary": "A storefront built for a single farm or a small group of growers. Every product carries its harvest date and batch code, customers pick a Nairobi delivery slot and pay with M-Pesa, and weekly veg boxes can be skipped, paused or resized without a phone call. The same site takes trade orders from hotels and schools on account, and lets importers build an Incoterm-correct pro-forma invoice in euros, dirhams, dollars or pounds. Demo brand: Sheejec Ventures, a solar-irrigated vegetable farm.",
+ "target_buyers": [
+  "Vegetable and fruit farms selling direct in Nairobi and other towns",
+  "Farmer groups and outgrower schemes moving into retail and export",
+  "Agri-solar companies adding a produce line",
+  "Greenhouse projects funded by impact investors who need traceable sales"
+ ],
+ "feature_groups": [
+  {
+   "name": "Shop and boxes",
+   "features": [
+    "Products with harvest date, batch code and storage advice",
+    "Weekly or fortnightly veg boxes in three sizes, sized by meals",
+    "Swap up to three items, skip a week, pause or change size",
+    "Free-delivery progress bar and zone-based delivery fees",
+    "Tuesday and Friday rounds with live cut-off countdowns and public holidays skipped"
+   ]
+  },
+  {
+   "name": "Payments",
+   "features": [
+    "M-Pesa STK push checkout (demo flow, Daraja-ready)",
+    "VAT shown correctly as Exempt for fresh produce",
+    "Order confirmation with M-Pesa receipt reference",
+    "Collection point option at no charge"
+   ]
+  },
+  {
+   "name": "Traceability",
+   "features": [
+    "QR code on every product page and crate label",
+    "Public batch record: plot, planting date, sprays with harvest intervals",
+    "Solar irrigation litres and kWh per batch",
+    "Cold-room temperature trace",
+    "Fields aligned with the AFA National Horticulture Traceability System"
+   ]
+  },
+  {
+   "name": "Trade and export",
+   "features": [
+    "Trade price list by the kilo with three volume tiers",
+    "Quick-order grid, PO number and standing orders",
+    "Trade-account application straight into the back office",
+    "Export pro-forma builder: FCA, CPT, FOB, CIF with sea terms locked when crops cannot survive the voyage",
+    "Multi-currency pricing in KES, USD, EUR, AED and GBP",
+    "Freight estimated by the FarmGate logistics engine"
+   ]
+  },
+  {
+   "name": "Site quality",
+   "features": [
+    "Carousel home hero that fits the screen, a different hero style on each page",
+    "Hover mega-menus and a contact top bar",
+    "Phone layouts that stack, never scroll sideways",
+    "Photo slots marked for the farm's own photography",
+    "Light mode by default, dark mode on request"
+   ]
+  }
+ ],
+ "pricing": [
+  {
+   "tier": "Starter",
+   "setup_kes": 85000,
+   "monthly_kes": 4500,
+   "includes": "Shop, veg boxes, M-Pesa checkout, trace pages, order list",
+   "reasoning": "Close to a Shopify Basic subscription (about US$39 a month) but with M-Pesa, boxes and traceability built in, and local support."
+  },
+  {
+   "tier": "Grower",
+   "setup_kes": 180000,
+   "monthly_kes": 9500,
+   "includes": "Starter plus trade accounts, the full FarmGate back office (harvest plan, packhouse, cold room, invoices, delivery rounds)",
+   "reasoning": "Replaces a separate e-commerce plan, an inventory tool and spreadsheets. Nairobi agencies quote KES 150,000 to 500,000 for a custom build without the back office."
+  },
+  {
+   "tier": "Exporter",
+   "setup_kes": 320000,
+   "monthly_kes": 16000,
+   "includes": "Grower plus export pro-formas, export documents, the logistics analyser and shipment tracking",
+   "reasoning": "One avoided air-freight mistake on a 1,200 kg shipment is worth more than a year of the subscription."
+  }
+ ],
+ "pricing_notes": "One-month free trial. Hosting and updates included. M-Pesa uses the farm's own paybill or till; SMS charged at cost. Optional hardware bundle: label printer for QR crate labels, a packhouse tablet and two temperature loggers.",
+ "emulates": {
+  "company": "Shopify with a veg-box subscription app (the Oddbox and Greenspoon models)",
+  "simplified": "One farm's catalogue instead of a marketplace; no plug-in store to manage.",
+  "added": "Batch traceability, harvest dates, trade price tiers, export pro-formas with Incoterms and freight from a logistics engine.",
+  "improved_for_kenya": "M-Pesa STK checkout, Tuesday and Friday rounds with noon cut-offs, Nairobi zone fees, Kenyan public holidays, VAT Exempt handling, KEPHIS and NHTS-aligned records."
+ },
+ "faqs": [
+  {
+   "q": "Can customers pay with M-Pesa?",
+   "a": "Yes. Checkout sends an STK push to the customer's phone. The demo simulates it; the live system connects to the farm's own paybill or till through Safaricom Daraja."
+  },
+  {
+   "q": "What does the QR code on a bag show?",
+   "a": "The batch record: where it grew, when it was planted and cut, every spray with its harvest interval, the water and solar power used, and cold-room temperatures."
+  },
+  {
+   "q": "Can we change the brand name later?",
+   "a": "Yes. The name, contacts, collection point and farm location are settings."
+  },
+  {
+   "q": "Do hotels have to pay up front?",
+   "a": "No. Approved trade accounts order on 14 or 30-day terms and get a weekly invoice."
+  },
+  {
+   "q": "How do importers order?",
+   "a": "They build a pro-forma on the export page: destination, crops, kilos, Incoterm and currency. It goes to the back office as an enquiry with the pro-forma attached."
+  },
+  {
+   "q": "Why can't an importer pick CIF for French beans to Europe?",
+   "a": "Because beans last about nine days and the sea voyage takes four to six weeks. The site only offers sea terms when the crop mix can survive the transit."
+  },
+  {
+   "q": "Can we use our own photos?",
+   "a": "Yes, and we recommend it. Every image is a marked slot; licensed stock is only a placeholder."
+  }
+ ],
+ "video_script": [
+  {
+   "t": "0-6s",
+   "shot": "Home hero carousel, first slide: grower holding fresh greens. Caption: 'Cut this morning. On your table tonight.'"
+  },
+  {
+   "t": "6-14s",
+   "shot": "Scroll to This week's harvest. Cursor adds sukuma, tomatoes and French beans. Harvest-date badges in focus."
+  },
+  {
+   "t": "14-22s",
+   "shot": "Delivery strip: Tuesday and Friday cards with cut-off countdowns ticking."
+  },
+  {
+   "t": "22-34s",
+   "shot": "Checkout: Zone A, Tuesday 8am-11am. Pay with M-Pesa. Phone mock-up asks for PIN; confirmation with receipt code."
+  },
+  {
+   "t": "34-44s",
+   "shot": "Product page: batch card with QR. Tap 'Open the full record'. Trace timeline: sprays and intervals, solar litres, cold-room trace."
+  },
+  {
+   "t": "44-54s",
+   "shot": "Veg boxes: choose Medium, every week, swap out onions. Then Manage your box: skip next, pause."
+  },
+  {
+   "t": "54-66s",
+   "shot": "Wholesale: switch account to the hotel, tier price list, type kilos, place trade order on 30-day terms."
+  },
+  {
+   "t": "66-80s",
+   "shot": "Export page: choose Frankfurt, euros, CPT. Estimate updates with air freight. Prepare pro-forma; the printable invoice appears."
+  },
+  {
+   "t": "80-88s",
+   "shot": "End card: 'Pentarch FarmGate Storefront, by Pentarch Systems'. One-month free trial."
+  }
+ ],
+ "screenshots": [
+  "shots/home-1440.png",
+  "shots/home-390.png",
+  "shots/shop-1440.png",
+  "shots/product-1440.png",
+  "shots/boxes-1440.png",
+  "shots/trace-1440.png",
+  "shots/wholesale-1440.png",
+  "shots/export-1440.png",
+  "shots/checkout-mpesa-1440.png",
+  "shots/shop-390.png",
+  "shots/trace-390.png",
+  "shots/export-390.png"
+ ]
+}

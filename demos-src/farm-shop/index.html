@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheejec Ventures | Solar-grown vegetables, delivered in Nairobi</title>
+<meta name="description" content="Vegetables from a solar-irrigated farm, picked to order and delivered across Nairobi on Tuesdays and Fridays.">
+<meta name="theme-color" content="#12301c">
+<link rel="preload" href="fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+<main id="main">
+
+<section class="hero-car" id="hero" aria-roledescription="carousel" aria-label="Highlights"></section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">This week&rsquo;s harvest</span><h2>What came in from the beds</h2><p>Each card shows when its batch was cut. Stock is picked to order, so what you see is what goes into the cold room.</p></div><a class="btn btn-ghost" href="shop.html">See all 13 crops</a></div>
+    <div class="grid" id="harvest-grid"></div>
+  </div>
+</section>
+
+<section class="sec-tight sec-mist" id="deliver">
+  <div class="wrap deliver">
+    <div class="rv"><span class="kicker">Delivery in Nairobi</span><h2>Two rounds a week, cut the same morning</h2><p class="muted">Order by noon the day before. Free delivery on orders over KES 4,000, or collect from Utawala at no charge.</p><ul id="zones" style="list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:.92rem"></ul></div>
+    <div class="days rv" id="days"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="story rv">
+      <div class="img"><img src="img/solar-field.jpg" alt="Solar panels on open ground beside green hills" loading="lazy"></div>
+      <div class="txt"><span class="kicker">Grown with the sun</span><h2>No diesel pump. No flood irrigation.</h2><p>A solar array drives our borehole pump during daylight. Water is filtered and pushed down drip lines to each plant, so leaves stay dry, disease pressure drops and nothing is wasted on the paths.</p>
+        <div class="stats"><div><b id="st-water">0</b><span>litres to the roots this week</span></div><div><b id="st-kwh">0</b><span>kWh of solar pumping</span></div><div><b>0</b><span>litres of diesel</span></div></div>
+        <div><a class="btn btn-light" href="farm.html">How we grow</a></div>
+        <small style="margin-top:16px;color:#9fb3a3">Sample figures from the demo farm records.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-mist">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">Veg boxes</span><h2>A box that fits how you cook</h2><p>Sized by meals as well as kilos. Swap up to three items, skip a week, or pause while you travel.</p></div><a class="link" href="boxes.html">Manage an existing box <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="arrow"></svg></a></div>
+    <div class="boxes rv" id="box-tiles"></div>
+  </div>
+</section>
+
+<section class="sec" id="trace">
+  <div class="wrap trace-band">
+    <div class="rv"><span class="kicker">Farm-to-door traceability</span><h2>Every bag has a code. Every code has a story.</h2><p class="muted">Scan the QR on your label or type the code. You&rsquo;ll see the plot it grew on, every spray with its harvest interval, the water and solar power it took, when it was cut and the cold-room temperatures it kept.</p>
+      <form class="code-form" id="trace-form"><input id="trace-in" placeholder="e.g. SJ-261226-SUK" aria-label="Batch code"><button class="btn btn-primary">Trace it</button></form>
+    </div>
+    <div class="label-mock rv"><div><span class="brand-word">Sheejec <i>Ventures</i></span><dl><dt>Crop</dt><dd>Sukuma wiki</dd><dt>Batch</dt><dd class="mono" id="label-code"></dd><dt>Cut</dt><dd id="label-date"></dd><dt>Plot</dt><dd id="label-plot"></dd></dl></div><div class="qr" id="label-qr"></div></div>
+  </div>
+</section>
+
+<section class="sec-tight" id="trade" style="padding-bottom:88px">
+  <div class="wrap trade">
+    <a class="trade-card rv" href="wholesale.html"><img src="img/chef.jpg" alt="Chef plating food in a restaurant kitchen" loading="lazy"><div class="t"><span class="kicker" style="color:#f4cf77">Hotels, restaurants and schools</span><h3>Your dock at 6am, invoiced on account</h3><p>Price lists by the kilo, standing orders and 14 or 30-day terms.</p><span class="link">Open a trade account <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="arrow"></svg></span></div></a>
+    <a class="trade-card rv" href="export.html"><img src="img/port.jpg" alt="Container port with cranes and reefer boxes" loading="lazy"><div class="t"><span class="kicker" style="color:#f4cf77">Importers</span><h3>Europe, the Middle East and Asia</h3><p>FCA, CPT, FOB or CIF, priced in your currency with a pro-forma in minutes.</p><span class="link">Request a pro-forma <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="arrow"></svg></span></div></a>
+  </div>
+</section>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="js/logistics.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a solar-irrigated farm | Sheejec Ventures Grow</title>
+<meta name="description" content="Greenhouse and net-house kits, solar-powered drip irrigation, agronomists and trained farm teams, with a simple return calculator. Indicative Kenyan prices.">
+<meta name="theme-color" content="#12301c">
+<link rel="preload" href="fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/grow.css">
+</head>
+<body data-page="grow">
+<main id="main">
+
+<section class="hero-overlap">
+  <div class="hero-bg"><img src="img/greenhouse-tablet.jpg" alt="Grower checking seedlings in a greenhouse with a tablet"></div>
+  <div class="wrap hero-in">
+    <div class="hero-card">
+      <span class="kicker">Sheejec Ventures Grow</span>
+      <h1>Grow like we do. <em>We&rsquo;ll set you up.</em></h1>
+      <p>Greenhouses and net-houses, solar-powered drip irrigation, and the agronomists and trained hands to run them. The same set-up that grows our vegetables, sized to your land and your budget.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#assess">Book a site assessment</a><a class="btn btn-ghost" href="#roi">Work out the return</a></div>
+      <dl class="hero-facts"><div><dt>From</dt><dd id="from-price">KES 250,000</dd></div><div><dt>Installed in</dt><dd>2&ndash;7 days</dd></div><div><dt>First harvest</dt><dd>75&ndash;90 days</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="packages">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">Packages</span><h2>Start small, add houses as you sell</h2><p>Prices are indicative, from published Kenyan supplier lists in December 2026. A site visit fixes the final quote, because soil, slope and your water source change the build.</p></div></div>
+    <div class="pkgs rv" id="pkgs"></div>
+    <p class="muted src-note">Solar pumping, panels and controllers are sized, supplied and installed by Dynamic Smart Systems, our solar partner. Price ranges are built from published Kenyan list prices for greenhouse kits, shade nets and solar pumps in December 2026, plus our installation, training and margin. Figures marked &ldquo;estimate&rdquo; are ours until a supplier quote is in.</p>
+  </div>
+</section>
+
+<section class="sec sec-mist" id="team">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">Experts and workforce</span><h2>Book the people, not just the kit</h2><p>Most new greenhouses fail on management, not on plastic. Every package includes a first-crop plan; add the people you need by the day.</p></div></div>
+    <div class="two-col">
+      <div class="roles rv" id="roles"></div>
+      <form class="panel rv" id="book-form"><h3>Book a person</h3><div class="form-grid"><div class="field full"><label for="b-role">Role</label><select class="input" id="b-role" name="role"></select></div><div class="field"><label for="b-days">Days</label><input class="input" type="number" min="1" max="60" value="2" id="b-days" name="days"></div><div class="field"><label for="b-date">Start</label><input class="input" type="date" id="b-date" name="date"></div><div class="field full"><label>County and nearest town</label><input class="input" name="place" placeholder="e.g. Kajiado, Kitengela" required></div><div class="field"><label>Your name</label><input class="input" name="name" required></div><div class="field"><label>Phone</label><input class="input" name="phone" required placeholder="07xx xxx xxx"></div></div><div class="book-sum" id="book-sum"></div><button class="btn btn-primary">Request booking</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="roi">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">Return calculator</span><h2>Will it pay back?</h2><p>A simple model with honest defaults. Change any number to match your market. It is a planning aid, not a promise: yields depend on management, pests and price, and Kenyan tomato prices swung by 45% in 2026.</p></div></div>
+    <div class="roi rv">
+      <form class="panel" id="roi-form" onsubmit="return false">
+        <div class="form-grid">
+          <div class="field full"><label for="r-pkg">Package</label><select class="input" id="r-pkg"></select></div>
+          <div class="field full"><label for="r-crop">Crop</label><select class="input" id="r-crop"></select></div>
+          <div class="field"><label for="r-plants">Plants</label><input class="input" type="number" id="r-plants" min="1"></div>
+          <div class="field"><label for="r-yield">Yield per plant, kg</label><input class="input" type="number" step="0.1" id="r-yield"></div>
+          <div class="field"><label for="r-price">Farm-gate price, KES per kg</label><input class="input" type="number" id="r-price"></div>
+          <div class="field"><label for="r-cycles">Crop cycles a year</label><input class="input" type="number" step="0.5" id="r-cycles"></div>
+          <div class="field"><label for="r-cost">Running costs, % of sales</label><input class="input" type="number" id="r-cost"></div>
+          <div class="field"><label for="r-loss">Losses and grade B, %</label><input class="input" type="number" id="r-loss"></div>
+        </div>
+      </form>
+      <div class="panel roi-out" id="roi-out"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-mist" id="how">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">How it works</span><h2>From bare ground to first harvest</h2></div></div>
+    <ol class="steps rv">
+      <li><b>1. Site assessment</b><span>Soil test, water source and flow, sun hours, slope, access and security. You get a written report and a sized design.</span></li>
+      <li><b>2. Quote and financing</b><span>A fixed quote. If you need finance, we prepare the papers for a bank horticulture loan or the pump supplier&rsquo;s instalment plan.</span></li>
+      <li><b>3. Build</b><span>Structure, cover, drip lines, tank and solar pump installed and tested in two to seven days.</span></li>
+      <li><b>4. First crop, coached</b><span>Seedlings, a planting plan and weekly agronomist visits until first harvest.</span></li>
+      <li><b>5. A buyer for grade A</b><span>Optional offtake: we can buy your grade-A crop at an agreed price for our shop and trade customers, once it passes our spray-log and quality checks.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="assess">
+  <div class="wrap two-col">
+    <div class="rv"><span class="kicker">Site assessment</span><h2>Start with a visit</h2><p class="muted">An agronomist and an irrigation technician walk your land, test the soil and the water, and leave you with a design and a fixed quote. The fee is credited against any package you buy.</p><div class="pill-row"><span class="pill">Proposed fee KES 5,000</span><span class="pill sun">Credited against your package</span></div><img src="img/farmer-inspect.jpg" alt="Farmer inspecting young crops in a field" class="assess-img" loading="lazy"></div>
+    <form class="panel rv" id="assess-form">
+      <div class="form-grid">
+        <div class="field"><label>Your name</label><input class="input" name="name" required></div>
+        <div class="field"><label>Phone</label><input class="input" name="phone" required placeholder="07xx xxx xxx"></div>
+        <div class="field"><label>County</label><input class="input" name="county" required placeholder="e.g. Kiambu"></div>
+        <div class="field"><label>Nearest town</label><input class="input" name="town"></div>
+        <div class="field"><label>Land available</label><select class="input" name="land"><option>Under a quarter acre</option><option>Quarter to half an acre</option><option>Half to one acre</option><option>One to five acres</option><option>More than five acres</option></select></div>
+        <div class="field"><label>Water source</label><select class="input" name="water"><option>Borehole</option><option>River or stream</option><option>Dam or pan</option><option>Mains supply</option><option>None yet</option></select></div>
+        <div class="field"><label>Power on site</label><select class="input" name="power"><option>None</option><option>KPLC grid</option><option>Existing solar</option><option>Diesel generator</option></select></div>
+        <div class="field"><label>Budget</label><select class="input" name="budget"><option>Under KES 300,000</option><option>KES 300,000 to 1 million</option><option>KES 1 to 3 million</option><option>Over KES 3 million</option></select></div>
+        <div class="field full"><label>Crops you have in mind</label><input class="input" name="crops" placeholder="e.g. tomatoes and capsicum"></div>
+        <div class="field full"><label>Preferred visit date</label><input class="input" type="date" name="date"></div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:18px">Request a site assessment</button>
+    </form>
+  </div>
+</section>
+
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="js/logistics.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/grow.js"></script>
+</body>
+</html>

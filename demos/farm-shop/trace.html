@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace a batch | Sheejec Ventures</title>
+<meta name="description" content="Type or scan the code on your bag to see where and how it was grown.">
+<meta name="theme-color" content="#12301c">
+<link rel="preload" href="fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="trace">
+<main id="main">
+
+<section class="hero-search"><img src="img/drip-pots.jpg" alt=""><div class="wrap"><span class="kicker" style="color:#f4cf77">Traceability</span><h1>Where did this come from?</h1><p>Type the code printed under the QR on your bag, or scan the QR with your phone camera.</p><form class="code-form" id="trace-form"><input id="trace-in" placeholder="SJ-YYMMDD-CROP" aria-label="Batch code" autocomplete="off"><button class="btn btn-light">Trace it</button></form><div class="examples" id="examples"></div></div></section>
+<div id="trace-out"></div>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="js/logistics.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
