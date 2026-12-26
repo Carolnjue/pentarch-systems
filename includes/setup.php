@@ -108,43 +108,9 @@ function pss_site_setup( $overwrite = false ) {
 	}
 
 	foreach ( glob( PSS_DIR . 'blocks/*.html' ) as $f ) {
-		$slug = basename( $f, '.html' );
-		$old  = get_page_by_path( $slug, OBJECT, 'ple_block' );
-		if ( $old && ! $overwrite ) {
-			continue;
-		}
-		$html = file_get_contents( $f ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-		$html = preg_replace_callback(
-			'/\{\{icon:([a-z-]+)\}\}/',
-			function ( $m ) {
-				return pss_icon( $m[1] );
-			},
-			$html
-		);
-		$html = preg_replace_callback(
-			'/\{\{media:([^}]+)\}\}/',
-			function ( $m ) {
-				return esc_url( pss_media( trim( $m[1] ) ) );
-			},
-			$html
-		);
-		$loc  = 0 === strpos( $slug, 'global-header' ) ? 'body_open' : ( 0 === strpos( $slug, 'global-footer' ) ? 'footer' : 'none' );
-		$args = array(
-			'post_type'    => 'ple_block',
-			'post_status'  => 'publish',
-			'post_name'    => $slug,
-			'post_content' => wp_slash( $html ),
-		);
-		if ( $old ) {
-			$args['ID'] = $old->ID;
-			$id         = wp_update_post( $args );
-		} else {
-			$args['post_title'] = 'Systems ' . ucwords( str_replace( '-', ' ', $slug ) );
-			$id                 = wp_insert_post( $args );
-		}
-		if ( $id && ! is_wp_error( $id ) ) {
-			update_post_meta( $id, '_ple_location', $loc );
-			$report[] = ( $old ? 'Updated' : 'Created' ) . " design: $slug";
+		$done = pss_import_block( $f, $overwrite ); // includes/library.php
+		if ( $done ) {
+			$report[] = $done . ' design: ' . basename( $f, '.html' );
 		}
 	}
 
@@ -175,6 +141,10 @@ function pss_site_setup( $overwrite = false ) {
 		if ( $p ) {
 			update_post_meta( $p->ID, '_wp_page_template', 'pss-canvas' );
 		}
+	}
+
+	if ( function_exists( 'pss_library_setup' ) ) {
+		$report = array_merge( $report, pss_library_setup() ); // product pages at /products/<slug>/
 	}
 
 	$home = get_page_by_path( 'home' );

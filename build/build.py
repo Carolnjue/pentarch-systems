@@ -3,6 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import header, footer
 import pages_core as A, pages_prod as B, pages_prod2 as C, pages_more as D
+import library as L
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Inside the plugin repository (build/ next to pentarch-systems.php) the output is the plugin itself;
@@ -30,15 +31,24 @@ def main():
         if f.endswith(".html"): os.remove(os.path.join(bd, f))
     open(os.path.join(bd, "global-header.html"), "w").write(header() + "\n")
     open(os.path.join(bd, "global-footer.html"), "w").write(footer() + "\n")
+    lib_blocks, _prods = L.build(bd)  # /products/ library + a block per generated product page (see library.py)
+    lib = dict(lib_blocks)
+    for slug, html in lib_blocks:
+        if slug != "products":
+            open(os.path.join(bd, slug + ".html"), "w").write(html)
     for slug, title, fn in PAGES:
-        html = fn()
+        html = lib[slug] if slug in lib else fn()
         assert "{{icon:" in html or True
         open(os.path.join(bd, slug + ".html"), "w").write(html)
     php = "<?php\n/* Pentarch Systems Solutions: replace pss_pages() in includes/setup.php with this function. */\nfunction pss_pages() {\n\treturn array(\n"
     php += "".join(f"\t\t'{s}' => '{t.replace(chr(39), chr(92) + chr(39))}',\n" for s, t, _ in PAGES) + "\t);\n}\n"
     open(os.path.join(HERE, "setup-pages.php.txt"), "w").write(php)
-    pr = "<?php\n/* Product keys for the lead form. New keys: ngo, qr. Kept: medicore pos portal beautysuite learning website data custom agent other. */\nfunction pss_products() {\n\treturn array(\n"
-    pr += "".join(f"\t\t'{k}' => '{v}',\n" for k, v in PRODUCTS) + "\t);\n}\n"
+    pr = "<?php\n/* Product keys for the lead form. New keys: ngo, qr. Kept: medicore pos portal beautysuite learning website data custom agent other. */\nfunction pss_products() {\n\t$base = array(\n"
+    pr += "".join(f"\t\t'{k}' => '{v}',\n" for k, v in PRODUCTS) + "\t);\n"
+    pr += ("\t/* Products from the library (includes/library.json), placed after the ready-made products. */\n"
+           "\t$lib = function_exists( 'pss_library' ) ? (array) pss_library()['leads'] : array();\n\t$lib = array_diff_key( $lib, $base );\n"
+           "\tif ( ! $lib ) {\n\t\treturn $base;\n\t}\n\t$at = array_search( 'website', array_keys( $base ), true );\n"
+           "\treturn array_slice( $base, 0, $at, true ) + $lib + array_slice( $base, $at, null, true );\n}\n")
     open(os.path.join(HERE, "products.txt"), "w").write(pr)
     print("built", len(PAGES), "pages")
 

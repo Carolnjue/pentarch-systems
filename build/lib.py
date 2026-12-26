@@ -382,13 +382,13 @@ def mega_item(href, icon, title, desc, ext=False, tag=""):
 
 
 def header():
-    prod = "".join(mega_item(h, i, t, d) for k, t, i, d, h in PRODUCTS)
+    prod = "".join(mega_item(h, i, t, d) for k, t, i, d, h in PRODUCTS) + mega_item("/products/", "layers", "All products", "Search every product by industry, with live demos")
     serv = "".join(mega_item(h, i, t, d) for i, t, d, h in SERVICES)
     work = "".join(mega_item(h, i, t, d) for i, t, d, h in WORK)
     abt = "".join(mega_item(h, i, t, d) for i, t, d, h in ABOUT_M)
     feats = {
         "about": ("pss-shot-pti-intake.jpg", "About us", "The systems company of the Pentarch family", "Built and supported by a team in Nairobi.", "/about/", "Meet us"),
-        "products": ("pss-shot-mc-dashboard.jpg", "Products", "Systems Kenyan organisations run on", "Ready to install, with a demo before you commit.", "/products/", "Compare all products"),
+        "products": ("pss-shot-mc-dashboard.jpg", "Products", "Systems Kenyan organisations run on", "Ready to install, with a demo before you commit.", "/products/", "Browse the product library"),
         "services": ("pss-shot-live-edit.jpg", "Services", "Built to order for your organisation", "Websites, portals, dashboards, 3D and integrations.", "/services/", "See our services"),
         "work": ("pss-shot-sim-heart.jpg", "Our work", "Systems and sites in use today", "Visit them live, or ask us for a walk-through.", "/work/", "See all projects"),
     }
@@ -437,7 +437,7 @@ def header():
 
 def footer():
     cols = [
-        ("Products", [(t, h) for k, t, i, d, h in PRODUCTS]),
+        ("Products", [(t, h) for k, t, i, d, h in PRODUCTS] + [("All products", "/products/")]),
         ("Services", [(t, h) for i, t, d, h in SERVICES]),
         ("Our work", [(t, h) for i, t, d, h in WORK]),
         ("Company", [(t, h) for h, t in ABOUT] + [("Contact us", "/contact/"), ("Pentarch Communications", "https://pentarchcommunications.com/"), ("Pentarch Training Institute", "https://pentarchtraininginstitute.co.ke/")]),

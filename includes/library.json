@@ -1,0 +1,1529 @@
+{
+ "generated_by": "build/library.py",
+ "count": 25,
+ "index": {
+  "description": "The Pentarch product library: 25 systems, websites and tools for Kenyan businesses, schools, clinics and ISPs. Search by industry, open a live demo, and start a free month."
+ },
+ "pages": [
+  {
+   "slug": "edusponsor",
+   "path": "products/edusponsor",
+   "block": "product-edusponsor",
+   "title": "Pentarch EduSponsor",
+   "doc_title": "Pentarch EduSponsor: system for NGOs and education in Kenya",
+   "description": "Every sponsored student, fee payment and sponsor letter in one place. EduSponsor is the system an education charity runs its sponsorship programme on. Each…",
+   "og": "assets/img/pss-shot-se-dashboard.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch EduSponsor",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "EduSponsor is the system an education charity runs its sponsorship programme on. Each student has a record with school, fees and results; each sponsor sees the students they support, the fees paid and the letters exchanged. Programme staff track fee balances by term, write and send letters, and…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/edusponsor/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-se-dashboard.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "Offer",
+      "priceCurrency": "KES",
+      "price": "0",
+      "description": "First month free; a written quote after the demo"
+     }
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch EduSponsor",
+       "item": "https://pentarchsystemssolutions.co.ke/products/edusponsor/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Can sponsors log in?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each sponsor can be given a sign-in that shows only their own students, payments and letters."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can we import our current spreadsheet?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We import students, sponsors and fee balances from Excel during set-up."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Is there a public demo?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. We walk you through it on a call, using sample students, so no real child's details are shown."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "books",
+   "path": "products/books",
+   "block": "product-books",
+   "title": "Pentarch Books",
+   "doc_title": "Pentarch Books: simple books for shops, NGOs and chamas",
+   "description": "Simple books for shops, NGOs and chamas. Pentarch Books keeps proper double-entry accounts without asking anyone to learn accounting. Record money in and…",
+   "og": "assets/img/pss-shot-lib-books-home-543e31.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch Books",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "Pentarch Books keeps proper double-entry accounts without asking anyone to learn accounting. Record money in and money out from bank, M-Pesa and cash, send invoices and receipts, pay bills, reconcile the M-Pesa statement and produce a profit and loss (or income and expenditure), balance sheet and…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/books/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-books-home-543e31.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "990",
+      "highPrice": "4900",
+      "offerCount": "3"
+     },
+     "sameAs": [
+      "https://pentarchsystemssolutions.co.ke/demo/books/"
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch Books",
+       "item": "https://pentarchsystemssolutions.co.ke/products/books/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Is this real accounting or just a cashbook?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Real double-entry. Each entry posts balanced debits and credits, so the trial balance and balance sheet always agree. You just do not have to see the debits unless you want to."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can a chama use it without an accountant?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The treasurer records contributions, fines, loans and repayments. Interest is worked out on the reducing balance at the rate the group sets, and each member can get a statement."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How do NGOs report to donors?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tag every income and expense line with a donor or project code. The budget page shows budget, actual, variance and percentage used, and exports a donor workbook with formulas and a transaction listing."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Does it file VAT for me?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It prepares the figures for the VAT3 return: standard-rated, zero-rated and exempt sales and input VAT. You file on iTax. Bills need the supplier's eTIMS invoice number for the input VAT to count."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can I use M-Pesa as my main account?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. M-Pesa Till or Paybill, bank and cash are separate accounts with their own balances, transfers between them and statement reconciliation."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can my accountant see the books?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Invite them as a user, or give them Excel exports of the cashbook, reports and trial balance."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "What happens to the data in this demo?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It stays in your browser only. Switch sample organisations or reset from Settings at any time."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "path": "products/contact",
+   "block": "product-contact",
+   "title": "Pentarch Contact Centre",
+   "doc_title": "Pentarch Contact Centre: system for ISPs and professional services in Kenya",
+   "description": "One public number, answered by your whole team. Pentarch Contact Centre gives a Kenyan business one number customers can remember, and routes every call to…",
+   "og": "assets/img/pss-share-card.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch Contact Centre",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "Pentarch Contact Centre gives a Kenyan business one number customers can remember, and routes every call to the right person. An IVR greets callers in English or Kiswahili and sends them to ring groups that ring everyone at once, in turn, or whoever has been idle longest. Agents answer in a browser…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/contact/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-share-card.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "1800",
+      "highPrice": "2900",
+      "offerCount": "3"
+     },
+     "sameAs": [
+      "https://pentarchsystemssolutions.co.ke/demo/contact/"
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch Contact Centre",
+       "item": "https://pentarchsystemssolutions.co.ke/products/contact/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Do agents need desk phones?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Agents answer in the browser with a headset; calls can also forward to their mobile when they are away. Voice is simulated in this demo."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can we keep our existing number?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, by forwarding it or connecting your PBX over a SIP trunk. New regular numbers are usually live in a few working days; toll-free numbers need operator approval."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "What is the difference between the ring strategies?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simultaneous rings everyone; round-robin rings one at a time starting after the last person who answered; least-recent rings whoever has been idle longest."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "What happens to calls nobody answers?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They overflow to another group, voicemail or the call-back list. Every missed, abandoned or voicemail call becomes a call-back task."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Are calls recorded?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you switch recording on, callers hear a notice in the greeting. You set retention and who may play recordings."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Does WhatsApp work with our current number?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WhatsApp Business Platform needs a number registered to it; we help with verification. It is simulated in this demo."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How much will calls cost?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the estimator on Numbers and pricing. Figures are indicative carrier rates; we confirm a quote before you commit."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can a support company run several clients?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the Centre plan each client gets its own number, IVR, ring groups and reports."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "crm",
+   "path": "products/crm",
+   "block": "product-crm",
+   "title": "Pentarch CRM",
+   "doc_title": "Pentarch CRM: every lead followed up. Every deal on the board",
+   "description": "Every lead followed up. Every deal on the board. Pentarch CRM is a sales pipeline for Kenyan teams that sell by phone, WhatsApp and site visits. Leads from…",
+   "og": "assets/img/pss-shot-lib-crm-home-a225d6.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch CRM",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "Pentarch CRM is a sales pipeline for Kenyan teams that sell by phone, WhatsApp and site visits. Leads from the website, WhatsApp click-to-chat and referrals land with the right agent, deals move across a drag-and-drop pipeline with weighted forecasts, and every call, WhatsApp, SMS and email is…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/crm/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-crm-home-a225d6.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "900",
+      "highPrice": "2900",
+      "offerCount": "3"
+     },
+     "sameAs": [
+      "https://pentarchsystemssolutions.co.ke/demo/crm/"
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch CRM",
+       "item": "https://pentarchsystemssolutions.co.ke/products/crm/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Does it really send WhatsApp messages?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The production version connects to the WhatsApp Business API through an approved provider. In this demo sending is simulated and marked “demo”; messages are logged exactly as they would be."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can managers see everyone's deals?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Managers see the whole team and can switch to any agent's view. Agents see their own leads, deals and activities."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How are targets measured?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each agent has a monthly target for won value, deals won and activities. Progress is compared with the share of the month gone, so you can see who is on pace mid-month."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can I import my existing contacts?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, from Excel or CSV, including phone numbers in 07xx or +254 format."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Does it connect to my accounting?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pentarch CRM works on its own. On the Field sales plan, accepted quotes become invoices in Pentarch One and stock levels show on the quote."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Will it work on my phone?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The phone layout uses a bottom tab bar, the pipeline becomes stage tabs with a move-to menu, and the inbox opens one conversation at a time."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Is the sample data real?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The company, agents and clients are fictional and the data stays in your browser. Reset it from Settings."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "erp",
+   "path": "products/erp",
+   "block": "product-erp",
+   "title": "Pentarch One",
+   "doc_title": "Pentarch One: run the whole business on one set of books",
+   "description": "Run the whole business on one set of books. Pentarch One is a modular ERP for Kenyan SMEs that sell goods, deliver jobs and employ staff. CRM, sales…",
+   "og": "assets/img/pss-shot-lib-erp-launcher-8c1b1e.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch One",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "Pentarch One is a modular ERP for Kenyan SMEs that sell goods, deliver jobs and employ staff. CRM, sales, accounting, inventory, purchasing, projects, HR, payroll, expenses and helpdesk share one database, so a confirmed order becomes a delivery, an eTIMS-signed invoice and a double-entry ledger…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/erp/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-erp-launcher-8c1b1e.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "9900",
+      "highPrice": "59000",
+      "offerCount": "4"
+     },
+     "sameAs": [
+      "https://pentarchsystemssolutions.co.ke/demo/erp/"
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch One",
+       "item": "https://pentarchsystemssolutions.co.ke/products/erp/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Is Pentarch One connected to KRA eTIMS?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The production version signs invoices through the eTIMS OSCU integration and prints the control unit number and QR code. In this demo the signing is simulated and marked “demo”."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Which payroll rules does it use?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PAYE bands of 10%, 25%, 30%, 32.5% and 35% with KES 2,400 personal relief, NSSF Year 4 limits (LEL 9,000, UEL 108,000 from February 2026), SHIF at 2.75% with a KES 300 minimum, the Affordable Housing Levy at 1.5% from employee and employer, and NITA. SHIF and the Housing Levy are deducted before PAYE. Bands can be edited if the law changes."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can it handle VAT-exempt and zero-rated sales?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each product carries a tax code. The VAT return separates standard-rated, zero-rated (for example exports to Uganda) and exempt sales, and nets off input VAT and VAT withheld by appointed agents."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How does M-Pesa reconciliation work?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paybill transactions come in as statement lines. When the customer quotes the invoice number as the account, the line is matched to that invoice and the payment posts. Charges are cleared to bank and M-Pesa charges in one click."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Do I need to know accounting?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sales, purchases, payroll and expenses post their own journal entries. An accountant can still see and export every entry, the trial balance and the general ledger."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can I import my data from QuickBooks, Sage or Excel?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as part of set-up: chart of accounts, customers, vendors, products, opening balances and open invoices are imported from Excel or CSV."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Does it work offline or on a phone?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It runs in the browser on desktop and phone. Every screen is laid out for phones without sideways scrolling. Offline use is planned for the stores app."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Is my data safe?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the production service each company has its own database with daily backups. This demo keeps your changes only in your own browser, and you can reset it at any time."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "farm-grow",
+   "path": "products/farm-grow",
+   "block": "product-farm-grow",
+   "title": "Pentarch FarmGate Grow",
+   "doc_title": "Pentarch FarmGate Grow: sell the set-up, not just the vegetables",
+   "description": "Sell the set-up, not just the vegetables. A small offer page for farms that want to help others start: greenhouse, net-house and open-field solar-drip…",
+   "og": "assets/img/pss-share-card.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch FarmGate Grow",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "A small offer page for farms that want to help others start: greenhouse, net-house and open-field solar-drip packages with sourced indicative prices, day-rate booking for agronomists, technicians and trained farm hands, a site-assessment request, and a return calculator that shows sales, profit and…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/farm-grow/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-share-card.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "2000",
+      "highPrice": "3500",
+      "offerCount": "2"
+     },
+     "sameAs": [
+      "https://pentarchsystemssolutions.co.ke/demo/farm-grow/"
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch FarmGate Grow",
+       "item": "https://pentarchsystemssolutions.co.ke/products/farm-grow/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Are the prices final?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They are indicative ranges from published Kenyan supplier lists in December 2026. A site visit fixes the quote."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can I pay in instalments?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solar pumps are available on supplier instalment plans, and we prepare papers for bank horticulture loans."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Who are the trained farm hands?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "People trained on the farm's own beds in planting, pruning, harvesting and record keeping, placed by the day or for a season."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Will you buy my produce?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Optionally, grade-A crop at an agreed price, once it passes the spray-log and quality checks."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How accurate is the calculator?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a simple model. Yields depend on management and pests, and prices move: Kenyan tomato prices swung 45% in 2026."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How long does installation take?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two to seven days for most packages, after the site assessment."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "farm-ops",
+   "path": "products/farm-ops",
+   "block": "product-farm-ops",
+   "title": "Pentarch FarmGate",
+   "doc_title": "Pentarch FarmGate: the back office for a farm that sells fresh",
+   "description": "The back office for a farm that sells fresh, at home and abroad. FarmGate runs everything behind a fresh-produce shop: one order pipeline for shop, trade and…",
+   "og": "assets/img/pss-share-card.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch FarmGate",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "FarmGate runs everything behind a fresh-produce shop: one order pipeline for shop, trade and export customers; a harvest plan checked against orders and box subscriptions; packhouse pick lists, grading and crate labels; cold-room stock with shelf-life countdowns; invoices with VAT handled as…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/farm-ops/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-share-card.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "9500",
+      "highPrice": "28000",
+      "offerCount": "3"
+     },
+     "sameAs": [
+      "https://pentarchsystemssolutions.co.ke/demo/farm-ops/"
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch FarmGate",
+       "item": "https://pentarchsystemssolutions.co.ke/products/farm-ops/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Where do the freight rates come from?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Published figures where they exist (for example Kenya Flower Council air rates to Europe, about US$3.10 to 5.00 a kg) and marked estimates elsewhere. Every rate is editable in Settings, so you can paste in your forwarder's quote."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Why did the analyser reject sea freight for my beans?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "French beans keep about nine days at 4 to 7 °C. Sea to Europe takes four to six weeks door to door, so they would arrive past their shelf life. Avocados, onions and cabbage pass."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Is the map tracking real?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the demo the van and shipment positions are simulated along real routes. Live, they come from the drivers' phones or a GPS tracker and from airline and shipping-line status feeds."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Does it file my phytosanitary certificate?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It prepares the application data and records the certificate number. Filing stays with KEPHIS through KenTrade."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can several people use it?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Roles for packhouse, dispatch, sales and accounts are part of the live set-up."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "What happens to the sample data?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is labelled and can be wiped from Settings with Reset demo data, or replaced with your own customers and products."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Does it work offline?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The demo runs entirely in the browser. The live packhouse screens are built to keep working on a weak connection and sync when it returns."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "farm-shop",
+   "path": "products/farm-shop",
+   "block": "product-farm-shop",
+   "title": "Pentarch FarmGate Storefront",
+   "doc_title": "Pentarch FarmGate Storefront: a farm shop that sells by the harvest",
+   "description": "A farm shop that sells by the harvest, not by the shelf. A storefront built for a single farm or a small group of growers. Every product carries its harvest…",
+   "og": "assets/img/pss-share-card.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch FarmGate Storefront",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "A storefront built for a single farm or a small group of growers. Every product carries its harvest date and batch code, customers pick a Nairobi delivery slot and pay with M-Pesa, and weekly veg boxes can be skipped, paused or resized without a phone call. The same site takes trade orders from…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/farm-shop/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-share-card.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "4500",
+      "highPrice": "16000",
+      "offerCount": "3"
+     },
+     "sameAs": [
+      "https://pentarchsystemssolutions.co.ke/demo/farm-shop/"
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch FarmGate Storefront",
+       "item": "https://pentarchsystemssolutions.co.ke/products/farm-shop/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Can customers pay with M-Pesa?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Checkout sends an STK push to the customer's phone. The demo simulates it; the live system connects to the farm's own paybill or till through Safaricom Daraja."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "What does the QR code on a bag show?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The batch record: where it grew, when it was planted and cut, every spray with its harvest interval, the water and solar power used, and cold-room temperatures."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can we change the brand name later?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The name, contacts, collection point and farm location are settings."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Do hotels have to pay up front?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Approved trade accounts order on 14 or 30-day terms and get a weekly invoice."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How do importers order?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They build a pro-forma on the export page: destination, crops, kilos, Incoterm and currency. It goes to the back office as an enquiry with the pro-forma attached."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Why can't an importer pick CIF for French beans to Europe?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because beans last about nine days and the sea voyage takes four to six weeks. The site only offers sea terms when the crop mix can survive the transit."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can we use our own photos?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and we recommend it. Every image is a marked slot; licensed stock is only a placeholder."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hotspot",
+   "path": "products/hotspot",
+   "block": "product-hotspot",
+   "title": "Pentarch Hotspot",
+   "doc_title": "Pentarch Hotspot: pay-to-browse Wi-Fi from KES 5",
+   "description": "Pay-to-browse Wi-Fi from KES 5, paid by M-Pesa, run from one screen. Pentarch Hotspot turns a MikroTik router into a Wi-Fi business. Buyers join your…",
+   "og": "assets/img/pss-share-card.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch Hotspot",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "Pentarch Hotspot turns a MikroTik router into a Wi-Fi business. Buyers join your network, pick a package from KES 5 for 30 minutes up to a monthly pass, pay with an M-Pesa prompt and are online in seconds, with an SMS receipt and a reconnect code. You see every site, router and online device live…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/hotspot/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-share-card.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "500",
+      "highPrice": "12000",
+      "offerCount": "3"
+     },
+     "sameAs": [
+      "https://pentarchsystemssolutions.co.ke/demo/hotspot/"
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch Hotspot",
+       "item": "https://pentarchsystemssolutions.co.ke/products/hotspot/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Which routers does it work with?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MikroTik RouterOS 6.49 and 7.x (hAP, hEX, cAP, RB4011, RB5009, CCR). The setup script connects the router over a WireGuard tunnel and RADIUS."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How do M-Pesa payments reach my account?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Buyers pay your own Till or Paybill through Daraja STK push. The money goes straight to you; Pentarch never holds it. In this demo the M-Pesa prompt is simulated."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can I sell for cash where there is no M-Pesa on the counter?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Generate a voucher batch, print the cards and sell them over the counter or through resellers."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "What happens when a buyer's time runs out?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They get an SMS a few minutes before (you choose how many), the router disconnects them on time, and the portal offers a top-up."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can one payment cover two devices?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set devices per package. Weekly and monthly passes allow two devices by default; buyers use the reconnect code on the second device."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Do buyers need to create an account?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Their phone number is the account: it holds their history and loyalty points."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Is my data safe?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each operator's data is separate, staff have roles, and phone numbers are handled under the Data Protection Act, 2019."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can I remove the sample data?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Settings has 'Clear sample sales', and Help has 'Reset demo data'."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "isp",
+   "path": "products/isp",
+   "block": "product-isp",
+   "title": "Pentarch ISP",
+   "doc_title": "Pentarch ISP: run a fibre or fixed-wireless ISP from one place",
+   "description": "Run a fibre or fixed-wireless ISP from one place: map, billing, field jobs and support. Pentarch ISP is the operating system for a growing Kenyan internet…",
+   "og": "assets/img/pss-share-card.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch ISP",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "Pentarch ISP is the operating system for a growing Kenyan internet provider. Every subscriber sits on a map at their GPS position with their phones, WhatsApp, address landmarks, equipment serials, PPPoE login and plan. Leads move through site survey and installation, and the finished job creates…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/isp/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-share-card.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "3500",
+      "highPrice": "8000",
+      "offerCount": "2"
+     },
+     "sameAs": [
+      "https://pentarchsystemssolutions.co.ke/demo/isp/"
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch ISP",
+       "item": "https://pentarchsystemssolutions.co.ke/products/isp/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Does it control my routers?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It works with MikroTik and other RADIUS/PPPoE setups: plans map to speed profiles, and suspension disables the PPPoE login. Router actions are simulated in this demo."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How does Paybill matching work?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Safaricom posts each C2B payment to us. We match the account number, then a corrected version (letter O to zero, spaces removed), then the sender's phone. Anything left goes to an Unmatched queue with suggestions."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Will customers be reconnected automatically?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if the payment clears their balance and auto-reconnect is on. They get an SMS within a couple of minutes."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can technicians use it on their phones?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Jobs, directions, calls and completion forms all work on a phone with no horizontal scrolling."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Is WhatsApp automation allowed?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Broadcasts use the WhatsApp Business Platform with approved templates; group membership uses invite links where direct adds are blocked. It is simulated in this demo."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can I import my existing customers?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We import from Excel or CSV, including GPS points, PPPoE usernames and opening balances."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Are invoices KRA compliant?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Invoices show VAT and are designed to be signed through KRA eTIMS on issue; the eTIMS link is simulated in this demo."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How is churn calculated?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Disconnected accounts in the window divided by billable plus disconnected accounts. The Excel export shows the exact formula per zone."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "logistics",
+   "path": "products/logistics",
+   "block": "product-logistics",
+   "title": "Pentarch Courier",
+   "doc_title": "Pentarch Courier: book it, route it, prove it",
+   "description": "Book it, route it, prove it. Courier software built for Nairobi roads and M-Pesa. Pentarch Courier runs a parcel business from the counter to the doorstep.…",
+   "og": "assets/img/pss-share-card.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch Courier",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "Pentarch Courier runs a parcel business from the counter to the doorstep. Staff book parcels with a price worked out from zone, road distance and weight, and print a barcoded waybill and a 100 × 150 mm label. Dispatchers assign riders on a live board, and auto-dispatch picks the nearest rider by…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/logistics/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-share-card.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "4500",
+      "highPrice": "29000",
+      "offerCount": "3"
+     },
+     "sameAs": [
+      "https://pentarchsystemssolutions.co.ke/demo/logistics/"
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch Courier",
+       "item": "https://pentarchsystemssolutions.co.ke/products/logistics/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Do riders need a special phone?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The rider app runs in the browser of any Android phone with a camera. It uses the camera for barcode scans and proof photos, and GPS for location."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How does cash on delivery work?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The receiver pays by M-Pesa to your Till through a prompt on the rider's app, or in cash. Cash stays on the rider's wallet until it is remitted at a branch or by M-Pesa, and merchants are paid out daily or weekly. Each shilling can be traced through collected, remitted and paid out."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can our merchants book from their own online shop?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on the Network plan through the booking API. Smaller merchants can book in the app on their business account and are invoiced monthly."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Is the map live GPS?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In production, rider positions come from the rider app's GPS every few seconds. In this demo, positions are simulated along real OpenStreetMap road geometry, and the clock runs faster than real time."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Do you send real SMS and WhatsApp messages?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In production, yes: SMS goes through a local aggregator and WhatsApp through the WhatsApp Business API, billed at cost. The demo only shows the messages it would send."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Does it work with KRA eTIMS?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Invoices carry your KRA PIN and VAT, and the Network plan submits them to eTIMS through your integrator. The demo shows a simulated control-unit number."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can we use our own rates?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The zone matrix, included km and kg, per-km and per-kg rates, service multipliers, surcharges, COD and insurance fees, and upcountry prices can all be edited. Changes apply to new bookings straight away."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "What happens when a delivery fails?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The rider records the reason, and the receiver is told and can reply to reschedule. The parcel then appears under Exceptions on the dispatch board, where it can be reattempted or returned to the sender."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can we try it before paying?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every plan includes a one-month free trial, and we set it up on your own computers at no charge."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "solar-design",
+   "path": "products/solar-design",
+   "block": "product-solar-design",
+   "title": "Pentarch Solar Design",
+   "doc_title": "Pentarch Solar Design: system for energy and retail in Kenya",
+   "description": "From appliance list to signed quote in one sitting. Pentarch Solar Design is the sizing and quoting desk for Kenyan solar installers. A sales engineer lists…",
+   "og": "assets/img/pss-shot-lib-solar-design-overview-996853.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Pentarch Solar Design",
+     "applicationCategory": "BusinessApplication",
+     "operatingSystem": "Web browser; Windows, macOS, Android",
+     "description": "Pentarch Solar Design is the sizing and quoting desk for Kenyan solar installers. A sales engineer lists the appliances at a home, school, clinic or shop, and the system sizes the panels, inverter, lithium battery bank, cables, breakers and fuses for off-grid, hybrid or grid-tie, using the sun…",
+     "url": "https://pentarchsystemssolutions.co.ke/products/solar-design/",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-solar-design-overview-996853.jpg",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Pentarch Systems Solutions",
+      "url": "https://pentarchsystemssolutions.co.ke/"
+     },
+     "countriesSupported": "KE",
+     "inLanguage": "en-GB",
+     "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "2500",
+      "highPrice": "15000",
+      "offerCount": "3"
+     },
+     "sameAs": [
+      "https://pentarchsystemssolutions.co.ke/demo/solar-design/"
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://pentarchsystemssolutions.co.ke/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Products",
+       "item": "https://pentarchsystemssolutions.co.ke/products/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "Pentarch Solar Design",
+       "item": "https://pentarchsystemssolutions.co.ke/products/solar-design/"
+      }
+     ]
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Where do the sun hours come from?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each county has an indicative long-term peak sun hour value. You can replace it with your own measured or atlas data at any time on the Sun hours page."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can I use my own prices and brands?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The catalogue holds your SKUs, costs, selling prices and VAT treatment. New designs use them straight away."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Does it handle three-phase and large commercial systems?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Choose three-phase supply and a three-phase inverter. Inverters are paralleled automatically when one unit is not enough."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How is VAT handled on solar equipment?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each line carries its own VAT class: standard 16%, exempt or zero-rated. Set it in the catalogue to match the current VAT schedule and your tax adviser's guidance."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Is the savings figure a guarantee?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is an estimate from the tariff you choose, expected yield and typical losses. The quote says so in plain words."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Can my engineer check the design?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Workings panel shows each step, and the Excel export keeps every formula live."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Does it work offline?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app runs in the browser and keeps data locally, so a designer can work at a site with weak signal. Maps show the county outline when tiles cannot load."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "leads": {
+  "books": "Pentarch Books",
+  "contact": "Pentarch Contact Centre",
+  "crm": "Pentarch CRM",
+  "erp": "Pentarch One",
+  "farm-grow": "Pentarch FarmGate Grow",
+  "farm-ops": "Pentarch FarmGate",
+  "farm-shop": "Pentarch FarmGate Storefront",
+  "hotspot": "Pentarch Hotspot",
+  "isp": "Pentarch ISP",
+  "logistics": "Pentarch Courier",
+  "maintenance": "Pentarch Maintain",
+  "solar-design": "Pentarch Solar Design"
+ },
+ "demos": [
+  "books",
+  "contact",
+  "crm",
+  "erp",
+  "farm-grow",
+  "farm-ops",
+  "farm-shop",
+  "hotspot",
+  "isp",
+  "logistics",
+  "maintenance",
+  "solar-design"
+ ]
+}

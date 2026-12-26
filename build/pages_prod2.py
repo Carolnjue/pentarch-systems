@@ -241,10 +241,10 @@ def learning():
 
 # ============================================================== NGO PORTAL
 def ngo():
-    """No longer showcased: old address sends visitors to Products."""
-    body = section(f'''<div class="moved" data-redirect="/products/"><meta http-equiv="refresh" content="0; url=/products/">
-<p class="hs-k">{ic("layers")}Products</p><h1>This page has moved to Products</h1>
-<div class="btns">{btn("/products/", "Go to Products", "p", "arrow")}</div></div>''', tone="ink", cls="sec-moved")
+    """Old address: EduSponsor now has its page in the product library."""
+    body = section(f'''<div class="moved" data-redirect="/products/edusponsor/"><meta http-equiv="refresh" content="0; url=/products/edusponsor/">
+<p class="hs-k">{ic("layers")}Products</p><h1>Pentarch EduSponsor has moved</h1>
+<div class="btns">{btn("/products/edusponsor/", "Go to Pentarch EduSponsor", "p", "arrow")}</div></div>''', tone="ink", cls="sec-moved")
     return page("ngo-portal", body)
 
 

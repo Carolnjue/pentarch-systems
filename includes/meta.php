@@ -36,8 +36,14 @@ add_action(
 			return;
 		}
 		$p    = get_queried_object();
+		if ( ! is_front_page() && $p && ! empty( $p->post_parent ) ) {
+			return; // child pages (the product pages under /products/) get their tags from includes/library.php
+		}
 		$slug = is_front_page() ? 'home' : ( $p && isset( $p->post_name ) ? $p->post_name : '' );
 		$map  = pss_meta_map();
+		if ( 'products' === $slug && function_exists( 'pss_library' ) && ! empty( pss_library()['index']['description'] ) ) {
+			$map['products'][0] = pss_library()['index']['description'];
+		}
 		if ( ! isset( $map[ $slug ] ) ) {
 			return;
 		}

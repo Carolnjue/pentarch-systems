@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function pss_products() {
-	return array(
+	$base = array(
 		'medicore' => 'Pentarch MediCore (pharmacy, clinic or hospital)',
 		'pos' => 'Pentarch POS (shops and businesses)',
 		'complyscope' => 'ComplyScope Kenya (business compliance)',
@@ -24,6 +24,14 @@ function pss_products() {
 		'agent' => 'I want to become a sales agent',
 		'other' => 'Something else',
 	);
+	/* Products from the library (includes/library.json), placed after the ready-made products. */
+	$lib = function_exists( 'pss_library' ) ? (array) pss_library()['leads'] : array();
+	$lib = array_diff_key( $lib, $base );
+	if ( ! $lib ) {
+		return $base;
+	}
+	$at = array_search( 'website', array_keys( $base ), true );
+	return array_slice( $base, 0, $at, true ) + $lib + array_slice( $base, $at, null, true );
 }
 
 add_action(
