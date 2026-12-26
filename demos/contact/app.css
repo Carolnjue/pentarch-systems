@@ -1,0 +1,58 @@
+/* Pentarch Contact Centre — product styles */
+.agent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.ag{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:var(--surface-2);border-left:3px solid var(--line-2)}
+.ag.on{border-left-color:var(--ok)} .ag.busy{border-left-color:var(--bad)} .ag.brk{border-left-color:var(--warn)} .ag.off{opacity:.6}
+.tv .ph p,.tv .ph .acts .btn.pri{display:none}
+.tv .kpi .v{font-size:34px}
+.tv .kpi label{font-size:14px}
+.tv .tbl{font-size:15px}
+.sp .body{min-height:420px}
+.sp-num{height:46px;font-size:20px;text-align:center;margin-bottom:12px}
+.sp .pad{margin:0 auto}
+.sp-ring{text-align:center;padding:20px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.sp-ring h3{font-size:18px;margin-top:10px}
+.sp-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-2)}
+.sp-av .ico{width:26px;height:26px}
+.sp-av.ringing{animation:ring 1.1s infinite}
+.sp-av.live{background:var(--ok-soft);color:var(--ok)}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}70%{box-shadow:0 0 0 16px transparent}}
+.sp-timer{font-size:30px;font-weight:500;margin:8px 0 2px}
+.rec{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);animation:pulse 1.4s infinite;vertical-align:0}
+.sp-ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.sp-ctl .btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
+.ringbar{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:220;background:var(--text);color:var(--bg);border-radius:10px;padding:8px 10px 8px 14px;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow-lg);max-width:calc(100vw - 24px);flex-wrap:wrap;animation:rise .18s}
+.ringbar span{opacity:.75;font-size:12.5px}
+.ringbar .ico{color:#7fd6a5}
+.inbox{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px;align-items:start}
+.ib-list .list-sel{max-height:calc(100vh - 260px);overflow-y:auto}
+.ib-list .list-sel>a{border-left:3px solid transparent}
+.ib-list .list-sel>a.on{border-left-color:var(--accent)}
+.ib-snip{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch{font-family:var(--mono);font-size:10px;font-weight:600;padding:0 5px;border-radius:3px;flex:none}
+.ch.wa{background:#e3f4ea;color:#17804a} .ch.sms{background:var(--info-soft);color:var(--info)}
+[data-theme=dark] .ch.wa{background:#173327;color:#6fd3a0}
+.ib-thread{display:flex;flex-direction:column;min-height:520px}
+.ib-thread>header{gap:8px}
+.ib-back{display:none}
+.chat{flex:1;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 330px);min-height:300px;overflow-y:auto;background:var(--surface-2)}
+.chat .msg.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line)}
+.chat .msg.bot{align-self:center;background:transparent;border:1px dashed var(--line-2);font-size:12px;color:var(--text-2)}
+.composer{display:flex;gap:8px;align-items:flex-end;justify-content:stretch!important;flex-wrap:wrap}
+.composer textarea{flex:1;min-width:200px;min-height:44px}
+.wave{display:flex;align-items:center;gap:2px;height:90px;cursor:pointer;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:8px}
+.wave i{flex:1;background:var(--line-2);border-radius:1px;min-width:2px}
+.wave i.on{background:var(--accent)}
+.score{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:12px;flex:none;background:var(--surface-3)}
+.score.s5,.score.s4{background:var(--ok-soft);color:var(--ok)} .score.s3{background:var(--warn-soft);color:var(--warn)} .score.s2,.score.s1{background:var(--bad-soft);color:var(--bad)}
+ul.plain{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px}
+ul.plain li{display:flex;align-items:center;gap:7px}
+.top-status{display:flex;align-items:center;gap:6px;padding:0 8px;height:30px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--text-2)}
+@media (max-width:860px){
+  .inbox{grid-template-columns:minmax(0,1fr)}
+  .inbox.has-sel .ib-list{display:none}
+  .inbox:not(.has-sel) .ib-thread{display:none}
+  .ib-back{display:inline-flex}
+  .hide-sm{display:none}
+  .ringbar{top:60px}
+  .chat{max-height:none}
+}

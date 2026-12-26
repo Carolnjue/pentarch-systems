@@ -1,0 +1,272 @@
+{
+  "slug": "isp",
+  "name": "Pentarch ISP",
+  "tagline": "Run a fibre or fixed-wireless ISP from one place: map, billing, field jobs and support.",
+  "summary": "Pentarch ISP is the operating system for a growing Kenyan internet provider. Every subscriber sits on a map at their GPS position with their phones, WhatsApp, address landmarks, equipment serials, PPPoE login and plan. Leads move through site survey and installation, and the finished job creates the account and first invoice. Monthly billing runs in one click; M-Pesa Paybill payments match themselves by account or phone, even when the account is mistyped, and suspended customers reconnect automatically. Tickets carry SLA clocks, outages are broadcast to every affected customer, and an automation centre runs SMS, WhatsApp zone groups, reminder calls and the IVR. Reports give MRR, ARPU, churn and debt ageing, with an Excel export built on formulas.",
+  "target_buyers": [
+    "Fibre ISPs with 100 to 20,000 home and business subscribers",
+    "Fixed-wireless and estate networks moving off spreadsheets",
+    "Regional ISPs outside Nairobi (Kitengela, Ruiru, Thika, Nakuru, Kisumu)",
+    "Hotspot operators adding PPPoE home connections"
+  ],
+  "feature_groups": [
+    {
+      "name": "Customers and map",
+      "features": [
+        "Leaflet map of every subscriber with status colours, OLT/POP markers and leads",
+        "Filter by zone, plan and status; export the filtered list",
+        "Profiles with several phones, WhatsApp, email, landmark address and GPS with directions",
+        "Equipment serials (ONU, router, CPE), PPPoE credentials, IP and POP",
+        "Bulk SMS or WhatsApp to any filtered list"
+      ]
+    },
+    {
+      "name": "Sales and installations",
+      "features": [
+        "Lead pipeline: new, survey booked, surveyed, installation booked, installed, lost",
+        "Site survey results: feasibility, nearest FAT, drop length, expected signal",
+        "Installation jobs by technician with en route / on site / complete steps",
+        "Completing a job creates the account, PPPoE login, first invoice and welcome message",
+        "Daily run sheet for the field team; directions and call buttons per job"
+      ]
+    },
+    {
+      "name": "Billing and collections",
+      "features": [
+        "Monthly billing run with VAT and eTIMS hook (demo)",
+        "M-Pesa Paybill C2B matching by account, corrected account (O→0) or phone number",
+        "Unmatched queue with ranked suggestions and refunds",
+        "Automatic suspension after a grace period and automatic reconnection on payment",
+        "Promise-to-pay extensions, one-off invoices and printable tax invoices"
+      ]
+    },
+    {
+      "name": "Support and outages",
+      "features": [
+        "Tickets with P1–P3 SLA clocks for response and resolution",
+        "Assignment, replies by WhatsApp or SMS, internal notes and CSAT on resolve",
+        "Send a technician from a ticket in one click",
+        "Declare an outage by zone, notify every affected customer, post updates and credit them on resolution"
+      ]
+    },
+    {
+      "name": "Automation centre",
+      "features": [
+        "SMS and WhatsApp rules for invoice, reminder, due, overdue, suspended, payment, reconnected, welcome and outage",
+        "WhatsApp zone groups with auto-add for new customers and scheduled broadcasts (demo)",
+        "Automated reminder-call campaigns with text-to-speech and press-1-to-pay (demo)",
+        "IVR designer with a live tester that reads balances and outages"
+      ]
+    },
+    {
+      "name": "Growth and reports",
+      "features": [
+        "Promo codes, referral rewards credited to the bill, loyalty points redeemable as credit",
+        "MRR, ARPU, churn by zone, collection rate and debt ageing",
+        "Excel workbook: Customers and Invoices data with By zone, Ageing and Summary sheets using SUMIFS, COUNTIFS and IF, driven by a period cell"
+      ]
+    }
+  ],
+  "pricing": {
+    "currency": "KES",
+    "trial": "One month free. Migration from spreadsheets or another system included on Growth and above.",
+    "tiers": [
+      {
+        "name": "Starter",
+        "price": "KES 3,500 a month",
+        "for": "Up to 150 active subscribers",
+        "includes": [
+          "Customers, map and billing",
+          "Paybill matching and auto suspend/reconnect",
+          "Tickets and SMS rules"
+        ]
+      },
+      {
+        "name": "Growth",
+        "price": "KES 25 per active subscriber a month (minimum KES 8,000)",
+        "for": "150 to 2,000 subscribers",
+        "includes": [
+          "Everything in Starter",
+          "Leads, surveys and field jobs",
+          "WhatsApp groups, reminder calls and IVR",
+          "Offers, referrals and loyalty",
+          "Excel reporting"
+        ]
+      },
+      {
+        "name": "Enterprise",
+        "price": "From KES 18 per active subscriber a month",
+        "for": "2,000+ subscribers or several towns",
+        "includes": [
+          "Everything in Growth",
+          "Multiple companies and branches",
+          "Dedicated onboarding and API access",
+          "Service level agreement"
+        ]
+      }
+    ],
+    "reasoning": "Local ISP billing is priced per active PPPoE subscriber (a widely used Kenyan product charges US$0.25, about KES 32). Growth comes in below that at KES 25 while adding field jobs, WhatsApp and voice automation that ISPs usually pay for separately. Starter gives small estate networks a flat, predictable fee, and Enterprise rewards scale. Messaging and call minutes are billed at cost-plus on top."
+  },
+  "emulates": {
+    "company": "Splynx (with Sonar as a second reference for maps and field work)",
+    "simplified": [
+      "One settings page instead of dozens of modules",
+      "Plain-language suspension rules instead of scripting"
+    ],
+    "added_for_kenya": [
+      "Paybill C2B matching that fixes common account typos and falls back to the phone number",
+      "WhatsApp zone groups and scheduled broadcasts",
+      "Kiswahili/English reminder calls with press-1-to-pay",
+      "Landmark-style addresses and estate names alongside GPS"
+    ],
+    "improved": [
+      "Lead → survey → installation flow that creates the account automatically",
+      "Outage broadcasts with automatic bill credit",
+      "Excel reports built on live formulas"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Does it control my routers?",
+      "a": "It works with MikroTik and other RADIUS/PPPoE setups: plans map to speed profiles, and suspension disables the PPPoE login. Router actions are simulated in this demo."
+    },
+    {
+      "q": "How does Paybill matching work?",
+      "a": "Safaricom posts each C2B payment to us. We match the account number, then a corrected version (letter O to zero, spaces removed), then the sender's phone. Anything left goes to an Unmatched queue with suggestions."
+    },
+    {
+      "q": "Will customers be reconnected automatically?",
+      "a": "Yes, if the payment clears their balance and auto-reconnect is on. They get an SMS within a couple of minutes."
+    },
+    {
+      "q": "Can technicians use it on their phones?",
+      "a": "Yes. Jobs, directions, calls and completion forms all work on a phone with no horizontal scrolling."
+    },
+    {
+      "q": "Is WhatsApp automation allowed?",
+      "a": "Broadcasts use the WhatsApp Business Platform with approved templates; group membership uses invite links where direct adds are blocked. It is simulated in this demo."
+    },
+    {
+      "q": "Can I import my existing customers?",
+      "a": "Yes. We import from Excel or CSV, including GPS points, PPPoE usernames and opening balances."
+    },
+    {
+      "q": "Are invoices KRA compliant?",
+      "a": "Invoices show VAT and are designed to be signed through KRA eTIMS on issue; the eTIMS link is simulated in this demo."
+    },
+    {
+      "q": "How is churn calculated?",
+      "a": "Disconnected accounts in the window divided by billable plus disconnected accounts. The Excel export shows the exact formula per zone."
+    }
+  ],
+  "video_script": [
+    {
+      "shot": 1,
+      "seconds": "0–7",
+      "screen": "Customer map",
+      "action": "Map of Nairobi zones, pins in green and amber; filter to Suspended in Kahawa West.",
+      "voiceover": "Every customer, on the map, with who is paid and who is not."
+    },
+    {
+      "shot": 2,
+      "seconds": "7–16",
+      "screen": "Customer profile",
+      "action": "Open a profile: phones, WhatsApp, GPS, ONU serial, PPPoE.",
+      "voiceover": "Each profile holds contacts, location, equipment and the PPPoE login."
+    },
+    {
+      "shot": 3,
+      "seconds": "16–28",
+      "screen": "Leads board",
+      "action": "Book a survey, record 'Feasible', book the installation.",
+      "voiceover": "New connections move from enquiry to survey to installation."
+    },
+    {
+      "shot": 4,
+      "seconds": "28–36",
+      "screen": "Field jobs",
+      "action": "Technician taps En route, On site, Complete; the new account opens.",
+      "voiceover": "When the technician finishes, the account, login and first invoice are created."
+    },
+    {
+      "shot": 5,
+      "seconds": "36–48",
+      "screen": "Billing",
+      "action": "Simulate a Paybill payment with account TF1O09; toast shows corrected match and reconnection.",
+      "voiceover": "Paybill payments match themselves, even with a typo, and suspended customers come back online automatically."
+    },
+    {
+      "shot": 6,
+      "seconds": "48–56",
+      "screen": "Outages",
+      "action": "Declare a Kitengela outage and notify 45 customers.",
+      "voiceover": "When a fibre is cut, every affected customer hears from you first."
+    },
+    {
+      "shot": 7,
+      "seconds": "56–66",
+      "screen": "Automation centre",
+      "action": "Run the reminder-call campaign; results bar fills. Then the IVR tester reads a balance.",
+      "voiceover": "Reminder calls and WhatsApp groups chase payments while you sleep."
+    },
+    {
+      "shot": 8,
+      "seconds": "66–80",
+      "screen": "Reports and Excel",
+      "action": "Open the workbook, change the period cell, figures recalculate.",
+      "voiceover": "MRR, ARPU, churn and ageing, in Excel with real formulas. Pentarch ISP, by Pentarch Systems."
+    }
+  ],
+  "screenshots": [
+    "automation-1440.png",
+    "automation-390.png",
+    "billing-1440.png",
+    "billing-390.png",
+    "billing-suspend-1440.png",
+    "billing-unmatched-1440.png",
+    "customer-c5-390.png",
+    "customer-messages-1440.png",
+    "customer-new-1440.png",
+    "customer-suspended-1440.png",
+    "customers-1440.png",
+    "customers-390.png",
+    "dashboard-1440.png",
+    "dashboard-390.png",
+    "dashboard-dark-1440.png",
+    "growth-390.png",
+    "invoice-print.png",
+    "invoices-1440.png",
+    "ivr-1440.png",
+    "jobs-1440.png",
+    "jobs-390.png",
+    "lead-drawer-1440.png",
+    "leads-1440.png",
+    "leads-390.png",
+    "loyalty-1440.png",
+    "map-1440.png",
+    "map-390.png",
+    "map-dark-1440.png",
+    "map-filtered-1440.png",
+    "map-popup-1440.png",
+    "message-log-1440.png",
+    "offers-1440.png",
+    "outages-1440.png",
+    "outages-390.png",
+    "plans-1440.png",
+    "plans-390.png",
+    "referrals-1440.png",
+    "reminder-calls-running-1440.png",
+    "reports-1440.png",
+    "reports-390.png",
+    "settings-1440.png",
+    "settings-390.png",
+    "ticket-drawer-1440.png",
+    "ticket-drawer-390.png",
+    "tickets-1440.png",
+    "tickets-390.png",
+    "tour-map-1440.png",
+    "whatsapp-groups-1440.png"
+  ],
+  "by": "Pentarch Systems",
+  "demo_url": "https://pentarchsystemssolutions.co.ke/demo/isp/"
+}

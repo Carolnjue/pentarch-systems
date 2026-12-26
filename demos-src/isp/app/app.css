@@ -1,0 +1,18 @@
+/* Pentarch ISP — product styles */
+.map-panel{overflow:hidden}
+.map-wrap{position:relative}
+.map{height:calc(100vh - 250px);min-height:440px;background:var(--surface-2);z-index:1}
+.map.offline{background-color:var(--surface-2);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px}
+.map.offline .leaflet-tile-pane{display:none}
+.map-legend{position:absolute;left:12px;bottom:12px;z-index:500;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text-2);box-shadow:var(--shadow);max-width:calc(100% - 24px)}
+.map-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #fff}
+.map-legend i.sq{border-radius:2px;background:var(--text);}
+.map-off{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:500;background:var(--warn-soft);color:var(--text);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:var(--r);padding:6px 10px;font-size:12.5px;display:flex;gap:6px;align-items:center;max-width:calc(100% - 24px)}
+.map-off[hidden]{display:none}
+.pop-ic span{display:block;width:14px;height:14px;background:#1d1c18;border:2px solid #fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.mp{font-family:var(--sans);font-size:13px;line-height:1.45;min-width:180px}
+.mp b{display:block}
+.leaflet-container{font-family:var(--sans)}
+.leaflet-popup-content-wrapper{border-radius:6px}
+[data-theme=dark] .leaflet-tile-pane{filter:brightness(.8) contrast(1.1) saturate(.6)}
+@media (max-width:860px){.map{height:62vh;min-height:360px}}
