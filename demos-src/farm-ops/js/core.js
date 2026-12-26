@@ -26,7 +26,7 @@
   function ensureSeed() {
     const d = db(); if (d.opsSeeded) return;
     d.batches.forEach((b, i) => { b.onHand = b.status === 'in stock' ? Math.round(b.kgHarvested * b.gradeA * (0.35 + (i % 5) / 10)) : 0; });
-    d.drivers = [{ id: 'D1', name: 'Joseph Kioko', phone: '0723 418 220' }, { id: 'D2', name: 'Dennis Mwangi', phone: '0711 902 554' }, { id: 'D3', name: 'Faith Atieno', phone: '0740 336 118' }];
+    d.drivers = [{ id: 'D1', name: 'Joseph Kioko', phone: '07•• ••• 220' }, { id: 'D2', name: 'Dennis Mwangi', phone: '07•• ••• 554' }, { id: 'D3', name: 'Faith Atieno', phone: '07•• ••• 118' }];
     d.vehicles = [{ id: 'V1', plate: 'KDK 412M', kind: '3 t refrigerated truck', cooled: true }, { id: 'V2', plate: 'KCZ 908A', kind: '800 kg insulated van', cooled: true }, { id: 'V3', plate: 'KMFB 271K', kind: 'Motorbike, cool box', cooled: false }];
     d.rounds = {};
     d.gradingLog = [];

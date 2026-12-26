@@ -2,7 +2,8 @@
 (function(){
 const KEY='pentarch-assist-v2'; const E=window.PAEngine; const DAY=86400000;
 let S; const A=window.PA={};
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.version===2){S=s;return}}catch(e){}S=E.build();save()};
+/* Older saved demo data may hold seeded numbers from before masking: mask them on load. */ const SCRUB_OK = /^(0712936685|0729455912|0709455100|0709811400|0700000\d{3})$/; const scrubPhones = (t) => (t == null ? t : String(t).replace(/(^|[^\w.])(\+?254[\s-]?|0)([17])(\d{2})[\s-]?(\d{3})[\s-]?(\d{3})(?![\w]|[\s-]\d)/g, (m, a, p, d1, d2, d3, d4) => (SCRUB_OK.test('0' + d1 + d2 + d3 + d4) ? m : a + '0' + d1 + '\u2022\u2022 \u2022\u2022\u2022 ' + d4)));
+const load=()=>{try{const s=JSON.parse(scrubPhones(localStorage.getItem(KEY)));if(s&&s.version===2){S=s;return}}catch(e){}S=E.build();save()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 A.S=()=>S;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -66,7 +67,7 @@ function sendCustomer(conv,text,onUpdate){
 /* ---------- Assistant (builder + test) ---------- */
 V.assistant=function(el){
   const b=biz(); let test=S.conversations.find(c=>c.bizId===b.id&&c.test);
-  if(!test){test={id:uid('cv'),bizId:b.id,name:'Test customer',phone:'0712 345 678',status:'bot',messages:[],created:Date.now(),test:true,tags:['test']};S.conversations.push(test);save()}
+  if(!test){test={id:uid('cv'),bizId:b.id,name:'Test customer',phone:'0700 000 678',status:'bot',messages:[],created:Date.now(),test:true,tags:['test']};S.conversations.push(test);save()}
   const C=convs().filter(c=>!c.test),O=orders(); const week=C.filter(c=>c.created>Date.now()-7*DAY);
   const contained=C.filter(c=>!c.handoverAt).length;
   const tries=b.type==='shop'?['Habari','Bei ya cement ni ngapi?','Nataka cement 5 na mabati 12','Mnaleta Juja?','saa ngapi mnafungua jumapili','Do you sell tiles?','JIUNGE','Nataka kuongea na mtu']:['Habari','Bei za huduma','Nataka braids','Braids inachukua muda gani?','Mko wapi?','Can I reschedule?','JIUNGE','Nataka kuongea na stylist'];
@@ -250,7 +251,7 @@ function ensureExtras(){
 function statementFor(b){
   if(S.statements[b.id])return S.statements[b.id];
   const r=rngX(b.id.length*977+7);const out=[];const names=['JOSEPH KAMAU','MERCY WAIRIMU','KEVIN OTIENO','FAITH NJERI','DANIEL MUTUA','LUCY ACHIENG','SAMUEL KIPTOO','ESTHER WAMBUI','BRIAN OMONDI','GRACE MUMBUA','JAMES MWANGI','ANN CHEBET','PETER NJOROGE','MARY ATIENO','DAVID KIBET','RUTH NYAMBURA','COLLINS WEKESA','BEATRICE MORAA','HASSAN ALI','NAOMI JEPTOO','JOHN MUTISO','ALICE WANJIKU','MOSES KARANJA','SARAH AKINYI'];
-  const known=S.contacts.filter(c=>c.bizId===b.id).map(c=>({n:c.name.toUpperCase(),ph:'254'+String(c.phone).replace(/\D/g,'').slice(-9)}));const custs=known.concat(names.filter(n=>!known.some(k=>k.n===n)).map(n=>({n,ph:'2547'+String(10000000+Math.floor(r()*89999999))})));
+  const known=S.contacts.filter(c=>c.bizId===b.id).map(c=>({n:c.name.toUpperCase(),ph:/\u2022/.test(c.phone)?c.phone:'07\u2022\u2022 \u2022\u2022\u2022 '+String(c.phone).replace(/\D/g,'').slice(-3)}));const custs=known.concat(names.filter(n=>!known.some(k=>k.n===n)).map(n=>({n,ph:'07\u2022\u2022 \u2022\u2022\u2022 '+String(Math.floor(r()*1000)).padStart(3,'0')})));
   for(let d=29;d>=0;d--){const day=new Date();day.setHours(0,0,0,0);const t0=day.getTime()-d*DAY;const wd=new Date(t0).getDay();
     if(b.type==='shop'&&wd===0)continue;
     const n=Math.round((b.type==='shop'?(wd===6?26:18):(wd===6?16:wd===0?9:10))*(0.7+r()*0.6));
@@ -261,7 +262,7 @@ function statementFor(b){
   orders().forEach(o=>out.push({receipt:o.mpesa,time:o.created,details:'Payment from '+o.phone+' - '+o.customer.toUpperCase(),amount:o.paid,phone:o.phone,name:o.customer.toUpperCase(),chat:true}));
   out.sort((a,b)=>a.time-b.time); return out;
 }
-const mask=p=>{const s=String(p).replace(/\D/g,'');return s.length>6?s.slice(0,4)+'•••'+s.slice(-3):s};
+const mask=p=>{if(/\u2022/.test(p))return p;const s=String(p).replace(/\D/g,'');return s.length>6?s.slice(0,4)+'•••'+s.slice(-3):s};
 const feeOf=a=>a<=500?0:Math.min(200,Math.round(a*0.0055));
 
 V.broadcasts=function(el,args){
@@ -326,7 +327,7 @@ V.mpesa=function(el){
    <li>${custs.length-repeat.length} customers paid only once. A follow-up broadcast to those who opted in is the cheapest way to bring them back.</li></ul></div></div>
   <div class="grid2" style="margin-top:16px"><div class="panel"><div class="panel-h"><h3>Daily takings</h3><span class="small muted">30 days</span></div><div class="panel-b"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily takings">${[0,.5,1].map(f=>`<line x1="30" x2="${W}" y1="${H-20-f*(H-40)}" y2="${H-20-f*(H-40)}" stroke="var(--line)"/><text x="26" y="${H-16-f*(H-40)}" text-anchor="end">${Math.round(f*mx/1000)}k</text>`).join('')}${dv.map((v,i)=>`<rect x="${30+i*bw+2}" y="${H-20-v/mx*(H-40)}" width="${bw-4}" height="${v/mx*(H-40)}" fill="var(--c3)"><title>${new Date(days[i]).toDateString()}: ${kes(v)}</title></rect>${i%5===0?`<text x="${30+i*bw+bw/2}" y="${H-4}" text-anchor="middle">${new Date(days[i]).getDate()}</text>`:''}`).join('')}</svg></div></div>
    <div class="panel"><div class="panel-h"><h3>Payments by hour</h3></div><div class="panel-b">${hrs.map((h,i)=>`<div class="hbar" style="grid-template-columns:60px 1fr 34px"><span class="small">${String(h).padStart(2,'0')}:00</span><span class="b"><i style="width:${hv[i]/hm*100}%;background:var(--c2)"></i></span><span class="num small">${hv[i]}</span></div>`).join('')}</div></div></div>
-  <div class="panel" style="margin-top:16px"><div class="panel-h"><h3>Top customers</h3><span class="small muted">Numbers masked</span></div><table class="tbl"><thead><tr><th>Customer</th><th class="num">Payments</th><th class="num">Total</th><th>Opted in to broadcasts</th></tr></thead><tbody>${custs.slice(0,8).map(c=>{const ct=S.contacts.find(x=>x.bizId===b.id&&x.phone.replace(/\D/g,'').slice(-9)===c.phone.slice(-9));return `<tr>${td('Customer',`<b>${esc(c.name.replace(/\b(\w)(\w*)/g,(m,a,z)=>a+z.toLowerCase()))}</b><div class="small muted mono">${mask(c.phone)}</div>`,'first')}${td('Payments',c.n,'num')}${td('Total',kes(c.v),'num')}${td('Opted in',ct&&ct.optedIn?'<span class="pill good">Yes</span>':'<span class="pill">Not yet</span>')}</tr>`}).join('')}</tbody></table></div>
+  <div class="panel" style="margin-top:16px"><div class="panel-h"><h3>Top customers</h3><span class="small muted">Numbers masked</span></div><table class="tbl"><thead><tr><th>Customer</th><th class="num">Payments</th><th class="num">Total</th><th>Opted in to broadcasts</th></tr></thead><tbody>${custs.slice(0,8).map(c=>{const ct=S.contacts.find(x=>x.bizId===b.id&&x.phone.replace(/\D/g,'').slice(-3)===String(c.phone).replace(/\D/g,'').slice(-3));return `<tr>${td('Customer',`<b>${esc(c.name.replace(/\b(\w)(\w*)/g,(m,a,z)=>a+z.toLowerCase()))}</b><div class="small muted mono">${mask(c.phone)}</div>`,'first')}${td('Payments',c.n,'num')}${td('Total',kes(c.v),'num')}${td('Opted in',ct&&ct.optedIn?'<span class="pill good">Yes</span>':'<span class="pill">Not yet</span>')}</tr>`}).join('')}</tbody></table></div>
   <p class="small muted">Demo: the statement is generated sample data plus the orders taken in chat. In the live product you upload the till statement CSV from the M-Pesa Business portal, or connect Daraja.</p>`;
   $('#dlS').onclick=()=>{const rows=[['Receipt No.','Completion Time','Details','Transaction Status','Paid In','Withdrawn','Balance']];let bal=0;tx.forEach(t=>{bal+=t.amount;rows.push([t.receipt,new Date(t.time).toISOString().replace('T',' ').slice(0,19),t.details,'Completed',t.amount,'',bal])});download('sample-till-statement.csv',rows.map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv')};
   $('#up').onchange=async e=>{const f=e.target.files[0];if(!f)return;const lines=(await f.text()).split(/\r?\n/).filter(Boolean);const head=lines.shift().split(',').map(s=>s.trim().toLowerCase());const iR=head.findIndex(h=>h.startsWith('receipt')),iT=head.findIndex(h=>h.includes('time')),iD=head.findIndex(h=>h.startsWith('details')),iP=head.findIndex(h=>h.startsWith('paid in'));

@@ -45,7 +45,7 @@ P['hotspot'] = {
   ],
   "video_script": [
     {"shot": 1, "seconds": "0–6", "screen": "Overview at 1440 px", "action": "Slow push-in on the KPI band: revenue today, packages sold, online now.", "voiceover": "This is a Wi-Fi business on one screen."},
-    {"shot": 2, "seconds": "6–16", "screen": "Captive portal", "action": "Tap '1 Hour · KES 10', type 0712 345 678, tap Pay.", "voiceover": "A buyer joins your Wi-Fi, picks a package from five shillings and pays with M-Pesa."},
+    {"shot": 2, "seconds": "6–16", "screen": "Captive portal", "action": "Tap '1 Hour · KES 10', type 0700 000 678, tap Pay.", "voiceover": "A buyer joins your Wi-Fi, picks a package from five shillings and pays with M-Pesa."},
     {"shot": 3, "seconds": "16–24", "screen": "M-Pesa prompt, then 'You're online'", "action": "Enter PIN, show the countdown and the SMS receipt sliding in.", "voiceover": "They're online in seconds, with a receipt and a reconnect code by SMS."},
     {"shot": 4, "seconds": "24–32", "screen": "Live sessions", "action": "Search the number, click Kick, confirm.", "voiceover": "You see every device live, and can kick anyone abusing the network."},
     {"shot": 5, "seconds": "32–42", "screen": "Vouchers", "action": "Generate 40 codes for a reseller; print preview of QR cards.", "voiceover": "For cash sales, print voucher cards and let resellers earn a commission."},

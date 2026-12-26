@@ -58,7 +58,7 @@
     ];
     const invs = { 3.5: 'Felicity IVEM 3.5 kVA', 5: 'Deye SUN-5K-SG04LP1', 8: 'Deye SUN-8K-SG01LP1', 12: 'Deye SUN-12K-SG04LP3', 24: '2 × Deye SUN-12K-SG04LP3', 25: 'Growatt MAX 25KTL3' };
     const sites = defs.map(([name, seg, pi, kwp, bat, inv, base], i) => { const pl = S.places[pi]; return { id: 'ST' + String(i + 1).padStart(3, '0'), name, seg, client: seg === 'Home' ? name.replace(/ (residence|home)$/i, '') : S.person(i + 3), phone: S.phone(), area: pl.area, county: pl.county, lat: pl.lat + (r01('la' + i) - 0.5) * 0.02, lng: pl.lng + (r01('lo' + i) - 0.5) * 0.02, kwp, batKWh: bat, invKW: inv, inverter: invs[inv], serial: '2' + String(hash(name)).slice(0, 9), logger: 'SL-' + String(4100 + i), base, minSoc: 15, netMeter: bat === 0 || i % 3 === 0, rate: seg === 'Home' ? 27.46 : 27.98, commissioned: K.iso(K.addDays(new Date(), -(60 + Math.floor(r01('c' + i) * 600)))), offline: i === 7, soiling: i === 5 ? 0.78 : 1 }; });
-    const techs = [{ id: 'T1', name: 'Brian Kiptoo', phone: '0711 482 905', cls: 'T3' }, { id: 'T2', name: 'Faith Wairimu', phone: '0722 610 384', cls: 'T3' }, { id: 'T3', name: 'Samuel Ouma', phone: '0733 905 117', cls: 'T2' }];
+    const techs = [{ id: 'T1', name: 'Brian Kiptoo', phone: '07•• ••• 905', cls: 'T3' }, { id: 'T2', name: 'Faith Wairimu', phone: '07•• ••• 384', cls: 'T3' }, { id: 'T3', name: 'Samuel Ouma', phone: '07•• ••• 117', cls: 'T2' }];
     const now = Date.now();
     const alarms = [
       { id: 'AL1', site: 'ST008', code: 'OFFLINE', sev: 'High', text: 'Logger not reporting', at: now - 3.2 * 3600e3, ack: false, cleared: false },

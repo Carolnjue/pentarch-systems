@@ -24,7 +24,10 @@
   K.ago = (d) => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago'; return Math.floor(s / 86400) + ' d ago'; };
   K.uid = (p = '') => p + Math.random().toString(36).slice(2, 8).toUpperCase();
   K.seq = (col, prefix, pad = 4) => { const n = (K.db.meta.seq[col] = (K.db.meta.seq[col] || 0) + 1); return prefix + String(n).padStart(pad, '0'); };
-  K.phone = (p) => { p = String(p || '').replace(/\s/g, ''); if (/^0\d{9}$/.test(p)) return '+254 ' + p.slice(1, 4) + ' ' + p.slice(4, 7) + ' ' + p.slice(7); return p; };
+  K.masked = (p) => /\u2022/.test(String(p || ''));
+  // A masked demo number cannot receive a prompt, so payment fields get the obviously fictional 0700 000 form.
+  K.stkPhone = (p) => (K.masked(p) ? '0700 000 ' + String(p).slice(-3) : p);
+  K.phone = (p) => { if (K.masked(p)) return String(p); p = String(p || '').replace(/\s/g, ''); if (/^0\d{9}$/.test(p)) return '+254 ' + p.slice(1, 4) + ' ' + p.slice(4, 7) + ' ' + p.slice(7); return p; };
   K.clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   K.rnd = (a, b) => a + Math.random() * (b - a);
   K.pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -36,7 +39,8 @@
   K.initDB = function (key, seed) {
     K.dbKey = 'pss:' + key;
     K.seedFn = seed;
-    try { K.db = JSON.parse(localStorage.getItem(K.dbKey)); } catch (e) { K.db = null; }
+    /* Older saved demo data may hold seeded numbers from before masking: mask them on load. */ const SCRUB_OK = /^(0712936685|0729455912|0709455100|0709811400|0700000\d{3})$/; const scrubPhones = (t) => (t == null ? t : String(t).replace(/(^|[^\w.])(\+?254[\s-]?|0)([17])(\d{2})[\s-]?(\d{3})[\s-]?(\d{3})(?![\w]|[\s-]\d)/g, (m, a, p, d1, d2, d3, d4) => (SCRUB_OK.test('0' + d1 + d2 + d3 + d4) ? m : a + '0' + d1 + '\u2022\u2022 \u2022\u2022\u2022 ' + d4)));
+    try { K.db = JSON.parse(scrubPhones(localStorage.getItem(K.dbKey))); } catch (e) { K.db = null; }
     if (!K.db || !K.db.meta) { K.db = seed(); K.db.meta = Object.assign({ seq: {}, created: Date.now() }, K.db.meta || {}); K.save(); }
     return K.db;
   };
@@ -284,7 +288,7 @@
   K.stk = ({ phone, amount, account, paybill = '4123987', title = 'M-Pesa payment' }) => new Promise((res) => {
     const d = K.dialog({
       title: title, body: `<div class="between" style="margin-bottom:12px"><div><div class="muted small">Daraja STK push ${K.demo}</div><div style="font-size:22px;font-weight:650" class="num">${K.kes(amount)}</div></div><span class="b info">Paybill ${paybill}</span></div>
-      <div class="fgrid"><label class="f">Customer phone<input class="inp" name="ph" value="${K.esc(phone || '')}"></label><label class="f">Account<input class="inp" name="ac" value="${K.esc(account || '')}" readonly></label></div>
+      <div class="fgrid"><label class="f">Customer phone<input class="inp" name="ph" value="${K.esc(K.stkPhone(phone) || '')}"></label><label class="f">Account<input class="inp" name="ac" value="${K.esc(account || '')}" readonly></label></div>
       <div id="stk-st" class="note" style="margin-top:14px">Press <b>Send prompt</b>. The customer gets the M-Pesa PIN prompt on their phone.</div>`,
       foot: `<button class="btn" data-n>Cancel</button><button class="btn pri" data-y>${K.icon('send')}Send prompt</button>`,
       onClose: () => res({ ok: false })

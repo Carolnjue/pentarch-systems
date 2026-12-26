@@ -383,7 +383,7 @@
     $('#co-form').addEventListener('submit', (e) => {
       e.preventDefault(); const f = new FormData(e.target); const t = totals();
       if (t.z.id !== 'col' && t.st - t.disc < SJ.MIN_DELIVERY_ORDER) { UI.toast('Delivery orders start at ' + SJ.money(SJ.MIN_DELIVERY_ORDER) + '. Add a little more, or collect free from Utawala.'); return; }
-      if (!/^(0|\+?254)?7\d{8}$|^(0|\+?254)?1\d{8}$/.test(String(f.get('phone')).replace(/\s/g, ''))) { UI.toast('Enter a Safaricom number, for example 0712 345 678'); return; }
+      if (!/^(0|\+?254)?7\d{8}$|^(0|\+?254)?1\d{8}$/.test(String(f.get('phone')).replace(/\s/g, ''))) { UI.toast('Enter a Safaricom number, for example 0700 000 678'); return; }
       stk(f, t);
     });
     render();

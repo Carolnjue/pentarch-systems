@@ -1,10 +1,10 @@
 // Sample company for Pentarch One: a Nairobi interiors supplier and fit-out contractor. Every figure is produced by the real
 // operations (orders, receipts, deliveries, invoices, payments, payroll), so the books are internally consistent.
-import { r2, sum, rng, iso, addDays, addMonths, monthStart, monthEnd, ym } from './util.js';
+import { r2, sum, rng, iso, addDays, addMonths, monthStart, monthEnd, ym, maskPhone } from './util.js';
 import { postMove, accountBalance } from './ledger.js';
 import * as op from './erp-ops.js';
 
-export const COMPANY = { name: 'Mvule Interiors & Supplies Ltd', short: 'Mvule Interiors', pin: 'P052614387K', vat: true, address: 'Baba Dogo Road, Ruaraka, Nairobi', postal: 'P.O. Box 41207-00100 Nairobi', phone: '+254 711 400 218', email: 'accounts@mvule-interiors.co.ke', currency: 'KES', bank: 'Equity Bank, Ruaraka branch · A/C 0250 2918 44071', paybill: '522533 · Account: invoice number' };
+export const COMPANY = { name: 'Mvule Interiors & Supplies Ltd', short: 'Mvule Interiors', pin: 'P052614387K', vat: true, address: 'Baba Dogo Road, Ruaraka, Nairobi', postal: 'P.O. Box 41207-00100 Nairobi', phone: '+254 700 000 218', email: 'accounts@mvule-interiors.co.ke', currency: 'KES', bank: 'Equity Bank, Ruaraka branch · A/C 0250 2918 44071', paybill: '522533 · Account: invoice number' };
 
 const ACCOUNTS = [
   ['1000', 'Equity Bank – current account', 'bank'], ['1010', 'KCB – USD account', 'bank'], ['1020', 'M-Pesa Paybill 522533', 'bank'], ['1030', 'Petty cash', 'bank'],
@@ -54,34 +54,34 @@ const PRODUCTS = [
 ];
 
 const CUSTOMERS = [
-  ['Amani Dental Centre', 'P051733201M', '0722 418 903', 'Westlands, Nairobi', 30],
-  ['Tujenge Housing Co-operative Society', 'P051902266Q', '0733 119 450', 'Kasarani, Nairobi', 30],
-  ['Lavington Junior Academy', 'P051488102A', '0711 802 334', 'Lavington, Nairobi', 15],
-  ['Savannah Freight Ltd', 'P052177653F', '0720 554 118', 'Mombasa Road, Nairobi', 45],
-  ['Nyota Pharmaceuticals Ltd', 'P051620947H', '0724 300 671', 'Industrial Area, Nairobi', 30],
-  ['Baraka Heights Management Ltd', 'P052301184K', '0798 440 215', 'Kileleshwa, Nairobi', 30],
-  ['Riverside Health Partners (NGO)', 'P051166530D', '0717 223 900', 'Riverside Drive, Nairobi', 30, { withholdingAgent: true }],
-  ['Kijani Agro Exporters Ltd', 'P051874402B', '0722 905 117', 'Thika Road, Ruiru', 30],
-  ['Mama Oliech Hardware', 'A008812345Z', '0712 664 090', 'Kariobangi, Nairobi', 7],
-  ['Pwani Coastal Resorts Ltd', 'P051559013R', '0733 712 548', 'Diani, Kwale', 30],
+  ['Amani Dental Centre', 'P051733201M', '07•• ••• 903', 'Westlands, Nairobi', 30],
+  ['Tujenge Housing Co-operative Society', 'P051902266Q', '07•• ••• 450', 'Kasarani, Nairobi', 30],
+  ['Lavington Junior Academy', 'P051488102A', '07•• ••• 334', 'Lavington, Nairobi', 15],
+  ['Savannah Freight Ltd', 'P052177653F', '07•• ••• 118', 'Mombasa Road, Nairobi', 45],
+  ['Nyota Pharmaceuticals Ltd', 'P051620947H', '07•• ••• 671', 'Industrial Area, Nairobi', 30],
+  ['Baraka Heights Management Ltd', 'P052301184K', '07•• ••• 215', 'Kileleshwa, Nairobi', 30],
+  ['Riverside Health Partners (NGO)', 'P051166530D', '07•• ••• 900', 'Riverside Drive, Nairobi', 30, { withholdingAgent: true }],
+  ['Kijani Agro Exporters Ltd', 'P051874402B', '07•• ••• 117', 'Thika Road, Ruiru', 30],
+  ['Mama Oliech Hardware', 'A008812345Z', '07•• ••• 090', 'Kariobangi, Nairobi', 7],
+  ['Pwani Coastal Resorts Ltd', 'P051559013R', '07•• ••• 548', 'Diani, Kwale', 30],
   ['Nile Crest Hotels Ltd', '', '+256 772 410 330', 'Kololo, Kampala, Uganda', 30, { currency: 'UGX', country: 'UG' }],
   ['Maji Safi Trust (US)', '', '+1 202 555 0147', 'Field office, Gigiri, Nairobi', 30, { currency: 'USD', country: 'US' }],
   ['Walk-in customer', '', '', 'Ruaraka showroom', 0, { cash: true }],
 ];
 const SUPPLIERS = [
-  ['Athi River Gypsum Supplies Ltd', 'P051300871C', '0720 118 004', 'Athi River', 30],
-  ['Rangi Bora Paints Ltd', 'P051442109J', '0733 600 271', 'Industrial Area, Nairobi', 30],
-  ['Mombasa Road Tiles Centre', 'P052012655E', '0711 909 832', 'Mombasa Road, Nairobi', 30],
-  ['Lumen Electricals Ltd', 'P051780394N', '0722 330 615', 'Kirinyaga Road, Nairobi', 30],
-  ['Kariobangi Joinery Works', 'A009123876P', '0715 447 201', 'Kariobangi Light Industries', 14],
-  ['Usalama Safety Wear', 'P052244120S', '0726 115 760', 'Ngara, Nairobi', 14],
-  ['Wire-Tech Electrical Contractors', 'P051998213T', '0790 334 118', 'Githurai, Nairobi', 14, { whtCode: 'CONTR' }],
-  ['Crystal Glaze Aluminium Works', 'P052155607V', '0722 781 450', 'Kayole, Nairobi', 14, { whtCode: 'CONTR' }],
-  ['Juja Road Transporters', 'A007733412W', '0716 220 094', 'Juja Road, Nairobi', 7],
-  ['Ruaraka Business Park Ltd', 'P051220457X', '0709 112 300', 'Ruaraka, Nairobi', 5, { whtCode: 'RENTC' }],
+  ['Athi River Gypsum Supplies Ltd', 'P051300871C', '07•• ••• 004', 'Athi River', 30],
+  ['Rangi Bora Paints Ltd', 'P051442109J', '07•• ••• 271', 'Industrial Area, Nairobi', 30],
+  ['Mombasa Road Tiles Centre', 'P052012655E', '07•• ••• 832', 'Mombasa Road, Nairobi', 30],
+  ['Lumen Electricals Ltd', 'P051780394N', '07•• ••• 615', 'Kirinyaga Road, Nairobi', 30],
+  ['Kariobangi Joinery Works', 'A009123876P', '07•• ••• 201', 'Kariobangi Light Industries', 14],
+  ['Usalama Safety Wear', 'P052244120S', '07•• ••• 760', 'Ngara, Nairobi', 14],
+  ['Wire-Tech Electrical Contractors', 'P051998213T', '07•• ••• 119', 'Githurai, Nairobi', 14, { whtCode: 'CONTR' }],
+  ['Crystal Glaze Aluminium Works', 'P052155607V', '07•• ••• 451', 'Kayole, Nairobi', 14, { whtCode: 'CONTR' }],
+  ['Juja Road Transporters', 'A007733412W', '07•• ••• 094', 'Juja Road, Nairobi', 7],
+  ['Ruaraka Business Park Ltd', 'P051220457X', '07•• ••• 300', 'Ruaraka, Nairobi', 5, { whtCode: 'RENTC' }],
   ['Kenya Power', 'P000611181I', '97771', 'Stima Plaza, Nairobi', 14],
-  ['Safaricom PLC', 'P051139227U', '0722 000 000', 'Westlands, Nairobi', 14],
-  ['Ndungu & Achieng Certified Accountants', 'P051877654L', '0721 450 908', 'Upper Hill, Nairobi', 30, { whtCode: 'PROF' }],
+  ['Safaricom PLC', 'P051139227U', '0700 000 000', 'Westlands, Nairobi', 14],
+  ['Ndungu & Achieng Certified Accountants', 'P051877654L', '07•• ••• 908', 'Upper Hill, Nairobi', 30, { whtCode: 'PROF' }],
 ];
 const USERS = [['Wanjiru Kamau', 'Sales manager'], ['Brian Otieno', 'Sales executive'], ['Faith Chebet', 'Sales executive'], ['Kevin Mutua', 'Projects lead']];
 const EMPLOYEES = [
@@ -99,7 +99,7 @@ const EMPLOYEES = [
   ['Lucy Nyambura', 'Office Assistant', 'Admin', 14000, 2000, 1500, 0, 0, 0, 0, '2025-10-01'],
 ];
 
-export const SISTER = { name: 'Mvule Projects Ltd', short: 'Mvule Projects', pin: 'P052780341M', vat: true, address: 'Mombasa Road, opposite Cabanas, Nairobi', postal: 'P.O. Box 41207-00100 Nairobi', phone: '+254 711 400 219', email: 'projects@mvule-interiors.co.ke', currency: 'KES', bank: 'Equity Bank, Mombasa Road branch · A/C 0250 2918 55102', paybill: '522534 · Account: invoice number' };
+export const SISTER = { name: 'Mvule Projects Ltd', short: 'Mvule Projects', pin: 'P052780341M', vat: true, address: 'Mombasa Road, opposite Cabanas, Nairobi', postal: 'P.O. Box 41207-00100 Nairobi', phone: '+254 700 000 219', email: 'projects@mvule-interiors.co.ke', currency: 'KES', bank: 'Equity Bank, Mombasa Road branch · A/C 0250 2918 55102', paybill: '522534 · Account: invoice number' };
 
 // A company with the chart of accounts, journals, taxes, a warehouse and an administrator, but no transactions.
 export function seedErpBlank(store, company, today = iso(new Date())) {
@@ -157,7 +157,7 @@ export function seedErp(store, today = iso(new Date()), variant = 'main') {
   const P = (sku) => prods.find((p) => p.sku === sku);
   const SIS_NAMES = ['Ruth Wairimu Gathogo', 'Wanjiru Kamau', 'Daniel Kipchumba', 'Brian Otieno', 'Faith Chebet', 'Kevin Mutua', 'Moses Barasa', 'Patrick Omondi', 'Agnes Mwikali', 'Yusuf Adan', 'Rose Akoth'];
   const emps = EMPLOYEES.map(([name, title, dept, basic, house, transport, pension, insurancePremium, sacco, helb, hireDate, u], i) => store.insert('employees', {
-    name: variant === 'sister' ? SIS_NAMES[i] : name, jobTitle: title, department: dept, hireDate, userId: u != null ? users[u].id : null, active: true, phone: `07${String(11 + i * 7).padStart(2, '0')} ${String(300 + i * 41).padStart(3, '0')} ${String(100 + i * 67).slice(0, 3)}`,
+    name: variant === 'sister' ? SIS_NAMES[i] : name, jobTitle: title, department: dept, hireDate, userId: u != null ? users[u].id : null, active: true, phone: maskPhone(`07${String(11 + i * 7).padStart(2, '0')} ${String(300 + i * 41).padStart(3, '0')} ${String(100 + i * 67).slice(0, 3)}`),
     kraPin: `A0${String(10293847 + i * 71131).slice(0, 8)}${'BCDFGHJKLMN'[i]}`, nssfNo: String(2008123400 + i * 1137), shaNo: `CR${String(55120034 + i * 9091)}`, idNo: String(23100450 + i * 337211).slice(0, 8), payMethod: i < 6 ? 'bank' : 'mpesa',
     contract: variant === 'sister' ? { basic: Math.round(basic * 0.82 / 100) * 100, house: Math.round(house * 0.8 / 100) * 100, transport, otherAllowance: 0, pension, insurancePremium, sacco, helb, loan: 0 } : { basic, house, transport, otherAllowance: 0, pension, insurancePremium, sacco, helb, loan: 0 }, leaveOpening: [6, 4, 9, 3, 2, 7, 5, 1, 8, 0, 0][i] }));
   emps.forEach((e) => { if (e.name === 'Grace Atieno Ouma') e.managerId = emps[0].id; else if (['Samuel Kiprono', 'Joseph Wekesa'].includes(e.name)) e.managerId = emps[5].id; else if (e.department === 'Sales' && e.id !== emps[1].id) e.managerId = emps[1].id; else if (e.id !== emps[0].id) e.managerId = emps[0].id; });
@@ -430,8 +430,8 @@ function buildStatements(store, today, R, mpesaRef, cust) {
     } else {
       // Paybill receipts quoting invoice numbers, waiting to be matched
       const open = store.where('invoices', (i) => i.type === 'out' && i.state === 'posted' && i.currency === 'KES' && op.invoiceResidual(i) > 0 && op.invoiceResidual(i) < 200000).slice(-3);
-      open.forEach((inv, k) => store.insert('statementLines', { journalId: jr.id, date: addDays(today, -k), amount: op.invoiceResidual(inv), label: `C2B Paybill 522533 · ${store.get('partners', inv.partnerId).name}`, ref: `${mpesaRef()} · Acc ${inv.name.split('/').pop()}`, billRef: inv.name, msisdn: '2547' + String(10000000 + k * 3371331).slice(0, 8), partnerName: store.get('partners', inv.partnerId).name, state: 'open' }));
-      store.insert('statementLines', { journalId: jr.id, date: addDays(today, -1), amount: 3500, label: 'C2B Paybill 522533 · JOHN MWANGI', ref: `${mpesaRef()} · Acc SHOWROOM`, msisdn: '254722118034', state: 'open' });
+      open.forEach((inv, k) => store.insert('statementLines', { journalId: jr.id, date: addDays(today, -k), amount: op.invoiceResidual(inv), label: `C2B Paybill 522533 · ${store.get('partners', inv.partnerId).name}`, ref: `${mpesaRef()} · Acc ${inv.name.split('/').pop()}`, billRef: inv.name, msisdn: maskPhone('2547' + String(10000000 + k * 3371331).slice(0, 8)), partnerName: store.get('partners', inv.partnerId).name, state: 'open' }));
+      store.insert('statementLines', { journalId: jr.id, date: addDays(today, -1), amount: 3500, label: 'C2B Paybill 522533 · JOHN MWANGI', ref: `${mpesaRef()} · Acc SHOWROOM`, msisdn: '07•• ••• 034', state: 'open' });
     }
   }
 }

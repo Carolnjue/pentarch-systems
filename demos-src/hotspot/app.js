@@ -19,7 +19,7 @@
   const buyers = () => {
     if (memo) return memo;
     const m = {};
-    paid().forEach((t) => { if (!/^0\d{9}$/.test(t.phone)) return; const b = (m[t.phone] = m[t.phone] || { phone: t.phone, n: 0, spend: 0, first: t.t, last: t.t, sites: {}, pk: {} }); b.n++; b.spend += t.amount; b.last = Math.max(b.last, t.t); b.first = Math.min(b.first, t.t); b.sites[t.site] = (b.sites[t.site] || 0) + 1; b.pk[t.pkg] = (b.pk[t.pkg] || 0) + 1; });
+    paid().forEach((t) => { if (!/^0\d{9}$/.test(t.phone) && !K.masked(t.phone)) return; const b = (m[t.phone] = m[t.phone] || { phone: t.phone, n: 0, spend: 0, first: t.t, last: t.t, sites: {}, pk: {} }); b.n++; b.spend += t.amount; b.last = Math.max(b.last, t.t); b.first = Math.min(b.first, t.t); b.sites[t.site] = (b.sites[t.site] || 0) + 1; b.pk[t.pkg] = (b.pk[t.pkg] || 0) + 1; });
     const names = d().names || {};
     Object.values(m).forEach((b) => {
       b.name = names[b.phone] || '';
@@ -204,7 +204,7 @@
   act.cpCheck = () => { const v = ($('#cpPPh').value || '').replace(/\s/g, ''); if (!okPhone(v)) { K.toast('Enter a valid number', 'bad'); return; } pst.ph = v.replace(/^\+?254/, '0'); cp(); };
   act.cpPay = () => {
     const v = ($('#cpPh').value || '').replace(/\s/g, '');
-    if (!okPhone(v)) { pst.err = 'Enter a Safaricom or Airtel number, e.g. 0712 345 678'; pst.ph = v; cp(); return; }
+    if (!okPhone(v)) { pst.err = 'Enter a Safaricom or Airtel number, e.g. 0700 000 678'; pst.ph = v; cp(); return; }
     pst.ph = v.replace(/^\+?254/, '0'); pst.err = ''; pst.step = 'stk'; pst.checkout = 'ws_CO_' + Date.now().toString().slice(-10); cp();
     setTimeout(() => $('#stkPin') && $('#stkPin').focus(), 60);
   };
@@ -442,7 +442,7 @@
   act.tplSave = (el) => { const k = el.dataset.k; d().sms.tpl[k] = $(`[data-tpl="${k}"]`).value; save(); K.toast('Template saved'); };
   act.tplTest = (el) => { const k = el.dataset.k; const txt = K.fill($(`[data-tpl="${k}"]`).value, { amount: 50, ref: mref(), package: 'Daily', expiry: '18:40', code: code6(), support: d().settings.support, mins: d().sms.auto.warnMins, offer: 'Night Owl KES 30 from 10 pm.', ssid: S(d().portal.site).ssid, points: 84 }); K.notify(d().settings.sender, txt); K.toast('Test sent to your admin phone ' + K.DEMO); };
   act.smsCsv = () => K.csv('sms-log.csv', K.tfiltered('smslog'), [{ label: 'Sent', v: (x) => new Date(x.t).toISOString() }, { label: 'To', k: 'to' }, { label: 'Type', k: 'type' }, { label: 'Message', k: 'text' }, { label: 'Parts', k: 'parts' }, { label: 'Status', k: 'status' }]);
-  act.smsTopup = () => K.formModal({ title: 'Buy SMS credits ' + K.DEMO, fields: [{ k: 'n', label: 'Bundle', type: 'select', options: [[5000, '5,000 SMS'], [10000, '10,000 SMS'], [25000, '25,000 SMS']], hint: 'Billed by your SMS provider at your agreed rate' }, { k: 'ph', label: 'Pay from M-Pesa number', value: '0722 418 093', type: 'tel' }], save: (v) => { d().sms.credits += Number(v.n); save(); K.toast(num(v.n) + ' credits added'); K.refresh(); } });
+  act.smsTopup = () => K.formModal({ title: 'Buy SMS credits ' + K.DEMO, fields: [{ k: 'n', label: 'Bundle', type: 'select', options: [[5000, '5,000 SMS'], [10000, '10,000 SMS'], [25000, '25,000 SMS']], hint: 'Billed by your SMS provider at your agreed rate' }, { k: 'ph', label: 'Pay from M-Pesa number', value: '0700 000 093', type: 'tel' }], save: (v) => { d().sms.credits += Number(v.n); save(); K.toast(num(v.n) + ' credits added'); K.refresh(); } });
 
   /* ====================================================================== */
   /*  OFFERS                                                                 */
@@ -648,7 +648,7 @@
     `<div class="grid g-1-2 portal-wrap"><div><div class="phone" data-tour="agent"><div class="notch"></div><div class="status"><span>${time(Date.now())}</span><span>${ic('signal')}</span></div><div class="screen" id="agScreen" style="position:relative">${agScreen()}</div></div></div>
     <div class="stack"><div class="panel"><header><h3>Log in as an agent</h3></header><div class="body"><div class="chips">${d().resellers.filter((g) => g.active).map((g) => `<button class="chip" data-a="agAs" data-id="${g.id}">${esc(g.name)} · ${esc(g.area)}</button>`).join('')}</div><p class="small faint" style="margin-bottom:0">Paused resellers cannot log in. Agents sign in with their phone number and a PIN you set.</p></div></div><div id="agSide">${agSide()}</div></div></div>`;
   act.agAs = (el) => { const g = R(el.dataset.id); ag.id = g.id; ag.ph = g.phone; ag.step = 'home'; ag.err = ag.msg = ''; agR(); };
-  act.agLogin = () => { const ph = ($('#agPh').value || '').replace(/\s/g, '').replace(/^\+?254/, '0'); ag.ph = ph; const g = d().resellers.find((x) => x.phone === ph); if (!g) { ag.err = 'This number is not registered as an agent.'; agR(); return; } if (!g.active) { ag.err = 'Your agent account is paused. Call ' + d().settings.support + '.'; agR(); return; } if ($('#agPin').value !== '1234') { ag.err = 'Wrong PIN.'; agR(); return; } ag.id = g.id; ag.err = ''; ag.step = 'home'; agR(); };
+  act.agLogin = () => { const ph = ($('#agPh').value || '').replace(/\s/g, '').replace(/^\+?254/, '0'); ag.ph = ph; const g = d().resellers.find((x) => x.phone === ph || (K.masked(x.phone) && ph === '0700000' + x.phone.slice(-3))); if (!g) { ag.err = 'This number is not registered as an agent.'; agR(); return; } if (!g.active) { ag.err = 'Your agent account is paused. Call ' + d().settings.support + '.'; agR(); return; } if ($('#agPin').value !== '1234') { ag.err = 'Wrong PIN.'; agR(); return; } ag.id = g.id; ag.err = ''; ag.step = 'home'; agR(); };
   act.agOut = () => { ag.step = 'login'; ag.id = ''; agR(); };
   act.agGo = (el) => { ag.step = el.dataset.s; ag.err = ag.msg = ''; agR(); };
   act.agSell = () => {

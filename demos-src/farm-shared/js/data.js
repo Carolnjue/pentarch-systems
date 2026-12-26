@@ -111,16 +111,16 @@
   }
 
   const NAMES = [
-    ['Wanjiru Kamau', '0722 418 905', 'Kilimani', 'a'], ['Otieno Ouma', '0733 602 117', 'Karen', 'b'], ['Achieng Odhiambo', '0711 349 820', 'Syokimau', 'c'],
-    ['Mutua Musyoka', '0720 884 263', 'Westlands', 'a'], ['Njeri Mwangi', '0745 210 377', 'Lavington', 'a'], ['Kiprono Kirui', '0726 590 041', 'Runda', 'b'],
-    ['Amina Hassan', '0712 774 508', 'Parklands', 'a'], ['Wafula Barasa', '0798 115 632', 'Ruaka', 'c'], ['Chebet Langat', '0717 930 284', 'South C', 'b'],
-    ['Kamande Githinji', '0701 662 935', 'Kileleshwa', 'a'],
+    ['Wanjiru Kamau', '07•• ••• 905', 'Kilimani', 'a'], ['Otieno Ouma', '07•• ••• 117', 'Karen', 'b'], ['Achieng Odhiambo', '07•• ••• 820', 'Syokimau', 'c'],
+    ['Mutua Musyoka', '07•• ••• 263', 'Westlands', 'a'], ['Njeri Mwangi', '07•• ••• 377', 'Lavington', 'a'], ['Kiprono Kirui', '07•• ••• 041', 'Runda', 'b'],
+    ['Amina Hassan', '07•• ••• 508', 'Parklands', 'a'], ['Wafula Barasa', '07•• ••• 632', 'Ruaka', 'c'], ['Chebet Langat', '07•• ••• 284', 'South C', 'b'],
+    ['Kamande Githinji', '07•• ••• 935', 'Kileleshwa', 'a'],
   ];
   const BIZ = [
-    { name: 'Mvule Gardens Hotel', kind: 'Hotel', contact: 'Grace Wambui (Head chef)', phone: '0724 551 093', area: 'Westlands', terms: 30, tier: 2 },
-    { name: 'Kilimani Bistro', kind: 'Restaurant', contact: 'Brian Ochieng', phone: '0739 220 461', area: 'Kilimani', terms: 14, tier: 1 },
-    { name: 'Baraka Mart Syokimau', kind: 'Supermarket', contact: 'Peter Mutiso (Fresh buyer)', phone: '0710 873 302', area: 'Syokimau', terms: 30, tier: 3 },
-    { name: 'Riverside Prep School kitchen', kind: 'School', contact: 'Esther Nduta (Bursar)', phone: '0725 064 718', area: 'Lavington', terms: 30, tier: 2 },
+    { name: 'Mvule Gardens Hotel', kind: 'Hotel', contact: 'Grace Wambui (Head chef)', phone: '07•• ••• 093', area: 'Westlands', terms: 30, tier: 2 },
+    { name: 'Kilimani Bistro', kind: 'Restaurant', contact: 'Brian Ochieng', phone: '07•• ••• 461', area: 'Kilimani', terms: 14, tier: 1 },
+    { name: 'Baraka Mart Syokimau', kind: 'Supermarket', contact: 'Peter Mutiso (Fresh buyer)', phone: '07•• ••• 302', area: 'Syokimau', terms: 30, tier: 3 },
+    { name: 'Riverside Prep School kitchen', kind: 'School', contact: 'Esther Nduta (Bursar)', phone: '07•• ••• 718', area: 'Lavington', terms: 30, tier: 2 },
   ];
   const EXP = [
     { name: 'Van Leeuwen Fresh Imports BV', country: 'Netherlands', city: 'Rotterdam', dest: 'AMS', contact: 'Sanne de Vries', email: 'sanne@vanleeuwen-demo.nl', currency: 'EUR' },
@@ -205,10 +205,10 @@
       v: 2, created: iso(new Date()), config: Object.assign({}, CONFIG), fx: Object.assign({}, FX),
       customers, orders, subs, batches, harvest, invoices: [], bookings: [],
       enquiries: [
-        { id: 'ENQ-S1', kind: 'Trade account', name: 'Savannah Grill, Kilimani', contact: 'Kevin Otieno', phone: '0722 610 384', detail: 'Restaurant, 80 kg a week, Kilimani', created: iso(ago(1, 15)), status: 'new', sample: true },
-        { id: 'ENQ-S2', kind: 'Site assessment', name: 'Mary Wambui', phone: '0713 205 776', detail: 'Quarter to half an acre, Borehole, Kiambu', created: iso(ago(2, 11)), status: 'contacted', sample: true },
+        { id: 'ENQ-S1', kind: 'Trade account', name: 'Savannah Grill, Kilimani', contact: 'Kevin Otieno', phone: '07•• ••• 384', detail: 'Restaurant, 80 kg a week, Kilimani', created: iso(ago(1, 15)), status: 'new', sample: true },
+        { id: 'ENQ-S2', kind: 'Site assessment', name: 'Mary Wambui', phone: '07•• ••• 776', detail: 'Quarter to half an acre, Borehole, Kiambu', created: iso(ago(2, 11)), status: 'contacted', sample: true },
       ],
-      assessments: [{ id: 'SA-100', name: 'Mary Wambui', phone: '0713 205 776', county: 'Kiambu', town: 'Limuru', land: 'Quarter to half an acre', water: 'Borehole', power: 'None', budget: 'KES 300,000 to 1 million', crops: 'Tomatoes, capsicum', date: iso(ago(-4)), created: iso(ago(2, 11)), status: 'contacted', sample: true }],
+      assessments: [{ id: 'SA-100', name: 'Mary Wambui', phone: '07•• ••• 776', county: 'Kiambu', town: 'Limuru', land: 'Quarter to half an acre', water: 'Borehole', power: 'None', budget: 'KES 300,000 to 1 million', crops: 'Tomatoes, capsicum', date: iso(ago(-4)), created: iso(ago(2, 11)), status: 'contacted', sample: true }],
       cart: [], rateOverrides: {}, docs, shipments, seq: { order: n, exp: 104, inv: 1001, shp: shpN },
     };
   }
@@ -225,10 +225,11 @@
   // ---------- store ----------
   // Storage set points, matching the rooms in FarmGate: greens 1 °C, beans and peppers 7 °C, tomatoes and cucumbers 12 °C, onions in the dry store at 4 °C.
   function roomTempFor(crop) { return ['tomato', 'cucumber'].includes(crop) ? 12 : crop === 'onion' ? 4 : (['beans', 'capsicum', 'courgette', 'avocado'].includes(crop) ? 7 : 1); }
+  /* Older saved demo data may hold seeded numbers from before masking: mask them on load. */ const SCRUB_OK = /^(0712936685|0729455912|0709455100|0709811400|0700000\d{3})$/; const scrubPhones = (t) => (t == null ? t : String(t).replace(/(^|[^\w.])(\+?254[\s-]?|0)([17])(\d{2})[\s-]?(\d{3})[\s-]?(\d{3})(?![\w]|[\s-]\d)/g, (m, a, p, d1, d2, d3, d4) => (SCRUB_OK.test('0' + d1 + d2 + d3 + d4) ? m : a + '0' + d1 + '\u2022\u2022 \u2022\u2022\u2022 ' + d4)));
   let db = null;
   function load() {
     if (db) return db;
-    try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) { db = null; }
+    try { db = JSON.parse(scrubPhones(localStorage.getItem(KEY))); } catch (e) { db = null; }
     if (!db || db.v !== 2) { db = seed(); save(); }
     else if (db.rooms3 !== 2) { db.batches.forEach((b) => { const p = (db.products || PRODUCTS).find((x) => x.id === b.product); if (p) b.roomTemp = roomTempFor(p.crop); }); db.rooms3 = 2; save(); }
     return db;

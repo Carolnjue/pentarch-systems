@@ -32,11 +32,11 @@
   function seed() {
     const today = new Date();
     const techs = [
-      { id: 'T1', name: 'Brian Kiptoo', phone: '0711 482 905', cls: 'T3', lic: 'EPRA/SPV/T3/2291', expiry: K.iso(K.addDays(today, 210)), crew: 'C1' },
-      { id: 'T2', name: 'Faith Wairimu', phone: '0722 610 384', cls: 'T3', lic: 'EPRA/SPV/T3/1874', expiry: K.iso(K.addDays(today, 38)), crew: 'C2' },
-      { id: 'T3', name: 'Samuel Ouma', phone: '0733 905 117', cls: 'T2', lic: 'EPRA/SPV/T2/4410', expiry: K.iso(K.addDays(today, 400)), crew: 'C1' },
-      { id: 'T4', name: 'Dennis Mutiso', phone: '0745 220 671', cls: 'T1', lic: 'EPRA/SPV/T1/6602', expiry: K.iso(K.addDays(today, -12)), crew: 'C2' },
-      { id: 'T5', name: 'Grace Achola', phone: '0702 118 543', cls: 'T2', lic: 'EPRA/SPV/T2/3988', expiry: K.iso(K.addDays(today, 150)), crew: 'C3' }
+      { id: 'T1', name: 'Brian Kiptoo', phone: '07•• ••• 905', cls: 'T3', lic: 'EPRA/SPV/T3/2291', expiry: K.iso(K.addDays(today, 210)), crew: 'C1' },
+      { id: 'T2', name: 'Faith Wairimu', phone: '07•• ••• 384', cls: 'T3', lic: 'EPRA/SPV/T3/1874', expiry: K.iso(K.addDays(today, 38)), crew: 'C2' },
+      { id: 'T3', name: 'Samuel Ouma', phone: '07•• ••• 117', cls: 'T2', lic: 'EPRA/SPV/T2/4410', expiry: K.iso(K.addDays(today, 400)), crew: 'C1' },
+      { id: 'T4', name: 'Dennis Mutiso', phone: '07•• ••• 671', cls: 'T1', lic: 'EPRA/SPV/T1/6602', expiry: K.iso(K.addDays(today, -12)), crew: 'C2' },
+      { id: 'T5', name: 'Grace Achola', phone: '07•• ••• 543', cls: 'T2', lic: 'EPRA/SPV/T2/3988', expiry: K.iso(K.addDays(today, 150)), crew: 'C3' }
     ];
     const crews = [{ id: 'C1', name: 'Crew A · Utawala', lead: 'T1', vehicle: 'KDK 482M' }, { id: 'C2', name: 'Crew B · Machakos', lead: 'T2', vehicle: 'KDP 917A' }, { id: 'C3', name: 'Crew C · Service', lead: 'T5', vehicle: 'KMFX 220G (motorbike)' }];
     const stock = S.catalogue.filter((c) => !['Labour', 'Pump'].includes(c.cat)).map((c, i) => ({ id: c.sku, sku: c.sku, cat: c.cat, name: c.name, unit: c.unit, qty: c.cat === 'Cable' ? 300 + (i % 4) * 100 : c.cat === 'Panel' ? 40 + i * 6 : c.cat === 'Inverter' ? 2 + (i % 3) : c.cat === 'Battery' ? 3 + (i % 3) : 20 + i, reorder: c.cat === 'Cable' ? 150 : c.cat === 'Panel' ? 16 : c.cat === 'Inverter' || c.cat === 'Battery' ? 2 : 10, cost: c.cost }));

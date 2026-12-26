@@ -6,6 +6,7 @@
   const BIZ = ['Riverside Dental Clinic', 'Mama Mboga Wholesalers', 'Jitegemee Sacco office', 'Faraja Pharmacy', 'Bidii Hardware', 'Neema Academy', 'Taji Auto Spares', 'Upendo Guest House', 'Kilele Agrovet', 'Sifa Salon & Spa', 'Bahati Supermarket', 'Imani Medical Centre'];
   window.ISP_SEED = function () {
     const r = rng(4242); const now = Date.now(); const today = sod(now);
+    const MK = K.masker(["07•• ••• 021", "07•• ••• 108", "07•• ••• 119", "07•• ••• 220", "07•• ••• 337", "07•• ••• 451", "07•• ••• 462", "07•• ••• 802"]); // seeded subscribers get masked numbers (see kit.js)
     const zones = [
       { id: 'z1', name: 'Kasarani', lat: -1.2219, lng: 36.8996, area: 'Kasarani, Mwiki, Sunton' },
       { id: 'z2', name: 'Ruaka', lat: -1.2083, lng: 36.7766, area: 'Ruaka, Ndenderu, Banana' },
@@ -27,10 +28,10 @@
       { id: 'pl7', name: 'Biashara 100 Dedicated', speed: 100, price: 14000, type: 'Fibre', kind: 'Business', burst: 100, fup: 0, fupSpeed: 20 },
     ];
     const techs = [
-      { id: 'tc1', name: 'Kelvin Otieno', phone: '0723554108', zones: ['z1', 'z7'] },
-      { id: 'tc2', name: 'Moses Kiprotich', phone: '0712884021', zones: ['z3', 'z4'] },
-      { id: 'tc3', name: 'Ann Wairimu', phone: '0740219337', zones: ['z5', 'z8'] },
-      { id: 'tc4', name: 'Hassan Abdi', phone: '0798110462', zones: ['z2', 'z6'] },
+      { id: 'tc1', name: 'Kelvin Otieno', phone: '07•• ••• 108', zones: ['z1', 'z7'] },
+      { id: 'tc2', name: 'Moses Kiprotich', phone: '07•• ••• 021', zones: ['z3', 'z4'] },
+      { id: 'tc3', name: 'Ann Wairimu', phone: '07•• ••• 337', zones: ['z5', 'z8'] },
+      { id: 'tc4', name: 'Hassan Abdi', phone: '07•• ••• 462', zones: ['z2', 'z6'] },
     ];
     const ESTATES = { z1: ['Sunton Court', 'Mwiki Gardens', 'Clay City', 'Seasons Apts'], z2: ['Ruaka Heights', 'Joyland Court', 'Ndenderu Villas', 'Banana Hill Flats'], z3: ['Yukos Estate', 'New Valley Homes', 'Milimani Court', 'Muigai Inn area'], z4: ['Katani Gardens', 'Syokimau Villas', 'Airport View Estate', 'Gateway Court'], z5: ['Benedicta Gardens', 'Utawala Greens', 'Githunguri Flats', 'Mihang\'o Court'], z6: ['Tuala Gardens', 'Kware Heights', 'Nkoroi Villas', 'Rimpa Court'], z7: ['Jacaranda Flats', 'Kamiti Rd Court', 'Kahawa West Ph 2', 'Githurai View'], z8: ['Fedha Estate', 'Tassia II', 'Pipeline Court', 'Nyayo Embakasi'] };
     const ROADS = { z1: 'off Thika Rd', z2: 'off Limuru Rd', z3: 'off Namanga Rd', z4: 'off Mombasa Rd', z5: 'off Eastern Bypass', z6: 'off Magadi Rd', z7: 'off Kamiti Rd', z8: 'off Outer Ring Rd' };
@@ -48,14 +49,14 @@
       const behaviour = r(); // payer type
       const c = {
         id: 'c' + (i + 1), acc: 'TF' + ++accNo, name: biz ? r.pick(BIZ) : first + ' ' + last, contact: biz ? first + ' ' + last : '', kind: biz ? 'Business' : 'Home',
-        phones: [r.pick(['0712', '0722', '0733', '0741', '0757', '0768', '0790', '0110', '0701', '0729', '0745']) + r.int(100000, 999999)], email: biz ? '' : (first + '.' + last).toLowerCase() + r.int(1, 99) + '@gmail.com',
+        phones: [MK(r.pick(['0712', '0722', '0733', '0741', '0757', '0768', '0790', '0110', '0701', '0729', '0745']) + r.int(100000, 999999))], email: biz ? '' : (first + '.' + last).toLowerCase() + r.int(1, 99) + '@gmail.com',
         zone: z.id, lat: +(z.lat + (r() - 0.5) * 0.026).toFixed(5), lng: +(z.lng + (r() - 0.5) * 0.026).toFixed(5),
         address: `${r.pick(['House', 'Apt', 'Unit', 'Shop'])} ${r.pick(['A', 'B', 'C', 'D'])}${r.int(1, 40)}, ${r.pick(ESTATES[z.id])}, ${ROADS[z.id]}`,
         plan: plan.id, status: 'active', installed, pppoe: { user: '', pass: '' }, ip: '', pop: 'pop' + z.id.slice(1),
         equip: plan.type === 'Fixed wireless' ? [{ type: 'CPE', model: r.pick(['Ubiquiti LiteBeam 5AC Gen2', 'Mikrotik SXTsq 5 ac']), serial: ser('UB') }, { type: 'Router', model: r.pick(RTR), serial: ser('TP') }] : [{ type: 'ONU', model: r.pick(ONU), serial: ser('HWTC') }, { type: 'Router', model: r.pick(RTR), serial: ser('TP') }],
         wa: r.chance(0.86), waGroup: false, points: 0, tags: [], notes: '', churned: 0, beh: behaviour, ref: '',
       };
-      if (r.chance(0.18)) c.phones.push(r.pick(['0711', '0720', '0739', '0115']) + r.int(100000, 999999));
+      if (r.chance(0.18)) c.phones.push(MK(r.pick(['0711', '0720', '0739', '0115']) + r.int(100000, 999999)));
       c.pppoe.user = c.acc.toLowerCase() + '@tandaza'; c.pppoe.pass = Math.random().toString(36).slice(2, 10);
       c.ip = plan.id === 'pl7' ? `102.217.${r.int(40, 47)}.${r.int(2, 250)}` : `100.64.${Number(z.id.slice(1)) * 4 + r.int(0, 3)}.${r.int(2, 254)}`;
       c.waGroup = c.wa && r.chance(0.9);
@@ -75,7 +76,7 @@
       });
     }
     // ZuriNet Hotspots buys business fibre for its Kitengela Bus Park Wi-Fi site (see Pentarch Hotspot)
-    { const z = zones[2]; const c = { id: 'c' + (customers.length + 1), acc: 'TF' + ++accNo, name: 'ZuriNet Hotspots', contact: 'Joyce Wanjiru', kind: 'Business', phones: ['0712640220'], email: 'ops@zurinet.co.ke', zone: z.id, lat: -1.474, lng: 36.959, address: 'Kitengela Bus Park, off Namanga Rd', plan: 'pl6', status: 'active', installed: now - 400 * D, pppoe: { user: '', pass: 'zu' + r.int(100000, 999999) }, ip: '102.217.44.18', pop: 'pop3', equip: [{ type: 'ONU', model: 'Huawei EG8145X6', serial: ser('HWTC') }, { type: 'Router', model: 'MikroTik hAP ac³ (hotspot)', serial: 'HF31P0AB27' }], wa: true, waGroup: true, points: 0, tags: ['Reseller ISP'], notes: 'Hotspot backhaul for ZuriNet Kitengela Bus Park', churned: 0, beh: 0.1, ref: '' }; c.pppoe.user = c.acc.toLowerCase() + '@tandaza'; customers.push(c); months.forEach((m) => { const inv = { id: 'i' + invN, no: `INV-${new Date(m).getFullYear().toString().slice(2)}${K.pad(new Date(m).getMonth() + 1)}-${K.pad(invN++, 4)}`, cust: c.id, period: `${new Date(m).getFullYear()}-${K.pad(new Date(m).getMonth() + 1)}`, issued: m, due: m + 5 * D, amount: 7500, paid: 7500 }; invoices.push(inv); payments.push({ id: 'pm' + payments.length, t: Math.min(now - H, m + 3 * D + 10 * H), ref: mref(), amount: 7500, phone: '0712640220', billRef: c.acc, cust: c.id, method: 'M-Pesa Paybill', match: 'account' }); }); }
+    { const z = zones[2]; const c = { id: 'c' + (customers.length + 1), acc: 'TF' + ++accNo, name: 'ZuriNet Hotspots', contact: 'Joyce Wanjiru', kind: 'Business', phones: ['07•• ••• 220'], email: 'ops@zurinet.co.ke', zone: z.id, lat: -1.474, lng: 36.959, address: 'Kitengela Bus Park, off Namanga Rd', plan: 'pl6', status: 'active', installed: now - 400 * D, pppoe: { user: '', pass: 'zu' + r.int(100000, 999999) }, ip: '102.217.44.18', pop: 'pop3', equip: [{ type: 'ONU', model: 'Huawei EG8145X6', serial: ser('HWTC') }, { type: 'Router', model: 'MikroTik hAP ac³ (hotspot)', serial: 'HF31P0AB27' }], wa: true, waGroup: true, points: 0, tags: ['Reseller ISP'], notes: 'Hotspot backhaul for ZuriNet Kitengela Bus Park', churned: 0, beh: 0.1, ref: '' }; c.pppoe.user = c.acc.toLowerCase() + '@tandaza'; customers.push(c); months.forEach((m) => { const inv = { id: 'i' + invN, no: `INV-${new Date(m).getFullYear().toString().slice(2)}${K.pad(new Date(m).getMonth() + 1)}-${K.pad(invN++, 4)}`, cust: c.id, period: `${new Date(m).getFullYear()}-${K.pad(new Date(m).getMonth() + 1)}`, issued: m, due: m + 5 * D, amount: 7500, paid: 7500 }; invoices.push(inv); payments.push({ id: 'pm' + payments.length, t: Math.min(now - H, m + 3 * D + 10 * H), ref: mref(), amount: 7500, phone: '07•• ••• 220', billRef: c.acc, cust: c.id, method: 'M-Pesa Paybill', match: 'account' }); }); }
     // churned customers (disconnected) in recent months
     customers.filter((c) => c.beh > 0.965).forEach((c, i) => { c.status = 'disconnected'; c.churned = now - r.int(3, 120) * D; c.notes = r.pick(['Moved to Nakuru', 'Switched provider', 'Relocated: no coverage at new address', 'Cost: moved to mobile data']); });
     // disconnected accounts: no invoices after churn; earlier ones were settled or written off
@@ -86,9 +87,9 @@
     customers.forEach((c) => { if (c.status !== 'active') return; const od = invoices.filter((v) => v.cust === c.id && v.paid < v.amount && v.due + 5 * D < now); if (od.length && c.beh < 0.93 && r.chance(0.22)) { c.notes = 'Promise to pay expired ' + K.date(now - D); return; } if (od.length) { c.status = 'suspended'; c.suspendedAt = Math.max(...od.map((v) => v.due + 5 * D)) + 2 * H; if (c.suspendedAt > now) c.suspendedAt = now - 3 * H; } });
     // a few pending installs
     // unmatched C2B payments
-    payments.push({ id: 'pmu1', t: now - 2 * H - 14 * M, ref: mref(), amount: 2500, phone: '0745118802', billRef: 'TF1O7', cust: '', method: 'M-Pesa Paybill', match: '' });
-    payments.push({ id: 'pmu2', t: now - 26 * H, ref: mref(), amount: 1500, phone: '0702334119', billRef: 'house b4', cust: '', method: 'M-Pesa Paybill', match: '' });
-    payments.push({ id: 'pmu3', t: now - 3 * D, ref: mref(), amount: 3000, phone: '0728090451', billRef: 'Wanjiku', cust: '', method: 'M-Pesa Paybill', match: '' });
+    payments.push({ id: 'pmu1', t: now - 2 * H - 14 * M, ref: mref(), amount: 2500, phone: '07•• ••• 802', billRef: 'TF1O7', cust: '', method: 'M-Pesa Paybill', match: '' });
+    payments.push({ id: 'pmu2', t: now - 26 * H, ref: mref(), amount: 1500, phone: '07•• ••• 119', billRef: 'house b4', cust: '', method: 'M-Pesa Paybill', match: '' });
+    payments.push({ id: 'pmu3', t: now - 3 * D, ref: mref(), amount: 3000, phone: '07•• ••• 451', billRef: 'Wanjiku', cust: '', method: 'M-Pesa Paybill', match: '' });
     { const bl = {}; invoices.forEach((v) => (bl[v.cust] = (bl[v.cust] || 0) + v.amount - v.paid)); const sus = customers.filter((c) => c.status === 'suspended' && c.kind === 'Home');
       const a = sus[1], b = sus[4]; const p2 = payments.find((x) => x.id === 'pmu2'), p3 = payments.find((x) => x.id === 'pmu3');
       if (a) { p2.billRef = a.address.split(',')[1].trim().toLowerCase(); p2.amount = bl[a.id]; }
@@ -101,7 +102,7 @@
     const leads = [];
     const stages = ['new', 'new', 'new', 'new', 'survey', 'survey', 'survey', 'surveyed', 'surveyed', 'install', 'install', 'install', 'won', 'won', 'won', 'won', 'lost', 'lost'];
     stages.forEach((st, i) => { const z = r.pick(zones); const f = r.pick(FIRST), l = r.pick(LAST); const t = now - r.int(1, 18) * D - r.int(0, 10) * H; const tech = techs.find((x) => x.zones.includes(z.id)) || techs[0];
-      leads.push({ id: 'ld' + (i + 1), name: f + ' ' + l, phone: r.pick(['0712', '0722', '0741', '0757', '0790', '0110']) + r.int(100000, 999999), zone: z.id, address: `${r.pick(ESTATES[z.id])}, ${ROADS[z.id]}`, lat: +(z.lat + (r() - 0.5) * 0.03).toFixed(5), lng: +(z.lng + (r() - 0.5) * 0.03).toFixed(5), plan: r.pick(['pl1', 'pl2', 'pl2', 'pl3', 'pl5']), source: r.pick(SRC), stage: st, created: t,
+      leads.push({ id: 'ld' + (i + 1), name: f + ' ' + l, phone: MK(r.pick(['0712', '0722', '0741', '0757', '0790', '0110']) + r.int(100000, 999999)), zone: z.id, address: `${r.pick(ESTATES[z.id])}, ${ROADS[z.id]}`, lat: +(z.lat + (r() - 0.5) * 0.03).toFixed(5), lng: +(z.lng + (r() - 0.5) * 0.03).toFixed(5), plan: r.pick(['pl1', 'pl2', 'pl2', 'pl3', 'pl5']), source: r.pick(SRC), stage: st, created: t,
         survey: st === 'new' ? null : { tech: tech.id, date: st === 'survey' ? today + r.int(0, 3) * D + r.int(9, 16) * H : t + 2 * D, result: st === 'survey' ? '' : st === 'lost' && i % 2 ? 'Not feasible' : 'Feasible', fat: st === 'survey' ? '' : `FAT-${z.name.slice(0, 3).toUpperCase()}-${r.int(10, 60)}`, dist: st === 'survey' ? '' : r.int(40, 260), notes: st === 'lost' && i % 2 ? 'No free port on nearest FAT; next splitter 600 m away' : st === 'survey' ? '' : 'Clear path along perimeter wall; needs 2 poles' },
         lostReason: st === 'lost' ? (i % 2 ? 'No coverage' : 'Chose competitor on price') : '', ref: st !== 'new' && r.chance(0.3) ? customers[r.int(0, 200)].id : '' }); });
     // jobs

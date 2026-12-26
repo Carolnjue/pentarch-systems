@@ -3,7 +3,8 @@
 const KEY='pentarch-label-v3';
 const PL=window.PL={};
 let S=null;
-PL.load=function(){try{const raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);if(s&&s.version===3){S=s;return}}}catch(e){}S=PLData.build();PL.save()};
+/* Older saved demo data may hold seeded numbers from before masking: mask them on load. */ const SCRUB_OK = /^(0712936685|0729455912|0709455100|0709811400|0700000\d{3})$/; const scrubPhones = (t) => (t == null ? t : String(t).replace(/(^|[^\w.])(\+?254[\s-]?|0)([17])(\d{2})[\s-]?(\d{3})[\s-]?(\d{3})(?![\w]|[\s-]\d)/g, (m, a, p, d1, d2, d3, d4) => (SCRUB_OK.test('0' + d1 + d2 + d3 + d4) ? m : a + '0' + d1 + '\u2022\u2022 \u2022\u2022\u2022 ' + d4)));
+PL.load=function(){try{const raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(scrubPhones(raw));if(s&&s.version===3){S=s;return}}}catch(e){}S=PLData.build();PL.save()};
 PL.save=function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){PL.toast('Browser storage is full. Remove some uploaded files.')}};
 PL.reset=function(empty){S=PLData.build();if(empty){S.projects=[];S.tasks=[];S.payouts=[];S.users=S.users.filter(u=>u.role==='admin'||u.role==='reviewer')}S.settings.tourDone=true;PL.save()};
 PL.S=()=>S;

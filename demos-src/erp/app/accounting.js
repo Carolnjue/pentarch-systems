@@ -5,7 +5,7 @@ import { S, pName, today, cur, LinesEditor, printSalesDoc, StateBadge, partnerOp
 import * as op from '../core/erp-ops.js';
 import { LINK, COMPANY as STORY_CO } from '../core/story.js';
 import { accountBalance, profitLoss, postMove, reverseMove, SECTIONS } from '../core/ledger.js';
-import { r2, sum, addDays, MON, monthEnd, monthStart, normPhone, fmtPhone } from '../core/util.js';
+import { r2, sum, addDays, MON, monthEnd, monthStart, normPhone, fmtPhone, stkPhone } from '../core/util.js';
 import { WHT_RATES, TAXES } from '../core/kenya.js';
 
 const resKES = (i) => r2(op.invoiceResidual(i) * (i.rate || 1));
@@ -99,12 +99,12 @@ export function stkPush(inv) {
   return openModal((close) => html`<${StkForm} inv=${inv} p=${p} close=${close} />`, { sticky: true });
 }
 function StkForm({ inv, p, close }) {
-  const [phone, setPhone] = useState(p.phone || '07');
+  const [phone, setPhone] = useState(stkPhone(p.phone) || '07');
   const [amt, setAmt] = useState(Math.ceil(op.invoiceResidual(inv)));
   const [stage, setStage] = useState('form');
   const [code, setCode] = useState('');
   const send = () => {
-    if (normPhone(phone).length !== 12) return toast('Enter a Safaricom number like 0712 345 678', 'err');
+    if (normPhone(phone).length !== 12) return toast('Enter a Safaricom number like 0700 000 678', 'err');
     setStage('wait');
     setTimeout(() => setStage('prompt'), 1200);
     setTimeout(() => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'; let c = 'T'; for (let i = 0; i < 9; i++) c += A[Math.floor(Math.random() * A.length)]; setCode(c);

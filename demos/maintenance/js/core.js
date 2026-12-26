@@ -34,7 +34,8 @@
   const DB = {
     data: null,
     load() {
-      try { this.data = JSON.parse(localStorage.getItem(KEY)); } catch (e) { this.data = null; }
+      /* Older saved demo data may hold seeded numbers from before masking: mask them on load. */ const SCRUB_OK = /^(0712936685|0729455912|0709455100|0709811400|0700000\d{3})$/; const scrubPhones = (t) => (t == null ? t : String(t).replace(/(^|[^\w.])(\+?254[\s-]?|0)([17])(\d{2})[\s-]?(\d{3})[\s-]?(\d{3})(?![\w]|[\s-]\d)/g, (m, a, p, d1, d2, d3, d4) => (SCRUB_OK.test('0' + d1 + d2 + d3 + d4) ? m : a + '0' + d1 + '\u2022\u2022 \u2022\u2022\u2022 ' + d4)));
+      try { this.data = JSON.parse(scrubPhones(localStorage.getItem(KEY))); } catch (e) { this.data = null; }
       if (!this.data || !this.data.version) { this.data = PM.seed(); this.save(true); }
       return this.data;
     },
@@ -155,7 +156,7 @@
     });
     $$('input[type=tel]', root).forEach((el) => {
       if (!el.value) return; const v = el.value.replace(/\s/g, '');
-      const bad = !/^(\+?254|0)[17]\d{8}$/.test(v); el.closest('.field')?.classList.toggle('invalid', bad); if (bad && ok) { el.focus(); ok = false; PM.toast('Enter a Kenyan mobile number, e.g. 0712 345 678', 'err'); }
+      const bad = !/\u2022/.test(v) && !/^(\+?254|0)[17]\d{8}$/.test(v); // masked demo numbers stay as they are el.closest('.field')?.classList.toggle('invalid', bad); if (bad && ok) { el.focus(); ok = false; PM.toast('Enter a Kenyan mobile number, e.g. 0700 000 678', 'err'); }
     });
     return ok;
   };

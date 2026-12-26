@@ -60,23 +60,23 @@
     ['SC-303', 'Bench scale, 30 kg', 'Instrument', 'd = 1 g', 'S-RUI', 'Packing hall', 'B', null, 0, { cal: { interval: 180, unit: 'g', tol: 5, unc: 1.2, points: [1000, 10000, 25000], provider: 'In-house', range: '0–30 kg' } }],
   ];
   const TECHS = [
-    ['T-01', 'Peter Mwangi', 'Maintenance manager', ['Mechanical', 'Electrical', 'Boilers'], 2400, '+254722410118'],
-    ['T-02', 'Lucy Wanjiku', 'Maintenance supervisor', ['Mechanical', 'Refrigeration'], 1600, '+254733902551'],
-    ['T-03', 'Daniel Otieno', 'Electrical technician', ['Electrical'], 950, '+254711338204'],
-    ['T-04', 'John Kiprono', 'Mechanical fitter', ['Mechanical'], 900, '+254720774613'],
-    ['T-05', 'Faith Mutheu', 'Instrumentation and metrology technician', ['Instrumentation', 'Electrical'], 1100, '+254716205447'],
-    ['T-06', 'Samuel Odhiambo', 'Refrigeration technician', ['Refrigeration', 'Electrical'], 1000, '+254745119062'],
-    ['T-07', 'Moses Kamau', 'Boiler and steam technician', ['Boilers', 'Mechanical'], 950, '+254724663980'],
-    ['T-08', 'Brian Chege', 'Electrical technician (night shift)', ['Electrical', 'Mechanical'], 950, '+254710552174'],
-    ['T-09', 'Agnes Chebet', 'Technician, Nakuru centre', ['Refrigeration', 'Electrical', 'Mechanical'], 850, '+254727401339'],
+    ['T-01', 'Peter Mwangi', 'Maintenance manager', ['Mechanical', 'Electrical', 'Boilers'], 2400, '07•• ••• 118'],
+    ['T-02', 'Lucy Wanjiku', 'Maintenance supervisor', ['Mechanical', 'Refrigeration'], 1600, '07•• ••• 551'],
+    ['T-03', 'Daniel Otieno', 'Electrical technician', ['Electrical'], 950, '07•• ••• 204'],
+    ['T-04', 'John Kiprono', 'Mechanical fitter', ['Mechanical'], 900, '07•• ••• 613'],
+    ['T-05', 'Faith Mutheu', 'Instrumentation and metrology technician', ['Instrumentation', 'Electrical'], 1100, '07•• ••• 447'],
+    ['T-06', 'Samuel Odhiambo', 'Refrigeration technician', ['Refrigeration', 'Electrical'], 1000, '07•• ••• 062'],
+    ['T-07', 'Moses Kamau', 'Boiler and steam technician', ['Boilers', 'Mechanical'], 950, '07•• ••• 980'],
+    ['T-08', 'Brian Chege', 'Electrical technician (night shift)', ['Electrical', 'Mechanical'], 950, '07•• ••• 174'],
+    ['T-09', 'Agnes Chebet', 'Technician, Nakuru centre', ['Refrigeration', 'Electrical', 'Mechanical'], 850, '07•• ••• 339'],
   ];
   const SUPPLIERS = [
-    ['SUP-01', 'Viwanda Bearings & Seals Ltd', 'Lunga Lunga Rd, Industrial Area', '+254720300411', 'sales@viwandabearings.co.ke', 2],
-    ['SUP-02', 'Mlolongo Hydraulics & Pneumatics', 'Mombasa Rd, Mlolongo', '+254733561277', 'orders@mlolongohydraulics.co.ke', 3],
-    ['SUP-03', 'Baridi Refrigeration Supplies', 'Kampala Rd, Industrial Area', '+254711904532', 'info@baridirefrigeration.co.ke', 4],
-    ['SUP-04', 'Kiwanja Electricals Ltd', 'Likoni Rd, Industrial Area', '+254722118930', 'sales@kiwanjaelectricals.co.ke', 1],
-    ['SUP-05', 'Thika Road Lubricants', 'Kasarani, Thika Rd', '+254745772018', 'orders@trlubricants.co.ke', 1],
-    ['SUP-06', 'Process Spares East Africa', 'Baba Dogo Rd, Ruaraka', '+254716448803', 'spares@processspares.co.ke', 14],
+    ['SUP-01', 'Viwanda Bearings & Seals Ltd', 'Lunga Lunga Rd, Industrial Area', '07•• ••• 411', 'sales@viwandabearings.co.ke', 2],
+    ['SUP-02', 'Mlolongo Hydraulics & Pneumatics', 'Mombasa Rd, Mlolongo', '07•• ••• 277', 'orders@mlolongohydraulics.co.ke', 3],
+    ['SUP-03', 'Baridi Refrigeration Supplies', 'Kampala Rd, Industrial Area', '07•• ••• 532', 'info@baridirefrigeration.co.ke', 4],
+    ['SUP-04', 'Kiwanja Electricals Ltd', 'Likoni Rd, Industrial Area', '07•• ••• 930', 'sales@kiwanjaelectricals.co.ke', 1],
+    ['SUP-05', 'Thika Road Lubricants', 'Kasarani, Thika Rd', '07•• ••• 018', 'orders@trlubricants.co.ke', 1],
+    ['SUP-06', 'Process Spares East Africa', 'Baba Dogo Rd, Ruaraka', '07•• ••• 803', 'spares@processspares.co.ke', 14],
   ];
   const PARTS = [
     // partNo, name, category, bin, onHand, reorderLevel, reorderQty, unitCost, supplier, for categories
@@ -168,7 +168,7 @@
     const now = Date.now();
     const d = {
       version: 1, seq: { wo: 10380, po: 2210, pr: 5520, cal: 940 }, seededAt: now,
-      tenant: { name: 'Savanna Dairies Ltd', plant: 'Ruiru processing plant', kra: 'P051XXXXXXB', phone: '+254709118200', address: 'Eastern Bypass, Ruiru', note: 'Fictional dairy used as sample data' },
+      tenant: { name: 'Savanna Dairies Ltd', plant: 'Ruiru processing plant', kra: 'P051XXXXXXB', phone: '+254700000200', address: 'Eastern Bypass, Ruiru', note: 'Fictional dairy used as sample data' },
       settings: PM.defaultSettings(),
       sites: [{ id: 'S-RUI', name: 'Ruiru processing plant' }, { id: 'S-NKR', name: 'Nakuru collection centre' }],
       assets: [], techs: [], suppliers: [], parts: [], plans: [], standards: [], workOrders: [], partOrders: [], calRecords: [], alerts: [],
@@ -257,7 +257,7 @@
     const T = (m) => now - m * MIN;
     const live = (tag, o) => { const a = asset(tag); return wo(Object.assign({ assetId: a.id, createdAt: T(o.ago), due: T(o.ago) + (o.priority === 1 ? 4 : o.priority === 2 ? 24 : 72) * H, reportedBy: o.reportedBy || { name: 'Shift operator', via: 'QR' } }, o)); };
     // 1. P1 fresh from QR, not acknowledged, line stopped
-    let w = live('FIL-002', { ago: 7, type: 'corrective', priority: 1, title: 'Sealing jaw not heating, line 2 stopped', description: 'Pouches coming out unsealed on the cross jaw. Line stopped at 09:40 shift B. Photo attached.', reportedBy: { name: 'Nancy Wairimu (line 2 operator)', phone: '+254712660431', via: 'QR' } });
+    let w = live('FIL-002', { ago: 7, type: 'corrective', priority: 1, title: 'Sealing jaw not heating, line 2 stopped', description: 'Pouches coming out unsealed on the cross jaw. Line stopped at 09:40 shift B. Photo attached.', reportedBy: { name: 'Nancy Wairimu (line 2 operator)', phone: '07•• ••• 431', via: 'QR' } });
     ev(w, 'reported', T(7), 'Nancy Wairimu', 'Reported by scanning the QR tag on the filler'); w.assignees = ['T-03']; ev(w, 'assigned', T(7), 'Auto-assign', 'Assigned to Daniel Otieno (Electrical, on shift)'); w.downtime = { start: T(9), end: null }; asset('FIL-002').status = 'down'; w.photos.push({ t: T(7), by: 'Nancy Wairimu', sample: 'jaw' });
     // 2. P2 compressor high temp: acknowledged and arrived
     w = live('CMP-001', { ago: 48, type: 'corrective', priority: 2, title: 'High discharge temperature warning (104 °C)', description: 'Controller showing 104 °C, normal is 85–90 °C.' });

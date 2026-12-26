@@ -61,7 +61,7 @@ async def main():
         await pg.locator('.modal-foot button.primary').click(); await pg.wait_for_timeout(400)
         check(await pg.evaluate(f"{S}.all('payments').some(p => p.certNo === 'KRAWHT0012345678')"), 'payment stores the certificate number')
         # 4 CSV import of customers and products
-        open(f'{TMP}/c.csv', 'w').write('name,kra pin,phone,email,location,payment terms,credit limit\nKitengela Farm Supplies Ltd,P051234567A,0722 123 456,orders@example.co.ke,Kitengela,30,500000\nBad Pin Traders,XYZ,0711 000 000,,Thika,14,\n')
+        open(f'{TMP}/c.csv', 'w').write('name,kra pin,phone,email,location,payment terms,credit limit\nKitengela Farm Supplies Ltd,P051234567A,0700 000 456,orders@example.co.ke,Kitengela,30,500000\nBad Pin Traders,XYZ,0700 000 000,,Thika,14,\n')
         await sign_in('admin'); await nav('sales/customers')
         await pg.locator('button:has-text("Import")').first.click(); await pg.wait_for_timeout(300)
         await pg.set_input_files('.modal input[type=file]', f'{TMP}/c.csv'); await pg.wait_for_timeout(400)

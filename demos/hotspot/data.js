@@ -5,6 +5,7 @@
   const LAST = ['Mwangi', 'Otieno', 'Kamau', 'Wanjiku', 'Kiprono', 'Achieng', 'Mutua', 'Njoroge', 'Ochieng', 'Chebet', 'Kariuki', 'Wekesa', 'Muthoni', 'Odhiambo', 'Kilonzo', 'Nyambura', 'Barasa', 'Korir', 'Gitau', 'Atieno'];
   window.HS_SEED = function () {
     const r = rng(2026);
+    const MK = K.masker(["07•• ••• 093", "07•• ••• 114", "07•• ••• 117", "07•• ••• 208", "07•• ••• 264", "07•• ••• 556"]); // seeded buyers get masked numbers (see kit.js)
     const now = Date.now(), today = sod(now);
     const sites = [
       { id: 's1', name: 'Githurai 45 Stage', type: 'Matatu stage', area: 'Githurai, Kiambu Rd', ssid: 'ZuriNet Stage', gps: '-1.2069, 36.9135', weight: 1.3 },
@@ -34,16 +35,16 @@
       { id: 'p8', name: '1 GB Data', price: 35, mins: 4320, mb: 1024, down: 10, up: 3, devices: 1, visible: true, tag: 'Data' },
     ];
     const resellers = [
-      { id: 'g1', name: 'Joseph Mwaura', phone: '0722418093', area: 'Githurai 45 Stage', commission: 12, tierOver: 12000, tierRate: 15, active: true, payouts: [{ t: now - 8 * D, amount: 980, ref: 'SLK4R2T9QA' }] },
-      { id: 'g2', name: 'Esther Akinyi', phone: '0711903264', area: 'Juja Hostels Gate C', commission: 10, tierOver: 8000, tierRate: 12, active: true, payouts: [{ t: now - 15 * D, amount: 410, ref: 'SLB7H1X0PD' }] },
-      { id: 'g3', name: 'Daniel Kiplagat', phone: '0790235117', area: 'Kitengela Bus Park', commission: 10, active: true, payouts: [] },
-      { id: 'g4', name: 'Grace Wairimu', phone: '0748120556', area: 'Utawala Greens Estate', commission: 8, active: false, payouts: [] },
+      { id: 'g1', name: 'Joseph Mwaura', phone: '07•• ••• 093', area: 'Githurai 45 Stage', commission: 12, tierOver: 12000, tierRate: 15, active: true, payouts: [{ t: now - 8 * D, amount: 980, ref: 'SLK4R2T9QA' }] },
+      { id: 'g2', name: 'Esther Akinyi', phone: '07•• ••• 264', area: 'Juja Hostels Gate C', commission: 10, tierOver: 8000, tierRate: 12, active: true, payouts: [{ t: now - 15 * D, amount: 410, ref: 'SLB7H1X0PD' }] },
+      { id: 'g3', name: 'Daniel Kiplagat', phone: '07•• ••• 117', area: 'Kitengela Bus Park', commission: 10, active: true, payouts: [] },
+      { id: 'g4', name: 'Grace Wairimu', phone: '07•• ••• 556', area: 'Utawala Greens Estate', commission: 8, active: false, payouts: [] },
     ];
     // buyers pool
     const buyers = [];
     for (let i = 0; i < 1500; i++) {
       const pfx = r.pick(['0712', '0722', '0733', '0741', '0757', '0768', '0790', '0110', '0115', '0701', '0729', '0745']);
-      buyers.push({ phone: pfx + String(r.int(100000, 999999)), name: r.chance(0.42) ? r.pick(FIRST) + ' ' + r.pick(LAST) : '', home: r.pick(sites).id, loyal: r() });
+      buyers.push({ phone: MK(pfx + String(r.int(100000, 999999))), name: r.chance(0.42) ? r.pick(FIRST) + ' ' + r.pick(LAST) : '', home: r.pick(sites).id, loyal: r() });
     }
     const homes = {}; sites.forEach((s) => (homes[s.id] = buyers.filter((x) => x.home === s.id)));
     // purchase-weight per package by site type
@@ -74,8 +75,8 @@
     }
     tx.sort((a, b) => a.t - b.t);
     // one failed STK and one cancelled for realism
-    tx.push({ id: 'tf1', t: now - 38 * M, phone: '0757331208', pkg: 'p5', site: 's3', amount: 50, ch: 'M-Pesa', ref: '', reseller: '', offer: '', status: 'failed', reason: 'Insufficient M-Pesa balance (1032)' });
-    tx.push({ id: 'tf2', t: now - 12 * M, phone: '0729880114', pkg: 'p2', site: 's1', amount: 10, ch: 'M-Pesa', ref: '', reseller: '', offer: '', status: 'cancelled', reason: 'Request cancelled by user (1032)' });
+    tx.push({ id: 'tf1', t: now - 38 * M, phone: '07•• ••• 208', pkg: 'p5', site: 's3', amount: 50, ch: 'M-Pesa', ref: '', reseller: '', offer: '', status: 'failed', reason: 'Insufficient M-Pesa balance (1032)' });
+    tx.push({ id: 'tf2', t: now - 12 * M, phone: '07•• ••• 114', pkg: 'p2', site: 's1', amount: 10, ch: 'M-Pesa', ref: '', reseller: '', offer: '', status: 'cancelled', reason: 'Request cancelled by user (1032)' });
     // active sessions = purchases still within validity
     const sessions = [];
     tx.filter((x) => x.status === 'paid').forEach((x) => {

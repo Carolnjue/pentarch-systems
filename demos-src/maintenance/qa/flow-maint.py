@@ -17,7 +17,7 @@ async def main():
         # QR fault report
         await pg.evaluate("location.hash='#/report/SD-CMP-002'"); await pg.wait_for_timeout(900)
         await pg.click('#rpSym [data-s="Leaking"]'); await pg.fill('[name=desc]', 'Air leaking at the receiver drain valve, hissing loudly')
-        await pg.click('#rpStop [data-v="0"]'); await pg.fill('[name=name]', 'Kevin Mutua (QA)'); await pg.fill('[name=phone]', '0712 660 431')
+        await pg.click('#rpStop [data-v="0"]'); await pg.fill('[name=name]', 'Kevin Mutua (QA)'); await pg.fill('[name=phone]', '0700 000 431')
         await pg.screenshot(path=f'{OUT}/qr-report-1440.png', full_page=True)
         await pg.click('#rpForm button[type=submit]'); await pg.wait_for_timeout(600)
         await pg.screenshot(path=f'{OUT}/qr-report-sent-1440.png')

@@ -19,9 +19,9 @@ async def main():
         # booking
         await pg.evaluate("location.hash='#/book'"); await pg.wait_for_timeout(800)
         f = pg.locator('#bkForm')
-        await f.locator('[name=sName]').fill('Achieng Otieno'); await f.locator('[name=sPhone]').fill('0712 345 678')
+        await f.locator('[name=sName]').fill('Achieng Otieno'); await f.locator('[name=sPhone]').fill('0700 000 678')
         await f.locator('[name=sArea]').select_option('kilimani'); await f.locator('[name=sAddr]').fill('Kindaruma Rd, Kilimani Heights apt 4B')
-        await f.locator('[name=rName]').fill('Wanjiru Kamau'); await f.locator('[name=rPhone]').fill('0722 118 403')
+        await f.locator('[name=rName]').fill('Wanjiru Kamau'); await f.locator('[name=rPhone]').fill('0700 000 403')
         await f.locator('[name=rArea]').select_option('upperhill'); await f.locator('[name=rAddr]').fill('Elgon Rd, Britam Tower, 12th floor')
         await f.locator('[name=contents]').fill('Laptop charger'); await f.locator('[name=weightKg]').fill('2.6')
         await f.locator('[name=codAmount]').fill('3500'); await f.locator('[name=declaredValue]').fill('12000'); await f.locator('[name=insure]').check()

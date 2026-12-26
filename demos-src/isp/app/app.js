@@ -54,7 +54,7 @@
     const ref = String(p.billRef || '').toUpperCase().replace(/\s/g, '');
     let c = d().customers.find((x) => x.acc === ref); if (c) return [c, 'account'];
     const norm = ref.replace(/O/g, '0').replace(/I/g, '1'); c = d().customers.find((x) => x.acc === norm); if (c) return [c, 'account (corrected ' + ref + ' → ' + norm + ')'];
-    c = d().customers.find((x) => x.phones.some((ph) => ph.slice(-9) === String(p.phone).replace(/\D/g, '').slice(-9))); if (c) return [c, 'phone'];
+    c = d().customers.find((x) => x.phones.some((ph) => ph === String(p.phone) || (!K.masked(p.phone) && ph.slice(-9) === String(p.phone).replace(/\D/g, '').slice(-9)))); if (c) return [c, 'phone'];
     return [null, ''];
   };
   const lev = (a, b) => { const m = a.length, n = b.length; const dp = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]); for (let j = 1; j <= n; j++) dp[0][j] = j; for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return dp[m][n]; };
@@ -579,7 +579,7 @@
       <div class="panel"><header><h3>How subscribers get it</h3></header><div class="body small muted">Installed as a web app from <span class="mono">my.tandaza.co.ke</span> (add to home screen), linked in every SMS and WhatsApp message, and in the welcome message after installation. Login is by SMS code, so there are no passwords to reset.</div></div></div></div>`;
   };
   act.scAs = (el) => { const c = C(el.dataset.id); sc.cust = c.id; sc.ph = c.phones[0]; sc.step = 'home'; sc.tab = 'home'; sc.err = sc.msg = ''; scR(); };
-  act.scLogin = () => { const v = ($('#scPh').value || '').replace(/\s/g, '').replace(/^\+?254/, '0'); sc.ph = v; const c = d().customers.find((x) => x.phones.some((p) => p === v) && x.status !== 'disconnected'); if (!okPhone(v)) { sc.err = 'Enter your phone number, e.g. 0712 345 678'; scR(); return; } if (!c) { sc.err = 'We could not find an account with this number. Call ' + d().settings.support + '.'; scR(); return; } sc.cust = c.id; sc.otp = String(1000 + Math.floor(Math.random() * 9000)); sc.err = ''; sc.step = 'otp'; K.notify(d().settings.sender, `Your My Tandaza login code is ${sc.otp}. It expires in 5 minutes.`); scR(); };
+  act.scLogin = () => { const v = ($('#scPh').value || '').replace(/\s/g, '').replace(/^\+?254/, '0'); sc.ph = v; const c = d().customers.find((x) => x.phones.some((p) => p === v) && x.status !== 'disconnected'); if (!okPhone(v)) { sc.err = 'Enter your phone number, e.g. 0700 000 678'; scR(); return; } if (!c) { sc.err = 'We could not find an account with this number. Call ' + d().settings.support + '.'; scR(); return; } sc.cust = c.id; sc.otp = String(1000 + Math.floor(Math.random() * 9000)); sc.err = ''; sc.step = 'otp'; K.notify(d().settings.sender, `Your My Tandaza login code is ${sc.otp}. It expires in 5 minutes.`); scR(); };
   act.scOtp = () => { if (($('#scOtp').value || '') !== sc.otp) { sc.err = 'That code is not right. Check the SMS and try again.'; scR(); return; } sc.err = ''; sc.step = 'home'; sc.tab = 'home'; scLog(`${scC().acc} logged in to the self-care app`); save(); scR(); };
   act.scLogout = () => { sc.step = 'login'; sc.cust = ''; sc.ph = ''; scR(); };
   act.scTab = (el) => { sc.tab = el.dataset.t; sc.step = 'home'; sc.msg = sc.err = ''; scR(); };

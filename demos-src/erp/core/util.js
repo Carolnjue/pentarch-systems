@@ -49,5 +49,10 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 
 // Kenyan validators
 export const isKraPin = (p) => /^[AP]\d{9}[A-Z]$/.test(String(p || '').toUpperCase());
+// Public demos show no number that could be a real person's: seeded people get a masked number showing only the last
+// three digits. A masked number cannot take an M-Pesa prompt, so payment fields get the obviously fictional 0700 000 form.
+export const isMasked = (p) => /\u2022/.test(String(p || ''));
+export const maskPhone = (p) => { const s = String(p || '').replace(/\D/g, ''); if (!s || isMasked(p)) return p; return (/^(2541|01)/.test(s) ? '01' : '07') + '\u2022\u2022 \u2022\u2022\u2022 ' + s.slice(-3); };
+export const stkPhone = (p) => (isMasked(p) ? '0700 000 ' + String(p).slice(-3) : p);
 export const normPhone = (p) => { let s = String(p || '').replace(/\D/g, ''); if (s.startsWith('0')) s = '254' + s.slice(1); if (s.length === 9) s = '254' + s; return s; };
 export const fmtPhone = (p) => { const s = normPhone(p); return s.length === 12 ? `+${s.slice(0, 3)} ${s.slice(3, 6)} ${s.slice(6, 9)} ${s.slice(9)}` : p; };

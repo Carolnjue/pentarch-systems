@@ -152,7 +152,7 @@
     K.table({ el: $('#ev', el), id: 'ev', rows: () => K.db.events, search: ['text'], pageSize: 8, cols: [{ k: 'text', l: 'Event', v: (e) => `<span class="small">${esc(e.text)}</span>` }, { k: 'at', l: 'When', v: (e) => `<span class="muted small">${K.dt(e.at)}</span>` }] });
     K.table({ el: $('#sm', el), id: 'sm', rows: () => K.db.sms || [], pageSize: 8, empty: 'No messages yet', cols: [{ k: 'to', l: 'To', v: (x) => esc(K.phone(x.to)) }, { k: 'text', l: 'Message', v: (x) => `<span class="small">${esc(x.text)}</span>` }, { k: 'at', l: 'When', v: (x) => `<span class="muted small">${K.dt(x.at)}</span>` }] });
     el.addEventListener('change', (e) => { const r = e.target.closest('[data-r]'); if (!r) return; K.find('rules', r.dataset.r).on = r.checked; K.save(); K.toast('Alert rule ' + (r.checked ? 'on' : 'off')); });
-    K.bind(el, { save: () => { const v = $('#ph', el).value.split(',').map((x) => x.trim()).filter(Boolean); if (!v.length || v.some((x) => !/^0[17]\d{2} ?\d{3} ?\d{3}$/.test(x))) return K.toast('Use numbers like 0712 345 678', 'warn'); K.db.farm.phones = v.join(', '); K.save(); K.toast('Recipients saved'); }, console: () => smsConsole() });
+    K.bind(el, { save: () => { const v = $('#ph', el).value.split(',').map((x) => x.trim()).filter(Boolean); if (!v.length || v.some((x) => !/^0[17]\d{2} ?\d{3} ?\d{3}$/.test(x))) return K.toast('Use numbers like 0700 000 678', 'warn'); K.db.farm.phones = v.join(', '); K.save(); K.toast('Recipients saved'); }, console: () => smsConsole() });
   }
 
   /* ---------- pump & tank ---------- */

@@ -68,10 +68,11 @@ export function createStore({ key, tables, seed }) {
 }
 
 // IndexedDB key-value persistence (browser only)
+/* Older saved demo data may hold seeded numbers from before masking: mask them on load. */ const SCRUB_OK = /^(0712936685|0729455912|0709455100|0709811400|0700000\d{3})$/; const scrubPhones = (t) => (t == null ? t : String(t).replace(/(^|[^\w.])(\+?254[\s-]?|0)([17])(\d{2})[\s-]?(\d{3})[\s-]?(\d{3})(?![\w]|[\s-]\d)/g, (m, a, p, d1, d2, d3, d4) => (SCRUB_OK.test('0' + d1 + d2 + d3 + d4) ? m : a + '0' + d1 + '\u2022\u2022 \u2022\u2022\u2022 ' + d4)));
 export function idbPersistence(dbName) {
   const open = () => new Promise((res, rej) => { const r = indexedDB.open(dbName, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   return {
-    async load() { try { const d = await open(); return await new Promise((res) => { const q = d.transaction('kv').objectStore('kv').get('data'); q.onsuccess = () => res(q.result ? JSON.parse(q.result) : null); q.onerror = () => res(null); }); } catch { const s = localStorage.getItem(dbName); return s ? JSON.parse(s) : null; } },
+    async load() { try { const d = await open(); return await new Promise((res) => { const q = d.transaction('kv').objectStore('kv').get('data'); q.onsuccess = () => res(q.result ? JSON.parse(scrubPhones(q.result)) : null); q.onerror = () => res(null); }); } catch { const s = localStorage.getItem(dbName); return s ? JSON.parse(s) : null; } },
     async save(data) { const s = JSON.stringify(data); try { const d = await open(); d.transaction('kv', 'readwrite').objectStore('kv').put(s, 'data'); } catch { try { localStorage.setItem(dbName, s); } catch {} } },
     async clear() { try { const d = await open(); d.transaction('kv', 'readwrite').objectStore('kv').delete('data'); } catch {} localStorage.removeItem(dbName); },
   };

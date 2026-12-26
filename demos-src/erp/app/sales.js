@@ -125,7 +125,7 @@ export function parseCsv(text) {
   const head = clean[0].map((h) => h.replace(/^\ufeff/, '').trim().toLowerCase());
   return clean.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
 }
-const TEMPLATES = { contacts: ['name,kra pin,phone,email,location,payment terms,credit limit', 'Kitengela Farm Supplies Ltd,P051234567A,0722 123 456,orders@example.co.ke,Kitengela,30,500000', 'Achieng Hardware,,0711 222 333,,Kisumu,14,'], products: ['sku,name,type,unit,sales price,purchase price,vat,category,costing', 'PNT-GL04,Gloss enamel 4 L,product,tin,2950,1950,VAT16,Paint,average', 'SRV-SURV,Site survey,service,visit,6500,0,VAT16,Services,'] };
+const TEMPLATES = { contacts: ['name,kra pin,phone,email,location,payment terms,credit limit', 'Kitengela Farm Supplies Ltd,P051234567A,0700 000 456,orders@example.co.ke,Kitengela,30,500000', 'Achieng Hardware,,0700 000 333,,Kisumu,14,'], products: ['sku,name,type,unit,sales price,purchase price,vat,category,costing', 'PNT-GL04,Gloss enamel 4 L,product,tin,2950,1950,VAT16,Paint,average', 'SRV-SURV,Site survey,service,visit,6500,0,VAT16,Services,'] };
 export function importCsv(kind, role) {
   openModal((close) => html`<${ImportForm} kind=${kind} role=${role} close=${close} />`, { size: 'lg' });
 }
@@ -151,7 +151,7 @@ function ImportForm({ kind, role, close }) {
 
 // ---------- customers and vendors ----------
 const partnerFields = (kind) => [
-  { k: 'name', label: 'Name', req: true, span: 2 }, { k: 'pin', label: 'KRA PIN', ph: 'P051234567A' }, { k: 'phone', label: 'Phone', ph: '0722 000 000' }, { k: 'email', label: 'Email' }, { k: 'city', label: 'Location' },
+  { k: 'name', label: 'Name', req: true, span: 2 }, { k: 'pin', label: 'KRA PIN', ph: 'P051234567A' }, { k: 'phone', label: 'Phone', ph: '0700 000 000' }, { k: 'email', label: 'Email' }, { k: 'city', label: 'Location' },
   { k: 'paymentTermDays', label: 'Payment terms (days)', type: 'number' }, ...(kind === 'customer' ? [{ k: 'creditLimit', label: 'Credit limit (KES)', type: 'number', hint: 'Orders above it need approval. 0 = no limit' }] : []), { k: 'currency', label: 'Currency', type: 'select', options: ['KES', 'USD', 'UGX'], placeholder: null },
   ...(kind === 'customer' ? [{ k: 'withholdingAgent', label: 'Withholding VAT agent', type: 'check', text: 'Customer withholds 2% VAT when paying' }] : [{ k: 'whtCode', label: 'Withholding tax on payments', type: 'select', options: WHT_RATES.map((w) => ({ value: w.code, label: `${w.name} (${w.rate * 100}%)` })) }]),
 ];

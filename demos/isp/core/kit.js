@@ -25,9 +25,16 @@
   const ago = (t) => { const s = Math.round((Date.now() - t) / 1000); if (s < 0) return 'in ' + dur(-s * 1000); if (s < 45) return 'just now'; if (s < 3600) return Math.round(s / 60) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago'; return Math.round(s / 86400) + ' d ago'; };
   const dur = (ms) => { const m = Math.max(0, Math.round(ms / M)); if (m < 60) return m + ' min'; const h = Math.floor(m / 60); if (h < 48) return h + ' h ' + (m % 60 ? (m % 60) + ' min' : ''); return Math.round(h / 24) + ' days'; };
   const mmss = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600); return (h ? h + ':' + pad(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + pad(s % 60); };
-  const phone = (p) => { p = String(p || '').replace(/\s/g, ''); if (/^\+?254\d{9}$/.test(p)) { p = p.replace(/^\+?254/, '0'); } return p.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'); };
-  const intl = (p) => { p = String(p || '').replace(/\D/g, ''); if (p.startsWith('0')) p = '254' + p.slice(1); return '+' + p; };
-  const okPhone = (p) => /^(?:\+?254|0)(7\d{8}|1\d{8})$/.test(String(p || '').replace(/\s/g, ''));
+  const phone = (p) => { if (masked(p)) return String(p); p = String(p || '').replace(/\s/g, ''); if (/^\+?254\d{9}$/.test(p)) { p = p.replace(/^\+?254/, '0'); } return p.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'); };
+  const intl = (p) => { if (masked(p)) return '+254700000' + String(p).slice(-3); p = String(p || '').replace(/\D/g, ''); if (p.startsWith('0')) p = '254' + p.slice(1); return '+' + p; };
+  const okPhone = (p) => masked(p) || /^(?:\+?254|0)(7\d{8}|1\d{8})$/.test(String(p || '').replace(/\s/g, ''));
+  // Public demos show no number that could be a real person's. Seeded people get a masked number that shows only the
+  // last three digits ("07•• ••• 302"); masker() keeps them unique within one seed, so lookups by phone still work.
+  const masked = (p) => /\u2022/.test(String(p || ''));
+  const masker = (taken) => { const used = new Set(taken || []); return (p) => {
+    const s = String(p || '').replace(/\D/g, ''); let pre = /^(2541|01)/.test(s) ? '01' : '07'; const start = +s.slice(-3) || 0; let n = start;
+    for (let i = 0; i < 2000; i++) { const k = pre + '\u2022\u2022 \u2022\u2022\u2022 ' + String(n).padStart(3, '0'); if (!used.has(k)) { used.add(k); return k; } n = (n + 1) % 1000; if (n === start) pre = pre === '07' ? '01' : '07'; }
+    return pre + '\u2022\u2022 \u2022\u2022\u2022 ' + String(start).padStart(3, '0'); }; };
   const initials = (n) => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   const debounce = (fn, ms = 180) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
   const sum = (a, f = (x) => x) => a.reduce((s, x) => s + (Number(f(x)) || 0), 0);
@@ -35,13 +42,14 @@
   const pct = (a, b, dp = 1) => (b ? ((a / b) * 100).toFixed(dp) : '0.0') + '%';
   // deterministic RNG for seed data
   K.rng = (seed = 7) => { let s = seed >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); r.int = (a, b) => a + Math.floor(r() * (b - a + 1)); r.pick = (arr) => arr[Math.floor(r() * arr.length)]; r.chance = (p) => r() < p; return r; };
-  Object.assign(K, { $, $$, esc, ic, uid, num, kes, MON, DAY, pad, H, D, M, sod, date, dshort, time, when, ago, dur, mmss, phone, intl, okPhone, initials, debounce, sum, groupBy, pct });
+  Object.assign(K, { $, $$, esc, ic, uid, num, kes, MON, DAY, pad, H, D, M, sod, date, dshort, time, when, ago, dur, mmss, phone, intl, okPhone, masked, masker, initials, debounce, sum, groupBy, pct });
 
   /* ---------- store ---------- */
   K.store = function (key, seed, version) {
     const S = { key, version, data: null };
+  /* Older saved demo data may hold seeded numbers from before masking: mask them on load. */ const SCRUB_OK = /^(0712936685|0729455912|0709455100|0709811400|0700000\d{3})$/; const scrubPhones = (t) => (t == null ? t : String(t).replace(/(^|[^\w.])(\+?254[\s-]?|0)([17])(\d{2})[\s-]?(\d{3})[\s-]?(\d{3})(?![\w]|[\s-]\d)/g, (m, a, p, d1, d2, d3, d4) => (SCRUB_OK.test('0' + d1 + d2 + d3 + d4) ? m : a + '0' + d1 + '\u2022\u2022 \u2022\u2022\u2022 ' + d4)));
     S.load = () => {
-      try { S.data = JSON.parse(localStorage.getItem(key)); } catch (e) { S.data = null; }
+      try { S.data = JSON.parse(scrubPhones(localStorage.getItem(key))); } catch (e) { S.data = null; }
       if (!S.data || S.data._v !== version) { S.data = seed(); S.data._v = version; S.save(); }
       return S.data;
     };

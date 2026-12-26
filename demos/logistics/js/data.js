@@ -23,15 +23,15 @@
     rongai: ['Magadi Rd', 'Kware Rd', 'Maasai Lodge Rd'], syokimau: ['Mombasa Rd, Syokimau', 'Katani Rd', 'Airport South Rd'], kitengela: ['Namanga Rd', 'Kitengela–Isinya Rd', 'EPZ Rd'],
   };
   const HUBS = [
-    { id: 'H-IND', code: 'NBO-IND', name: 'Industrial Area sort centre', type: 'Sort centre', town: 'Nairobi', address: 'Enterprise Rd, Industrial Area', lat: -1.3045, lng: 36.8560, phone: '+254711402100', manager: 'Grace Wambui', hours: 'Mon–Sat 06:00–22:00', zone: 'South' },
-    { id: 'H-CBD', code: 'NBO-CBD', name: 'CBD branch', type: 'Branch', town: 'Nairobi', address: 'Moi Avenue, opp. Bazaar Plaza', lat: -1.2841, lng: 36.8255, phone: '+254711402101', manager: 'Joseph Kamau', hours: 'Mon–Sat 07:30–19:00', zone: 'CBD' },
-    { id: 'H-WST', code: 'NBO-WST', name: 'Westlands branch', type: 'Branch', town: 'Nairobi', address: 'Woodvale Grove, Westlands', lat: -1.2649, lng: 36.8040, phone: '+254711402102', manager: 'Lucy Akinyi', hours: 'Mon–Sat 07:30–19:00', zone: 'West' },
-    { id: 'H-RYS', code: 'NBO-RYS', name: 'Roysambu branch', type: 'Branch', town: 'Nairobi', address: 'TRM Drive, Roysambu', lat: -1.2186, lng: 36.8869, phone: '+254711402103', manager: 'Daniel Mutiso', hours: 'Mon–Sat 07:30–19:00', zone: 'East' },
-    { id: 'NKR', code: 'NKR', name: 'Nakuru branch', type: 'Upcountry branch', town: 'Nakuru', address: 'Kenyatta Ave, Nakuru', lat: -0.2863, lng: 36.0700, phone: '+254711402110', manager: 'Agnes Chebet', hours: 'Mon–Sat 08:00–18:00', zone: 'Upcountry' },
-    { id: 'MSA', code: 'MSA', name: 'Mombasa branch', type: 'Upcountry branch', town: 'Mombasa', address: 'Moi Avenue, Mombasa', lat: -4.0617, lng: 39.6700, phone: '+254711402111', manager: 'Hassan Omar', hours: 'Mon–Sat 08:00–18:00', zone: 'Upcountry' },
-    { id: 'KSM', code: 'KSM', name: 'Kisumu branch', type: 'Upcountry branch', town: 'Kisumu', address: 'Oginga Odinga St, Kisumu', lat: -0.1022, lng: 34.7617, phone: '+254711402112', manager: 'Tom Odhiambo', hours: 'Mon–Sat 08:00–18:00', zone: 'Upcountry' },
-    { id: 'ELD', code: 'ELD', name: 'Eldoret branch', type: 'Upcountry branch', town: 'Eldoret', address: 'Uganda Rd, Eldoret', lat: 0.5143, lng: 35.2698, phone: '+254711402113', manager: 'Ruth Jeptoo', hours: 'Mon–Sat 08:00–18:00', zone: 'Upcountry' },
-    { id: 'NYR', code: 'NYR', name: 'Nyeri branch', type: 'Upcountry branch', town: 'Nyeri', address: 'Kimathi Way, Nyeri', lat: -0.4201, lng: 36.9476, phone: '+254711402114', manager: 'John Maina', hours: 'Mon–Sat 08:00–18:00', zone: 'Upcountry' },
+    { id: 'H-IND', code: 'NBO-IND', name: 'Industrial Area sort centre', type: 'Sort centre', town: 'Nairobi', address: 'Enterprise Rd, Industrial Area', lat: -1.3045, lng: 36.8560, phone: '+254700000100', manager: 'Grace Wambui', hours: 'Mon–Sat 06:00–22:00', zone: 'South' },
+    { id: 'H-CBD', code: 'NBO-CBD', name: 'CBD branch', type: 'Branch', town: 'Nairobi', address: 'Moi Avenue, opp. Bazaar Plaza', lat: -1.2841, lng: 36.8255, phone: '+254700000101', manager: 'Joseph Kamau', hours: 'Mon–Sat 07:30–19:00', zone: 'CBD' },
+    { id: 'H-WST', code: 'NBO-WST', name: 'Westlands branch', type: 'Branch', town: 'Nairobi', address: 'Woodvale Grove, Westlands', lat: -1.2649, lng: 36.8040, phone: '+254700000102', manager: 'Lucy Akinyi', hours: 'Mon–Sat 07:30–19:00', zone: 'West' },
+    { id: 'H-RYS', code: 'NBO-RYS', name: 'Roysambu branch', type: 'Branch', town: 'Nairobi', address: 'TRM Drive, Roysambu', lat: -1.2186, lng: 36.8869, phone: '+254700000103', manager: 'Daniel Mutiso', hours: 'Mon–Sat 07:30–19:00', zone: 'East' },
+    { id: 'NKR', code: 'NKR', name: 'Nakuru branch', type: 'Upcountry branch', town: 'Nakuru', address: 'Kenyatta Ave, Nakuru', lat: -0.2863, lng: 36.0700, phone: '+254700000110', manager: 'Agnes Chebet', hours: 'Mon–Sat 08:00–18:00', zone: 'Upcountry' },
+    { id: 'MSA', code: 'MSA', name: 'Mombasa branch', type: 'Upcountry branch', town: 'Mombasa', address: 'Moi Avenue, Mombasa', lat: -4.0617, lng: 39.6700, phone: '+254700000111', manager: 'Hassan Omar', hours: 'Mon–Sat 08:00–18:00', zone: 'Upcountry' },
+    { id: 'KSM', code: 'KSM', name: 'Kisumu branch', type: 'Upcountry branch', town: 'Kisumu', address: 'Oginga Odinga St, Kisumu', lat: -0.1022, lng: 34.7617, phone: '+254700000112', manager: 'Tom Odhiambo', hours: 'Mon–Sat 08:00–18:00', zone: 'Upcountry' },
+    { id: 'ELD', code: 'ELD', name: 'Eldoret branch', type: 'Upcountry branch', town: 'Eldoret', address: 'Uganda Rd, Eldoret', lat: 0.5143, lng: 35.2698, phone: '+254700000113', manager: 'Ruth Jeptoo', hours: 'Mon–Sat 08:00–18:00', zone: 'Upcountry' },
+    { id: 'NYR', code: 'NYR', name: 'Nyeri branch', type: 'Upcountry branch', town: 'Nyeri', address: 'Kimathi Way, Nyeri', lat: -0.4201, lng: 36.9476, phone: '+254700000114', manager: 'John Maina', hours: 'Mon–Sat 08:00–18:00', zone: 'Upcountry' },
   ];
   PC.AREAS = AREAS; PC.STREETS = STREETS;
   PC.UPCOUNTRY = ['NKR', 'MSA', 'KSM', 'ELD', 'NYR'];
@@ -95,7 +95,7 @@
     picked: { on: false, to: 'sender', text: 'Your parcel {waybill} was collected by {rider} at {time}. Track: {link}' },
     out: { on: true, to: 'receiver', text: 'Your parcel {waybill} is out for delivery with {rider} ({riderPhone}). Share code {otp} with the rider on arrival.{cod} Live map: {link}' },
     delivered: { on: true, to: 'sender', text: 'Delivered: {waybill} to {receiver} in {area} at {time}. Proof: {proof}.' },
-    failed: { on: true, to: 'receiver', text: 'We could not deliver {waybill} today ({reason}). Reply 1 to reschedule or call 0711 402 100.' },
+    failed: { on: true, to: 'receiver', text: 'We could not deliver {waybill} today ({reason}). Reply 1 to reschedule or call 0700 000 100.' },
     cod: { on: true, to: 'sender', text: 'COD collected for {waybill}: {codAmount} via {codMethod}. It will be in your next payout.' },
   });
 
@@ -111,28 +111,31 @@
     const r = rng(20261226); const pick = (a) => a[Math.floor(r() * a.length)];
     const now = Date.now(); const day = 864e5;
     const person = () => pick(GIVEN) + ' ' + pick(FIRST);
-    const phone = () => '+2547' + String(Math.floor(r() * 1e8)).padStart(8, '0').replace(/^(\d)/, (d) => String((Number(d) % 9) + 1));
+    // Seeded people get masked numbers (last three digits only, unique in the demo), so no real person's number appears.
+    const usedPh = new Set();
+    const mk = (n) => { n = ((n % 1000) + 1000) % 1000; for (let i = 0; i < 1000 && usedPh.has(n); i++) n = (n + 1) % 1000; usedPh.add(n); return '07\u2022\u2022 \u2022\u2022\u2022 ' + String(n).padStart(3, '0'); };
+    const phone = () => mk(Math.floor(r() * 1e8));
     const data = {
       version: 1, seededAt: now, seq: 4800,
-      tenant: { name: 'Kasi Couriers Ltd', short: 'Kasi', kra: 'P052XXXXXXA', phone: '+254711402100', email: 'ops@kasicouriers.co.ke', paybill: '522522', till: '5098812', note: 'Fictional courier used as sample data' },
+      tenant: { name: 'Kasi Couriers Ltd', short: 'Kasi', kra: 'P052XXXXXXA', phone: '+254700000100', email: 'ops@kasicouriers.co.ke', paybill: '522522', till: '5098812', note: 'Fictional courier used as sample data' },
       settings: { autoAssignSec: 45, traffic: true, speed: 10, channel: 'whatsapp', smsSender: 'KASI_COURIER', failRate: 0.06, pod: { photoCod: true, photoAlways: false, otpAbove: 10000 } },
       branches: HUBS.map((h) => Object.assign({}, h)),
       rates: PC.defaultRates(),
       templates: PC.templates(),
       accounts: [
-        { id: 'AC-ZURI', name: 'Zuri Naturals', kind: 'E-commerce (skincare)', contact: 'Wanjiru Kamau', phone: '+254722118403', email: 'orders@zurinaturals.co.ke', kra: 'P051987654K', area: 'kilimani', street: 'Kindaruma Rd', discountPct: 10, terms: 30, channel: 'whatsapp', codPayout: 'weekly' },
-        { id: 'AC-TECH', name: 'Luthuli Tech Hub', kind: 'Electronics retail', contact: 'Ibrahim Hassan', phone: '+254733552910', email: 'accounts@luthulitech.co.ke', kra: 'P051223344M', area: 'eastleigh', street: 'Luthuli Avenue (CBD branch drop-off)', discountPct: 8, terms: 30, channel: 'sms', codPayout: 'daily' },
-        { id: 'AC-KIBA', name: 'Kibanda Books', kind: 'Bookshop', contact: 'Esther Njeri', phone: '+254710447821', email: 'hello@kibandabooks.co.ke', kra: 'P051556677Q', area: 'westlands', street: 'Mpaka Rd', discountPct: 5, terms: 30, channel: 'whatsapp', codPayout: 'weekly' },
-        { id: 'AC-SHAM', name: 'Shamba Fresh Grocers', kind: 'Groceries', contact: 'Paul Kariuki', phone: '+254724906155', email: 'paul@shambafresh.co.ke', kra: 'P051889900R', area: 'karen', street: 'Dagoretti Rd', discountPct: 12, terms: 15, channel: 'whatsapp', codPayout: 'daily' },
-        { id: 'AC-UZUR', name: 'Uzuri Fashion House', kind: 'Clothing', contact: 'Halima Abdi', phone: '+254745210033', email: 'shop@uzurifashion.co.ke', kra: 'P051112233S', area: 'eastleigh', street: '1st Avenue Eastleigh', discountPct: 7, terms: 30, channel: 'whatsapp', codPayout: 'weekly' },
-        { id: 'AC-AFYA', name: 'Afya Bora Chemists', kind: 'Pharmacy', contact: 'Dr Lilian Moraa', phone: '+254716330877', email: 'dispatch@afyabora.co.ke', kra: 'P051445566T', area: 'southb', street: 'Mchumbi Rd', discountPct: 10, terms: 30, channel: 'sms', codPayout: 'weekly' },
-        { id: 'AC-JIKO', name: 'Jiko Smart Appliances', kind: 'Home appliances', contact: 'George Ndirangu', phone: '+254727684412', email: 'logistics@jikosmart.co.ke', kra: 'P051778899U', area: 'donholm', street: 'Outering Rd', discountPct: 6, terms: 30, channel: 'sms', codPayout: 'weekly' },
+        { id: 'AC-ZURI', name: 'Zuri Naturals', kind: 'E-commerce (skincare)', contact: 'Wanjiru Kamau', phone: '07•• ••• 403', email: 'orders@zurinaturals.co.ke', kra: 'P051987654K', area: 'kilimani', street: 'Kindaruma Rd', discountPct: 10, terms: 30, channel: 'whatsapp', codPayout: 'weekly' },
+        { id: 'AC-TECH', name: 'Luthuli Tech Hub', kind: 'Electronics retail', contact: 'Ibrahim Hassan', phone: '07•• ••• 910', email: 'accounts@luthulitech.co.ke', kra: 'P051223344M', area: 'eastleigh', street: 'Luthuli Avenue (CBD branch drop-off)', discountPct: 8, terms: 30, channel: 'sms', codPayout: 'daily' },
+        { id: 'AC-KIBA', name: 'Kibanda Books', kind: 'Bookshop', contact: 'Esther Njeri', phone: '07•• ••• 821', email: 'hello@kibandabooks.co.ke', kra: 'P051556677Q', area: 'westlands', street: 'Mpaka Rd', discountPct: 5, terms: 30, channel: 'whatsapp', codPayout: 'weekly' },
+        { id: 'AC-SHAM', name: 'Shamba Fresh Grocers', kind: 'Groceries', contact: 'Paul Kariuki', phone: '07•• ••• 155', email: 'paul@shambafresh.co.ke', kra: 'P051889900R', area: 'karen', street: 'Dagoretti Rd', discountPct: 12, terms: 15, channel: 'whatsapp', codPayout: 'daily' },
+        { id: 'AC-UZUR', name: 'Uzuri Fashion House', kind: 'Clothing', contact: 'Halima Abdi', phone: '07•• ••• 033', email: 'shop@uzurifashion.co.ke', kra: 'P051112233S', area: 'eastleigh', street: '1st Avenue Eastleigh', discountPct: 7, terms: 30, channel: 'whatsapp', codPayout: 'weekly' },
+        { id: 'AC-AFYA', name: 'Afya Bora Chemists', kind: 'Pharmacy', contact: 'Dr Lilian Moraa', phone: '07•• ••• 877', email: 'dispatch@afyabora.co.ke', kra: 'P051445566T', area: 'southb', street: 'Mchumbi Rd', discountPct: 10, terms: 30, channel: 'sms', codPayout: 'weekly' },
+        { id: 'AC-JIKO', name: 'Jiko Smart Appliances', kind: 'Home appliances', contact: 'George Ndirangu', phone: '07•• ••• 412', email: 'logistics@jikosmart.co.ke', kra: 'P051778899U', area: 'donholm', street: 'Outering Rd', discountPct: 6, terms: 30, channel: 'sms', codPayout: 'weekly' },
       ],
       riders: [
         ['R-01', 'Brian Otieno', 'bike', 'KMFB 214Q', 'H-CBD'], ['R-02', 'Faith Wanjiru', 'bike', 'KMEW 880L', 'H-WST'], ['R-03', 'Kevin Mwangi', 'bike', 'KMFC 033A', 'H-WST'],
         ['R-04', 'Dennis Kiprotich', 'bike', 'KMEZ 471J', 'H-IND'], ['R-05', 'Mercy Achieng', 'bike', 'KMFA 612D', 'H-CBD'], ['R-06', 'Collins Mutua', 'bike', 'KMEY 905S', 'H-RYS'],
         ['R-07', 'Ibrahim Abdi', 'bike', 'KMFD 140K', 'H-IND'], ['R-08', 'Joyce Nduta', 'bike', 'KMFB 778P', 'H-RYS'], ['R-09', 'Peter Njoroge', 'van', 'KDB 812T', 'H-IND'], ['R-10', 'Samuel Kariuki', 'van', 'KDC 431M', 'H-WST'],
-      ].map(([id, name, mode, plate, hub], i) => ({ id, name, mode, plate, branchId: hub, node: hub, phone: '+2547' + ['11', '22', '33', '20', '45', '10', '24', '16', '27', '29'][i] + String(482100 + i * 1137).slice(0, 6), online: i !== 7, auto: true, codCash: 0, jobs: [], rating: (4.5 + r() * 0.45).toFixed(1), joined: now - (200 + Math.floor(r() * 700)) * day })),
+      ].map(([id, name, mode, plate, hub], i) => ({ id, name, mode, plate, branchId: hub, node: hub, phone: mk(482100 + i * 1137), online: i !== 7, auto: true, codCash: 0, jobs: [], rating: (4.5 + r() * 0.45).toFixed(1), joined: now - (200 + Math.floor(r() * 700)) * day })),
       parcels: [], trips: [], messages: [], remittances: [], payouts: [], invoices: [],
     };
     PC.DB.data = data; PC.buildEngine();

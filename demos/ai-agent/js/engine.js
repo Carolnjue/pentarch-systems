@@ -6,7 +6,7 @@ const DAY=86400000;
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 
 const BUSINESSES=[
- {id:'b-kilele',name:'Kilele Hardware',type:'shop',town:'Ruiru',prefix:'KH',staff:'Peter',phone:'+254 722 501 338',till:'512834',
+ {id:'b-kilele',name:'Kilele Hardware',type:'shop',town:'Ruiru',prefix:'KH',staff:'Peter',phone:'+254 700 000 338',till:'512834',
   location:'Opposite Ruiru Stage, along Thika Road, next to Equity Bank',hours:{wk:'7:30 am – 6:30 pm',sat:'8:00 am – 5:00 pm',sun:'Closed'},
   greeting:'Karibu Kilele Hardware, Ruiru. Naweza kukusaidia na bei, kuagiza na delivery.',
   zones:[{name:'Ruiru',fee:300},{name:'Juja',fee:500},{name:'Kahawa',fee:600},{name:'Kiambu Road',fee:800}],defaultFee:700,
@@ -29,7 +29,7 @@ const BUSINESSES=[
    {id:'f6',q:['bei ya jumla','wholesale','discount','punguzo','bulk price','contractor'],sw:'Kwa oda za mifuko 50 ya cement au mabati 100 na zaidi, tunapunguza bei. Tuambie kiasi, mhudumu atakupa bei.',en:'For orders of 50 bags of cement or 100 sheets and above we give a bulk price. Tell us the quantity and a team member will quote.'},
    {id:'f7',q:['mnauza tiles','tiles','vigae'],sw:'Kwa sasa hatuuzi tiles. Tunauza cement, mabati, nondo, misumari, rangi, paipu na vifaa vingine vya ujenzi.',en:'We do not stock tiles at the moment. We sell cement, roofing sheets, steel bars, nails, paint, pipes and other building materials.'},
    {id:'f8',q:['naweza kurudisha','return policy','exchange','badilisha bidhaa'],sw:'Bidhaa ambazo hazijatumika zinaweza kurudishwa ndani ya siku 7 ukiwa na risiti.',en:'Unused items can be returned within 7 days with the receipt.'}]},
- {id:'b-zuri',name:'Zuri Salon & Spa',type:'salon',town:'Kilimani',prefix:'ZS',staff:'Wanjiku',phone:'+254 733 846 120',till:'884 210',
+ {id:'b-zuri',name:'Zuri Salon & Spa',type:'salon',town:'Kilimani',prefix:'ZS',staff:'Wanjiku',phone:'+254 700 000 120',till:'884 210',
   location:'Argwings Kodhek Road, Kilimani, first floor above Java',hours:{wk:'8:00 am – 8:00 pm',sat:'8:00 am – 8:00 pm',sun:'10:00 am – 5:00 pm'},
   greeting:'Karibu Zuri Salon & Spa, Kilimani. Naweza kukusaidia kupanga appointment au kujibu maswali.',
   zones:[],defaultFee:0,
@@ -195,7 +195,7 @@ function build(){
     for(let i=0;i<count;i++){
       const sc=scripts[Math.floor(r()*scripts.length)]; const name=NAMES[Math.floor(r()*NAMES.length)];
       let t=now-Math.floor(r()*13.5*DAY)-Math.floor(r()*8*3600000);
-      const conv={id:'cv-'+(cid++),bizId:biz.id,name,phone:'07'+String(Math.floor(10000000+r()*89999999)),status:'bot',messages:[],created:t,state:null,lang:null,tags:[]};
+      const conv={id:'cv-'+(cid++),bizId:biz.id,name,phone:'07\u2022\u2022 \u2022\u2022\u2022 '+(r(),String((cid*7919+421)%1000).padStart(3,'0')),status:'bot',messages:[],created:t,state:null,lang:null,tags:[]};
       sc.forEach(m=>{t+=20000+Math.floor(r()*70000);conv.messages.push({from:'cust',text:m,t});const res=reply(biz,conv,m);if(conv.handoverAt&&conv.handoverAt>t)conv.handoverAt=t;res.replies.forEach(x=>{t+=2000;conv.messages.push(Object.assign({from:'bot',t,intent:res.intent},x))});if(res.unanswered)S.unanswered.push({bizId:biz.id,text:m,t,convId:conv.id});
         if(res.startPayment){const done=completePayment(S,biz,conv,t+30000);done.messages.forEach(x=>{t+=15000;conv.messages.push(Object.assign({t},x))})}});
       if(conv.status==='human'&&r()<0.6){t+=600000;conv.messages.push({from:'agent',text:biz.type==='shop'?'Habari, ni Peter. Nimeona ujumbe wako, nakupigia sasa hivi.':'Hi, Wanjiku here. Let me check with the stylist and get back to you.',t,agent:biz.staff});conv.status=r()<0.5?'closed':'human';conv.agentReplyAt=t}

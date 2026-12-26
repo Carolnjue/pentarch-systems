@@ -27,7 +27,7 @@ async def main():
         await pg.locator('.pos-item:not(.out)').nth(0).click(); await pg.locator('.pos-item:not(.out)').nth(1).click(); await pg.locator('.pos-item:not(.out)').nth(1).click(); await pg.wait_for_timeout(150)
         await pg.screenshot(path=f'{OUT}/pos-basket-{W}.png')
         await pg.locator('.pos-pay, .pos-bar button').first.click(); await pg.wait_for_timeout(200)
-        await pg.locator('.modal input').nth(0).fill('0712 345 678'); await pg.locator('.modal button:has-text("Send")').first.click(); await pg.wait_for_timeout(2600)
+        await pg.locator('.modal input').nth(0).fill('0700 000 678'); await pg.locator('.modal button:has-text("Send")').first.click(); await pg.wait_for_timeout(2600)
         await pg.screenshot(path=f'{OUT}/pos-payment-{W}.png')
         await pg.click('.modal button:has-text("Complete sale")'); await pg.wait_for_timeout(500)
         check(await pg.evaluate(f"{S}.all('invoices').length") == n0 + 1, 'POS sale by M-Pesa STK creates a paid invoice')

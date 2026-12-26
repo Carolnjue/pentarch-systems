@@ -88,13 +88,13 @@
         <div class="grid2">
           <div class="party"><h4><span class="dot"></span>Sender</h4><div class="stack">
             <div class="field"><label>Name or business</label><input name="sName" required autocomplete="off"></div>
-            <div class="field"><label>Phone</label><input name="sPhone" type="tel" required placeholder="0712 345 678"></div>
+            <div class="field"><label>Phone</label><input name="sPhone" type="tel" required placeholder="0700 000 678"></div>
             <div class="field"><label>Pickup area</label><select name="sArea" required>${PC.areaOptions('kilimani', { upcountry: false })}</select></div>
             <div class="field"><label>Street, building, landmark</label><input name="sAddr" required></div>
           </div></div>
           <div class="party to"><h4><span class="dot"></span>Receiver</h4><div class="stack">
             <div class="field"><label>Name</label><input name="rName" required autocomplete="off"></div>
-            <div class="field"><label>Phone</label><input name="rPhone" type="tel" required placeholder="0722 000 000"></div>
+            <div class="field"><label>Phone</label><input name="rPhone" type="tel" required placeholder="0700 000 000"></div>
             <div class="field"><label>Delivery area</label><select name="rArea" required>${PC.areaOptions('', { blank: true })}</select></div>
             <div class="field"><label>Street, building, landmark</label><input name="rAddr" required placeholder="e.g. Rhapta Rd, Westlands Sq, 4th floor"></div>
           </div></div>

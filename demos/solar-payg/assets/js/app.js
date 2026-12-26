@@ -55,10 +55,10 @@
       { id: 'PL5', name: 'Pampu ya Jua', product: '750 W DC solar surface pump kit for irrigation', price: 96000, deposit: 10000, daily: 200, term: 450, grace: 3 }
     ];
     const agents = [
-      { id: 'AG1', name: 'Peter Wambua', phone: '0716 330 452', area: 'Kangundo', comm: 0.04, float: 12000, earned: 0 },
-      { id: 'AG2', name: 'Lucy Nduta', phone: '0727 845 019', area: 'Ruai', comm: 0.04, float: 8000, earned: 0 },
-      { id: 'AG3', name: 'Hassan Abdi', phone: '0703 214 776', area: 'Wote', comm: 0.05, float: 6000, earned: 0 },
-      { id: 'AG4', name: 'Esther Chepkoech', phone: '0759 602 318', area: 'Matuu', comm: 0.04, float: 9000, earned: 0 }
+      { id: 'AG1', name: 'Peter Wambua', phone: '07•• ••• 452', area: 'Kangundo', comm: 0.04, float: 12000, earned: 0 },
+      { id: 'AG2', name: 'Lucy Nduta', phone: '07•• ••• 019', area: 'Ruai', comm: 0.04, float: 8000, earned: 0 },
+      { id: 'AG3', name: 'Hassan Abdi', phone: '07•• ••• 776', area: 'Wote', comm: 0.05, float: 6000, earned: 0 },
+      { id: 'AG4', name: 'Esther Chepkoech', phone: '07•• ••• 318', area: 'Matuu', comm: 0.04, float: 9000, earned: 0 }
     ];
     const areas = ['Kangundo', 'Ruai', 'Wote', 'Matuu', 'Joska', 'Kamulu', 'Kitui town', 'Isinya'];
     const customers = [], accounts = [], devices = [], payments = [], tokens = [];
@@ -126,7 +126,7 @@
   async function editCustomer(c) {
     CF.find((f) => f.k === 'agent').opts = K.db.agents.map((a) => [a.id, a.name]);
     const isNew = !c;
-    const v = await K.form({ title: isNew ? 'New customer' : 'Edit ' + c.name, fields: CF, values: c || { county: 'Machakos' }, validate: (v) => (!/^\d{7,9}$/.test(v.idNo) ? 'National ID must be 7–9 digits' : !/^0[17]\d{8}$/.test(v.phone.replace(/\s/g, '')) ? 'Enter a phone like 0712 345 678' : K.db.customers.some((x) => x.idNo === v.idNo && (!c || x.id !== c.id)) ? 'A customer with this ID number already exists' : null) });
+    const v = await K.form({ title: isNew ? 'New customer' : 'Edit ' + c.name, fields: CF, values: c || { county: 'Machakos' }, validate: (v) => (!/^\d{7,9}$/.test(v.idNo) ? 'National ID must be 7–9 digits' : !(K.masked(v.phone) && c && v.phone === c.phone) && !/^0[17]\d{8}$/.test(v.phone.replace(/\s/g, '')) ? 'Enter a phone like 0700 000 678' : K.db.customers.some((x) => x.idNo === v.idNo && (!c || x.id !== c.id)) ? 'A customer with this ID number already exists' : null) });
     if (!v) return;
     if (isNew) { c = Object.assign({ id: 'CU' + (K.db.meta.seq.cu = (K.db.meta.seq.cu || 1042) + 1), kyc: 'Pending', joined: '', photo: null, score: 0, lat: -1.29, lng: 37.34 }, v); c.score = 480 + (hash(c.idNo) % 300) + Math.min(80, Math.round((c.income || 0) / 1000)); K.db.customers.unshift(c); }
     else Object.assign(c, v);

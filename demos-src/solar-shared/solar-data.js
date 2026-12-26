@@ -99,7 +99,9 @@ window.SOLAR = (function () {
     ['Kisumu', 'Kisumu', -0.0917, 34.768], ['Eldoret', 'Uasin Gishu', 0.5143, 35.2698], ['Kitui town', 'Kitui', -1.3667, 38.0106], ['Wote', 'Makueni', -1.7808, 37.6288],
     ['Isinya', 'Kajiado', -1.6667, 36.8333], ['Matuu', 'Machakos', -1.15, 37.5333], ['Mwea', 'Kirinyaga', -0.6333, 37.35], ['Nanyuki', 'Laikipia', 0.0167, 37.0667]
   ].map(([area, county, lat, lng]) => ({ area, county, lat, lng }));
-  const phone = () => '07' + String(Math.floor(10000000 + Math.random() * 89999999));
+  // Seeded people get a masked number showing only the last three digits, unique within the demo, so no real person's number appears.
+  const usedPh = new Set();
+  const phone = () => { let n = Math.floor(Math.random() * 1000); for (let i = 0; i < 1000 && usedPh.has(n); i++) n = (n + 1) % 1000; usedPh.add(n); return '07\u2022\u2022 \u2022\u2022\u2022 ' + String(n).padStart(3, '0'); };
   const person = (i) => names.first[i % names.first.length] + ' ' + names.last[(i * 7 + 3) % names.last.length];
 
   const epra = {

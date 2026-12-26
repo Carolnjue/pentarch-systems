@@ -6,14 +6,14 @@
   window.CC_SEED = function () {
     const r = rng(9090); const now = Date.now(); const today = sod(now);
     const agents = [
-      { id: 'a1', name: 'Faith Wanjiku', ext: '104', status: 'available', skills: ['Support', 'Billing'], mobile: '0712448210', role: 'Agent' },
-      { id: 'a2', name: 'Brian Ochieng', ext: '101', status: 'busy', skills: ['Sales', 'Support'], mobile: '0722301987', role: 'Team lead' },
-      { id: 'a3', name: 'Mercy Chebet', ext: '102', status: 'available', skills: ['Billing'], mobile: '0741229018', role: 'Agent' },
-      { id: 'a4', name: 'Kevin Mutua', ext: '103', status: 'busy', skills: ['Support'], mobile: '0790118377', role: 'Agent' },
-      { id: 'a5', name: 'Halima Abdi', ext: '105', status: 'break', skills: ['Sales'], mobile: '0115902243', role: 'Agent' },
-      { id: 'a6', name: 'Dennis Kiprono', ext: '106', status: 'available', skills: ['Support', 'Sales'], mobile: '0729650114', role: 'Agent' },
-      { id: 'a7', name: 'Njeri Kamau', ext: '107', status: 'wrap', skills: ['Billing', 'Support'], mobile: '0701784450', role: 'Agent' },
-      { id: 'a8', name: 'Samuel Wekesa', ext: '108', status: 'offline', skills: ['Support'], mobile: '0757330912', role: 'Agent' },
+      { id: 'a1', name: 'Faith Wanjiku', ext: '104', status: 'available', skills: ['Support', 'Billing'], mobile: '07•• ••• 210', role: 'Agent' },
+      { id: 'a2', name: 'Brian Ochieng', ext: '101', status: 'busy', skills: ['Sales', 'Support'], mobile: '07•• ••• 987', role: 'Team lead' },
+      { id: 'a3', name: 'Mercy Chebet', ext: '102', status: 'available', skills: ['Billing'], mobile: '07•• ••• 018', role: 'Agent' },
+      { id: 'a4', name: 'Kevin Mutua', ext: '103', status: 'busy', skills: ['Support'], mobile: '07•• ••• 377', role: 'Agent' },
+      { id: 'a5', name: 'Halima Abdi', ext: '105', status: 'break', skills: ['Sales'], mobile: '01•• ••• 243', role: 'Agent' },
+      { id: 'a6', name: 'Dennis Kiprono', ext: '106', status: 'available', skills: ['Support', 'Sales'], mobile: '07•• ••• 114', role: 'Agent' },
+      { id: 'a7', name: 'Njeri Kamau', ext: '107', status: 'wrap', skills: ['Billing', 'Support'], mobile: '07•• ••• 450', role: 'Agent' },
+      { id: 'a8', name: 'Samuel Wekesa', ext: '108', status: 'offline', skills: ['Support'], mobile: '07•• ••• 912', role: 'Agent' },
     ];
     agents.forEach((a, i) => (a.since = now - r.int(2, 40) * M));
     const groups = [
@@ -25,8 +25,9 @@
     const W = window.ISP_SEED ? ISP_SEED() : { customers: [], tickets: [], zones: [] };
     const ZN = (id) => (W.zones.find((z) => z.id === id) || { name: '' }).name;
     const contacts = W.customers.filter((c) => c.status !== 'disconnected').slice(0, 220).map((c, i) => ({ id: 'p' + (i + 1), name: c.name, phone: c.phones[0], company: 'Tandaza Fibre · ' + c.acc, acc: c.acc, zone: ZN(c.zone), svc: c.status, tags: c.kind === 'Business' ? ['VIP'] : [], notes: c.notes || '' }));
-    [['Joseph Mwaura', '0722418093', 'Githurai 45 Stage'], ['Esther Akinyi', '0711903264', 'Juja Hostels Gate C'], ['Daniel Kiplagat', '0790235117', 'Kitengela Bus Park'], ['Grace Wairimu', '0748120556', 'Utawala Greens Estate']].forEach(([n, p, a], i) => contacts.push({ id: 'pr' + (i + 1), name: n, phone: p, company: 'ZuriNet reseller · ' + a, tags: [], notes: '' }));
-    for (let i = 0; i < 24; i++) contacts.push({ id: 'ph' + (i + 1), name: r.pick(FIRST) + ' ' + r.pick(LAST), phone: r.pick(['0712', '0722', '0741', '0757', '0790', '0110', '0115']) + r.int(100000, 999999), company: 'ZuriNet Wi-Fi buyer', tags: [], notes: '' });
+    [['Joseph Mwaura', '07•• ••• 093', 'Githurai 45 Stage'], ['Esther Akinyi', '07•• ••• 264', 'Juja Hostels Gate C'], ['Daniel Kiplagat', '07•• ••• 117', 'Kitengela Bus Park'], ['Grace Wairimu', '07•• ••• 556', 'Utawala Greens Estate']].forEach(([n, p, a], i) => contacts.push({ id: 'pr' + (i + 1), name: n, phone: p, company: 'ZuriNet reseller · ' + a, tags: [], notes: '' }));
+    const MK = K.masker(contacts.map((c) => c.phone).concat(["01•• ••• 243", "07•• ••• 018", "07•• ••• 093", "07•• ••• 114", "07•• ••• 117", "07•• ••• 210", "07•• ••• 264", "07•• ••• 377", "07•• ••• 450", "07•• ••• 556", "07•• ••• 912", "07•• ••• 987"])); // extra callers get masked numbers that do not clash with subscribers
+    for (let i = 0; i < 24; i++) contacts.push({ id: 'ph' + (i + 1), name: r.pick(FIRST) + ' ' + r.pick(LAST), phone: MK(r.pick(['0712', '0722', '0741', '0757', '0790', '0110', '0115']) + r.int(100000, 999999)), company: 'ZuriNet Wi-Fi buyer', tags: [], notes: '' });
     const hourW = [0, 0, 0, 0, 0, 0, 0.2, 1.2, 3.6, 4.4, 4.2, 3.8, 3.1, 3.4, 3.9, 3.6, 3.2, 2.6, 1.1, 0.4, 0.2, 0, 0, 0];
     const pickW = (w) => { let t = w.reduce((a, b) => a + b, 0), x = r() * t; for (let i = 0; i < w.length; i++) { if ((x -= w[i]) < 0) return i; } return w.length - 1; };
     const DISP = { g1: ['Resolved on call', 'Resolved on call', 'Router restarted, back online', 'Ticket logged with Tandaza', 'Technician booked'], g2: ['Site survey booked', 'Coverage checked: not yet in area', 'Plan details sent', 'Follow-up scheduled'], g3: ['Payment confirmed', 'Reconnected after payment', 'Promise to pay', 'Voucher reissued'] };
@@ -36,7 +37,7 @@
       const n = Math.round((dow === 6 ? 45 : 110) * (0.85 + r() * 0.3));
       for (let k = 0; k < n; k++) {
         const hr = dow === 6 ? r.int(9, 13) : pickW(hourW); const t = day + hr * H + r.int(0, 59) * M + r.int(0, 59) * 1000; if (t > now - 2 * M) continue;
-        const g = groups[pickW([5, 2.2, 2.8])]; const ct = r.chance(0.72) ? r.pick(contacts) : null; const from = ct ? ct.phone : r.pick(['0712', '0722', '0741', '0757', '0790', '0110']) + r.int(100000, 999999);
+        const g = groups[pickW([5, 2.2, 2.8])]; const ct = r.chance(0.72) ? r.pick(contacts) : null; const from = ct ? ct.phone : MK(r.pick(['0712', '0722', '0741', '0757', '0790', '0110']) + r.int(100000, 999999));
         const busy = hr >= 9 && hr <= 11; const x = r();
         let status = 'answered', wait = Math.round(3 + Math.pow(r(), 2.4) * (busy ? 80 : 40)), talk = r.int(70, g.id === 'g2' ? 520 : 420), agent = r.pick(g.members.filter((m) => m !== 'a8') );
         if (x < (busy ? 0.09 : 0.05)) { status = 'abandoned'; talk = 0; agent = ''; wait = r.int(15, 140); }
@@ -51,7 +52,7 @@
     }
     // keep "today" alive whatever time the demo is opened: spread calls over the last 9 hours
     const todayN = calls.filter((c) => c.t >= today).length;
-    if (todayN < 60) { const from = Math.max(today + 7 * H, now - 9 * H); if (from < now - 20 * M) for (let k = 0; k < Math.min(70 - todayN, Math.round((now - from) / (6 * M))); k++) { const t = from + r() * (now - from - 3 * M); const g = groups[pickW([5, 2.2, 2.8])]; const ct = r.chance(0.72) ? r.pick(contacts) : null; const x = r(); const st = x < 0.07 ? 'abandoned' : x < 0.09 ? 'missed' : 'answered'; calls.push({ id: 'c' + calls.length, t, dir: 'in', from: ct ? ct.phone : '07' + r.int(10000000, 99999999), contact: ct ? ct.id : '', group: g.id, agent: st === 'answered' ? r.pick(g.members.filter((m) => m !== 'a8')) : '', wait: st === 'answered' ? Math.round(3 + Math.pow(r(), 2.4) * 45) : r.int(20, 120), talk: st === 'answered' ? r.int(70, 420) : 0, status: st, rec: st === 'answered', disp: st === 'answered' ? r.pick(DISP[g.id]) : '', notes: '', csat: st === 'answered' && r.chance(0.4) ? r.pick([5, 5, 4, 4, 3, 5]) : 0 }); } }
+    if (todayN < 60) { const from = Math.max(today + 7 * H, now - 9 * H); if (from < now - 20 * M) for (let k = 0; k < Math.min(70 - todayN, Math.round((now - from) / (6 * M))); k++) { const t = from + r() * (now - from - 3 * M); const g = groups[pickW([5, 2.2, 2.8])]; const ct = r.chance(0.72) ? r.pick(contacts) : null; const x = r(); const st = x < 0.07 ? 'abandoned' : x < 0.09 ? 'missed' : 'answered'; calls.push({ id: 'c' + calls.length, t, dir: 'in', from: ct ? ct.phone : MK('07' + r.int(10000000, 99999999)), contact: ct ? ct.id : '', group: g.id, agent: st === 'answered' ? r.pick(g.members.filter((m) => m !== 'a8')) : '', wait: st === 'answered' ? Math.round(3 + Math.pow(r(), 2.4) * 45) : r.int(20, 120), talk: st === 'answered' ? r.int(70, 420) : 0, status: st, rec: st === 'answered', disp: st === 'answered' ? r.pick(DISP[g.id]) : '', notes: '', csat: st === 'answered' && r.chance(0.4) ? r.pick([5, 5, 4, 4, 3, 5]) : 0 }); } }
     // the Kitengela fibre cut (active in Pentarch ISP) drives a spike of support calls
     const ktg = contacts.filter((c) => c.zone === 'Kitengela').slice(0, 16);
     ktg.forEach((c, k) => { const t = now - (92 - k * 5) * M; if (t > now - 2 * M) return; const ab = k % 5 === 4; calls.push({ id: 'c' + calls.length, t, dir: 'in', from: c.phone, contact: c.id, group: 'g1', agent: ab ? '' : r.pick(['a1', 'a4', 'a6', 'a7']), wait: ab ? r.int(60, 140) : r.int(8, 45), talk: ab ? 0 : r.int(60, 180), status: ab ? 'abandoned' : 'answered', rec: !ab, disp: ab ? '' : 'Outage: told of Namanga Rd fibre cut and ETA', notes: '', csat: 0, ivr: '1 → 1' }); if (ab) callbacks.push({ id: 'cb' + callbacks.length, t, from: c.phone, contact: c.id, call: 'c' + (calls.length - 1), reason: 'Abandoned in queue', group: 'g1', status: 'open', assigned: '', attempts: 0, doneAt: 0, outcome: '' }); });

@@ -1,5 +1,5 @@
 // Three fictional sample organisations for Pentarch Books. All transactions go through ops.js, so the books balance.
-import { r2, rng, iso, addDays, addMonths, monthStart, monthEnd } from '../erp/core/util.js';
+import { r2, rng, iso, addDays, addMonths, monthStart, monthEnd, maskPhone } from '../erp/core/util.js';
 import { postMove } from '../erp/core/ledger.js';
 import * as op from './ops.js';
 import { seedMvule } from './story-seed.js';
@@ -13,9 +13,9 @@ const BASE = [
   ['6150', 'Office supplies', 'expense'], ['6160', 'Bank and M-Pesa charges', 'expense'], ['6170', 'Marketing', 'expense'], ['6180', 'Audit and professional fees', 'expense'], ['6190', 'Meals and refreshments', 'expense'], ['6200', 'Repairs', 'expense'], ['6210', 'Licences and permits', 'expense'], ['6220', 'Programme materials', 'expense'], ['6230', 'Meeting costs', 'expense'],
 ];
 export const ORGS = {
-  business: { kind: 'business', name: 'Mvule Interiors & Supplies Ltd', place: 'Baba Dogo Road, Ruaraka, Nairobi', pin: 'P052614387K', vat: true, phone: '+254 711 400 218', till: 'Paybill 522533 · Account: invoice number', equity: 'Share capital', pl: 'Profit and loss', linkedOne: true },
-  ngo: { kind: 'ngo', name: 'Tumaini Youth Trust', place: 'Milimani, Kisumu', pin: 'P051877230Q', vat: false, phone: '+254 733 208 911', till: 'Paybill 880 412', equity: 'Accumulated fund', pl: 'Income and expenditure' },
-  chama: { kind: 'chama', name: 'Umoja Women Investment Group', place: 'Makongeni, Thika', pin: 'P052011458C', vat: false, phone: '+254 711 940 225', till: 'Paybill 247 247 · Acc 0712 940 225', equity: "Members' savings", pl: 'Income and expenditure' },
+  business: { kind: 'business', name: 'Mvule Interiors & Supplies Ltd', place: 'Baba Dogo Road, Ruaraka, Nairobi', pin: 'P052614387K', vat: true, phone: '+254 700 000 218', till: 'Paybill 522533 · Account: invoice number', equity: 'Share capital', pl: 'Profit and loss', linkedOne: true },
+  ngo: { kind: 'ngo', name: 'Tumaini Youth Trust', place: 'Milimani, Kisumu', pin: 'P051877230Q', vat: false, phone: '+254 700 000 911', till: 'Paybill 880 412', equity: 'Accumulated fund', pl: 'Income and expenditure' },
+  chama: { kind: 'chama', name: 'Umoja Women Investment Group', place: 'Makongeni, Thika', pin: 'P052011458C', vat: false, phone: '+254 700 000 225', till: 'Paybill 247 247 · Acc 0700 000 225', equity: "Members' savings", pl: 'Income and expenditure' },
 };
 
 export function seedBooks(store, kind = 'business', today = iso(new Date())) {
@@ -35,7 +35,7 @@ export function seedBooks(store, kind = 'business', today = iso(new Date())) {
   if (kind === 'ngo') {
     postMove(store, { date: open, journal: 'OPEN', ref: 'Opening balances', lines: [{ account: '1000', debit: 1250000 }, { account: '1010', debit: 45000 }, { account: '1020', debit: 8000 }, { account: '1500', debit: 320000 }, { account: '3000', credit: 1623000 }], sourceType: 'opening' });
     const donors = [C('Lake Basin Education Fund', '+254 20 555 0101', 'donor'), C('Nyanza Community Grants Programme', '+254 57 202 3344', 'donor'), C('Individual supporters', '', 'donor')];
-    const vend = [C('Kondele Printers', '0722 330 449', 'supplier'), C('Dunga Hill Conference Centre', '0733 990 120', 'supplier', { pin: 'P051220981K' }), C('Milimani Plaza (landlord)', '0711 445 201', 'supplier')];
+    const vend = [C('Kondele Printers', '07•• ••• 449', 'supplier'), C('Dunga Hill Conference Centre', '07•• ••• 120', 'supplier', { pin: 'P051220981K' }), C('Milimani Plaza (landlord)', '07•• ••• 201', 'supplier')];
     const f1 = store.insert('funds', { code: 'TYT-DSG-01', name: 'Digital skills for girls', donorId: donors[0].id, start: start, end: addDays(addMonths(start, 12), -1), amount: 4800000 });
     const f2 = store.insert('funds', { code: 'TYT-WSH-02', name: 'Schools WASH clubs', donorId: donors[1].id, start: addMonths(start, 2), end: addDays(addMonths(start, 14), -1), amount: 2600000 });
     const f0 = store.insert('funds', { code: 'CORE', name: 'Unrestricted core costs', donorId: donors[2].id, start, end: addDays(addMonths(start, 12), -1), amount: 0 });
@@ -64,7 +64,7 @@ export function seedBooks(store, kind = 'business', today = iso(new Date())) {
       money({ kind: 'transfer', date: day(m, 4), account: '1000', toAccount: '1010', amount: 70000, desc: 'Float to M-Pesa for field payments' });
       money({ kind: 'transfer', date: day(m, 4), account: '1000', toAccount: '1020', amount: 7000, desc: 'Petty cash' });
     });
-    const inv = store.insert('invoices', { type: 'out', number: 'Draft', contactId: C('Kisumu County Youth Office', '0722 001 932', 'customer').id, date: addDays(today, -18), dueDate: addDays(today, 12), state: 'draft', paid: [], lines: [{ desc: 'Facilitation of youth digital skills day', qty: 1, price: 85000, taxCode: null, accountCode: '4010', fundId: f0.id }] });
+    const inv = store.insert('invoices', { type: 'out', number: 'Draft', contactId: C('Kisumu County Youth Office', '07•• ••• 932', 'customer').id, date: addDays(today, -18), dueDate: addDays(today, 12), state: 'draft', paid: [], lines: [{ desc: 'Facilitation of youth digital skills day', qty: 1, price: 85000, taxCode: null, accountCode: '4010', fundId: f0.id }] });
     op.postInvoice(store, inv.id);
   }
 
@@ -72,7 +72,7 @@ export function seedBooks(store, kind = 'business', today = iso(new Date())) {
     postMove(store, { date: open, journal: 'OPEN', ref: 'Opening balances', lines: [{ account: '1000', debit: 312000 }, { account: '1010', debit: 18400 }, { account: '1510', debit: 500000 }, { account: '3000', credit: 760000 }, { account: '3100', credit: 70400 }], sourceType: 'opening' });
     const names = ['Jane Wambui Mwangi', 'Esther Nyokabi Kamau', 'Grace Akinyi Otieno', 'Mary Njeri Waweru', 'Lucy Wanjiru Gitau', 'Catherine Mumbi Kariuki', 'Agnes Wairimu Ndungu', 'Rose Atieno Ouma', 'Ann Muthoni Njoroge', 'Joyce Wangari Mbugua', 'Beatrice Chepkoech Ruto', 'Faith Mwende Musyoka'];
     const roles = ['Chairperson', 'Treasurer', 'Secretary'];
-    const mem = names.map((n, i) => store.insert('members', { name: n, phone: `07${String(10 + i * 7).padStart(2, '0')} ${String(220 + i * 31)} ${String(400 + i * 53).slice(0, 3)}`, role: roles[i] || 'Member', joined: '2023-02-01', idNo: String(24500100 + i * 51123).slice(0, 8), share: 2000, openingSavings: 760000 / 12 }));
+    const mem = names.map((n, i) => store.insert('members', { name: n, phone: maskPhone(`07${String(10 + i * 7).padStart(2, '0')} ${String(220 + i * 31)} ${String(400 + i * 53).slice(0, 3)}`), role: roles[i] || 'Member', joined: '2023-02-01', idNo: String(24500100 + i * 51123).slice(0, 8), share: 2000, openingSavings: 760000 / 12 }));
     // opening savings split equally between members, tagged for member statements
     { const each = r2(760000 / 12); postMove(store, { date: open, journal: 'OPEN', ref: 'Opening savings by member', lines: mem.flatMap((m, i) => { const amt = i === mem.length - 1 ? r2(760000 - each * (mem.length - 1)) : each; return [{ account: '3000', debit: amt, label: 'Opening savings (pooled)' }, { account: '3000', credit: amt, label: `Opening savings ${m.name}`, memberId: m.id }]; }), sourceType: 'opening' }); }
     store.insert('funds', { code: 'MMF', name: 'Money market fund (Sanlam-style MMF, sample)', amount: 0 });
