@@ -62,6 +62,8 @@ def main():
     os.symlink(os.path.join(ROOT, "demos"), demo_link)
 
     lib = json.load(open(os.path.join(ROOT, "includes", "library.json")))
+    pld = json.load(open(os.path.join(ROOT, "includes", "page-ld.json")))
+    ldtag = lambda items: "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in items)
     meta = {p["block"]: p for p in lib["pages"]}
     hd = render(open(os.path.join(ROOT, "blocks", "global-header.html")).read())
     ft = render(open(os.path.join(ROOT, "blocks", "global-footer.html")).read())
@@ -81,12 +83,12 @@ def main():
             path = m["path"] + "/"
             title, desc = m["doc_title"], m["description"]
             og = "/img/" + os.path.basename(m["og"])
-            ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in m["jsonld"])
+            ld = ldtag(m["jsonld"]) + ldtag(pld.get(slug, []))
         else:
             path = "" if slug == "home" else slug + "/"
             title = "Products | Pentarch Systems Solutions" if slug == "products" else slug.replace("-", " ").title() + " | Pentarch Systems Solutions"
             desc = lib["index"]["description"] if slug == "products" else ""
-            og, ld = "/img/pss-share-card.jpg", ""
+            og, ld = "/img/pss-share-card.jpg", ldtag(pld.get(slug, []))
         canon = "https://pentarchsystemssolutions.co.ke/" + path
         doc = f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{desc.replace(chr(34), "&quot;")}"><link rel="canonical" href="{canon}">

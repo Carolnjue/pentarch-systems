@@ -124,7 +124,7 @@ CATEGORY = {
     "websites": "Custom websites", "erp": "ERP", "books": "Accounting", "crm": "Sales CRM", "contact": "Contact centre",
     "hotspot": "Wi-Fi hotspot billing", "isp": "ISP billing and CRM", "logistics": "Courier management", "maintenance": "Maintenance and calibration",
     "farm-shop": "Farm e-commerce", "farm-ops": "Farm back office", "farm-grow": "Greenhouse set-ups", "solar-design": "Solar sizing and quotes",
-    "solar-field": "Solar installation jobs", "solar-monitor": "Solar monitoring", "solar-payg": "Pay-as-you-go solar",
+    "solar-field": "Solar installations", "solar-monitor": "Solar monitoring", "solar-payg": "Pay-as-you-go solar",
     "solar-irrigation": "Solar irrigation", "ai-label": "AI data labelling", "ai-agent": "WhatsApp AI assistant", "ai-academy": "AI training",
 }
 # "Featured" order: flagships first, then product families together. Slugs not listed follow, in folder order.
@@ -213,10 +213,14 @@ def _sentences(s, n=230):
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", s)
     out = ""
     for p in parts:
-        if out and len(out) + 1 + len(p) > n:
+        if len(out) + 1 + len(p) > n + (0 if out else 30):
             break
         out = (out + " " + p).strip()
-    return out if len(out) <= n + 40 else _sentence(out, n)
+    if out:
+        return out
+    first = parts[0] if parts else s  # one long sentence: end it cleanly at the last clause break that fits
+    cut = next((c for c in (first.find(":", 30, n), first.rfind(";", 0, n), first.rfind(",", 0, n)) if c > 40), -1)
+    return (first[:cut].rstrip() + ".") if cut > 40 else first
 
 
 def _pname(n):
@@ -747,9 +751,9 @@ def product_page(p, prods):
     pts.append("First month free")
     tl_parts = re.split(r"(?<=[.!?])\s+(?=[A-Z])", p["tagline"].strip(), maxsplit=1)
     if len(tl_parts) == 2 and len(p["tagline"]) > 60:
-        h1, lede = tl_parts[0], tl_parts[1] + " " + _sentences(p["summary"], 150)
+        h1, lede = tl_parts[0], tl_parts[1]
     else:
-        h1, lede = p["tagline"], _sentences(p["summary"], 230 if len(p["tagline"]) <= 90 else 140)
+        h1, lede = p["tagline"], _sentences(p["summary"], 140 if len(p["tagline"]) <= 60 else 110)
     hero = f'''<section class="hero pd-hero t-white"><div class="wrap pd-hg{"" if vis else " pd-solo"}"><div class="pd-ht">
 {crumb(("Products", "/products/"), short)}<p class="hs-k pd-k">{e(name)} · {e(p.get("category") or kicker)}</p>
 <h1{" class=pd-xlong" if len(h1) > 90 else (" class=pd-long" if len(h1) > 52 else "")}>{e(h1)}</h1><p class="hero-p">{e(lede)}</p>
@@ -941,33 +945,54 @@ def page_meta(p):
     clause = re.split(r"[,;:\u2014]|\s[-\u2013]\s", tl)[0]
     for x in (tl, sent, clause if len(clause) >= 30 else "", p["purpose"]):
         x = x.rstrip(".…")
-        if x and len(p["name"]) + 2 + len(x) <= 68:
+        if x and len(p["name"]) + 2 + len(x) <= 65:
             w0 = x.split()[0]
             title = f'{p["name"]}: {x if (w0.isupper() and len(w0) > 1) or any(c.isupper() for c in w0[1:]) else x[:1].lower() + x[1:]}'
             break
     if not title:
-        first = [_low(IND[k]) for k in p["industries"] if k in IND][:2]
-        title = f'{p["name"]}: {TYP[p["type"]].lower()} for {" and ".join(first) or "Kenyan organisations"} in Kenya'
+        cat = (p.get("category") or TYP[p["type"]]).strip()
+        w0 = cat.split()[0]
+        cat = cat if (w0.isupper() or any(ch.isupper() for ch in w0[1:])) else cat[:1].lower() + cat[1:]
+        title = f'{p["name"]}: {cat} software in Kenya'
+        if len(title) > 65:
+            title = f'{p["name"]}: {cat} software'
     desc = _sentence(f'{p["tagline"].rstrip(".")}. {p["summary"]}', 158)
     return title, desc
 
 
+def product_ld(name, desc, url, img_url, category="", demo=""):
+    """schema.org Product for a Pentarch product page. No offers: prices are not published."""
+    d = {"@context": "https://schema.org", "@type": "Product", "name": name, "description": desc, "url": url, "image": img_url,
+         "brand": {"@type": "Brand", "name": "Pentarch Systems"},
+         "manufacturer": {"@type": "Organization", "name": "Pentarch Systems Solutions", "url": SITE + "/"}}
+    if category:
+        d["category"] = category
+    if demo:
+        d["sameAs"] = [SITE + demo] if demo.startswith("/") else [demo]
+    return d
+
+
 def jsonld(p, img_url):
-    d = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": p["name"],
-         "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser; Windows, macOS, Android",
-         "description": _sentence(p["summary"], 300), "url": SITE + p["page"], "image": img_url,
-         "publisher": {"@type": "Organization", "name": "Pentarch Systems Solutions", "url": SITE + "/"},
-         "countriesSupported": "KE", "inLanguage": "en-GB"}
-    if p.get("demo"):
-        d["sameAs"] = [SITE + p["demo"]] if p["demo"].startswith("/") else [p["demo"]]
+    d = product_ld(p["name"], _sentences(p["summary"], 300), SITE + p["page"], img_url, p.get("category") or TYP[p["type"]], p.get("demo") or "")
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Products", "item": SITE + "/products/"},
         {"@type": "ListItem", "position": 3, "name": p["name"], "item": SITE + p["page"]}]}
-    out = [d, crumbs]
-    if p.get("faqs"):
-        out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"][:10]]})
+    return [d, crumbs]  # the FAQPage comes from the page's own FAQ markup (build.py page_ld)
+
+
+LEGACY_PAGES = {"medicore": "medicore", "pos": "pos", "complyscope": "complyscope", "portal": "portal", "beautysuite": "beautysuite",
+                "learning": "learning", "simlab": "simlab", "qr": "qr-analytics", "liveedit": "live-edit"}
+
+
+def legacy_product_ld():
+    """Product JSON-LD for the products that keep their own top-level page, keyed by page slug."""
+    out = {}
+    for c in CATALOGUE:
+        key, name, purpose, inds, typ, pg = c[:6]
+        if key in LEGACY_PAGES:
+            img = SITE + f"/wp-content/plugins/pentarch-systems/assets/img/pss-shot-{c[8]}.jpg"
+            out[LEGACY_PAGES[key]] = product_ld(name, purpose.rstrip(".") + ".", SITE + pg, img, CATEGORY.get(key, ""), c[6])
     return out
 
 
@@ -1001,7 +1026,7 @@ def build(blocks_dir):
             demos.append(d)
     n = len(prods)
     data = {"generated_by": "build/library.py", "count": n,
-            "index": {"description": f"The Pentarch product library: {n} systems, websites and tools for Kenyan businesses, schools, clinics and ISPs. Search by industry, open a live demo, and start a free month."},
+            "index": {"description": f"{n} systems, websites and tools for Kenyan businesses, schools, clinics, farms and ISPs. Search by industry, open a live demo, start a free month."},
             "pages": pages, "leads": leads, "demos": demos}
     inc = os.path.join(os.path.dirname(blocks_dir), "includes")
     with open(os.path.join(inc, "library.json"), "w") as f:

@@ -273,7 +273,6 @@
 .pd-fr[data-off]{opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
 .pss .nw{white-space:nowrap}
 @media(max-width:600px){
-  .pd-hero .hero-p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .pd-pts{display:none}
   .pd-hero .crumb{margin-bottom:14px}
   .pd-hero .hs-k{margin-bottom:12px;font-size:.74rem}
@@ -293,3 +292,7 @@
 .pd-prl b{font-size:1.2rem;letter-spacing:-.01em;line-height:1.3}
 .pd-hero h1.pd-xlong{font-size:clamp(1.6rem,1.1rem + 1.5vw,2.25rem);max-width:26ch;letter-spacing:-.025em;line-height:1.1}
 @media(min-width:760px){.pd-start{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Tap targets (site audit) */
+.lb-chip{min-height:36px}
+.lb-clear{display:inline-flex;align-items:center;min-height:36px}
+.lb-tx h3 a{display:inline-block;padding-block:7px;margin-block:-7px}

@@ -8,11 +8,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function pss_meta_map() {
 	return array(
-		'home'         => array( 'Systems Kenyan organisations run on: MediCore for health facilities, Pentarch POS, ComplyScope, school portals and websites your team edits itself. Built and supported in Nairobi.', 'mc-dashboard' ),
+		'home'         => array( 'Systems Kenyan organisations run on: MediCore for health facilities, Pentarch POS, school portals and websites your team edits itself. Built in Nairobi.', 'mc-dashboard' ),
 		'products'     => array( 'Seven products in daily use: MediCore, Pentarch POS, ComplyScope Kenya, Portal, BeautySuite, QR Analytics and Live Edit. Compare them and book a demo.', 'pos-home' ),
-		'medicore'     => array( 'Pentarch MediCore runs a pharmacy, clinic or hospital on one system, with or without internet: counter, patients, lab, wards, billing, SHA and stock. Try it free for 30 days.', 'mc-dashboard' ),
-		'pos'          => array( 'Pentarch POS: an offline till for Kenyan shops, chemists, hardware stores, restaurants and bars, with M-Pesa, KRA tax codes, credit book and Kiswahili. Try the live demo.', 'pos-sell' ),
-		'complyscope'  => array( 'ComplyScope Kenya maps every filing, permit and renewal a Kenyan business owes, national and county, scores your compliance and keeps a dossier ready for inspectors.', 'cs-overview' ),
+		'medicore'     => array( 'Pentarch MediCore runs a pharmacy, clinic or hospital on one system, online or offline: counter, patients, lab, wards, billing, SHA and stock.', 'mc-dashboard' ),
+		'pos'          => array( 'Pentarch POS: an offline till for Kenyan shops, chemists, hardware stores, restaurants and bars, with M-Pesa, KRA tax codes and a credit book. Live demo.', 'pos-sell' ),
+		'complyscope'  => array( 'ComplyScope Kenya maps every filing, permit and renewal a Kenyan business owes, national and county, and keeps a compliance dossier ready for inspectors.', 'cs-overview' ),
 		'portal'       => array( 'Pentarch Portal: admissions, fees, LMS, exams, certificates with QR verification and alumni, running inside your own college website.', 'portal-dashboard' ),
 		'beautysuite'  => array( 'Pentarch BeautySuite: front desk, bookings, bridal packages and fair staff commissions for salons, barbers and spas.', 'salon-desk' ),
 		'learning'     => array( 'Course catalogues that fill classes: schools, class dates with seats left, registration with M-Pesa, group rates and trainer profiles for training institutes.', 'pti-intake' ),
@@ -41,6 +41,9 @@ add_action(
 		}
 		$slug = is_front_page() ? 'home' : ( $p && isset( $p->post_name ) ? $p->post_name : '' );
 		$map  = pss_meta_map();
+		if ( function_exists( 'pss_page_ld' ) ) {
+			pss_print_ld( pss_page_ld( $slug ) ); // FAQPage and Product, from includes/page-ld.json
+		}
 		if ( 'products' === $slug && function_exists( 'pss_library' ) && ! empty( pss_library()['index']['description'] ) ) {
 			$map['products'][0] = pss_library()['index']['description'];
 		}

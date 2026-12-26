@@ -25,6 +25,30 @@ PRODUCTS = [("medicore", "Pentarch MediCore (pharmacy, clinic or hospital)"), ("
             ("custom", "A custom system"), ("agent", "I want to become a sales agent"), ("other", "Something else")]
 
 
+def page_ld(bd):
+    """includes/page-ld.json: per block, the FAQPage built from the FAQs shown on the page, and Product for product pages."""
+    import re, json, html as H
+    out = {}
+    prod = L.legacy_product_ld()
+    for f in sorted(os.listdir(bd)):
+        if not f.endswith(".html") or f.startswith("global-"):
+            continue
+        slug = f[:-5]
+        t = open(os.path.join(bd, f)).read()
+        qs = re.findall(r'<details><summary><span>(.*?)</span>.*?<div class="faq-a"><p>(.*?)</p></div></details>', t, re.S)
+        clean = lambda x: H.unescape(re.sub(r"<[^>]+>", "", re.sub(r"\{\{[^}]+\}\}", "", x))).strip()
+        items = [(clean(q), clean(a)) for q, a in qs if clean(q) and clean(a)]
+        lds = []
+        if slug in prod:
+            lds.append(prod[slug])
+        if items:
+            lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]})
+        if lds:
+            out[slug] = lds
+    json.dump(out, open(os.path.join(os.path.dirname(bd), "includes", "page-ld.json"), "w"), ensure_ascii=False, indent=1)
+
+
 def main():
     bd = os.path.join(OUT, "blocks"); os.makedirs(bd, exist_ok=True)
     for f in os.listdir(bd):
@@ -50,6 +74,7 @@ def main():
            "\tif ( ! $lib ) {\n\t\treturn $base;\n\t}\n\t$at = array_search( 'website', array_keys( $base ), true );\n"
            "\treturn array_slice( $base, 0, $at, true ) + $lib + array_slice( $base, $at, null, true );\n}\n")
     open(os.path.join(HERE, "products.txt"), "w").write(pr)
+    page_ld(bd)
     print("built", len(PAGES), "pages")
 
 

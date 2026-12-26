@@ -23,6 +23,26 @@ function pss_library() {
 	return $lib;
 }
 
+/** JSON-LD per Live Edit block (FAQPage from the page's FAQs, Product for product pages), written by build/build.py. */
+function pss_page_ld( $block ) {
+	static $ld = null;
+	if ( null === $ld ) {
+		$f  = PSS_DIR . 'includes/page-ld.json';
+		$ld = file_exists( $f ) ? json_decode( (string) file_get_contents( $f ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $ld ) ) {
+			$ld = array();
+		}
+	}
+	return isset( $ld[ $block ] ) ? (array) $ld[ $block ] : array();
+}
+
+/** Print JSON-LD objects. */
+function pss_print_ld( $items ) {
+	foreach ( (array) $items as $x ) {
+		echo '<script type="application/ld+json">' . wp_json_encode( $x, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+	}
+}
+
 /** The library entry for the page being shown, or null. */
 function pss_library_current() {
 	static $cur = false;
@@ -225,11 +245,12 @@ add_action(
 			if ( isset( $ld['image'] ) ) {
 				$ld['image'] = $img;
 			}
-			if ( isset( $ld['url'] ) && 'SoftwareApplication' === $ld['@type'] ) {
+			if ( isset( $ld['url'] ) && 'Product' === $ld['@type'] ) {
 				$ld['url'] = $url;
 			}
-			echo '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+			pss_print_ld( array( $ld ) );
 		}
+		pss_print_ld( pss_page_ld( $c['block'] ) );
 	},
 	2
 );

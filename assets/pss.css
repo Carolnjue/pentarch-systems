@@ -1402,3 +1402,26 @@ html.vw-on .pss-top{display:none}
   body .cookieadmin_law_container .cookieadmin_btn{flex:1 1 30%!important;min-height:40px!important;margin:0!important;padding:8px 6px!important;font-size:.82rem!important;white-space:nowrap}
   body .cookieadmin_law_container .cookieadmin-poweredby{display:none!important}
 }
+/* Tap targets of at least 34 px (site audit, Dec 2026) */
+.pss .hd-top a,.pss .ft-col a,.pss .ft-contact a,.pss .ft-bot a{display:inline-flex;align-items:center;min-height:34px}
+.pss .ft-col li{margin:0}
+.pss .ft-contact li{min-height:34px;display:flex;align-items:center}
+.pss :is(.pc,.case,.site,.dash-c,.tool,.person,.ap) h3 a,.pss .tool a,.pss .dash-c a,.pss .ap a,.pss .person a,.pss .pd-top a,.pss .site a{display:inline-block;padding-block:7px;margin-block:-7px}
+.pss .emb-open{display:inline-flex;align-items:center;min-height:36px;padding-inline:4px}
+.pss .mcx-f .ck{min-height:36px;display:flex;align-items:center;gap:10px}
+.pss .mcx-f .ck input{width:20px;height:20px}
+.sec-ctform .lead-txt .steps{margin-top:8px}
+/* Contact hero fits a phone screen */
+@media(max-width:600px){
+  .hero-contact{padding-top:28px;padding-bottom:28px}
+  .hero-contact .hero-p{font-size:1rem;margin-top:12px}
+  .hero-contact .btns{margin-top:18px;margin-bottom:0}
+  .hero-contact .btns .btn-g{display:none}
+  .hero-contact .ct-try{margin-top:14px;gap:6px}
+  .hero-contact .ct-ways{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+  .hero-contact .ct-ways a,.hero-contact .ct-n{padding:10px 12px;gap:10px;min-height:44px}
+  .hero-contact .ct-ways .ic,.hero-contact .ct-ways a>span:first-child:not(:last-child){display:none}
+  .hero-contact .ct-ways b{font-size:.82rem}
+  .hero-contact .ct-ways span{font-size:.86rem;overflow-wrap:anywhere}
+  .hero-contact .ct-ways .ct-n{display:none}
+}

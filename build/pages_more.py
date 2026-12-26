@@ -371,20 +371,22 @@ def about():
 def contact():
     hero = f'''<section class="hero hero-contact t-ink"><div class="hero-grid" aria-hidden="true"></div>{circuit(64)}<div class="wrap ct-grid">
 <div class="ct-txt">{crumb("Contact us")}<h1>Contact us</h1><p class="hero-p">Tell us what you run and when suits you. We call to confirm, then show you the system at your premises or online. You receive a written quote after the demo.</p>
+<div class="btns">{btn("#demo", "Book a demo", "p", "arrow")}<a class="btn btn-g" href="{WA}" target="_blank" rel="noopener">{ic("wa")}WhatsApp us</a></div>
+<ul class="ct-try"><li><a href="{MEDICORE}/try" target="_blank" rel="noopener">{ic("health")}MediCore 30-day online demo{ic("ne")}</a></li><li><a href="/pos/#live-demo">{ic("cart")}Pentarch POS live demo{ic("arrow")}</a></li><li><a href="/products/">{ic("layers")}All product demos{ic("arrow")}</a></li></ul></div>
 <ul class="ct-ways"><li><a href="{TEL}">{ic("call")}<span><b>Call</b>{PHONE}</span></a></li><li><a href="{WA}" target="_blank" rel="noopener">{ic("wa")}<span><b>WhatsApp</b>{PHONE}</span></a></li>
 <li class="ct-wide"><a href="mailto:{MAIL}">{ic("mail")}<span><b>Email</b>{MAIL}</span></a></li><li class="ct-wide"><span class="ct-n">{ic("pin")}<span><b>Office</b>Nairobi, Kenya · P.O. Box 1087-00241</span></span></li></ul>
-<ul class="ct-try"><li><a href="{MEDICORE}/try" target="_blank" rel="noopener">{ic("health")}MediCore 30-day online demo{ic("ne")}</a></li><li><a href="/pos/#live-demo">{ic("cart")}Pentarch POS live demo{ic("arrow")}</a></li><li><a href="{POS}?trial=1" target="_blank" rel="noopener">{ic("spark")}POS one month free{ic("ne")}</a></li></ul></div>
-<div class="lead-form ct-form">\n[pss_lead_form button="Book my demo"]\n</div></div></section>'''
-    hours = section(f'''<div class="split">{head("Support hours", "WhatsApp and phone support from our Nairobi team, Monday to Saturday, 8am to 6pm.")}
-<div class="hrs mono" aria-label="Support hours"><p><span>Monday to Saturday</span><b>8:00 to 18:00</b></p><p><span>Phone and WhatsApp</span><b>{PHONE}</b></p></div></div>''')
-    nxt = section(head("What happens after you send the form") + steps([
+</div></section>'''
+    form = section(f'''<div class="lead-grid"><div class="lead-txt">{head("Book a demo", "Send the form and we take it from there.")}{steps([
         ("We call you", "We call or WhatsApp to confirm what you would like to see and when."),
         ("The demo", "At your premises or online, set up for your kind of organisation."),
         ("A written quote", "You receive a written quote after the demo, with what is included."),
         ("Set-up and training", "If you go ahead, we install, load your records and train your team."),
-    ]), tone="white")
+    ], "steps ct-steps")}</div>
+<div class="lead-form ct-form">\n[pss_lead_form button="Book my demo"]\n</div></div>''', sid="demo", tone="white", cls="sec-lead sec-ctform")
+    hours = section(f'''<div class="split">{head("Support hours", "WhatsApp and phone support from our Nairobi team, Monday to Saturday, 8am to 6pm.")}
+<div class="hrs mono" aria-label="Support hours"><p><span>Monday to Saturday</span><b>8:00 to 18:00</b></p><p><span>Phone and WhatsApp</span><b>{PHONE}</b></p></div></div>''')
     agents = section(f'''<div class="split">{head("Sell Pentarch systems", "Sales agents can register and follow their clients online.")}<div class="btns">{btn(POS + "agents/", "POS agent portal", "d", "ne", True)}{btn(MEDICORE + "/portal", "MediCore agent portal", "g", "ne", True)}</div></div>''', tone="white")
-    return page("contact", hero + nxt + hours + agents)
+    return page("contact", hero + form + hours + agents)
 
 
 # ============================================================== DASHBOARDS (old address)
