@@ -1,0 +1,38 @@
+{
+  "slug": "solar-irrigation",
+  "name": "Pentarch FarmFlow",
+  "tagline": "Solar pumping and drip irrigation that runs itself, and answers by SMS.",
+  "summary": "Pentarch FarmFlow is the controller dashboard for a solar-pumped farm. It shows what the sun is giving the borehole pump, the flow, the tank level and the soil moisture in every drip zone, live. The pump starts on its own when there is enough sun and stops when the tank is full, with dry-run protection that rests it when the borehole runs low. Each zone can water automatically from its soil-moisture readings, on a schedule that skips a run when the soil is already wet or the tank is low, or by hand. Alerts go out by SMS, and the farm manager can check status or open a valve by SMS from a basic phone. Water per zone, pump hours and diesel avoided export to Excel. DSS will run it on its own farm as the reference site.",
+  "target_buyers": ["Farmers with a solar borehole or river pump and drip lines (greenhouses, horticulture, avocado, dairy fodder)", "Solar pump installers and agro-dealers who want to sell a controller with every pump", "Schools, children's homes and institutions with gardens and water tanks", "County and NGO irrigation schemes that need water records per farmer"],
+  "feature_groups": [
+    { "group": "Live farm view", "features": ["Solar power to the pump, flow and tank level gauge", "Soil moisture per zone against the crop's target band", "Open or close any valve in one tap", "Today's sun and pumping chart and an event log"] },
+    { "group": "Pump and tank control", "features": ["Automatic pumping: start in good sun, stop at the top mark", "Dry-run protection with rest period and SMS", "Low-tank lockout for automatic zones", "Pump and tank settings, daily run log"] },
+    { "group": "Zones and schedules", "features": ["Zones with crop, area, drippers, flow and moisture marks", "Auto, Schedule or Manual control per zone", "Programmes by time and day that skip when soil is wet or the tank is low", "Water per run in litres before you save it"] },
+    { "group": "SMS and alerts", "features": ["Alert rules for low tank, dry-run, dry soil and pump faults", "SMS commands: STATUS, PUMP ON/OFF, ZONE n ON mins", "Commands accepted only from approved numbers", "SMS and event logs"] },
+    { "group": "Records", "features": ["Litres per zone per day, in Excel with SUM formulas", "Pump hours, litres per kWh and diesel avoided", "Zone set-up sheet with flow and mm per hour formulas", "Farmer phone view with big controls"] }
+  ],
+  "pricing": [
+    { "tier": "Kit + Basic", "price_kes": 18500, "period": "once, plus KES 500 a month", "for": "One pump, up to 4 zones", "includes": ["FarmFlow controller (ESP32, GSM, relay outputs, 2 moisture probes, tank sensor)", "SMS commands and alerts", "Phone dashboard"] },
+    { "tier": "Farm", "price_kes": 1200, "period": "per month", "for": "Up to 12 zones and 2 tanks", "includes": ["Everything in Basic", "Schedules with moisture and tank conditions", "Excel water records", "SMS bundle"] },
+    { "tier": "Scheme", "price_kes": null, "period": "custom quote", "for": "Counties, NGOs and irrigation schemes", "includes": ["Many farms on one map", "Water records per farmer", "Installer and agro-dealer accounts"] }
+  ],
+  "pricing_reasoning": "A smallholder pumping 15–20 m³ a day with a petrol pump spends several thousand shillings a week on fuel. Solar removes that, but farmers still over- or under-water and lose pumps to dry-running. A KES 18,500 controller is about 10–15% of a solar pump kit, protects the pump and saves water. The monthly fee covers the GSM SIM and SMS. One free month on the Farm tier.",
+  "emulates": { "modelled_on": "Commercial smart-irrigation and pump controllers (Lorentz PumpScanner-style monitoring, SunCulture-style farmer kits, Hunter/Rain Bird schedulers)", "simplified": "No weather-forecast or ET model in the base product: moisture probes and simple conditions do most of the work on small farms.", "added_for_kenya": "SMS control from basic phones, Safaricom GSM link, diesel-avoided figures in KES, crops and layouts common in Kenyan horticulture (tomatoes, capsicum, kale, avocado, Napier).", "improved": "One screen joins the pump, the tank and the drip zones, so a schedule can refuse to run when the tank is low instead of running the pump dry." },
+  "faqs": [
+    { "q": "Does it need internet on the farm?", "a": "No. The controller uses a GSM SIM for SMS and light data. If the network drops it keeps running its schedules and moisture rules locally." },
+    { "q": "Which pumps does it work with?", "a": "Any solar pump with a drive that has a run/stop input, and AC pumps through a contactor. The pump's own MPPT drive stays in charge of speed." },
+    { "q": "How accurate are the moisture probes?", "a": "Capacitive probes read relative moisture. Each zone's low and high marks are set during commissioning against the soil and crop." },
+    { "q": "Can several people control it?", "a": "Yes. Add phone numbers in Alerts and SMS. Only those numbers can send commands, and every action is logged." },
+    { "q": "What happens when the tank is low?", "a": "Automatic zones pause, scheduled runs are skipped and an SMS goes out, so the pump and the crops are protected." },
+    { "q": "Is the demo connected to a real farm?", "a": "No. The readings are simulated and marked demo. The DSS farm will be the first live site." }
+  ],
+  "video_script": [
+    { "shot": 1, "seconds": "0–10", "screen": "Farm now dashboard", "voice": "This is Pentarch FarmFlow on the DSS farm. The sun, the pump, the tank and every drip line, live." },
+    { "shot": 2, "seconds": "10–24", "screen": "Tank gauge and pump card, auto toggle", "voice": "The pump starts when there is enough sun and stops when the tank is full. If the borehole runs low it rests itself." },
+    { "shot": 3, "seconds": "24–38", "screen": "Zones with moisture bars, open a valve", "voice": "Each zone waters to its crop's moisture target. Greenhouses run on their own; the kale follows a schedule." },
+    { "shot": 4, "seconds": "38–52", "screen": "Schedules page, new programme with skip conditions", "voice": "Schedules skip a run when the soil is already wet or the tank is low." },
+    { "shot": 5, "seconds": "52–66", "screen": "SMS console: STATUS and ZONE 2 ON 20", "voice": "No smartphone? Send STATUS or ZONE 2 ON by SMS." },
+    { "shot": 6, "seconds": "66–80", "screen": "Pump and tank log, Excel export", "voice": "Every litre and every pump hour is recorded, with the fuel you did not buy. Pentarch FarmFlow, by Pentarch Systems." }
+  ],
+  "screenshots": ["shots/farm-1440.png", "shots/sms-1440.png", "shots/zones-1440.png", "shots/schedules-1440.png", "shots/pump-1440.png", "shots/phone-1440.png", "shots/alerts-1440.png", "shots/farm-390.png", "shots/phone-390.png", "shots/zones-390.png"]
+}

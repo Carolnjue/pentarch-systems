@@ -1,0 +1,38 @@
+{
+  "slug": "solar-field",
+  "name": "Pentarch Solar Field",
+  "tagline": "Every installation, from site survey to signed handover.",
+  "summary": "Pentarch Solar Field runs the installation side of a solar business. Surveyors capture the roof, meter, earthing and cable runs with photos and GPS on a phone. Jobs move across a board from survey to handover, crews are booked on a weekly schedule, and materials are issued from the store against each job so the business sees exactly what was used, returned or lost. On site, the technician records the commissioning tests with readings, both parties sign on the screen, and the system prints a completion certificate with the installation date, installer, owner, location, capacity, serial numbers and warranty dates. Every serial goes into a warranty register that warns before cover runs out, and after-sales faults are handled as service calls.",
+  "target_buyers": ["Solar installation companies running two or more crews", "Electrical contractors doing solar, CCTV and wiring jobs", "Distributors that install for walk-in customers", "PAYG companies with field technicians and installers"],
+  "feature_groups": [
+    { "group": "Jobs and surveys", "features": ["Job board by stage, plus a searchable list", "Site survey: roof, orientation, shading, supply, KPLC meter, earthing, cable runs", "Phone camera photos, compressed for weak networks", "GPS capture with a site map", "Stage gates: no scheduling without a survey, no handover without tests and signatures"] },
+    { "group": "Scheduling and crews", "features": ["Week view of every visit by crew, stacked on phones", "Book, move, reassign or cancel visits", "SMS the client the visit date (demo)", "Double-booking warning", "Technicians with EPRA class, licence number and renewal alerts"] },
+    { "group": "Materials", "features": ["Issue stock to a job from the store", "Record used and returned per line", "Variance in quantity and shillings", "Post returns back to stock", "Reorder alerts and stock sheet in Excel with formulas"] },
+    { "group": "Commissioning and handover", "features": ["16-point checklist with Voc, Isc, insulation and earth readings", "Pass, Fail or N/A per test", "Technician and client signatures on screen", "Equipment serial numbers", "Printable completion certificate"] },
+    { "group": "After-sales", "features": ["Warranty register searchable by serial", "Expiring and expired warranties flagged", "SMS clients before cover ends", "Service calls from a warranty line or a phone call", "CSV export of the register"] }
+  ],
+  "pricing": [
+    { "tier": "Crew", "price_kes": 3500, "period": "per month", "for": "One crew, up to 5 users", "includes": ["Jobs, surveys, schedule", "Commissioning and certificates", "Warranty register"] },
+    { "tier": "Company", "price_kes": 8500, "period": "per month", "for": "Up to 4 crews and 20 users", "includes": ["Everything in Crew", "Store and materials variance", "SMS bundle (300 a month)", "Excel stock and job reports"] },
+    { "tier": "Enterprise", "price_kes": 18000, "period": "per month", "for": "Branches and PAYG field forces", "includes": ["Unlimited crews", "Link to Solar Design quotes and Solar Monitor", "Custom checklist and certificate", "On-site training"] }
+  ],
+  "pricing_reasoning": "Materials that leave the store without being recorded cost a typical installer more than the subscription: 10 metres of PV cable and two MC4 pairs a job is about KES 2,300, so a company doing 20 jobs a month recovers the Company tier on cable alone. Prices sit below general field-service tools that charge per technician in dollars, with a one-month free trial.",
+  "emulates": { "modelled_on": "Field-service and installer tools such as the job, survey and install modules of Aurora, OpenSolar and generic field-service apps", "simplified": "No route optimisation or time sheets: crews in Nairobi and the counties around it plan by day and area.", "added_for_kenya": "EPRA technician classes and licence expiry, a completion certificate carrying what the regulations ask for (date, installer, owner, location, capacity, warranty), KPLC meter details, mabati roof types, SMS to clients and technicians, materials variance in KES.", "improved": "Stage gates stop a job reaching handover without tests and signatures, and serials flow straight into the warranty register." },
+  "faqs": [
+    { "q": "Does it work on a phone at the site?", "a": "Yes. Every screen stacks for phones, photos come straight from the camera, and data is kept on the device until it syncs." },
+    { "q": "Is the certificate an EPRA document?", "a": "No. It is your company's completion certificate, laid out with the details the solar regulations ask installers to record. Lodge the official records through the EPRA portal as usual." },
+    { "q": "Can we change the checklist?", "a": "The Enterprise tier lets you add or remove tests and rename sections for your own procedures." },
+    { "q": "How is materials variance worked out?", "a": "Issued minus used minus returned, valued at unit cost. Returns only go back into stock when posted." },
+    { "q": "Do licence alerts cover crews?", "a": "Each technician carries a class, licence number and expiry. Anyone within 60 days of expiry is flagged on the Crews page and in the menu." },
+    { "q": "Can it take jobs from won quotes?", "a": "That link is on the roadmap: a won quote in Pentarch Solar Design will open a job with its bill of materials ready to issue. Today a job is created in two clicks from the client's details." }
+  ],
+  "video_script": [
+    { "shot": 1, "seconds": "0–10", "screen": "Jobs board", "voice": "Pentarch Solar Field. Every installation your crews are working on, by stage." },
+    { "shot": 2, "seconds": "10–24", "screen": "Phone: survey form, camera, GPS capture", "voice": "The surveyor records the roof, meter and cable runs, takes photos and captures the GPS point, all on a phone." },
+    { "shot": 3, "seconds": "24–36", "screen": "Schedule week view, book a visit", "voice": "Book the crew for installation and the client gets an SMS with the date." },
+    { "shot": 4, "seconds": "36–50", "screen": "Materials tab: issued, used, returned, variance", "voice": "Issue materials from the store. What was used, returned or lost is clear, in shillings." },
+    { "shot": 5, "seconds": "50–66", "screen": "Commissioning checklist, signatures", "voice": "On handover day the technician records each test, and both sides sign on the screen." },
+    { "shot": 6, "seconds": "66–80", "screen": "Certificate preview, warranty register search", "voice": "Print the completion certificate. Every serial is now in the warranty register. Pentarch Solar Field, by Pentarch Systems." }
+  ],
+  "screenshots": ["shots/jobs-1440.png", "shots/joblist-1440.png", "shots/job-1440.png", "shots/survey-1440.png", "shots/materials-1440.png", "shots/commissioning-1440.png", "shots/certificate-1440.png", "shots/schedule-1440.png", "shots/crews-1440.png", "shots/store-1440.png", "shots/warranty-1440.png", "shots/service-1440.png", "shots/jobs-390.png", "shots/survey-390.png", "shots/schedule-390.png"]
+}

@@ -1,0 +1,6 @@
+.flow{width:100%;max-width:520px;display:block;margin:0 auto}
+.flow .fl{stroke:var(--line-strong);stroke-width:3;fill:none}
+.flow .fl.on{stroke:#b86e00;stroke-dasharray:7 7;animation:flowdash .9s linear infinite}
+.flow .fl.on.rev{animation-direction:reverse}
+@keyframes flowdash{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.flow .fl.on{animation:none}}

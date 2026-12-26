@@ -1,0 +1,10 @@
+.gauge{width:100%;max-width:280px;display:block;margin:0 auto}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.zone{border:1px solid var(--line);border-radius:var(--radius);padding:12px;background:var(--surface-2)}
+.zone.open{border-color:var(--info);box-shadow:0 0 0 1px var(--info);background:var(--info-soft)}
+.moist{position:relative;margin:12px 0 8px}
+.moist .mk{position:absolute;top:-3px;width:2px;height:15px;background:var(--ink-2);border-radius:1px}
+.chat{height:280px;overflow:auto;background:var(--sunken);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.chat .msg{max-width:82%;padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.4}
+.chat .msg.in{background:var(--surface);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:3px}
+.chat .msg.out{background:#0f2554;color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
