@@ -19,7 +19,7 @@ LOGO = "{{media:https://pentarchcommunications.com/wp-content/uploads/2026/01/cr
 LOGO_W = "{{media:pss-logo-white.png}}"
 MARK = "{{media:pss-mark.png}}"
 
-ICONS = set("arrow ne chev menu x up check call mail pin wa health school scissor cart pen book web map chart wifi offline phone shield lock users server cloud cash box scan print monitor battery lab bed pill cal star layers code search globe cog spark handshake clock play".split())
+ICONS = set("arrow ne chev menu x up check call mail pin wa health school scissor cart pen book web map chart wifi offline phone shield lock users server cloud cash box scan print monitor battery lab bed pill cal star layers code search globe cog spark handshake clock play download".split())
 
 
 def e(s):

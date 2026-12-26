@@ -25,7 +25,7 @@ I = {  # simple 24px stroke icons, for the preview only (the plugin's pss_icon s
     "layers": "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5", "code": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", "search": "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5",
     "globe": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "cog": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1",
     "spark": "M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M6 18l3-3M15 9l3-3", "handshake": "M2 12l4-4 4 2 4-3 4 1 4 4-6 6-3-2-2 2-3-2zM10 10l3 3", "clock": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
-    "play": "M7 4l13 8-13 8z",
+    "play": "M7 4l13 8-13 8z", "download": "M12 3v12M7 10l5 5 5-5M5 21h14",
 }
 
 

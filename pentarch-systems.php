@@ -72,6 +72,7 @@ function pss_icon( $name ) {
 			'handshake' => '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a2 2 0 0 0 1.4.2L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/>',
 			'clock'   => '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
 			'play'    => '<path d="m6 4 14 8-14 8z"/>',
+			'download' => '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
 		);
 	}
 	if ( ! isset( $p[ $name ] ) ) {

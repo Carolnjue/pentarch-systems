@@ -996,6 +996,78 @@
    ]
   }
  ],
+ "product-duka-workbook": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do I need to know Excel formulas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Type into the white cells and pick from the dropdowns. The formulas are already in place and protected."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which programs does it open in?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Excel 2016 or later, Excel for Microsoft 365 and LibreOffice Calc. The sample was recalculated in LibreOffice with no formula errors."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if my shop is not registered for VAT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Set \"Registered for VAT?\" to No on the first sheet. VAT shows as zero everywhere and profit is worked out on the full price."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do offers work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Add an offer with its type, the item, category or whole shop it applies to, and its dates (and hours for a happy hour). Every sale that matches gets the discount automatically. If two offers match, the lower one on the list applies."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many records can it hold?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "4,000 sale lines, 600 deliveries, 400 expenses, 200 items, 300 loyalty members and 60 credit customers, enough for about two months of a busy duka."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the VAT summary ready to file?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It gives the month's figures a VAT3 return needs. Confirm each item's VAT class and file on iTax yourself or through your accountant."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it send SMS messages?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It prepares the messages and the numbers to send them to; paste them into your bulk SMS service. Keep customer numbers only with their consent."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I change a formula or the layout?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The sheets are protected without a password: Review › Unprotect Sheet. Protect them again afterwards."
+     }
+    }
+   ]
+  }
+ ],
  "product-edusponsor": [
   {
    "@context": "https://schema.org",

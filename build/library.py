@@ -59,6 +59,7 @@ KNOWN = {
     "logistics": (["logistics", "retail"], "system"), "maintenance": (["services", "energy"], "system"),
     "farm-ops": (["agriculture", "logistics"], "system"), "farm-grow": (["agriculture", "energy"], "system"),
     "farm-shop": (["agriculture", "retail"], "website"),
+    "duka-workbook": (["retail", "finance"], "tool"),
     "ai-label": (["ai", "services"], "system"), "ai-agent": (["ai", "retail", "services"], "system"), "ai-academy": (["ai", "education"], "system"),
     "solar-design": (["energy", "services"], "tool"), "solar-field": (["energy", "services"], "system"), "solar-monitor": (["energy"], "system"),
     "solar-payg": (["energy", "finance"], "system"), "solar-irrigation": (["energy", "agriculture"], "system"),
@@ -125,10 +126,10 @@ CATEGORY = {
     "hotspot": "Wi-Fi hotspot billing", "isp": "ISP billing and CRM", "logistics": "Courier management", "maintenance": "Maintenance and calibration",
     "farm-shop": "Farm e-commerce", "farm-ops": "Farm back office", "farm-grow": "Greenhouse set-ups", "solar-design": "Solar sizing and quotes",
     "solar-field": "Solar installations", "solar-monitor": "Solar monitoring", "solar-payg": "Pay-as-you-go solar",
-    "solar-irrigation": "Solar irrigation", "ai-label": "AI data labelling", "ai-agent": "WhatsApp AI assistant", "ai-academy": "AI training",
+    "solar-irrigation": "Solar irrigation", "ai-label": "AI data labelling", "ai-agent": "WhatsApp AI assistant", "ai-academy": "AI training", "duka-workbook": "Excel workbook for shops",
 }
 # "Featured" order: flagships first, then product families together. Slugs not listed follow, in folder order.
-FEATURED = ["medicore", "pos", "erp", "books", "crm", "isp", "hotspot", "contact", "logistics", "maintenance",
+FEATURED = ["medicore", "pos", "duka-workbook", "erp", "books", "crm", "isp", "hotspot", "contact", "logistics", "maintenance",
             "solar-design", "solar-field", "solar-monitor", "solar-payg", "solar-irrigation", "farm-shop", "farm-ops", "farm-grow",
             "ai-agent", "ai-label", "ai-academy", "portal", "learning", "simlab", "beautysuite", "complyscope", "edusponsor",
             "qr", "dashboards", "storymaps", "liveedit", "websites"]
@@ -207,13 +208,13 @@ def _sentence(s, n=170):
     return cut + "…"
 
 
-def _sentences(s, n=230):
+def _sentences(s, n=230, slack=30):
     """Whole sentences up to about n characters (never cut mid-sentence unless the first one is too long)."""
     s = re.sub(r"\s+", " ", s).strip()
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", s)
     out = ""
     for p in parts:
-        if len(out) + 1 + len(p) > n + (0 if out else 30):
+        if len(out) + 1 + len(p) > n + (0 if out else slack):
             break
         out = (out + " " + p).strip()
     if out:
@@ -313,6 +314,9 @@ def _phone_of(path):
 _MADE = set()
 
 
+HERO_SHOT = {"duka-workbook": "dashboard.png"}  # the cover screenshot, when product.json does not set hero_screenshot
+
+
 def _convert(src, slug, kind="d"):
     """Copy a demo screenshot into assets/img as a compressed JPG; returns the lib shot name (for lib.img)."""
     from PIL import Image
@@ -328,6 +332,12 @@ def _convert(src, slug, kind="d"):
             im = im.crop((0, 0, w, min(hgt, int(w * 2))))
             if im.size[0] > 390 * 2:
                 im = im.resize((780, int(im.size[1] * 780 / im.size[0])), Image.LANCZOS)
+        elif w / max(hgt, 1) > 1.9:  # a wide spreadsheet render: centre it on a white 16:10 canvas, no cropping
+            cw, ch = w + 80, int((w + 80) * 10 / 16)
+            canvas = Image.new("RGB", (cw, ch), (255, 255, 255)); canvas.paste(im, (40, max(20, (ch - hgt) // 2)))
+            im = canvas
+            if im.size[0] > 1280:
+                im = im.resize((1280, int(im.size[1] * 1280 / im.size[0])), Image.LANCZOS)
         else:  # desktop: top of the screen at 16:10, 1280 wide
             im = im.crop((0, 0, w, min(hgt, int(w * 10 / 16))))
             if im.size[0] > 1280:
@@ -555,12 +565,14 @@ def normalise(slug, raw, from_fixture=False):
     for s in _list(_get(raw, "screenshots", "shots", "screens", "images", default=[])):
         p = _resolve_shot(slug, s)
         cap = _txt(_get(s, "caption", "alt", "title", "label", default="")) if isinstance(s, dict) else ""
+        if p and p.endswith("-1366.png") and os.path.exists(p.replace("-1366.png", "-1440.png")):
+            continue
         if p and "-390" not in os.path.basename(p) and p not in [n[0] for n in named]:
             named.append((p, cap))
     for p in _all_shots(slug):
         if p not in [n[0] for n in named]:
             named.append((p, ""))
-    hero_ref = _resolve_shot(slug, _get(raw, "hero_screenshot", "hero", "cover", default=None))
+    hero_ref = _resolve_shot(slug, _get(raw, "hero_screenshot", "hero", "cover", default=None) or HERO_SHOT.get(slug))
     if hero_ref and "-390" not in hero_ref:
         named = [(hero_ref, "")] + [n for n in named if n[0] != hero_ref]
     return {
@@ -570,6 +582,8 @@ def normalise(slug, raw, from_fixture=False):
         "industries": _industries(raw, slug, text), "type": _type(raw, slug), "text": text,
         "demo": f"/demo/{slug}/" if os.path.isfile(os.path.join(DEMOS, slug, "index.html")) else _txt(_get(raw, "demo_url", "demoUrl", "demo", default="")),
         "category": _txt(_get(raw, "category", default="")) or CATEGORY.get(slug, ""),
+        "download": (f"/demo/{slug}/" + _txt(raw["download"]).lstrip("/")) if _txt(_get(raw, "download", default="")) and os.path.isfile(os.path.join(DEMOS, slug, _txt(raw["download"]).lstrip("/"))) else "",
+        "format": _txt(_get(raw, "format", default="")),
         "lead": slug, "page": f"/products/{slug}/", "generated": True, "fixture": from_fixture,
         "updated": os.path.getmtime(os.path.join(DEMOS, slug)) if os.path.isdir(os.path.join(DEMOS, slug)) else 0,
     }
@@ -643,7 +657,10 @@ def _row(p, n):
         ext = p["demo"].startswith("http")
         dl = p.get("demo_label") or "Live demo"
         lab = "Live demo" if re.search(r"demo|dashboard|try", dl, re.I) else ("Open it" if re.search(r"open", dl, re.I) else "See it live")
-        links += f'<a class="lb-l lb-demo" href="{e(p["demo"])}"{" target=_blank rel=noopener" if ext else ""}>{ic("play")}{lab}<span class="sr"> of {p["name"]}</span></a>'
+        icon = "play"
+        if p.get("download"):
+            lab, icon = "Sample workbook", "download"
+        links += f'<a class="lb-l lb-demo" href="{e(p["demo"])}"{" target=_blank rel=noopener" if ext else ""}>{ic(icon)}{lab}<span class="sr"> of {p["name"]}</span></a>'
     else:
         links += f'<a class="lb-l lb-req" href="/contact/?product={e(p["lead"])}">{ic("cal")}Demo on request<span class="sr"> for {p["name"]}</span></a>'
     if p.get("page"):
@@ -734,7 +751,12 @@ def product_page(p, prods):
         url = "edusponsor · sample programme"
     has_demo = bool(p.get("demo"))
     inds = [IND[k] for k in p["industries"] if k in IND]
+    dl = p.get("download") or ""
     demo_btn = btn(p["demo"], "Open the live demo", "p", "play") if has_demo else btn("#demo", "Book a walk-through", "p", "cal")
+    second_btn = btn("#start", "Start a free month", "g", "arrow")
+    if dl:  # a downloadable product (a workbook): download it, or look through its sheets on the demo page
+        demo_btn = btn(dl, "Download the sample workbook", "p", "download", attrs=" download")
+        second_btn = btn(p["demo"] + "#sheets", "See the sheets", "g", "arrow")
 
     # hero
     vis = ""
@@ -745,10 +767,13 @@ def product_page(p, prods):
         vis = f'<div class="pd-hv{" has-ph" if ph else ""}">{main}{ph}</div>'
     kicker = f'{TYP[p["type"]]} for {" and ".join(_low(x) for x in inds[:2])}' if inds else TYP[p["type"]]
     pts = []
-    if has_demo:
-        pts.append("Live demo, no sign-up")
-    pts.append("Set up and trained by our Nairobi team")
-    pts.append("First month free")
+    if dl:
+        pts += ["Free sample to download", p.get("format") or "Excel workbook", "No sign-up"]
+    else:
+        if has_demo:
+            pts.append("Live demo, no sign-up")
+        pts.append("Set up and trained by our Nairobi team")
+        pts.append("First month free")
     tl_parts = re.split(r"(?<=[.!?])\s+(?=[A-Z])", p["tagline"].strip(), maxsplit=1)
     if len(tl_parts) == 2 and len(p["tagline"]) > 60:
         h1, lede = tl_parts[0], tl_parts[1]
@@ -757,7 +782,7 @@ def product_page(p, prods):
     hero = f'''<section class="hero pd-hero t-white"><div class="wrap pd-hg{"" if vis else " pd-solo"}"><div class="pd-ht">
 {crumb(("Products", "/products/"), short)}<p class="hs-k pd-k">{e(name)} · {e(p.get("category") or kicker)}</p>
 <h1{" class=pd-xlong" if len(h1) > 90 else (" class=pd-long" if len(h1) > 52 else "")}>{e(h1)}</h1><p class="hero-p">{e(lede)}</p>
-<div class="btns">{demo_btn}{btn("#start", "Start a free month", "g", "arrow")}</div>
+<div class="btns">{demo_btn}{second_btn}</div>
 <ul class="pd-pts">{"".join(f"<li>{ic('check')}{x}</li>" for x in pts)}</ul></div>{vis}</div></section>'''
 
     nav_items = [("overview", "Overview"), ("features", "Features")]
@@ -767,14 +792,14 @@ def product_page(p, prods):
         nav_items.append(("model", "Compare"))
     nav_items += [("start", "Get started"), ("faqs", "FAQs")]
     subnav = '<nav class="pd-nav" aria-label="On this page"><div class="wrap"><b>' + e(short) + '</b><ul>' + "".join(
-        f'<li><a href="#{k}">{v}</a></li>' for k, v in nav_items) + f'</ul>{btn(p["demo"] if has_demo else "#demo", "Live demo" if has_demo else "Book a demo", "d", "", attrs=" data-pd-cta")}</div></nav>'
+        f'<li><a href="#{k}">{v}</a></li>' for k, v in nav_items) + f'</ul>{btn(dl, "Download", "d", "", attrs=" data-pd-cta download") if dl else btn(p["demo"] if has_demo else "#demo", "Live demo" if has_demo else "Book a demo", "d", "", attrs=" data-pd-cta")}</div></nav>'
 
     # overview: what it does + who it is for
     buyers = p.get("buyers") or []
     who = "".join(f'<li>{ic("check")}<span><b>{e(t)}</b>{(" " + e(d)) if d else ""}</span></li>' for t, d in buyers[:8])
     para = "".join(f"<p>{e(x.strip())}</p>" for x in re.split(r"\n\s*\n", p["summary"]) if x.strip())
     ov = section(f'''<div class="pd-ov"><div class="pd-ovt"><p class="lab mono">Overview</p><h2>What {e(name)} does</h2>{para}
-<dl class="pd-facts"><div><dt>Type</dt><dd>{TYP[p["type"]]}</dd></div><div><dt>Industries</dt><dd>{e(", ".join(inds))}</dd></div><div><dt>Try it</dt><dd>{f'<a href="{e(p["demo"])}">Live demo at {e(p["demo"])}</a>' if has_demo else "Walk-through on request"}</dd></div><div><dt>Made by</dt><dd>Pentarch Systems, Nairobi</dd></div></dl></div>
+<dl class="pd-facts"><div><dt>Type</dt><dd>{TYP[p["type"]]}</dd></div><div><dt>Industries</dt><dd>{e(", ".join(inds))}</dd></div><div><dt>Try it</dt><dd>{(f'<a href="{e(dl)}" download>Sample workbook ({e(p.get("format") or "Excel")})</a>') if dl else (f'<a href="{e(p["demo"])}">Live demo at {e(p["demo"])}</a>' if has_demo else "Walk-through on request")}</dd></div><div><dt>Made by</dt><dd>Pentarch Systems, Nairobi</dd></div></dl></div>
 {f'<div class="pd-who"><h3>Who it is for</h3><ul>{who}</ul></div>' if who else ""}</div>''', sid="overview", tone="paper", cls="sec-pdov")
 
     # features: one tab per group, each with a screenshot
@@ -782,6 +807,7 @@ def product_page(p, prods):
     feat_s = ""
     if groups:
         used = {0}
+        used_files = {files[0][0]} if files else set()
         tabs_l, tabs_p = "", ""
         for k, g in enumerate(groups[:8]):
             sh = None
@@ -789,6 +815,20 @@ def product_page(p, prods):
                 f = _resolve_shot(slug, g["shot"])
                 if f and "-390" not in f:
                     sh = (_convert(f, slug), g["name"])
+            if not sh and files and not legacy:  # the screenshot whose file name best matches the group's name, then its features
+                gname = g["name"].lower(); gitems = " ".join(t for t, _ in g["items"]).lower()
+                best, bf = (0, 0), None
+                for f, _c in files:
+                    base = re.sub(r"(-1440|-1366)?\.png$", "", os.path.basename(f)).lower()
+                    toks = [x for x in re.split(r"[-_]", base) if len(x) >= 3 and x not in ("page", "flow", "tour", "step", "ops", "the")]
+                    if not toks: continue
+                    stem = lambda x: re.escape(x[:max(3, len(x) - 2)])
+                    sc = sum(2 for x in toks if re.search(r"\b" + stem(x), gname)) + sum(1 for x in toks if re.search(r"\b" + stem(x), gitems))
+                    key = (sc, -len(toks))
+                    if sc and f not in used_files and key > best:
+                        best, bf = key, f
+                if bf:
+                    used_files.add(bf); sh = (_convert(bf, slug), g["name"])
             if not sh and shots:
                 idx = next((i for i in range(len(shots)) if i not in used), (k + 1) % len(shots))
                 used.add(idx)
@@ -899,7 +939,16 @@ def product_page(p, prods):
     # getting started (no prices are shown anywhere: a written quote follows the demo)
     wa_try = wa_link(f"Hello Pentarch Systems, I would like to start a free month of {name}.")
     hwline = " Use your own devices, or ask about a hardware bundle we supply and set up." if p["type"] in ("system", "device") else ""
-    pr_s = section(head("Getting started", f"Try {short} for a month before you decide. No contract and no card needed to begin.", "get started") +
+    if dl:
+        pr_s = section(head("Getting started", f"Download the sample, try it with your own shop's figures, and ask us when you want it set up for you.", "get started") +
+                       f'''<ol class="lb-steps pd-start"><li><b class="mono">01</b><h3>Download the sample</h3><p>A full {e(p.get("format") or "Excel workbook")} with sample Kenyan shop data, so every sheet shows something.</p></li>
+<li><b class="mono">02</b><h3>Try it with your figures</h3><p>Clear the sample data and type in your own items, sales and customers. The formulas do the rest.</p></li>
+<li><b class="mono">03</b><h3>Ask for set-up</h3><p>We can load your item list, set it up for your shop and show your team how to use it. You receive a written quote in shillings first.</p></li></ol>
+<div class="btns">{btn(dl, "Download the sample workbook", "p", "download", attrs=" download")}{btn(p["demo"] + "#sheets", "See the sheets", "g", "arrow")}</div>
+<p class="small pd-hw">Questions? Talk to us on <a href="{WA}" target="_blank" rel="noopener">WhatsApp {PHONE}</a> or <a href="mailto:{MAIL}">{MAIL}</a>.</p>''',
+                       sid="start", tone="white", cls="sec-pdp")
+    else:
+      pr_s = section(head("Getting started", f"Try {short} for a month before you decide. No contract and no card needed to begin.", "get started") +
                    f'''<ol class="lb-steps pd-start"><li><b class="mono">01</b><h3>Try the demo</h3><p>{"Open the live demo with sample Kenyan data, or ask us for a walk-through." if has_demo else "Ask us for a walk-through with sample data."}</p></li>
 <li><b class="mono">02</b><h3>Start a free month</h3><p>We set {e(short)} up with your own details and train your team. The first month is free.</p></li>
 <li><b class="mono">03</b><h3>Get a written quote</h3><p>After the demo you receive a written quote in shillings for your set-up and support plan.{e(hwline)}</p></li></ol>
@@ -909,7 +958,7 @@ def product_page(p, prods):
 
     # FAQs
     fq = list(p.get("faqs") or [])
-    if not any(re.search(r"free|trial|try it|before paying", q, re.I) for q, _ in fq):
+    if not p.get("download") and not any(re.search(r"free|trial|try it|before paying", q, re.I) for q, _ in fq):
         fq.append(("How does the free month work?", f"We set {short} up with your own details and train your team. You use it for a month without paying. If it is not right for you, you stop, and you can export your records."))
     faq_s = section(f'<div class="split">{head("Questions buyers ask", f"Anything else? Ask us on WhatsApp <span class=nw>{PHONE}</span>.")}{faq(fq[:12])}</div>', sid="faqs", tone="paper", cls="sec-pdq")
 
@@ -956,7 +1005,14 @@ def page_meta(p):
         title = f'{p["name"]}: {cat} software in Kenya'
         if len(title) > 65:
             title = f'{p["name"]}: {cat} software'
-    desc = _sentence(f'{p["tagline"].rstrip(".")}. {p["summary"]}', 158)
+    tl = p["tagline"].rstrip(".") + "."
+    desc = (tl + " " + _sentences(p["summary"], max(60, 156 - len(tl)), 0)).strip()
+    if len(desc) > 160:
+        desc = _sentences(f'{tl} {p["summary"]}', 158)
+    if len(desc) > 160:
+        desc = _sentences(p["summary"], 158)
+    if len(desc) > 160:
+        desc = _sentence(desc, 155).rstrip("…").rstrip(" ,;:") + "."
     return title, desc
 
 
