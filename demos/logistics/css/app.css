@@ -443,3 +443,9 @@ body[data-layout='phone'] main#main, body[data-layout='public'] main#main { padd
 #zT td:nth-child(4) .chips { width: 210px; }
 #zT .check.small { font-size: 12px; }
 @media (max-width: 560px) { #zT td .chips { width: auto !important; justify-content: flex-end; } #zT input[data-f=name] { min-width: 0; } }
+
+.netbar { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 9px; border-radius: 6px; font: 600 11.5px var(--font); }
+.netbar .ic { width: 13px; height: 13px; }
+.netbar.ok { background: rgba(95, 212, 154, .14); color: #9be7bf; }
+.netbar.sync { background: rgba(141, 193, 255, .16); color: #b8d7ff; }
+.netbar.off { background: rgba(240, 168, 58, .22); color: #ffd08a; }

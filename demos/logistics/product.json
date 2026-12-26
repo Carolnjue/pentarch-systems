@@ -3,7 +3,7 @@
   "name": "Pentarch Courier",
   "byline": "by Pentarch Systems",
   "tagline": "Book it, route it, prove it. Courier software built for Nairobi roads and M-Pesa.",
-  "summary": "Pentarch Courier runs a parcel business from the counter to the doorstep. Staff book parcels with a price worked out from zone, road distance and weight, and print a barcoded waybill and a 100 × 150 mm label. Dispatchers assign riders on a live board, and auto-dispatch picks the nearest rider by road ETA when nobody acts. Every rider, shuttle van and linehaul truck shows on a map, moving along real roads. At the door, the rider app captures the receiver's one-time code, a photo, a signature and the cash-on-delivery payment by M-Pesa. Customers follow their parcel on a public tracking page and get WhatsApp or SMS updates at each stage. Finance reconciles COD from rider to merchant, invoices business accounts monthly with VAT, and exports Excel workbooks that recalculate.",
+  "summary": "Pentarch Courier runs a parcel business from the counter to the doorstep. Staff book parcels with a price worked out from zone, road distance and weight, and print a barcoded waybill and a 100 × 150 mm label. Dispatchers assign riders on a live board, and auto-dispatch picks the nearest rider by road ETA when nobody acts. Every rider, shuttle van and linehaul truck shows on a map, moving along real roads. At the door, the rider app captures the receiver's one-time code, a photo, a signature and the cash-on-delivery payment by M-Pesa. Customers follow their parcel on a public tracking page and get WhatsApp or SMS updates at each stage. Finance reconciles COD from rider to merchant, invoices business accounts monthly with VAT, and exports Excel workbooks that recalculate. A route planner re-orders each delivery run by real road time, riders are paid per job by M-Pesa every week, and merchants book, track and pay in their own business portal.",
   "target_buyers": [
     "Kenyan courier and last-mile delivery companies with 5–200 riders",
     "E-commerce sellers and retailers running their own delivery fleet (fashion, electronics, pharmacy, groceries)",
@@ -42,7 +42,8 @@
         "At the door: the receiver's 4-digit one-time code, a photo stamped with time and GPS, and a finger signature",
         "COD collected by an M-Pesa prompt to the receiver or as cash, with a rider cash wallet and remittance",
         "Failed attempts recorded with a reason, then rescheduled or returned to the sender",
-        "Proof-of-delivery policy: a photo can be required for COD parcels, and an OTP above a set value; one stop collects every parcel from the same merchant"
+        "Proof-of-delivery policy: a photo can be required for COD parcels, and an OTP above a set value; one stop collects every parcel from the same merchant",
+        "Works with a weak signal: pickup scans and deliveries (code, photo, signature, cash) are saved on the phone with their real time and synced to dispatch on reconnect, flagged as recorded offline"
       ]
     },
     {
@@ -98,7 +99,7 @@
     "why_this_mix": "Onfleet has the best dispatcher and driver experience but no branch network, COD or Kenyan payments. Fargo and G4S have the network but little software the customer can see. Pentarch Courier joins the two.",
     "simplified": [
       "One web app for counter, dispatch, finance and the rider, rather than separate products",
-      "No route-optimisation add-on: drop sequencing is built in"
+      "No separate route-optimisation add-on: the route planner is built in"
     ],
     "added_for_kenya": [
       "M-Pesa STK push for walk-ins and COD, an M-Pesa Till on tracking pages, rider remittance and B2B merchant payouts",
@@ -158,6 +159,10 @@
     {
       "q": "Can our merchants book and check COD themselves?",
       "a": "Yes. Each business account gets a portal where it can book single or bulk orders, track every parcel, see what COD has been collected and paid out, download the statement, and pay invoices by M-Pesa."
+    },
+    {
+      "q": "What happens when a rider loses signal?",
+      "a": "The rider app keeps working. Pickup scans and deliveries are saved on the phone with the time they happened, and sent to dispatch when the signal returns. The parcel history shows them as recorded offline. M-Pesa prompts and new jobs need a signal, so the app offers cash collection instead."
     }
   ],
   "video_script": {
@@ -223,6 +228,7 @@
     "shots/branches-390.png",
     "shots/cod-1440.png",
     "shots/cod-390.png",
+    "shots/cross-zone-routes-1440.png",
     "shots/dispatch-1440.png",
     "shots/dispatch-390.png",
     "shots/dispatch-dark-1440.png",
@@ -249,6 +255,7 @@
     "shots/overview-1440.png",
     "shots/overview-390.png",
     "shots/parcel-detail-1440.png",
+    "shots/parcel-offline-synced-1440.png",
     "shots/parcels-1440.png",
     "shots/parcels-390.png",
     "shots/pay-1440.png",
@@ -258,9 +265,13 @@
     "shots/reports-1440.png",
     "shots/reports-390.png",
     "shots/rider-R-01-390.png",
+    "shots/rider-R-02-1440.png",
     "shots/rider-at-door-1440.png",
     "shots/rider-earnings-1440.png",
     "shots/rider-enroute-1440.png",
+    "shots/rider-offline-pod-1440.png",
+    "shots/rider-offline-queue-1440.png",
+    "shots/rider-offline-saved-1440.png",
     "shots/rider-pay-1440.png",
     "shots/rider-pay-mpesa-1440.png",
     "shots/rider-payouts-1440.png",

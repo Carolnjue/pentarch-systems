@@ -40,7 +40,7 @@
   }
 
   function event(p, s, note, at, t = Date.now()) {
-    p.events.push({ s, t, note, at: at || null });
+    p.events.push(PC._offline ? { s, t, note, at: at || null, offline: PC._offline } : { s, t, note, at: at || null });
     if (s !== 'note') p.status = s;
     p.updatedAt = t;
   }
@@ -100,7 +100,7 @@
       p.failReason = pod.reason; p.attempts = (p.attempts || 0) + 1; event(p, 'failed', pod.reason + (pod.note ? ' — ' + pod.note : ''), p.to);
       p.ready = false; p.deliveryRiderId = r.id; PC.notify(p, 'failed');
     } else {
-      p.pod = { receivedBy: pod.receivedBy || p.receiver.name, otpOk: !!pod.otpOk, signature: pod.signature || null, photo: pod.photo || null, t: now, by: r.id, pos: PC.riderPos(r).pos };
+      p.pod = { offlineSync: PC._offline || undefined, receivedBy: pod.receivedBy || p.receiver.name, otpOk: !!pod.otpOk, signature: pod.signature || null, photo: pod.photo || null, t: now, by: r.id, pos: PC.riderPos(r).pos };
       event(p, 'delivered', 'Received by ' + p.pod.receivedBy + (p.pod.otpOk ? ' · OTP verified' : '') + (p.pod.signature ? ' · signed' : '') + (p.pod.photo ? ' · photo' : ''), p.to);
       p.deliveredAt = now; p.onTime = now <= p.dueAt; p.ready = false; p.deliveryRiderId = r.id;
       if (p.cod.amount) { p.cod.collected = true; p.cod.method = pod.codMethod || 'M-Pesa'; p.cod.ref = pod.codRef || (p.cod.method === 'M-Pesa' ? PC.mpesaRef() : ''); p.cod.at = now; p.cod.riderId = r.id; p.cod.remitted = p.cod.method === 'M-Pesa'; if (p.cod.method === 'Cash') r.codCash = (r.codCash || 0) + p.cod.amount; PC.notify(p, 'cod'); }

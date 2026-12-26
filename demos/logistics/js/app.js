@@ -38,6 +38,7 @@
   };
 
   PC.startSim();
+  setTimeout(() => { if (PC.net.online) { const n = PC.flush(); if (n) PC.toast(n + ' offline action(s) synced'); } }, 1500);
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
   counts();
   PC.render();

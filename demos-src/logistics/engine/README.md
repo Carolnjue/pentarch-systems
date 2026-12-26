@@ -31,7 +31,7 @@ To connect them in a farm product:
 | Term | Meaning |
 |---|---|
 | **node** | A place: `{ name, lat, lng, kind? }`. Examples are hubs, delivery areas, farms, JKIA and Mombasa port. |
-| **edge** | Real road geometry between two nodes, keyed `'A>B'`: `{ d: metres, t: seconds, c: [[lat,lng],…] }`. The Nairobi set is generated from OpenStreetMap via OSRM by `build-routes.mjs`. |
+| **edge** | Real road geometry between two nodes, keyed `'A>B'`: `{ d: metres, t: seconds, c: [[lat,lng],…] }`. The Nairobi set is generated from OpenStreetMap via OSRM by `build-routes.mjs`. The cross-zone and hub-to-hub pairs are added offline by `build-crossroutes.mjs` along the same road geometry (`src: 'graph'`). |
 | **link** | A non-road lane (air, sea or a contracted linehaul): `{ from, to, mode, km?, hours?, both? }`. |
 | **mode** | A vehicle type with speed, cost and capacity. Built in: `bike`, `van`, `truck`, `reefer`, `air`, `sea_reefer`. Every field can be overridden. |
 
