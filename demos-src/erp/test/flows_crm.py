@@ -5,7 +5,7 @@ OUT = '/home/claude/pentarch-systems/demos/crm/shots'; ok = []; bad = []
 def check(c, m): (ok if c else bad).append(m); print(('PASS ' if c else 'FAIL ') + m)
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': W, 'height': 768 if W == 1366 else 900}, accept_downloads=True, locale='en-GB'); pg = await ctx.new_page(); errs = []
+        b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': W, 'height': 768 if W == 1366 else 844 if W < 500 else 900}, accept_downloads=True, locale='en-GB'); pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('http://localhost:8766/crm/index.html'); await pg.wait_for_timeout(1500)
         check(await pg.locator('.tour-card').count() == 1, 'tour on first visit'); await pg.click('text=Skip tour')
@@ -13,7 +13,7 @@ async def main():
         # lead -> convert
         await pg.evaluate("location.hash='#/leads'"); await pg.wait_for_timeout(300)
         n0 = await pg.evaluate(f"{S}.all('deals').length")
-        await pg.locator('td button.btn.primary:has-text("Convert")').first.click(); await pg.wait_for_timeout(400)
+        await pg.locator('td button.btn.primary:has-text("Convert"), .ml-right button.btn.primary:has-text("Convert")').first.click(); await pg.wait_for_timeout(400)
         check(await pg.evaluate(f"{S}.all('deals').length") == n0 + 1 and '#/deals/' in pg.url, 'lead converted to a deal with contact and organisation')
         # whatsapp from deal with template
         await pg.click('.act-bar button:has-text("WhatsApp")'); await pg.wait_for_timeout(200)
@@ -37,12 +37,17 @@ async def main():
         d = await pg.evaluate(f"{S}.get('deals', {q['dealId']}).status"); check(d == 'won', 'accepting the quote wins the deal')
         # drag on pipeline
         await pg.evaluate("location.hash='#/deals'"); await pg.wait_for_timeout(400)
-        card = pg.locator('.kcol').nth(0).locator('.kcard').first; target = pg.locator('.kcol').nth(2)
         did = await pg.evaluate(f"{S}.where('deals', d => d.status === 'open' && d.stage === 'lead-in')[0]?.id")
-        await card.drag_to(target); await pg.wait_for_timeout(300)
-        st = await pg.evaluate(f"{S}.get('deals', {did}).stage"); check(st == 'demo', f'drag and drop moved deal to stage ({st})')
+        if W >= 900:
+            card = pg.locator('.kcol').nth(0).locator('.kcard').first; target = pg.locator('.kcol').nth(2)
+            await card.drag_to(target); await pg.wait_for_timeout(300)
+        else:  # phone: stage tabs, and a move-to menu on each card
+            check(await pg.locator('.kb-tabs .chip').count() == 5 and await pg.locator('.kcol').count() == 0, 'phone pipeline shows stage tabs instead of a sideways board')
+            await pg.locator('.kb-mlist .kcard').first.locator('select').select_option('demo'); await pg.wait_for_timeout(300)
+        st = await pg.evaluate(f"{S}.get('deals', {did}).stage"); check(st == 'demo', f'deal moved along the pipeline ({st})')
+        await pg.screenshot(path=f'{OUT}/pipeline-moved-{W}.png')
         # inbox
-        await pg.evaluate("location.hash='#/inbox'"); await pg.wait_for_timeout(300); await pg.locator('.threads li').nth(1).click(); await pg.wait_for_timeout(200)
+        await pg.evaluate("location.hash='#/inbox'"); await pg.wait_for_timeout(300); await pg.locator('.threads li').nth(1).click(); await pg.wait_for_timeout(300)
         check(await pg.locator('.bubble').count() >= 1, 'inbox conversation opens')
         # excel
         await pg.evaluate("location.hash='#/targets'"); await pg.wait_for_timeout(300)
