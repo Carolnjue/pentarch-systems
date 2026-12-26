@@ -88,3 +88,4 @@ ul.checks li { align-items: flex-start; } ul.checks .ic { margin-top: 3px; }
   .matrix { display: none; } .mlist-matrix { display: block; }
   .dropdown.user-menu { position: fixed; left: 8px; right: 8px; top: 54px; width: auto; }
 }
+.ml-sub .cr-act { justify-content: flex-start !important; margin-top: 6px; width: 100%; }

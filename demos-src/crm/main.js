@@ -341,6 +341,7 @@ async function boot() {
   let data = null; try { data = await persist.load(); } catch { data = null; }
   store.init(data && data.users?.length ? data : null); store.setPersist((db) => persist.save(db)); if (!data) persist.save(store.db);
   store.quiet(() => { for (const u of store.all('users')) if (!u.access) u.access = u.role === 'Sales manager' ? 'manager' : 'agent'; });
-  render(html`<${Shell} />`, document.getElementById('app'));
+  const root = document.getElementById('app'); root.textContent = ''; // drop the 'Loading' placeholder
+  render(html`<${Shell} />`, root);
 }
 boot();

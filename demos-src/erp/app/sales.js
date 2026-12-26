@@ -1,5 +1,5 @@
 // Sales (quotation → order → invoice) and Purchase (RFQ → order → receipt → bill), plus customers and vendors.
-import { html, Icon, useState, useMemo, PageHead, Field, Select, Input, Textarea, StatusBar, Badge, DataTable, Bars, Tabs, Stat, go, toast, tryAct, confirmBox, editRecord, openModal, ModalHead, num, fdate, Demo, printDoc } from '../shared/ui.js';
+import { html, Icon, useState, useMemo, PageHead, Field, Select, Input, Textarea, StatusBar, Badge, DataTable, Bars, Tabs, Stat, go, toast, tryAct, confirmBox, editRecord, openModal, ModalHead, num, fdate, Demo, printDoc, downloadCSV } from '../shared/ui.js';
 import { ListPage, exportXlsx } from './list.js';
 import { S, pName, prod, userName, projName, today, cur, LinesEditor, printSalesDoc, StateBadge, partnerOptions, projectOptions, invBadge, STATE_LABEL } from './common.js';
 import * as op from '../core/erp-ops.js';
@@ -67,12 +67,12 @@ export function SaleForm({ id, screen }) {
   const save = () => {
     if (!doc.partnerId) return toast('Choose a customer', 'err');
     if (!doc.lines.length) return toast('Add at least one product line', 'err');
-    if (rec) { store.update('saleOrders', rec.id, { ...doc, partnerId: +doc.partnerId }); toast('Saved'); return rec; }
+    if (rec) { const { creditRequest, creditApproved, creditDeclined, ...rest } = doc; store.update('saleOrders', rec.id, { ...rest, partnerId: +doc.partnerId }); toast('Saved'); return rec; }
     const n = store.insert('saleOrders', { ...doc, partnerId: +doc.partnerId, name: store.seq('Q', 5) }); toast(`Quotation ${n.name} created`); go(`sales/quotations/${n.id}`); return n;
   };
   const act = (fn, msg) => { const r = save(); if (!r) return; tryAct(() => fn(r), msg); };
   const send = () => act((r) => store.update('saleOrders', r.id, { state: 'sent', sentAt: today() }), `Quotation emailed to ${pName(doc.partnerId)} (demo)`);
-  const confirm = () => act((r) => { op.confirmSale(store, r.id, today()); go(`sales/orders/${r.id}`); }, 'Order confirmed. A delivery was created for stocked items.');
+  const confirm = () => { const r = save(); if (!r) return; try { op.confirmSale(store, r.id, today()); toast('Order confirmed. A delivery was created for stocked items.'); store.log('action', { message: `Confirmed ${store.get('saleOrders', r.id).name}` }); go(`sales/orders/${r.id}`); } catch (e) { if (e.credit) creditDialog(r.id, e.credit); else toast(e.message, 'err'); } };
   const invoice = () => tryAct(() => { const i = op.createInvoiceFromSO(store, rec.id, today()); go(`accounting/invoices/${i.id}`); }, 'Draft invoice created');
   const cancel = async () => { if (await confirmBox('Cancel this quotation?', 'It stays on file as cancelled.', 'Cancel quotation', true)) store.update('saleOrders', rec.id, { state: 'cancel' }); };
   const pickings = (doc.pickingIds || []).map((x) => store.get('pickings', x)).filter(Boolean);
@@ -81,12 +81,14 @@ export function SaleForm({ id, screen }) {
   return html`<${PageHead} crumbs=${[{ label: doc.state === 'sale' ? 'Sales orders' : 'Quotations', href: `#/sales/${doc.state === 'sale' ? 'orders' : 'quotations'}` }]} title=${doc.name}
     actions=${html`${editable && html`<button class="btn" onClick=${save}>Save</button><button class="btn" onClick=${send}><${Icon} n="i-send" /> Send by email</button><button class="btn primary" onClick=${confirm}><${Icon} n="i-check" /> Confirm order</button>`}
       ${doc.state === 'sale' && op.invoiceableLines(store, rec).length > 0 && html`<button class="btn primary" onClick=${invoice}><${Icon} n="i-file-plus" /> Create invoice</button>`}
-      ${rec && html`<button class="btn" onClick=${() => printSalesDoc(rec, 'quote')}><${Icon} n="i-printer" /> Print</button>`}
+      ${rec && html`<button class="btn" onClick=${() => printSalesDoc(rec, 'quote')}><${Icon} n="i-printer" /> Print</button><button class="btn ghost" onClick=${() => { const n = tryAct(() => store.insert('saleOrders', { ...JSON.parse(JSON.stringify(rec)), id: undefined, name: store.seq('Q', 5), state: 'draft', date: today(), validUntil: addDays(today(), 30), pickingIds: [], invoiceIds: [], creditApproved: null, lines: rec.lines.map((l) => ({ ...l, delivered: undefined, invoiced: undefined })) }), 'Duplicated as a new quotation'); if (n) go(`sales/quotations/${n.id}`); }}><${Icon} n="i-copy" /> Duplicate</button>`}
       ${rec && editable && html`<button class="btn ghost" onClick=${cancel}>Cancel</button>`}`}>
     <div class="row"><${StatusBar} steps=${[{ k: 'draft', label: 'Quotation' }, { k: 'sent', label: 'Quotation sent' }, { k: 'sale', label: 'Sales order' }]} current=${doc.state === 'cancel' ? '' : doc.state} />${doc.state === 'cancel' && html`<${Badge} tone="red">Cancelled<//>`}<span class="grow"></span>
       ${pickings.length > 0 && smart('i-truck', pickings.length === 1 ? 'Delivery' : 'Deliveries', pickings.length, `#/inventory/transfers/${pickings[0].id}`)}
       ${invs.length > 0 && smart('i-file-text', invs.length === 1 ? 'Invoice' : 'Invoices', invs.length, `#/accounting/invoices/${invs[0].id}`)}
       ${doc.leadId && smart('i-handshake', 'Opportunity', 1, `#/crm/leads/${doc.leadId}`)}</div><//>
+  ${rec?.creditRequest && editable && html`<div class="note warn" style="margin-bottom:12px"><${Icon} n="i-hourglass" /><span>Waiting for credit approval, asked by ${rec.creditRequest.by} on ${fdate(rec.creditRequest.at)}. ${rec.creditRequest.reason}. Accounts approve it under Accounting › Credit approvals.</span></div>`}
+  ${rec?.creditDeclined && editable && !rec.creditRequest && html`<div class="note err" style="margin-bottom:12px"><${Icon} n="i-circle-x" /><span>Credit declined by ${rec.creditDeclined.by}${rec.creditDeclined.note ? `: ${rec.creditDeclined.note}` : ''}. Take a deposit or reduce the order.</span></div>`}
   <div class="panel"><div class="panel-b"><div class="grid-form" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
     <${Field} label="Customer" req><${Select} value=${doc.partnerId} onChange=${(v) => { const pp = store.get('partners', +v); setDoc({ ...doc, partnerId: +v, currency: pp?.currency || 'KES' }); }} options=${partnerOptions('customer')} placeholder="Choose a customer" disabled=${!editable} /><//>
     <${Field} label="Quotation date"><${Input} type="date" value=${doc.date} onInput=${(v) => set('date', v)} disabled=${!editable} /><//>
@@ -95,16 +97,61 @@ export function SaleForm({ id, screen }) {
     <${Field} label="Salesperson"><${Select} value=${doc.salespersonId} onChange=${(v) => set('salespersonId', +v)} options=${store.all('users').map((u) => ({ value: u.id, label: u.name }))} disabled=${!editable} /><//>
     <${Field} label="Deliver from"><${Select} value=${doc.warehouseId} onChange=${(v) => set('warehouseId', +v)} options=${store.all('warehouses').map((w) => ({ value: w.id, label: w.name }))} disabled=${!editable} /><//>
     <${Field} label="Job (for job costing)"><${Select} value=${doc.projectId || ''} onChange=${(v) => set('projectId', v ? +v : null)} options=${projectOptions()} placeholder="Not linked to a job" disabled=${!editable} /><//>
-    ${p && html`<${Field} label="Customer details"><div class="small muted">${p.pin ? `PIN ${p.pin}` : 'No KRA PIN'} · ${p.phone || ''} · ${p.paymentTermDays} days${p.withholdingAgent ? ' · withholding VAT agent' : ''}</div><//>`}
+    ${p && html`<${Field} label="Customer details"><div class="small muted">${p.pin ? `PIN ${p.pin}` : 'No KRA PIN'} · ${p.phone || ''} · ${p.paymentTermDays} days${p.withholdingAgent ? ' · withholding VAT agent' : ''}</div>${(() => { const cc = op.creditCheck(store, { ...doc, partnerId: p.id }, today()); return html`<div class=${'small ' + (cc.blocked ? 'neg' : 'muted')}>${cc.limit ? `Credit limit ${num(cc.limit, 0)} · open ${num(cc.open, 0)} · after this order ${num(cc.after, 0)}` : `No credit limit · open ${num(cc.open, 0)}`}${cc.overdue ? ` · ${num(cc.overdue, 0)} over 30 days late` : ''}</div>`; })()}<//>`}
   </div></div></div>
   <div style="margin-top:14px"><${LinesEditor} lines=${doc.lines} onChange=${(l) => set('lines', l)} kind="sale" readOnly=${!editable} currency=${doc.currency} /></div>
   <div class="panel" style="margin-top:14px"><div class="panel-b"><${Field} label="Terms and notes"><${Textarea} value=${doc.notes} onInput=${(v) => set('notes', v)} rows="2" disabled=${!editable} /><//></div></div>`;
 }
 
+function creditDialog(soId, cc) {
+  const me = S.store.get('users', S.store.setting('currentUser'));
+  const canApprove = ['admin', 'accountant'].includes(me?.access);
+  openModal((close) => html`<${ModalHead} title="Credit check" sub="The order is above what this customer may owe" close=${close} />
+    <div class="modal-body"><div class="note warn" style="margin-bottom:12px"><${Icon} n="i-triangle-alert" /><span>${cc.reason}.</span></div>
+      <dl class="kv"><dt>Credit limit</dt><dd class="num">${cc.limit ? num(cc.limit) : 'None set'}</dd><dt>Open balance</dt><dd class="num">${num(cc.open)}</dd><dt>More than 30 days overdue</dt><dd class=${'num ' + (cc.overdue ? 'neg' : '')}>${num(cc.overdue)}</dd><dt>This order (incl. VAT)</dt><dd class="num">${num(cc.order)}</dd><dt>Balance after the order</dt><dd class="num"><b>${num(cc.after)}</b></dd></dl>
+      <p class="small muted" style="margin-top:10px">${canApprove ? 'You can approve the order. Your approval is written to the audit log.' : 'Send it to accounts for approval, or take a deposit first. Accounts see it under Accounting › Credit approvals.'}</p></div>
+    <div class="modal-foot"><button class="btn ghost" onClick=${() => close()}>Back</button>${!canApprove && html`<button class="btn primary" onClick=${() => { if (tryAct(() => op.requestCreditApproval(S.store, soId, me?.name || '', today()), 'Sent to accounts for credit approval') !== null) close(); }}><${Icon} n="i-send" /> Ask accounts to approve</button>`}${canApprove && html`<button class="btn primary" onClick=${() => { if (tryAct(() => op.confirmSale(S.store, soId, today(), { override: true, by: me.name }), `Order confirmed on credit approval by ${me.name}`) !== null) { S.store.log('action', { message: `Approved credit above limit for ${S.store.get('saleOrders', soId).name}: ${cc.reason}`, table: 'saleOrders', recId: soId }); close(); go(`sales/orders/${soId}`); } }}>Approve and confirm</button>`}</div>`);
+}
+
+// ---------- CSV import (contacts and products) ----------
+export function parseCsv(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) { const ch = text[i];
+    if (q) { if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+    else if (ch === '"') q = true; else if (ch === ',') { row.push(cell); cell = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; } else cell += ch; }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const clean = rows.filter((r) => r.some((c) => c.trim())); if (!clean.length) return [];
+  const head = clean[0].map((h) => h.replace(/^\ufeff/, '').trim().toLowerCase());
+  return clean.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
+}
+const TEMPLATES = { contacts: ['name,kra pin,phone,email,location,payment terms,credit limit', 'Kitengela Farm Supplies Ltd,P051234567A,0722 123 456,orders@example.co.ke,Kitengela,30,500000', 'Achieng Hardware,,0711 222 333,,Kisumu,14,'], products: ['sku,name,type,unit,sales price,purchase price,vat,category,costing', 'PNT-GL04,Gloss enamel 4 L,product,tin,2950,1950,VAT16,Paint,average', 'SRV-SURV,Site survey,service,visit,6500,0,VAT16,Services,'] };
+export function importCsv(kind, role) {
+  openModal((close) => html`<${ImportForm} kind=${kind} role=${role} close=${close} />`, { size: 'lg' });
+}
+function ImportForm({ kind, role, close }) {
+  const st = S.store; const [rows, setRows] = useState(null); const [name, setName] = useState('');
+  const read = (f) => { if (!f) return; setName(f.name); const r = new FileReader(); r.onload = () => setRows(parseCsv(String(r.result))); r.readAsText(f); };
+  const check = (x) => {
+    if (kind === 'contacts') { if (!x.name) return 'Name missing'; if (x['kra pin'] && !isKraPin(x['kra pin'])) return 'KRA PIN format'; if (st.find('partners', (p) => p.name.toLowerCase() === x.name.toLowerCase())) return 'Already exists, skipped'; return ''; }
+    if (!x.sku || !x.name) return 'SKU and name required'; if (st.find('products', (p) => p.sku.toLowerCase() === x.sku.toLowerCase())) return 'SKU exists, skipped'; if (x['sales price'] && isNaN(+x['sales price'])) return 'Price is not a number'; if (x.vat && !['VAT16', 'EX', 'ZR'].includes(x.vat.toUpperCase())) return 'VAT must be VAT16, EX or ZR'; return '';
+  };
+  const good = rows ? rows.filter((x) => !check(x)) : [];
+  const run = () => tryAct(() => st.tx(() => { for (const x of good) {
+    if (kind === 'contacts') st.insert('partners', { name: x.name, pin: (x['kra pin'] || '').toUpperCase(), phone: x.phone, email: x.email, city: x.location, paymentTermDays: +x['payment terms'] || 30, creditLimit: +x['credit limit'] || 0, currency: 'KES', customer: role === 'customer', supplier: role !== 'customer' });
+    else { const t = ['product', 'service', 'consu'].includes((x.type || '').toLowerCase()) ? x.type.toLowerCase() : 'product'; st.insert('products', { sku: x.sku.toUpperCase(), name: x.name, type: t, uom: x.unit || 'pc', salePrice: +x['sales price'] || 0, purchasePrice: +x['purchase price'] || 0, cost: +x['purchase price'] || 0, saleTax: (x.vat || 'VAT16').toUpperCase(), purchaseTax: 'PVAT16', categ: x.category || 'Imported', costMethod: (x.costing || '').toLowerCase() === 'average' ? 'average' : 'fifo', incomeAccount: t === 'service' ? '4010' : '4000', expenseAccount: '5000', active: true }); }
+  } close(true); }), `${good.length} ${kind === 'contacts' ? (role === 'customer' ? 'customers' : 'vendors') : 'products'} imported`);
+  const tpl = () => downloadCSV(`${kind}-import-template.csv`, TEMPLATES[kind][0].split(','), TEMPLATES[kind].slice(1).map((l) => l.split(',')));
+  return html`<${ModalHead} title=${`Import ${kind === 'contacts' ? (role === 'customer' ? 'customers' : 'vendors') : 'products'} from CSV`} sub="Excel: File › Save as › CSV (comma delimited)" close=${close} />
+    <div class="modal-body"><div class="row" style="margin-bottom:12px"><label class="btn"><${Icon} n="i-upload" /> Choose CSV file<input type="file" accept=".csv,text/csv" style="display:none" onChange=${(e) => read(e.target.files[0])} /></label><button class="btn ghost" onClick=${tpl}><${Icon} n="i-download" /> Download template</button><span class="small muted">${name}</span></div>
+      <p class="small muted">Columns: ${TEMPLATES[kind][0].split(',').join(', ')}. Existing ${kind === 'contacts' ? 'names' : 'SKUs'} are skipped, so importing twice is safe.</p>
+      ${rows && html`<${DataTable} rows=${rows.map((x, i) => ({ ...x, id: i }))} sortable=${false} columns=${[{ k: kind === 'contacts' ? 'name' : 'sku', label: kind === 'contacts' ? 'Name' : 'SKU', m: 'title' }, ...(kind === 'products' ? [{ k: 'name', label: 'Name', m: 'sub' }, { k: 'sales price', label: 'Price', align: 'r' }] : [{ k: 'kra pin', label: 'KRA PIN', m: 'sub' }, { k: 'phone', label: 'Phone' }]), { k: 'st', label: 'Check', m: 'right', render: (x) => (check(x) ? html`<${Badge} tone="amber">${check(x)}<//>` : html`<${Badge} tone="green">Ready<//>`) }]} />`}</div>
+    <div class="modal-foot"><button class="btn ghost" onClick=${() => close()}>Cancel</button><button class="btn primary" disabled=${!good.length} onClick=${run}>Import ${good.length || ''}</button></div>`;
+}
+
 // ---------- customers and vendors ----------
 const partnerFields = (kind) => [
   { k: 'name', label: 'Name', req: true, span: 2 }, { k: 'pin', label: 'KRA PIN', ph: 'P051234567A' }, { k: 'phone', label: 'Phone', ph: '0722 000 000' }, { k: 'email', label: 'Email' }, { k: 'city', label: 'Location' },
-  { k: 'paymentTermDays', label: 'Payment terms (days)', type: 'number' }, { k: 'currency', label: 'Currency', type: 'select', options: ['KES', 'USD', 'UGX'], placeholder: null },
+  { k: 'paymentTermDays', label: 'Payment terms (days)', type: 'number' }, ...(kind === 'customer' ? [{ k: 'creditLimit', label: 'Credit limit (KES)', type: 'number', hint: 'Orders above it need approval. 0 = no limit' }] : []), { k: 'currency', label: 'Currency', type: 'select', options: ['KES', 'USD', 'UGX'], placeholder: null },
   ...(kind === 'customer' ? [{ k: 'withholdingAgent', label: 'Withholding VAT agent', type: 'check', text: 'Customer withholds 2% VAT when paying' }] : [{ k: 'whtCode', label: 'Withholding tax on payments', type: 'select', options: WHT_RATES.map((w) => ({ value: w.code, label: `${w.name} (${w.rate * 100}%)` })) }]),
 ];
 export async function editPartner(kind, rec) {
@@ -121,12 +168,12 @@ export function Customers() {
   const rows = S.store.where('partners', (p) => p.customer);
   return html`<${ListPage} title="Customers" rows=${rows} columns=${partnerCols('customer')} search=${(p) => `${p.name} ${p.pin} ${p.phone}`} onRow=${(p) => go(`sales/customers/${p.id}`)}
     filters=${[{ value: 'owe', label: 'With a balance', fn: (p) => partnerCols('customer')[5].val(p) > 0 }, { value: 'fx', label: 'Foreign currency', fn: (p) => p.currency !== 'KES' }]}
-    actions=${html`<button class="btn primary" onClick=${() => editPartner('customer')}><${Icon} n="i-plus" /> New customer</button>`} />`;
+    actions=${html`<button class="btn primary" onClick=${() => editPartner('customer')}><${Icon} n="i-plus" /> New customer</button><button class="btn" onClick=${() => importCsv('contacts', 'customer')}><${Icon} n="i-upload" /> Import</button>`} />`;
 }
 export function Vendors() {
   const rows = S.store.where('partners', (p) => p.supplier);
   return html`<${ListPage} title="Vendors" rows=${rows} columns=${partnerCols('supplier')} search=${(p) => `${p.name} ${p.pin} ${p.phone}`} onRow=${(p) => go(`purchase/vendors/${p.id}`)}
-    actions=${html`<button class="btn primary" onClick=${() => editPartner('supplier')}><${Icon} n="i-plus" /> New vendor</button>`} />`;
+    actions=${html`<button class="btn primary" onClick=${() => editPartner('supplier')}><${Icon} n="i-plus" /> New vendor</button><button class="btn" onClick=${() => importCsv('contacts', 'supplier')}><${Icon} n="i-upload" /> Import</button>`} />`;
 }
 export function PartnerForm({ id, app }) {
   const p = S.store.get('partners', id); if (!p) return html`<p>Not found.</p>`;
@@ -155,6 +202,12 @@ function monthly(rows, dateOf, valOf, n = 12) {
   return out;
 }
 const top = (rows, keyOf, valOf, n = 8) => { const m = new Map(); for (const r of rows) m.set(keyOf(r), (m.get(keyOf(r)) || 0) + valOf(r)); return [...m.entries()].map(([k, v]) => ({ id: k, k, v: r2(v) })).sort((a, b) => b.v - a.v).slice(0, n); };
+function productMargins() {
+  const st = S.store; const m = new Map();
+  for (const mv of st.all('moves')) { if (mv.state !== 'posted') continue; for (const l of mv.lines) { if (!l.productId) continue; const a = st.get('accounts', l.accountId); if (!a) continue; const p = st.get('products', l.productId); if (!p || p.type !== 'product') continue; const r = m.get(p.id) || { id: p.id, n: p.name, rev: 0, cogs: 0 };
+    if (a.type === 'income') r.rev = r2(r.rev + l.credit - l.debit); else if (a.code === '5000') r.cogs = r2(r.cogs + l.debit - l.credit); m.set(p.id, r); } }
+  return [...m.values()].filter((r) => r.rev > 0).map((r) => ({ ...r, pct: ((r.rev - r.cogs) / r.rev) * 100 })).sort((a, b) => b.rev - a.rev).slice(0, 15);
+}
 export function SalesAnalysis() {
   const invs = S.store.where('invoices', (i) => i.state === 'posted' && i.type.startsWith('out'));
   const sign = (i) => (i.type.endsWith('refund') ? -1 : 1);
@@ -171,6 +224,7 @@ export function SalesAnalysis() {
     <div class="cols" style="margin-top:16px">
       <div><h3 style="margin-bottom:8px">Top customers</h3><${DataTable} rows=${top(invs, (i) => i.partnerId, untaxedKES)} columns=${[{ k: 'k', label: 'Customer', render: (r) => pName(r.k), m: 'title' }, { k: 'v', label: 'KES', align: 'r', fmt: 'money', m: 'right' }]} /></div>
       <div><h3 style="margin-bottom:8px">Top products and services</h3><${DataTable} rows=${top(lines, (l) => l.desc, (l) => l.kes)} columns=${[{ k: 'k', label: 'Product', m: 'title' }, { k: 'v', label: 'KES', align: 'r', fmt: 'money', m: 'right' }]} /></div>
+      <div><h3 style="margin-bottom:8px">Margin by product</h3><${DataTable} rows=${productMargins()} columns=${[{ k: 'n', label: 'Product', m: 'title' }, { k: 'rev', label: 'Sales', align: 'r', fmt: 'money' }, { k: 'cogs', label: 'Cost', align: 'r', fmt: 'money' }, { k: 'pct', label: 'Margin', align: 'r', m: 'right', render: (r) => html`<span class=${r.pct < 20 ? 'neg' : ''}>${r.pct.toFixed(1)}%</span>` }]} /></div>
       <div><h3 style="margin-bottom:8px">By salesperson</h3><${DataTable} rows=${top(lines, (l) => l.user || 0, (l) => l.kes)} columns=${[{ k: 'k', label: 'Salesperson', render: (r) => (r.k ? S.store.get('users', r.k)?.name : 'No order'), m: 'title' }, { k: 'v', label: 'KES', align: 'r', fmt: 'money', m: 'right' }]} /></div>
     </div>`;
 }

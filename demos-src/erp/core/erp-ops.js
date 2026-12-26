@@ -163,9 +163,21 @@ export function validatePicking(store, pickingId, date) {
 }
 
 // ---------- sales ----------
-export function confirmSale(store, soId, date) {
+// Credit control for distributors: open balance plus this order against the customer's limit, and invoices more than 30 days overdue.
+export function creditCheck(store, so, asAt) {
+  const p = store.get('partners', so.partnerId); const limit = +p?.creditLimit || 0;
+  const open = sum(store.where('invoices', (i) => i.partnerId === so.partnerId && i.state === 'posted' && i.type.startsWith('out')), (i) => r2(invoiceResidual(i) * (i.rate || 1)) * (i.type.endsWith('refund') ? -1 : 1));
+  const overdue = sum(store.where('invoices', (i) => i.partnerId === so.partnerId && i.state === 'posted' && i.type === 'out' && invoiceResidual(i) > 0 && daysBetween(i.dueDate, asAt) > 30), (i) => r2(invoiceResidual(i) * (i.rate || 1)));
+  const order = r2(docTotals(so.lines).total * rateOn(store, so.currency, asAt));
+  const after = r2(open + order);
+  const overLimit = limit > 0 && after > limit; const blocked = overLimit || overdue > 0;
+  return { limit, open, overdue, order, after, overLimit, blocked, reason: overLimit ? `This order takes ${p.name} to KES ${after.toLocaleString('en-GB')} against a credit limit of KES ${limit.toLocaleString('en-GB')}` : overdue > 0 ? `${p.name} has KES ${overdue.toLocaleString('en-GB')} more than 30 days overdue` : '' };
+}
+export function confirmSale(store, soId, date, opts = {}) {
   return store.tx(() => {
     const so = store.get('saleOrders', soId); need(so && ['draft', 'sent'].includes(so.state), 'Only quotations can be confirmed');
+    if (!opts.override && !store.system) { const cc = creditCheck(store, so, date || so.date); if (cc.blocked) { const e = new OpError(`${cc.reason}. An administrator or accountant can approve it.`); e.credit = cc; throw e; } }
+    if (opts.override) { so.creditApproved = { by: opts.by || '', at: date }; so.creditRequest = null; }
     need(so.lines.length, 'Add at least one line');
     so.state = 'sale'; so.confirmDate = date || so.date;
     if (!so.name.startsWith('S')) so.name = store.seq('S', 5);
@@ -173,6 +185,21 @@ export function confirmSale(store, soId, date) {
     if (goods.length) { const pk = createPicking(store, { type: 'out', warehouseId: so.warehouseId, partnerId: so.partnerId, origin: so.name, scheduledDate: addDays(so.confirmDate, 2), lines: goods, projectId: so.projectId, saleOrderId: so.id }); so.pickingIds = [...(so.pickingIds || []), pk.id]; }
     if (so.leadId) { const ld = store.get('leads', so.leadId); if (ld) { ld.stage = 'won'; ld.closedDate = so.confirmDate; } }
     store.changed(); return so;
+  });
+}
+// Credit approval queue: the sales rep asks, an accountant or administrator approves (confirming the order) or declines.
+export function requestCreditApproval(store, soId, by, date) {
+  return store.tx(() => {
+    const so = store.get('saleOrders', soId); need(so && ['draft', 'sent'].includes(so.state), 'Only quotations can go for credit approval');
+    const cc = creditCheck(store, so, date || so.date); need(cc.blocked, 'This order is within the credit limit, so it can be confirmed now');
+    so.creditRequest = { by: by || '', at: date || so.date, reason: cc.reason, after: cc.after, limit: cc.limit, overdue: cc.overdue }; store.changed(); return so;
+  });
+}
+export function creditRequests(store) { return store.where('saleOrders', (o) => o.creditRequest && ['draft', 'sent'].includes(o.state)); }
+export function declineCredit(store, soId, by, note = '') {
+  return store.tx(() => {
+    const so = store.get('saleOrders', soId); need(so && so.creditRequest, 'There is no request on this quotation');
+    so.creditRequest = null; so.creditDeclined = { by: by || '', note }; store.changed(); return so;
   });
 }
 export function invoiceableLines(store, so) {
@@ -292,7 +319,7 @@ export function postInvoice(store, invId, opts = {}) {
     inv.name = store.seq(`${INV_PREFIX[inv.type]}/${yr}/`, 5);
     const mv = postMove(store, { date: inv.date, journal: sale ? 'INV' : 'BILL', ref: inv.name, name: inv.name, lines, sourceType: 'invoice', sourceId: inv.id, partnerId: inv.partnerId });
     inv.moveId = mv.id; inv.state = 'posted'; inv.totalKES = totalKES;
-    if (sale && !refund && store.setting('etims') !== false) { const n = (store.setting('etimsCounter') || 0) + 1; store.setting('etimsCounter', n); inv.etims = etimsSign({ ...inv, total: totalCur, invoiceDate: inv.date }, store.setting('company').pin, n); }
+    if (sale && store.setting('etims') !== false) { const n = (store.setting('etimsCounter') || 0) + 1; store.setting('etimsCounter', n); const orig = refund && inv.reversedId ? store.get('invoices', inv.reversedId) : null; inv.etims = etimsSign({ ...inv, total: totalCur, invoiceDate: inv.date, kind: refund ? 'credit note' : 'invoice', originalCu: orig?.etims?.cuInvoiceNo || null }, store.setting('company').pin, n); }
     if (refund && inv.reversedId) { const orig = store.get('invoices', inv.reversedId); const apply = Math.min(invoiceResidual(orig), totalCur); if (apply > 0) { orig.payments.push({ refundId: inv.id, amount: r2(apply), date: inv.date }); inv.payments.push({ invoiceId: orig.id, amount: r2(apply), date: inv.date }); } }
     store.changed(); return inv;
   });
@@ -304,7 +331,7 @@ export function createRefund(store, invId, date, reason = '') {
 export function cancelDraftInvoice(store, invId) { const inv = store.get('invoices', invId); need(inv.state === 'draft', 'Posted invoices are reversed with a credit note'); inv.state = 'cancelled'; store.changed(); }
 
 // Register a payment against one invoice/bill. amount is cash in the invoice currency; wht/whvat are amounts the other side withheld (or we withheld).
-export function registerPayment(store, { invoiceId, journal, date, amount, method = 'bank', ref = '', wht = 0, whvat = 0, statementLineId = null, phone = '' }) {
+export function registerPayment(store, { invoiceId, journal, date, amount, method = 'bank', ref = '', wht = 0, whvat = 0, statementLineId = null, phone = '', certNo = '' }) {
   return store.tx(() => {
     const inv = store.get('invoices', invoiceId); need(inv && inv.state === 'posted', 'Post the invoice first');
     const jr = store.find('journals', (j) => j.code === journal || j.id === +journal); need(jr && jr.type === 'bank', 'Choose a bank, M-Pesa or cash account');
@@ -335,7 +362,7 @@ export function registerPayment(store, { invoiceId, journal, date, amount, metho
     }
     const dr = sum(L, (l) => l.debit || 0), cr = sum(L, (l) => l.credit || 0); const diff = r2(dr - cr);
     if (Math.abs(diff) > 0.004) L.push(diff > 0 ? { account: '4900', credit: diff, label: 'Exchange difference' } : { account: '7000', debit: -diff, label: 'Exchange difference' });
-    const pay = store.insert('payments', { name: store.seq(`${jr.code}/${date.slice(0, 4)}/`, 5), type: inbound ? 'inbound' : 'outbound', partnerId: inv.partnerId, journalId: jr.id, date, amount, currency: inv.currency, rate: payRate, method, ref, wht, whvat, invoiceId: inv.id, statementLineId, phone, amountKES: cashKES });
+    const pay = store.insert('payments', { name: store.seq(`${jr.code}/${date.slice(0, 4)}/`, 5), type: inbound ? 'inbound' : 'outbound', partnerId: inv.partnerId, journalId: jr.id, date, amount, currency: inv.currency, rate: payRate, method, ref, wht, whvat, certNo, invoiceId: inv.id, statementLineId, phone, amountKES: cashKES });
     const mv = postMove(store, { date, journal: jr, ref: `${pay.name} · ${inv.name}`, lines: L, sourceType: 'payment', sourceId: pay.id, partnerId: inv.partnerId, name: pay.name });
     pay.moveId = mv.id;
     inv.payments.push({ paymentId: pay.id, amount: settled, date });

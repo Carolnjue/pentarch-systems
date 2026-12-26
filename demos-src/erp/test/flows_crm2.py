@@ -8,7 +8,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': W, 'height': 900}, device_scale_factor=1 if W > 500 else 2); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('http://localhost:8765/crm/index.html'); await pg.evaluate("localStorage.clear(); indexedDB.deleteDatabase('pentarch-crm-v1'); localStorage.setItem('pentarch-crm-v1-tour','1')"); await pg.reload(); await pg.wait_for_timeout(1600)
+        await pg.goto('http://localhost:8766/crm/index.html'); await pg.evaluate("localStorage.clear(); indexedDB.deleteDatabase('pentarch-crm-v1'); localStorage.setItem('pentarch-crm-v1-tour','1')"); await pg.reload(); await pg.wait_for_timeout(1600)
         async def nav(r, t=400): await pg.evaluate(f"location.hash='#/{r}'"); await pg.wait_for_timeout(t)
         kevin = await pg.evaluate(f"{S}.find('users', u => u.name.startsWith('Kevin')).id")
         await pg.click('.acct-btn'); await pg.wait_for_timeout(150); await pg.locator('.acct-menu button', has_text='Kevin').first.click(); await pg.wait_for_timeout(300)

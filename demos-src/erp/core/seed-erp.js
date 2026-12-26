@@ -148,6 +148,8 @@ export function seedErp(store, today = iso(new Date()), variant = 'main') {
 
   const users = USERS.map(([name, role]) => store.insert('users', { name, role, access: role === 'Projects lead' ? 'projects' : 'sales' }));
   const cust = CUSTOMERS.map(([name, pin, phone, city, terms, x = {}]) => store.insert('partners', { name, pin, phone, city, paymentTermDays: terms, customer: true, supplier: false, email: name.toLowerCase().replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '').slice(0, 18) + '@example.co.ke', currency: x.currency || 'KES', ...x }));
+  const LIMITS = { 'Amani Dental Centre': 2500000, 'Tujenge Housing Co-operative Society': 3000000, 'Lavington Junior Academy': 1500000, 'Savannah Freight Ltd': 2000000, 'Nyota Pharmaceuticals Ltd': 2500000, 'Baraka Heights Management Ltd': 1500000, 'Kijani Agro Exporters Ltd': 1200000, 'Mama Oliech Hardware': 250000, 'Pwani Coastal Resorts Ltd': 3500000 };
+  cust.forEach((c) => { if (LIMITS[c.name]) c.creditLimit = LIMITS[c.name]; });
   const sup = SUPPLIERS.map(([name, pin, phone, city, terms, x = {}]) => store.insert('partners', { name, pin, phone, city, paymentTermDays: terms, customer: false, supplier: true, currency: 'KES', ...x }));
   const prods = PRODUCTS.map(([name, sku, type, uom, cost, price, method, categ, min, max, vIdx, income, expense]) => store.insert('products', {
     name, sku, type, uom, cost, purchasePrice: cost, salePrice: type === 'product' ? Math.round(price * 1.08 / 10) * 10 : price, costMethod: method || 'fifo', categ, reorderMin: min, reorderMax: max, reorderWarehouseId: null,

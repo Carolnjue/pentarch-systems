@@ -110,7 +110,7 @@ export function budgetVsActual(store, fundId, from, to) {
 export function bankMatchSuggestions(store, bl) {
   const out = [];
   for (const m of store.where('money', (m) => m.account === bl.account && !store.find('bankLines', (b) => b.moneyId === m.id))) { const signed = m.dir === 'in' ? m.amount : -m.amount; if (Math.abs(signed - bl.amount) < 0.01) out.push({ kind: 'money', money: m, score: Math.abs(new Date(m.date) - new Date(bl.date)) < 4 * 86400000 ? 3 : 2 }); }
-  if (bl.amount > 0) for (const inv of store.where('invoices', (i) => i.type === 'out' && i.state === 'posted' && dueOf(i) > 0)) { const byRef = (bl.ref || '').toUpperCase().includes(inv.number.toUpperCase()); if (byRef || Math.abs(dueOf(inv) - bl.amount) < 0.01) out.push({ kind: 'invoice', invoice: inv, score: byRef ? 3 : 2 }); }
+  if (bl.amount > 0) for (const inv of store.where('invoices', (i) => i.type === 'out' && i.state === 'posted' && dueOf(i) > 0)) { const byRef = `${bl.ref || ''} ${bl.label || ''}`.toUpperCase().includes(inv.number.toUpperCase()); if (byRef || Math.abs(dueOf(inv) - bl.amount) < 0.01) out.push({ kind: 'invoice', invoice: inv, score: byRef ? 3 : 2 }); }
   return out.sort((a, b) => b.score - a.score).slice(0, 4);
 }
 export const bookBalance = (store, code, to) => accountBalance(store, code, to ? { to } : {});
@@ -137,3 +137,86 @@ export function runRecurring(store, asAt) {
   });
 }
 export function voidInvoiceTx(store, id) { return store.tx(() => voidInvoice(store, id)); }
+
+// ---------- statement import (M-Pesa statement CSV and bank CSV) ----------
+function csvRows(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) { const ch = text[i];
+    if (q) { if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+    else if (ch === '"') q = true; else if (ch === ',') { row.push(cell); cell = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; } else cell += ch; }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.map((r) => r.map((c) => c.trim())).filter((r) => r.some(Boolean));
+}
+const amt = (s) => { if (s == null || s === '') return 0; const neg = /^\(.*\)$/.test(s) || /^-/.test(s); const n = +String(s).replace(/[^0-9.]/g, ''); return isNaN(n) ? 0 : neg ? -n : n; };
+const toIso = (s) => { s = (s || '').trim(); let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return `${m[1]}-${m[2]}-${m[3]}`; m = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/); if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; const d = new Date(s); return isNaN(d) ? '' : d.toISOString().slice(0, 10); };
+// Safaricom M-Pesa statements: Receipt No., Completion Time, Details, Transaction Status, Paid In, Withdrawn, Balance.
+// Bank CSVs: Date, Description/Narration, Reference, Debit/Money out, Credit/Money in (or a signed Amount).
+export function parseStatementCsv(text) {
+  const rows = csvRows(text); const hi = rows.findIndex((r) => r.some((c) => /receipt no|completion time|^date$|transaction date|value date/i.test(c)));
+  if (hi < 0) throw new BooksError('Could not find the header row. Expected M-Pesa columns (Receipt No., Completion Time, Details, Paid In, Withdrawn) or bank columns (Date, Description, Debit, Credit).');
+  const head = rows[hi].map((h) => h.toLowerCase()); const col = (...names) => head.findIndex((h) => names.some((n) => h.includes(n)));
+  const mpesa = col('receipt no') >= 0 && col('paid in') >= 0;
+  const c = mpesa ? { date: col('completion time'), ref: col('receipt no'), label: col('details'), status: col('transaction status'), inn: col('paid in'), out: col('withdrawn'), bal: col('balance') }
+    : { date: col('transaction date', 'value date', 'date'), ref: col('reference', 'ref', 'cheque'), label: col('description', 'narration', 'details', 'particulars'), inn: col('credit', 'money in', 'deposit'), out: col('debit', 'money out', 'withdrawal'), amount: col('amount'), bal: col('balance') };
+  const out = [];
+  for (const r of rows.slice(hi + 1)) {
+    if (mpesa && c.status >= 0 && r[c.status] && !/completed/i.test(r[c.status])) continue;
+    const date = toIso(r[c.date]); if (!date) continue;
+    let a = c.amount >= 0 && !(c.inn >= 0 || c.out >= 0) ? amt(r[c.amount]) : r2(Math.abs(amt(r[c.inn])) - Math.abs(amt(r[c.out])));
+    if (!a) continue;
+    out.push({ date, amount: r2(a), label: r[c.label] || '', ref: (r[c.ref] || '').toUpperCase(), balance: c.bal >= 0 ? amt(r[c.bal]) : null });
+  }
+  return { format: mpesa ? 'M-Pesa statement' : 'Bank statement', rows: out };
+}
+export function importStatement(store, account, rows) {
+  return store.tx(() => {
+    let added = 0, skipped = 0;
+    for (const x of rows) {
+      const dup = store.find('bankLines', (l) => l.account === account && l.date === x.date && Math.abs(l.amount - x.amount) < 0.005 && (l.ref || '') === (x.ref || '') );
+      if (dup) { skipped++; continue; }
+      store.insert('bankLines', { account, date: x.date, amount: x.amount, label: x.label, ref: x.ref, balance: x.balance, state: 'open', imported: true }); added++;
+    }
+    return { added, skipped };
+  });
+}
+// Match lines with exactly one candidate: a cashbook entry with the same amount within 3 days, or the invoice whose number appears in the details.
+export function autoMatchBank(store, account) {
+  return store.tx(() => {
+    let n = 0;
+    for (const l of store.where('bankLines', (b) => b.account === account && b.state === 'open')) {
+      const sug = bankMatchSuggestions(store, l).filter((s) => s.score >= 3);
+      if (sug.length !== 1) continue; const s = sug[0];
+      if (s.kind === 'money') { l.state = 'matched'; l.moneyId = s.money.id; } else recordMoney(store, { kind: 'receipt', invoiceId: s.invoice.id, account, amount: Math.min(l.amount, dueOf(s.invoice)), date: l.date, ref: l.ref, bankLineId: l.id });
+      n++;
+    }
+    store.changed(); return n;
+  });
+}
+export function statementBalance(store, account) {
+  const lines = store.where('bankLines', (l) => l.account === account); if (!lines.length) return { opening: 0, closing: bookBalance(store, account), from: null };
+  const from = lines.reduce((m, l) => (l.date < m ? l.date : m), lines[0].date); const opening = bookBalance(store, account, addDays(from, -1));
+  return { from, opening, closing: r2(opening + sum(lines, (l) => l.amount)) };
+}
+// ---------- aged receivables and payables ----------
+export function agedBalances(store, kind, asAt) {
+  const B = ['current', 'd30', 'd60', 'd90', 'older']; const map = new Map();
+  for (const inv of store.where('invoices', (i) => i.type === (kind === 'ar' ? 'out' : 'in') && i.state === 'posted' && i.date <= asAt)) {
+    const due = r2(totals(inv.lines).total - sum((inv.paid || []).filter((p) => p.date <= asAt), (p) => p.amount)); if (due <= 0.004) continue;
+    const late = Math.round((new Date(asAt) - new Date(inv.dueDate)) / 86400000); const b = late <= 0 ? 'current' : late <= 30 ? 'd30' : late <= 60 ? 'd60' : late <= 90 ? 'd90' : 'older';
+    const r = map.get(inv.contactId) || { id: inv.contactId, contactId: inv.contactId, current: 0, d30: 0, d60: 0, d90: 0, older: 0, total: 0, docs: [] };
+    r[b] = r2(r[b] + due); r.total = r2(r.total + due); r.docs.push({ inv, due, late }); map.set(inv.contactId, r);
+  }
+  return { rows: [...map.values()].sort((a, b) => b.total - a.total), buckets: B };
+}
+// Sample statements built from the books, plus two transactions not yet recorded, so the import and matching can be tried.
+export function sampleStatementCsv(store, account, today) {
+  const recent = store.where('money', (m) => (m.account === account || m.toAccount === account) && m.date > addDays(today, -10)).sort((a, b) => (a.date < b.date ? -1 : 1));
+  const open = store.where('invoices', (i) => i.type === 'out' && dueOf(i) > 0).slice(-1)[0];
+  const mp = account === '1010';
+  const lines = recent.map((m) => { const signed = m.kind === 'transfer' ? (m.toAccount === account ? m.amount : -m.amount) : m.dir === 'in' ? m.amount : -m.amount; return { date: m.date, ref: m.ref || m.number, label: m.desc || ((n) => (mp ? (m.dir === 'in' ? `Funds received from ${n.toUpperCase()}` : `Pay Bill to ${n.toUpperCase()}`) : (m.dir === 'in' ? `Credit ${n}` : `Payment ${n}`)))(store.get('contacts', m.contactId || store.get('invoices', m.invoiceId)?.contactId)?.name || (m.kind === 'transfer' ? 'own account transfer' : m.kind)), amount: signed }; });
+  if (open) lines.push({ date: today, ref: mp ? 'TLW3KQ9P2Z' : 'FT26' + open.id, label: mp ? `Funds received from ${(store.get('contacts', open.contactId)?.name || '').toUpperCase()} Acc ${open.number}` : `RTGS ${store.get('contacts', open.contactId)?.name} ${open.number}`, amount: dueOf(open) });
+  lines.push({ date: today, ref: mp ? 'TLW3KR0A7M' : 'CHG' + today.replace(/-/g, ''), label: mp ? 'Customer Transfer Fuliza charge' : 'Monthly ledger fee', amount: mp ? -33 : -350 });
+  const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
+  if (mp) return ['"Receipt No.","Completion Time","Details","Transaction Status","Paid In","Withdrawn","Balance"', ...lines.map((l) => [q(l.ref), q(`${l.date} ${String(8 + (l.ref.length % 9)).padStart(2, '0')}:14:05`), q(l.label), q('Completed'), q(l.amount > 0 ? l.amount.toFixed(2) : ''), q(l.amount < 0 ? (-l.amount).toFixed(2) : ''), q('')].join(','))].join('\r\n');
+  return ['Date,Description,Reference,Debit,Credit,Balance', ...lines.map((l) => [l.date.split('-').reverse().join('/'), q(l.label), q(l.ref), l.amount < 0 ? (-l.amount).toFixed(2) : '', l.amount > 0 ? l.amount.toFixed(2) : '', ''].join(','))].join('\r\n');
+}

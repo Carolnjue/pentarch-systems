@@ -9,7 +9,7 @@ async def main():
         errs = []
         pg.on('pageerror', lambda e: errs.append(('pageerror', pg.url, str(e))))
         pg.on('console', lambda m: m.type == 'error' and errs.append(('console', pg.url, m.text)))
-        await pg.goto(f'http://localhost:8765/{slug}/index.html')
+        await pg.goto(f'http://localhost:8766/{slug}/index.html')
         await pg.evaluate("localStorage.setItem('pentarch-one-v1-tour','1');localStorage.setItem('pentarch-books-v1-tour','1');localStorage.setItem('pentarch-crm-v1-tour','1')")
         await pg.wait_for_timeout(1500)
         for r in routes:

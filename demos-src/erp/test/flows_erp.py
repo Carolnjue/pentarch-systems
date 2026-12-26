@@ -10,7 +10,7 @@ async def main():
         b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': W, 'height': 900}, accept_downloads=True, locale='en-GB')
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('http://localhost:8765/erp/index.html'); await pg.wait_for_timeout(1500)
+        await pg.goto('http://localhost:8766/erp/index.html'); await pg.wait_for_timeout(1500)
         # tour shows on first visit
         check(await pg.locator('.tour-card').count() == 1, 'tour opens on first visit')
         await pg.click('text=Skip tour'); await pg.wait_for_timeout(200)

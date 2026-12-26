@@ -176,6 +176,22 @@ import('../core/access.js').then(async (ac) => {
   near(store.get('posSessions', ses.id).difference, -20, 'cash short of 20 posted on close');
   let bad = false; try { op.posSale(store, { sessionId: ses.id, lines: [{ productId: pnt.id, qty: 1, price: 1, taxCode: 'VAT16' }], payments: [{ method: 'cash', amount: 5 }], date: today }); } catch (e) { bad = true; } ok(bad, 'closed session takes no sales');
   checkBooks('after revaluation, production and POS');
+  // credit control, eTIMS on credit notes, withholding certificates
+  const mama = store.find('partners', (p) => p.name === 'Mama Oliech Hardware'); const big = store.insert('saleOrders', { name: 'Q-cc', partnerId: mama.id, date: today, state: 'draft', currency: 'KES', warehouseId: store.all('warehouses')[0].id, lines: [{ productId: store.find('products', (p) => p.sku === 'FUR-WS14').id, desc: 'Workstation', qty: 12, price: 23000, discount: 0, taxCode: 'VAT16' }] });
+  const cc = op.creditCheck(store, big, today); ok(cc.overLimit && cc.limit === 250000, `order over a KES ${cc.limit} credit limit is caught (after ${cc.after})`);
+  let blocked = false; try { op.confirmSale(store, big.id, today); } catch (e) { blocked = !!e.credit; } ok(blocked && big.state === 'draft', 'confirmation is blocked above the credit limit');
+  op.requestCreditApproval(store, big.id, 'Mercy Achieng', today); ok(op.creditRequests(store).some((o) => o.id === big.id) && store.get('saleOrders', big.id).creditRequest.reason, 'a sales rep can send the order to accounts for credit approval');
+  const small = store.insert('saleOrders', { name: 'Q-cc2', partnerId: store.find('partners', (p) => p.customer && !p.creditLimit).id, date: today, state: 'draft', currency: 'KES', warehouseId: store.all('warehouses')[0].id, lines: [{ productId: store.find('products', (p) => p.sku === 'FUR-WS14').id, desc: 'Workstation', qty: 1, price: 23000, discount: 0, taxCode: 'VAT16' }] });
+  let refusedReq = false; try { op.requestCreditApproval(store, small.id, 'x', today); } catch (e) { refusedReq = true; } ok(refusedReq, 'an order within its limit does not need approval');
+  op.declineCredit(store, big.id, 'Accounts', 'Clear the overdue first'); ok(!store.get('saleOrders', big.id).creditRequest && store.get('saleOrders', big.id).creditDeclined.note && store.get('saleOrders', big.id).state === 'draft', 'accounts can decline, with a note, and the quotation stays a draft');
+  op.requestCreditApproval(store, big.id, 'Mercy Achieng', today);
+  op.confirmSale(store, big.id, today, { override: true, by: 'Peter Njoroge Kariuki' }); ok(!op.creditRequests(store).some((o) => o.id === big.id), 'approval clears the request from the queue'); const big2 = store.get('saleOrders', big.id); ok(big2.state === 'sale' && big2.creditApproved, 'an approver can override and it is recorded');
+  const cn = store.where('invoices', (i) => i.type === 'out_refund' && i.state === 'posted').slice(-1)[0];
+  ok(cn && cn.etims && cn.etims.kind === 'credit note' && cn.etims.originalCu === store.get('invoices', cn.reversedId).etims.cuInvoiceNo, 'credit note is signed on eTIMS and cites the original CU invoice number');
+  const inv0 = store.find('invoices', (i) => i.etims); ok(['cuSerial', 'mrcNo', 'internalData', 'signature', 'receiptNo'].every((k) => inv0.etims[k]), 'invoice carries CU serial, MRC, internal data, signature and receipt number');
+  const riv = store.find('partners', (p) => p.withholdingAgent); const wv = op.createInvoice(store, { type: 'out', partnerId: riv.id, date: today, lines: [{ desc: 'Supply', qty: 1, price: 100000, taxCode: 'VAT16', accountCode: '4000' }] }); op.postInvoice(store, wv.id);
+  const pw = op.registerPayment(store, { invoiceId: wv.id, journal: 'BNK1', date: today, amount: 114000, whvat: 2000, certNo: 'WHVAT-2026-118842' }); ok(pw.certNo === 'WHVAT-2026-118842' && op.paymentState(wv) === 'paid', 'withholding VAT of 2% recorded with its certificate number');
+  checkBooks('after credit control and withholding');
   // permissions and audit
   let role = 'accountant', app = 'sales';
   store.setGuard(() => { const l = ac.level(role, app); if (l !== 'w') throw new ac.PermissionError(`${ac.ONE_ROLES[role].label} cannot change ${app}`); });

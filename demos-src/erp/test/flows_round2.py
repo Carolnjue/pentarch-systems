@@ -10,7 +10,7 @@ async def main():
         b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': W, 'height': 900}, accept_downloads=True, locale='en-GB', device_scale_factor=1 if W > 500 else 2)
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('http://localhost:8765/erp/index.html'); await pg.evaluate("localStorage.clear(); indexedDB.deleteDatabase('pentarch-one-v1'); indexedDB.deleteDatabase('pentarch-one-v1-sister')"); await pg.reload(); await pg.wait_for_timeout(1800)
+        await pg.goto('http://localhost:8766/erp/index.html'); await pg.evaluate("localStorage.clear(); indexedDB.deleteDatabase('pentarch-one-v1'); indexedDB.deleteDatabase('pentarch-one-v1-sister')"); await pg.reload(); await pg.wait_for_timeout(1800)
         await pg.evaluate("localStorage.setItem('pentarch-one-v1-tour','1')"); await pg.keyboard.press('Escape')
         if await pg.locator('.tour-card').count(): await pg.click('text=Skip tour')
         async def nav(r, t=450): await pg.evaluate(f"location.hash='#/{r}'"); await pg.wait_for_timeout(t)

@@ -34,7 +34,10 @@
         "Statement lines matched to cashbook entries or the invoice they quote",
         "Record unmatched lines as new entries in one step",
         "Fetch the M-Pesa statement and import bank CSV (simulated)",
-        "Statement versus book balance at a glance"
+        "Statement versus book balance at a glance",
+        "Import an M-Pesa statement (CSV from the M-Pesa app or portal) or a bank CSV; lines already on file are skipped",
+        "Match certain lines automatically, such as a receipt that quotes the invoice number; anything uncertain is left for you",
+        "Statement balance against the books, with the difference shown"
       ]
     },
     {
@@ -61,7 +64,10 @@
         "Profit and loss, or income and expenditure for non-profits",
         "Balance sheet or statement of financial position",
         "Trial balance and VAT summary",
-        "Excel exports with real formulas"
+        "Excel exports with real formulas",
+        "Aged receivables and payables in five bands, checked against the debtors and creditors accounts, with print and Excel",
+        "Printable profit and loss and balance sheet with organisation name, KRA PIN and signature lines",
+        "Excel workbooks with live formulas and a balance check"
       ]
     },
     {
@@ -181,6 +187,14 @@
     {
       "q": "Can our board see the books without changing them?",
       "a": "Yes. Give board members, donors or the auditor the view-only role. Everything they open is visible; anything they try to change is refused, and the audit log shows every entry by user."
+    },
+    {
+      "q": "Can I import my M-Pesa statement?",
+      "a": "Yes. Download the statement as CSV from the M-Pesa app or business portal and import it under Bank and M-Pesa. Pentarch Books reads the Receipt No., Completion Time, Details, Paid In and Withdrawn columns, skips failed transactions and lines already imported, and matches the obvious ones for you. Bank CSV exports work the same way."
+    },
+    {
+      "q": "Do the reports balance?",
+      "a": "Yes. Every entry is double-entry, so the balance sheet balances and the aged receivables and payables agree with the control accounts. The Excel versions carry formulas that show the check."
     }
   ],
   "videoScript": {
@@ -231,10 +245,16 @@
     ]
   },
   "screenshots": [
+    "aged-ap-1440.png",
+    "aged-ap-390.png",
+    "aged-ar-1440.png",
+    "aged-ar-390.png",
     "audit-log-1440.png",
     "audit-log-390.png",
     "bank-1440.png",
     "bank-390.png",
+    "bank-after-import-1440.png",
+    "bank-after-import-390.png",
     "budget-vs-actual-1440.png",
     "budget-vs-actual-390.png",
     "budget-vs-actual-ngo-1440.png",
@@ -252,6 +272,10 @@
     "invoice-390.png",
     "loans-chama-1440.png",
     "members-chama-1440.png",
+    "print-bs-1440.png",
+    "print-bs-390.png",
+    "print-pl-1440.png",
+    "print-pl-390.png",
     "receipt-1440.png",
     "recurring-1440.png",
     "recurring-390.png",
@@ -259,6 +283,8 @@
     "reports-390.png",
     "settings-1440.png",
     "settings-390.png",
+    "statement-import-1440.png",
+    "statement-import-390.png",
     "vat-1440.png",
     "vat-390.png",
     "view-only-refused-1440.png",

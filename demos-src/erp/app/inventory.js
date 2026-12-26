@@ -3,6 +3,7 @@ import { html, Icon, useState, PageHead, Field, Select, Input, StatusBar, Badge,
 import { ListPage, exportXlsx } from './list.js';
 import { S, pName, prod, today, StateBadge, projectOptions, projName, company } from './common.js';
 import * as op from '../core/erp-ops.js';
+import { importCsv } from './sales.js';
 import { accountBalance } from '../core/ledger.js';
 import { r2, sum } from '../core/util.js';
 
@@ -95,7 +96,7 @@ export function Products() {
     rows: r.map((p) => { const n = whs.length; const c = (i) => String.fromCharCode(69 + i); return [p.sku, p.name, p.type, p.uom, ...whs.map((w) => (p.type === 'product' ? op.onHand(st, p.id, w.id) : 0)), { f: `SUM(E{r}:${c(n - 1)}{r})` }, op.unitCost(st, p.id), { f: `${c(n)}{r}*${c(n + 1)}{r}` }, p.salePrice, { f: `IF(${c(n + 3)}{r}=0,0,(${c(n + 3)}{r}-${c(n + 1)}{r})/${c(n + 3)}{r})` }]; }), total: 'Total' }]);
   return html`<${ListPage} title="Products" rows=${rows} search=${(p) => `${p.sku} ${p.name} ${p.categ} ${p.barcode || ''}`} onRow=${(p) => go(`inventory/products/${p.id}`)} xlsx=${xlsx}
     filters=${[{ value: 'product', label: 'Stocked', fn: (p) => p.type === 'product' }, { value: 'service', label: 'Services', fn: (p) => p.type === 'service' }, { value: 'low', label: 'Below minimum', fn: (p) => p.type === 'product' && p.reorderMin != null && op.onHand(st, p.id) < p.reorderMin }]}
-    actions=${html`<button class="btn primary" onClick=${() => editProduct()}><${Icon} n="i-plus" /> New product</button>`}
+    actions=${html`<button class="btn primary" onClick=${() => editProduct()}><${Icon} n="i-plus" /> New product</button><button class="btn" onClick=${() => importCsv('products')}><${Icon} n="i-upload" /> Import</button>`}
     columns=${[{ k: 'sku', label: 'SKU', render: (p) => html`<span class="mono">${p.sku}</span>`, m: 'sub' }, { k: 'name', label: 'Product', m: 'title' }, { k: 'categ', label: 'Category' }, ...whs.map((w) => ({ k: 'w' + w.id, label: w.code, align: 'r', val: (p) => (p.type === 'product' ? op.onHand(st, p.id, w.id) : null), render: (p) => (p.type === 'product' ? num(op.onHand(st, p.id, w.id), 0) : '') })),
       { k: 'oh', label: 'On hand', align: 'r', m: 'right', val: (p) => (p.type === 'product' ? op.onHand(st, p.id) : 0), render: (p) => (p.type === 'product' ? html`${num(op.onHand(st, p.id), 0)} <span class="muted small">${p.uom}</span>` : html`<span class="muted small">${p.type === 'service' ? 'Service' : 'Consumable'}</span>`) },
       { k: 'cost', label: 'Unit cost', align: 'r', val: (p) => op.unitCost(st, p.id), fmt: 'money' }, { k: 'salePrice', label: 'Sales price', align: 'r', fmt: 'money' }]} />`;

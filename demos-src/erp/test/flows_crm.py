@@ -6,7 +6,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True, locale='en-GB'); pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('http://localhost:8765/crm/index.html'); await pg.wait_for_timeout(1500)
+        await pg.goto('http://localhost:8766/crm/index.html'); await pg.wait_for_timeout(1500)
         check(await pg.locator('.tour-card').count() == 1, 'tour on first visit'); await pg.click('text=Skip tour')
         S = 'window.pentarchDemo.store'
         # lead -> convert

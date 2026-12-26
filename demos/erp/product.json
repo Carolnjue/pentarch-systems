@@ -18,7 +18,11 @@
         "Quotation to sales order to invoice, with deliveries created for stocked items",
         "Quote conversion, sales by month, top customers and products, salesperson analysis",
         "Customer statements, credit limits by payment terms and overdue reminders (demo)",
-        "Sales in KES, USD and UGX at dated exchange rates"
+        "Sales in KES, USD and UGX at dated exchange rates",
+        "Credit limits per customer: orders above the limit, or for customers more than 30 days overdue, go to accounts for approval",
+        "Duplicate a quotation or invoice in one click",
+        "Margin by product in sales analysis",
+        "Import customers, vendors and products from CSV, with KRA PIN checks and duplicates skipped"
       ]
     },
     {
@@ -29,7 +33,10 @@
         "eTIMS signing with control unit number and QR on the invoice (simulated)",
         "VAT3 workbook: standard, zero-rated, exempt, input VAT and withholding VAT credits; bills missing a supplier eTIMS number are flagged",
         "Profit and loss, balance sheet, trial balance, general ledger, aged receivables and payables, cash summary",
-        "Lock date, reversals, fixed asset register and monthly depreciation"
+        "Lock date, reversals, fixed asset register and monthly depreciation",
+        "Tax invoices and credit notes carry the eTIMS fields: seller and buyer PIN, tax type per line (A to E), taxable and tax per type, CU serial, CU invoice number, internal data and signature (signing simulated in the demo)",
+        "Credit notes cite the original CU invoice number",
+        "Withholding VAT (2%) and withholding tax certificate numbers captured on payment, with a missing-certificate check before you claim"
       ]
     },
     {
@@ -88,7 +95,8 @@
         "Audit trail of every create, change and delete with user, role, screen, time and old and new values, exportable to Excel",
         "History panel on invoices, orders, transfers, employees and pay runs",
         "Several companies, each with its own PIN, books, VAT and payroll, switched from the account menu",
-        "Consolidated group profit and loss and balance sheet with Excel export"
+        "Consolidated group profit and loss and balance sheet with Excel export",
+        "Credit approvals queue: accounts approve and confirm, or decline with a note the sales rep sees, and every decision goes in the audit log"
       ]
     },
     {
@@ -223,6 +231,18 @@
     {
       "q": "How are foreign-currency balances handled at month end?",
       "a": "Currency revaluation restates open USD and UGX invoices, bills and bank balances at the closing rate and posts the unrealised gain or loss. It reverses on the 1st, so the realised difference posts when the customer pays."
+    },
+    {
+      "q": "What happens when a customer is over their credit limit?",
+      "a": "The order is held. The sales rep sends it to accounts with one click; the accountant or an administrator approves it (the order is confirmed and the approval recorded) or declines it with a note. Customers with invoices more than 30 days overdue are held the same way."
+    },
+    {
+      "q": "Which eTIMS details appear on the invoice?",
+      "a": "Seller and buyer KRA PIN, the eTIMS tax type of each line (A exempt, B 16%, C zero-rated, D non-VAT, E 8%), taxable amount and tax per type, total tax, the control unit serial and invoice number, date and time, receipt number, internal data, signature and the QR code. In the demo the numbers are simulated, not issued by KRA."
+    },
+    {
+      "q": "Can I bring my customer and product lists from Excel?",
+      "a": "Yes. Save the sheet as CSV and import it. The import checks KRA PIN format, prices and VAT codes, shows each row before you commit, and skips names or SKUs already on file, so importing twice is safe."
     }
   ],
   "videoScript": {
@@ -299,8 +319,14 @@
     "checks-after-flows-390.png",
     "consolidated-1440.png",
     "consolidated-390.png",
+    "credit-approvals-1440.png",
+    "credit-approvals-390.png",
+    "credit-check-1440.png",
+    "credit-check-390.png",
     "crm-pipeline-1440.png",
     "crm-pipeline-390.png",
+    "csv-import-1440.png",
+    "csv-import-390.png",
     "dark-mode-1440.png",
     "expenses-1440.png",
     "expenses-390.png",
@@ -346,14 +372,20 @@
     "reconcile-mpesa-390.png",
     "record-history-1440.png",
     "record-history-390.png",
+    "sales-margins-1440.png",
+    "sales-margins-390.png",
     "sales-order-1440.png",
     "sales-order-390.png",
+    "tax-invoice-print-1440.png",
+    "tax-invoice-print-390.png",
     "trial-balance-1440.png",
     "trial-balance-390.png",
     "users-roles-1440.png",
     "users-roles-390.png",
     "vat-return-1440.png",
-    "vat-return-390.png"
+    "vat-return-390.png",
+    "whvat-certificate-1440.png",
+    "whvat-certificate-390.png"
   ],
   "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/erp/",
   "brandLine": "by Pentarch Systems"

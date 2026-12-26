@@ -122,12 +122,21 @@ export const LEAVE_TYPES = [
 
 // Simulated eTIMS signing (demo): control unit number, receipt number and verification URL
 export function etimsSign(inv, companyPin, counter) {
-  const cu = `KRACU0${String(300000000 + (companyPin || 'P051').length * 1000 + 47).slice(0, 9)}`;
-  const rcpt = `${String(counter).padStart(10, '0')}`;
-  const sig = Array.from(`${inv.name}|${inv.total}|${inv.invoiceDate}`).reduce((h, c) => ((h * 31 + c.charCodeAt(0)) >>> 0), 7).toString(36).toUpperCase().padStart(7, '0');
-  const url = `https://etims.kra.go.ke/common/link/etims/receipt/indexEtimsReceiptData?Data=${companyPin}00${rcpt}${sig}`;
-  return { cuNumber: cu, cuInvoiceNo: `${cu}/${counter}`, receiptNo: rcpt, signature: sig.match(/.{1,4}/g).join('-'), qrUrl: url, signedAt: new Date().toISOString(), demo: true };
+  // Mirrors the fields an eTIMS control unit returns (KRA VSCU specification v2.0, 3.3.6.1); values are simulated.
+  const sdcId = `KRACU0${String(100000000 + ((companyPin || 'P0').charCodeAt(4) || 5) * 1000003).slice(0, 9)}`;
+  const mrcNo = `WIS0${String(1000000 + ((companyPin || 'P0').charCodeAt(6) || 7) * 7919).slice(0, 7)}`;
+  const rcpt = String(counter);
+  const hash = Array.from(`${inv.name}|${inv.total}|${inv.invoiceDate}|${counter}`).reduce((h, c) => ((h * 31 + c.charCodeAt(0)) >>> 0), 7);
+  const mix = (n, k) => (Math.imul(n ^ k, 2654435761) >>> 0).toString(36).toUpperCase().padStart(7, '0');
+  const sig = (mix(hash, 1) + mix(hash, 2) + mix(hash, 3)).slice(0, 16); // CU receipt signatures are 16 characters
+  const internal = (mix(hash, 5) + mix(hash, 6) + mix(hash, 7) + mix(hash, 8)).slice(0, 26);
+  // The control unit stamps the moment it signs; backdated sample invoices are stamped on their own date.
+  const now = new Date(); const d0 = inv.invoiceDate || ''; const signedAt = d0 && d0 < now.toISOString().slice(0, 10) ? `${d0}T${now.toISOString().slice(11)}` : now.toISOString();
+  const url = `https://etims.kra.go.ke/common/link/etims/receipt/indexEtimsReceiptData?Data=${companyPin}00${sdcId.slice(-6)}${sig}`;
+  return { cuNumber: sdcId, cuSerial: sdcId, mrcNo, receiptNo: rcpt, totalReceiptNo: rcpt, cuInvoiceNo: `${sdcId}/${counter}`, signature: sig.match(/.{1,4}/g).join('-'), internalData: internal.match(/.{1,4}/g).join('-'), qrUrl: url, signedAt, demo: true, kind: inv.kind || 'invoice', originalCu: inv.originalCu || null };
 }
+export const ETIMS_TYPE = { VAT16: 'B', EX: 'A', ZR: 'C', NV: 'D', VAT8: 'E' };
+export const ETIMS_LABEL = { A: 'A-Exempt', B: 'B-16.00%', C: 'C-0%', D: 'D-Non-VAT', E: 'E-8%' };
 
 // Simulated M-Pesa transaction code (10 chars, like SLK4H7Q2XT)
 export function mpesaCode(r) {

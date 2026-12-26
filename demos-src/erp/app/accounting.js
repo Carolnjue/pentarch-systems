@@ -76,9 +76,10 @@ export function payDialog(inv) {
   return openModal((close) => html`<${PayForm} inv=${inv} sale=${sale} res=${res} whvat=${whvat} wht=${wht} defJ=${defJ} close=${close} p=${p} />`);
 }
 function PayForm({ inv, sale, res, whvat, wht, defJ, close, p }) {
-  const [v, setV] = useState({ journal: defJ, date: today(), wht: sale ? 0 : wht, whvat: sale ? whvat : 0, amount: r2(res - (sale ? whvat : wht)), method: 'bank', ref: '' });
-  const set = (k, x) => setV({ ...v, [k]: x });
-  const submit = () => tryAct(() => { op.registerPayment(S.store, { invoiceId: inv.id, journal: v.journal, date: v.date, amount: +v.amount, wht: +v.wht || 0, whvat: +v.whvat || 0, method: v.journal === 'MPESA' ? 'mpesa' : v.journal === 'PETTY' ? 'cash' : 'bank', ref: v.ref }); close(true); }, 'Payment registered');
+  const [v, setV] = useState({ journal: defJ, date: today(), wht: sale ? 0 : wht, whvat: sale ? whvat : 0, amount: r2(res - (sale ? whvat : wht)), method: 'bank', ref: '', certNo: '' });
+  // Changing what was withheld moves the cash received with it, so the invoice still settles in full.
+  const set = (k, x) => setV(k === 'whvat' || k === 'wht' ? { ...v, [k]: x, amount: Math.max(0, r2(res - (+(k === 'whvat' ? x : v.whvat) || 0) - (+(k === 'wht' ? x : v.wht) || 0))) } : { ...v, [k]: x });
+  const submit = () => tryAct(() => { op.registerPayment(S.store, { invoiceId: inv.id, journal: v.journal, date: v.date, amount: +v.amount, wht: +v.wht || 0, whvat: +v.whvat || 0, method: v.journal === 'MPESA' ? 'mpesa' : v.journal === 'PETTY' ? 'cash' : 'bank', ref: v.ref, certNo: v.certNo }); close(true); }, 'Payment registered');
   return html`<${ModalHead} title=${sale ? 'Register customer payment' : 'Pay supplier bill'} sub=${`${inv.name} · ${pName(inv.partnerId)} · ${cur(inv.currency, res)} open`} close=${close} />
     <div class="modal-body"><div class="grid-form">
       <${Field} label="Paid into / from"><${Select} value=${v.journal} onChange=${(x) => set('journal', x)} options=${journalOptions()} /><//>
@@ -86,8 +87,9 @@ function PayForm({ inv, sale, res, whvat, wht, defJ, close, p }) {
       <${Field} label=${`Cash amount (${inv.currency})`}><${Input} type="number" value=${v.amount} onInput=${(x) => set('amount', x)} /><//>
       <${Field} label=${v.journal === 'MPESA' ? 'M-Pesa transaction code' : 'Reference'}><${Input} value=${v.ref} onInput=${(x) => set('ref', x.toUpperCase())} ph=${v.journal === 'MPESA' ? 'e.g. TLK4H7Q2XT' : 'EFT / cheque no.'} /><//>
       ${sale ? html`<${Field} label="VAT withheld by customer (2%)" hint=${p.withholdingAgent ? 'This customer is a withholding VAT agent. Claim it on your VAT return with the certificate.' : 'Only if the customer is an appointed agent'}><${Input} type="number" value=${v.whvat} onInput=${(x) => set('whvat', x)} /><//>
-        <${Field} label="Income tax withheld by customer" hint="For professional or contractual fees paid by an agent"><${Input} type="number" value=${v.wht} onInput=${(x) => set('wht', x)} /><//>`
-      : html`<${Field} label="Withholding income tax deducted" hint=${wht ? `${WHT_RATES.find((w) => w.code === p.whtCode)?.name}: remit to KRA by the 20th` : 'Not applicable to this vendor'}><${Input} type="number" value=${v.wht} onInput=${(x) => set('wht', x)} /><//>`}
+        <${Field} label="Income tax withheld by customer" hint="For professional or contractual fees paid by an agent"><${Input} type="number" value=${v.wht} onInput=${(x) => set('wht', x)} /><//>
+        ${(+v.whvat || +v.wht) > 0 && html`<${Field} label="Withholding certificate number" hint="From the customer's iTax certificate; needed to claim the credit"><${Input} value=${v.certNo} onInput=${(x) => set('certNo', x.toUpperCase())} ph="e.g. KRAWHT0012345678" /><//>`}`
+      : html`<${Field} label="Withholding income tax deducted" hint=${wht ? `${WHT_RATES.find((w) => w.code === p.whtCode)?.name} (${WHT_RATES.find((w) => w.code === p.whtCode)?.rate * 100}% of the amount before VAT): remit to KRA by the 20th of next month and give the vendor the certificate` : 'Not applicable to this vendor'}><${Input} type="number" value=${v.wht} onInput=${(x) => set('wht', x)} /><//>`}
     </div><p class="small muted" style="margin-top:10px">Settles ${cur(inv.currency, r2((+v.amount || 0) + (+v.wht || 0) + (+v.whvat || 0)))} of ${cur(inv.currency, res)}. ${inv.currency !== 'KES' ? `Booked at ${op.rateOn(S.store, inv.currency, v.date)} KES per ${inv.currency}; any difference posts to exchange gains or losses.` : ''}</p></div>
     <div class="modal-foot"><button class="btn ghost" onClick=${() => close()}>Cancel</button><button class="btn primary" onClick=${submit}>Register payment</button></div>`;
 }
@@ -144,8 +146,8 @@ export function InvoiceForm({ id, screen }) {
       ${rec && rec.state === 'posted' && res > 0.004 && html`<button class="btn primary" onClick=${() => payDialog(rec)}><${Icon} n="i-banknote" /> Register payment</button>${sale && rec.currency === 'KES' && html`<button class="btn" onClick=${() => stkPush(rec)}><${Icon} n="i-smartphone" /> M-Pesa request</button>`}`}
       ${rec && rec.state === 'posted' && !doc.type.endsWith('refund') && html`<button class="btn" onClick=${refund}>Credit note</button>`}
       ${rec && rec.state !== 'draft' && sale && html`<button class="btn" onClick=${() => toast(`Invoice ${rec.name} emailed to ${p?.email || 'the customer'} with PDF attached (demo)`)}><${Icon} n="i-mail" /> Send</button>`}
-      ${rec && html`<button class="btn" onClick=${() => printSalesDoc(rec, rec.type)}><${Icon} n="i-printer" /> Print</button>`}
-      ${rec && draft && html`<button class="btn ghost" onClick=${() => { op.cancelDraftInvoice(st, rec.id); toast('Draft cancelled'); }}>Cancel</button>`}`}>
+      ${rec && html`<button class="btn" onClick=${() => printSalesDoc(rec, rec.type)}><${Icon} n="i-printer" /> Print</button><button class="btn ghost" onClick=${() => tryAct(() => { const n = op.createInvoice(st, { type: rec.type.replace('_refund', ''), partnerId: rec.partnerId, date: today(), currency: rec.currency, lines: rec.lines.map((l) => ({ ...l, soLine: null, poLine: null })), supplierRef: '', notes: rec.notes }); go(`accounting/${isBill ? 'bills' : 'invoices'}/${n.id}`); }, 'Duplicated as a new draft')}><${Icon} n="i-copy" /> Duplicate</button>`}
+      ${rec && draft && html`<button class="btn ghost" onClick=${() => tryAct(() => op.cancelDraftInvoice(st, rec.id), 'Draft cancelled')}>Cancel</button>`}`}>
     <div class="row"><${StatusBar} steps=${[{ k: 'draft', label: 'Draft' }, { k: 'posted', label: 'Posted' }]} current=${doc.state} />${rec && rec.state === 'posted' && invBadge(rec)}${doc.state === 'cancelled' && html`<${Badge} tone="red">Cancelled<//>`}
       <span class="grow"></span>${rec && rec.moveId && html`<a class="smart" href=${`#/accounting/entries/${rec.moveId}`}><${Icon} n="i-book-open" /><span>Journal entry</span></a>`}${rec?.saleOrderId && html`<a class="smart" href=${`#/sales/orders/${rec.saleOrderId}`}><${Icon} n="i-file-signature" /><span>Order</span></a>`}${rec?.purchaseOrderId && html`<a class="smart" href=${`#/purchase/orders/${rec.purchaseOrderId}`}><${Icon} n="i-shopping-cart" /><span>Order</span></a>`}</div><//>
   <div class="panel"><div class="panel-b"><div class="grid-form" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
