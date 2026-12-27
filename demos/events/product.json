@@ -1,0 +1,188 @@
+{
+ "slug": "events",
+ "name": "Pentarch Events & Tickets",
+ "category": "Event ticketing",
+ "format": "Web system (browser, phone-first)",
+ "tagline": "Sell tickets by M-Pesa, run the gate, and see what you are owed.",
+ "summary": "Pentarch Events & Tickets is ticketing for Kenyan promoters, venues, alumni groups and race organisers. Buyers pick tickets on a public event page and pay with an M-Pesa prompt; QR e-tickets arrive by SMS and email. At the gate, staff scan on their own phones, online or from a saved offline list, and every code works once: a second scan says when, at which gate and on which phone it was used. The organiser sees a live statement per event with sales, refunds, M-Pesa and SMS charges, a refund reserve held until the event has happened, the county levy to set aside, payouts made and the balance still owed.",
+ "targetBuyers": [
+  "Concert and festival promoters",
+  "Venues and gardens that host ticketed nights",
+  "Alumni associations, churches and clubs running galas and fundraisers",
+  "Race and sports event organisers",
+  "Conference and workshop organisers"
+ ],
+ "featureGroups": [
+  {
+   "name": "Tickets and offers",
+   "features": [
+    "Ticket types with their own quantity, sales dates and per-order limit",
+    "Early bird by date or by quantity, then the next release opens by itself",
+    "Group discount from a set number of tickets",
+    "Couple, group of four and table bundles that issue one QR per person",
+    "Promo codes and promoter codes, with commission worked on sales excluding VAT and booking fees",
+    "Venue capacity checked on every sale, complimentary tickets included",
+    "A limit on tickets per phone number to stop bulk buying for resale"
+   ]
+  },
+  {
+   "name": "Checkout",
+   "features": [
+    "Public event page that works on any phone, no account needed",
+    "M-Pesa prompt to the buyer's phone; cancelled, timed-out and wrong-PIN payments create no order",
+    "Full cost, booking fee and VAT shown before paying",
+    "Refund terms shown on the page",
+    "Optional, unticked box for event news by SMS",
+    "Find my tickets by order number or M-Pesa code and the paying phone"
+   ]
+  },
+  {
+   "name": "Gate",
+   "features": [
+    "Scan by phone camera or type the code",
+    "Admit, already used, wrong gate, refunded or not a ticket — with the first scan's time, gate and phone",
+    "Offline list per gate and sync that reports any ticket let in twice",
+    "Search by name, order or phone ending, and admit a whole order",
+    "Sell at the door by M-Pesa prompt only, with the buyer admitted at once",
+    "Gate note such as 'check student ID' on a green scan",
+    "Gate plan: phones needed per gate, and an incident log"
+   ]
+  },
+  {
+   "name": "After the sale",
+   "features": [
+    "Transfer a ticket: new code to the new holder, old code stops working",
+    "Postpone an event: tickets stay valid, every buyer gets an SMS and a refund window",
+    "Bulk refund of one ticket type or the whole event, with scanned tickets left out",
+    "Guest list with a complimentary allowance and a reason for every free entry",
+    "Event-day SMS with doors time and the right gate"
+   ]
+  },
+  {
+   "name": "Money and reports",
+   "features": [
+    "Statement per event: sales, refunds, M-Pesa and SMS charges, net, paid out and balance",
+    "Refund reserve held back from advance payouts until the event has happened",
+    "County entertainment levy shown as an amount to set aside",
+    "Final settlement due date with an overdue flag",
+    "Payout requests approved by the owner",
+    "Excel, CSV and print; attendee CSV and printed door list"
+   ]
+  }
+ ],
+ "emulates": {
+  "company": "Ticketsasa, Mookh, Mtickets and LipaTix in Kenya; Eventbrite, Ticket Tailor and Ticket Fairy abroad",
+  "simplified": [
+   "One organiser account per system, not a marketplace",
+   "Single entry per ticket; multi-day passes and re-entry are not in this demo",
+   "M-Pesa only at checkout in the demo; card and Airtel Money are for a live set-up"
+  ],
+  "addedForKenya": [
+   "M-Pesa prompt with real result handling and whole-shilling amounts",
+   "Refund reserve and settlement date, because organisers have been left waiting for ticket money",
+   "Per-phone limits and first-scan details against resold duplicate tickets",
+   "County levy and permit checklist with the amounts organisers ask about",
+   "Marketing SMS only to buyers who opted in, with a STOP line and 8 am to 6 pm sending"
+  ],
+  "improved": [
+   "The organiser sees the statement at any time, not after the event",
+   "Offline gates report double admissions on sync instead of hiding them",
+   "Postponement keeps tickets valid and offers refunds without a support queue"
+  ]
+ },
+ "faqs": [
+  {
+   "q": "Who holds the ticket money?",
+   "a": "In a live set-up payments go to the organiser's own paybill or till, or to a collection account with payouts on a set date. The demo shows the statement and the payout approvals either way."
+  },
+  {
+   "q": "What happens if the network fails at the gate?",
+   "a": "Each gate phone saves its own ticket list before doors open and keeps scanning offline. When it reconnects it syncs, and any ticket let in at two gates is listed for the help desk."
+  },
+  {
+   "q": "Can buyers resell or pass on tickets?",
+   "a": "They can transfer a ticket to a named person once. The new holder gets a new code and the old one stops working, so a screenshot of the old code is refused."
+  },
+  {
+   "q": "Do buyers get marketing messages?",
+   "a": "Only if they tick the box at checkout. Ticket messages are sent to everyone; announcements go only to those who opted in, and a STOP reply removes them."
+  },
+  {
+   "q": "Does the system deal with permits?",
+   "a": "No. It keeps a checklist and shows the county levy as an amount to set aside. Permits, licences and police notification stay with the organiser."
+  },
+  {
+   "q": "Is the M-Pesa in the demo real?",
+   "a": "No. Payments, refunds, SMS and email are simulated and labelled as demo. A live system connects to Safaricom Daraja and a bulk SMS provider."
+  }
+ ],
+ "videoScript": {
+  "duration": "75 seconds",
+  "shots": [
+   {
+    "t": "0–8 s",
+    "screen": "Overview",
+    "action": "Sales this month and the three events with seats sold.",
+    "voice": "Pentarch Events & Tickets sells your tickets and runs your gate."
+   },
+   {
+    "t": "8–22 s",
+    "screen": "Public event page",
+    "action": "Pick five regular tickets; the group discount and promo code apply; pay with the M-Pesa prompt.",
+    "voice": "Buyers pay by M-Pesa on their phone. Tickets arrive by SMS."
+   },
+   {
+    "t": "22–36 s",
+    "screen": "Gate scanner",
+    "action": "Scan a ticket: Admit. Scan it again: Already used, with the time, gate and phone.",
+    "voice": "Every code works once. A resold copy is caught at the gate."
+   },
+   {
+    "t": "36–48 s",
+    "screen": "Gate scanner, offline",
+    "action": "Go offline, keep scanning, then sync and see the double-admission report.",
+    "voice": "No network? Keep scanning. The sync shows anything let in twice."
+   },
+   {
+    "t": "48–62 s",
+    "screen": "Event — Postpone",
+    "action": "Move the date; every buyer gets an SMS; the public page shows the new date.",
+    "voice": "Change of plan? Tickets stay valid and buyers can ask for a refund."
+   },
+   {
+    "t": "62–75 s",
+    "screen": "Payouts",
+    "action": "Statement with charges, refund reserve, county levy and balance; request a payout.",
+    "voice": "See what you are owed, any time. Pentarch Events & Tickets, by Pentarch Systems."
+   }
+  ]
+ },
+ "screenshots": [
+  "announcements-1366.png",
+  "announcements-1440.png",
+  "announcements-390.png",
+  "checkin-1366.png",
+  "checkin-1440.png",
+  "checkin-390.png",
+  "event-1366.png",
+  "event-1440.png",
+  "event-390.png",
+  "gate-1366.png",
+  "gate-1440.png",
+  "gate-390.png",
+  "gate-duplicate-1366.png",
+  "gate-duplicate-1440.png",
+  "gate-duplicate-390.png",
+  "overview-1366.png",
+  "overview-1440.png",
+  "overview-390.png",
+  "payouts-1366.png",
+  "payouts-1440.png",
+  "payouts-390.png",
+  "public-page-1366.png",
+  "public-page-1440.png",
+  "public-page-390.png"
+ ],
+ "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/events/",
+ "brandLine": "by Pentarch Systems"
+}

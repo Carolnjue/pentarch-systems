@@ -1,0 +1,178 @@
+{
+ "slug": "giving",
+ "name": "Pentarch Church & NGO",
+ "category": "Church and NGO finance",
+ "format": "Web system (browser, phone-first)",
+ "tagline": "Paybill giving matched, funds kept apart, reports the board can trust.",
+ "summary": "Pentarch Church & NGO is for treasurers and finance officers of churches and community organisations. Paybill payments are matched to the giver and the fund by member number, fund code or name, and only the odd ones wait for the treasurer. Sunday cash is counted and signed by two people and committed by a third. Every payment needs a voucher with the right approvals, quotations and withholding tax. Funds stay apart as general, designated or donor-restricted; grants show budget against actual with explanations for the donor; and members get SMS receipts and annual statements.",
+ "targetBuyers": [
+  "Churches and parishes with paybill giving",
+  "Mosques, fellowships and faith-based organisations",
+  "Community-based organisations and NGOs with donor grants",
+  "Welfare groups and foundations"
+ ],
+ "featureGroups": [
+  {
+   "name": "Paybill giving",
+   "features": [
+    "Matching by member number, fund code, family code or a name typed as the reference",
+    "Close misspellings corrected and shown; blank references go to the offering",
+    "Masked phone numbers matched on the last digits and the M-Pesa name",
+    "Several paybills, each with its own default fund",
+    "Double payments flagged and refunded with a reason; repeated M-Pesa notifications ignored",
+    "Money sent in error reversed with two approvals, never added to a fund",
+    "SMS receipt with the giver's year-to-date total"
+   ]
+  },
+  {
+   "name": "Cash, people and pledges",
+   "features": [
+    "Sunday cash count by denomination, signed by two counters and committed by someone else",
+    "Members, families and groups; duplicate person warning",
+    "Pledge campaigns with household pledges, progress and reminders",
+    "Gifts in kind recorded at stated value, outside cash balances",
+    "Attendance and headcounts, SMS announcements only to members who agreed"
+   ]
+  },
+  {
+   "name": "Payments and controls",
+   "features": [
+    "Payment vouchers: the requester cannot approve, two approvals above a limit, no approving a payment to yourself",
+    "Cash payments capped; funds cannot go below zero",
+    "Three quotations above a threshold, or a written sole-source reason",
+    "Withholding tax on professional and contractual payments, with the due date",
+    "Receipt attached check before the audit"
+   ]
+  },
+  {
+   "name": "Grants (NGO)",
+   "features": [
+    "Budget against actual by line, in the donor's currency at the agreed rate",
+    "Lines over the donor's threshold flagged for an explanation",
+    "Reallocation limit per donor, including donors who approve every change",
+    "Tranches, reports due and donor reports in Excel and print"
+   ]
+  },
+  {
+   "name": "Reports and statements",
+   "features": [
+    "Monthly fund movements with opening, income, payments and closing",
+    "Remittance to head office worked out from the agreed funds",
+    "Annual budget against year to date, flagged when more than 10% off",
+    "Sources and uses of funds for the annual report",
+    "Annual giving statements with pledge progress; a warning while a cash batch is not committed"
+   ]
+  }
+ ],
+ "emulates": {
+  "company": "Planning Center Giving, ChurchSuite, Breeze and ChurchTrac abroad; ChurchMate, Pinch and bank church apps in Kenya; donor-grant tracking as in NGO finance manuals",
+  "simplified": [
+   "One congregation or organisation per system, without branches",
+   "No payroll: salaries come in as one voucher",
+   "No online card giving in the demo"
+  ],
+  "addedForKenya": [
+   "Paybill matching built for how members actually type references, including Kiswahili fund names",
+   "Daraja's masked numbers handled with the M-Pesa name",
+   "Withholding tax, quotations and approvals that auditors ask for",
+   "Designated and donor-restricted funds kept apart",
+   "Reports for the denomination's head office and for the annual report"
+  ],
+  "improved": [
+   "Most paybill payments post themselves; the treasurer only sees the exceptions",
+   "Cash counting needs two people by design",
+   "Grant variances are explained as they happen, not at report time"
+  ]
+ },
+ "faqs": [
+  {
+   "q": "Do members need to change how they pay?",
+   "a": "No. They keep paying to the paybill. Printing the account rules in the bulletin helps more payments match on their own."
+  },
+  {
+   "q": "What about payments with a wrong or blank reference?",
+   "a": "Blank references go to the offering. Anything unclear waits in the paybill inbox with suggestions, and the treasurer allocates or splits it."
+  },
+  {
+   "q": "Can the pastor approve payments without seeing everything?",
+   "a": "Yes. The approver sees vouchers, grants and reports and can approve reversals, but does not allocate giving or change settings."
+  },
+  {
+   "q": "Does a giving statement mean the gift is tax-deductible?",
+   "a": "No. Statements show the organisation's KRA PIN and any exemption certificate it holds. Whether a gift is deductible depends on the giver and on that certificate."
+  },
+  {
+   "q": "Is the M-Pesa and SMS real in the demo?",
+   "a": "No. Paybill payments, prompts, refunds and SMS are simulated and labelled as demo. A live system connects to Safaricom Daraja and an SMS provider."
+  }
+ ],
+ "videoScript": {
+  "duration": "75 seconds",
+  "shots": [
+   {
+    "t": "0–8 s",
+    "screen": "Overview",
+    "action": "This month's giving by fund and the items needing attention.",
+    "voice": "Pentarch Church & NGO keeps the treasurer's books straight."
+   },
+   {
+    "t": "8–24 s",
+    "screen": "Paybill inbox",
+    "action": "Match new payments: member numbers, a misspelt fund code, a name typed as the reference; one double payment refunded.",
+    "voice": "Paybill payments match themselves. Only the odd ones wait for you."
+   },
+   {
+    "t": "24–36 s",
+    "screen": "Sunday cash",
+    "action": "Two counters sign the count; the treasurer commits it.",
+    "voice": "Cash is counted by two people and committed by a third."
+   },
+   {
+    "t": "36–50 s",
+    "screen": "Vouchers",
+    "action": "A voucher with two approvals, three quotations and 5% withholding tax is paid.",
+    "voice": "Every payment has a voucher, the right approvals and the tax."
+   },
+   {
+    "t": "50–62 s",
+    "screen": "Grant",
+    "action": "Budget against actual with a flagged line and its explanation.",
+    "voice": "Donor money stays in its own fund, line by line."
+   },
+   {
+    "t": "62–75 s",
+    "screen": "Treasurer reports",
+    "action": "Fund movements, budget to date and sources and uses; export to Excel.",
+    "voice": "Reports the council and the donors can trust. Pentarch Church & NGO, by Pentarch Systems."
+   }
+  ]
+ },
+ "screenshots": [
+  "member-giving-1366.png",
+  "member-giving-1440.png",
+  "member-giving-390.png",
+  "ngo-grant-1366.png",
+  "ngo-grant-1440.png",
+  "ngo-grant-390.png",
+  "overview-1366.png",
+  "overview-1440.png",
+  "overview-390.png",
+  "paybill-inbox-1366.png",
+  "paybill-inbox-1440.png",
+  "paybill-inbox-390.png",
+  "pledges-1366.png",
+  "pledges-1440.png",
+  "pledges-390.png",
+  "reports-1366.png",
+  "reports-1440.png",
+  "reports-390.png",
+  "sunday-cash-1366.png",
+  "sunday-cash-1440.png",
+  "sunday-cash-390.png",
+  "vouchers-1366.png",
+  "vouchers-1440.png",
+  "vouchers-390.png"
+ ],
+ "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/giving/",
+ "brandLine": "by Pentarch Systems"
+}

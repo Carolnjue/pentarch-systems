@@ -1,0 +1,177 @@
+{
+ "slug": "bookings",
+ "name": "Pentarch Bookings",
+ "category": "Appointment booking",
+ "format": "Web system (browser, phone-first)",
+ "tagline": "Online booking with M-Pesa deposits, reminders and fewer no-shows.",
+ "summary": "Pentarch Bookings lets clients book a salon chair, a clinic visit, a consultant's hour, a garage bay or a lesson from a link on WhatsApp or Instagram. They pick the service, the person or anyone available, and a time that really is free, then pay a deposit with an M-Pesa prompt. Reminders go by SMS and WhatsApp, clients confirm by reply, and the desk sees who has not. Cancellation, reschedule and no-show rules are set by the business and applied the same way every time. The same system is shown set up for five kinds of business.",
+ "targetBuyers": [
+  "Hair, beauty and nail salons and barbers",
+  "Clinics, dentists and physiotherapists",
+  "Accountants, lawyers and consultants",
+  "Garages and car-care centres",
+  "Tutors and music and language studios"
+ ],
+ "featureGroups": [
+  {
+   "name": "Booking page",
+   "features": [
+    "Service, person or anyone available, day, time, details — on any phone, no account",
+    "Only times that fit working hours, breaks, time off, clean-up time and shared rooms or bays",
+    "Service variants such as braid length that set both the time and the price",
+    "Closed days with Kenya's public holidays; Eid dates marked to confirm",
+    "One upcoming online booking per phone number for each service",
+    "Privacy notice on the page"
+   ]
+  },
+  {
+   "name": "Deposits and payments",
+   "features": [
+    "Deposit as a percentage or a fixed amount, paid by M-Pesa prompt",
+    "Unpaid online bookings held for a set time, then released",
+    "Full prepayment after repeated no-shows; online booking closed after more",
+    "Clinics: SHA and insurer patients book without a deposit; deposits always refunded if the service is not given",
+    "Balance at the end by M-Pesa prompt, cash, till code or card, with an SMS receipt",
+    "eTIMS references on receipts when the business is VAT-registered (demo)"
+   ]
+  },
+  {
+   "name": "Day to day",
+   "features": [
+    "Day calendar by staff, week view and a phone agenda",
+    "Desk bookings, walk-ins, check-in, complete and no-show",
+    "Weekly series for lessons and therapy, with 'cancel this and later weeks'",
+    "Waitlist offers when a slot opens; the first to claim gets it",
+    "Garage check-in with make, model, mileage and notes, and status SMS to the owner",
+    "Per-person service length and a daily cap per staff member"
+   ]
+  },
+  {
+   "name": "Reminders and records",
+   "features": [
+    "Reminders the day before by SMS and two hours before by WhatsApp",
+    "Client confirmation by reply, and a list of who has not confirmed",
+    "Clinic messages that never name the reason for the visit",
+    "Client history, no-show count and notes",
+    "A copy of a client's data on request, and removal of their details"
+   ]
+  },
+  {
+   "name": "Reports",
+   "features": [
+    "Bookings, revenue, no-show rate, deposits kept and refunded",
+    "Time booked against working hours per person",
+    "No-shows by weekday",
+    "CSV export"
+   ]
+  }
+ ],
+ "emulates": {
+  "company": "Fresha, Booksy, SimplyBook.me, Square Appointments, Calendly and Cal.com abroad; Appointments.ke, Mauzify, Miali, DMly and Urembo in Kenya",
+  "simplified": [
+   "No marketplace or client discovery: the booking page belongs to the business",
+   "No point-of-sale, stock or commission module",
+   "No two-way calendar sync in the demo"
+  ],
+  "addedForKenya": [
+   "M-Pesa deposit prompt that confirms the booking by itself",
+   "Kenya public holidays, including the 2027 election day",
+   "Clinic rules: SHA patients without deposits, refundable fees and discreet reminders",
+   "Garage check-in notes against disputes about damage and extra work",
+   "Till or Pochi codes checked against the statement before a booking counts as paid"
+  ],
+  "improved": [
+   "Shared bays and rooms counted at the busiest moment, so two cars never get one bay",
+   "The same rules for every client, shown before they book",
+   "Repeat no-shows handled by the system instead of awkward calls"
+  ]
+ },
+ "faqs": [
+  {
+   "q": "Can clients book without installing an app?",
+   "a": "Yes. The booking page is a link the business shares on WhatsApp, Instagram or Google. It opens in any phone browser."
+  },
+  {
+   "q": "What if a client cancels late or does not come?",
+   "a": "The business sets the rules: free cancellation up to a number of hours, then the deposit is kept. Clinics are set up to refund deposits whenever the service is not given."
+  },
+  {
+   "q": "Do SHA patients pay a deposit?",
+   "a": "No. They choose SHA when booking and bring their ID; eligibility is confirmed at reception. The system does not check SHA cover."
+  },
+  {
+   "q": "Can a stylist see only their own diary?",
+   "a": "Yes. Staff see their own calendar and can check clients in and complete their own appointments."
+  },
+  {
+   "q": "Are the M-Pesa prompts and SMS real in the demo?",
+   "a": "No. They are simulated and labelled as demo. A live system connects to Safaricom Daraja, an SMS provider and the WhatsApp Business platform."
+  }
+ ],
+ "videoScript": {
+  "duration": "70 seconds",
+  "shots": [
+   {
+    "t": "0–8 s",
+    "screen": "Today",
+    "action": "Today's bookings, deposits held and the list of clients who have not confirmed.",
+    "voice": "Pentarch Bookings fills your diary and cuts no-shows."
+   },
+   {
+    "t": "8–24 s",
+    "screen": "Booking page",
+    "action": "Choose waist-length knotless braids, anyone available, a free six-hour slot; pay the deposit by M-Pesa.",
+    "voice": "Clients book from a link and pay a deposit by M-Pesa."
+   },
+   {
+    "t": "24–36 s",
+    "screen": "Calendar",
+    "action": "The booking appears in the stylist's column; switch to week view.",
+    "voice": "Times come straight from working hours, breaks and time off."
+   },
+   {
+    "t": "36–48 s",
+    "screen": "Booking drawer",
+    "action": "Client replies 1 to the reminder; the booking turns confirmed.",
+    "voice": "Reminders go out on their own, and clients confirm by reply."
+   },
+   {
+    "t": "48–60 s",
+    "screen": "Cancellation and waitlist",
+    "action": "Cancel a booking; the slot is offered to the waitlist and claimed.",
+    "voice": "A cancelled slot goes to the waitlist, first come, first served."
+   },
+   {
+    "t": "60–70 s",
+    "screen": "Settings — sample business",
+    "action": "Switch to the clinic and the garage samples.",
+    "voice": "Salons, clinics, garages, consultants and tutors. Pentarch Bookings, by Pentarch Systems."
+   }
+  ]
+ },
+ "screenshots": [
+  "booking-1366.png",
+  "booking-1440.png",
+  "booking-390.png",
+  "booking-page-1366.png",
+  "booking-page-1440.png",
+  "booking-page-390.png",
+  "calendar-1366.png",
+  "calendar-1440.png",
+  "calendar-390.png",
+  "pick-time-1366.png",
+  "pick-time-1440.png",
+  "pick-time-390.png",
+  "reports-1366.png",
+  "reports-1440.png",
+  "reports-390.png",
+  "settings-1366.png",
+  "settings-1440.png",
+  "settings-390.png",
+  "today-1366.png",
+  "today-1440.png",
+  "today-390.png"
+ ],
+ "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/bookings/",
+ "brandLine": "by Pentarch Systems"
+}
