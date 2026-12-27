@@ -1,0 +1,285 @@
+{
+  "slug": "payroll",
+  "name": "Pentarch Payroll & HR",
+  "category": "Payroll and HR",
+  "format": "Web app; runs in the browser, works offline",
+  "tagline": "Kenyan payroll that is right, approved and paid on time.",
+  "summary": "Pentarch Payroll & HR runs payroll for Kenyan employers with 5 to 300 staff. It works out PAYE, SHIF, NSSF Tier I and II, the Affordable Housing Levy and NITA from the rules in force for each month, pro-rates joiners and leavers, and brings in overtime and absences from clock-in records and sick or unpaid days from approved leave. The payroll officer prepares and submits each run; a director approves it. It then produces payslips, the bank file and the M-Pesa bulk payment file, P10 and the SHIF and NSSF schedules, tracks every remittance to its due date, and builds P9 cards at year end. Employees see their own payslips, P9, leave and whether their deductions were paid over.",
+  "targetBuyers": [
+    "Hotels, lodges, schools, clinics and farms with 5 to 300 staff",
+    "SMEs that run payroll in Excel and want approvals, payment files and returns",
+    "Employers who pay some staff by M-Pesa and others by bank",
+    "NGOs and companies that need an audit trail of who prepared and who approved pay",
+    "Accountants who run payroll for small clients"
+  ],
+  "featureGroups": [
+    {
+      "name": "Statutory engine",
+      "features": [
+        "PAYE on the 2026 bands with KES 2,400 personal relief and insurance relief",
+        "SHIF at 2.75% with the KES 300 minimum, deducted before PAYE",
+        "NSSF Tier I and II on Year 4 limits from February 2026, Year 3 for January",
+        "Affordable Housing Levy 1.5% from employee and employer; NITA KES 50 a head",
+        "Pension, mortgage interest and post-retirement medical fund deductions within their caps",
+        "Rule versions by effective month, with a what-if for the proposed PAYE relief bill (not law)",
+        "Disability exemption: first KES 150,000 of taxable pay with a valid certificate; reminders from 90 days before expiry",
+        "Secondary employment taxed at a flat 30% (or 35%) with no reliefs",
+        "Non-residents without personal relief",
+        "SHIF and Housing Levy on basic and regular allowances, with a company setting to count all cash pay",
+        "Meals over KES 5,000 taxed on the excess; other non-cash benefits taxed in full over 5,000",
+        "Night workers on a 60-hour week before overtime",
+        "Housing Levy due on the ninth working day",
+        "Minimum wage grades for hotel roles from the 2026 order (LN 95 of 2026)"
+      ]
+    },
+    {
+      "name": "Pay runs",
+      "features": [
+        "Draft, submitted, approved and paid, with the preparer barred from approving",
+        "Checks before submitting: KRA PIN, national ID, one-third rule, minimum wage and housing allowance, M-Pesa limit, bank details",
+        "Changes on last month flagged for review",
+        "One-off bonuses and deductions on any line",
+        "Payroll register to Excel with live formulas; payslips for everyone in one print",
+        "Casual workers on a daily rate from clock records, with the one-month warning",
+        "Service charge shared by points after 10% for administration",
+        "Final dues for leavers: leave not taken, notice in lieu and severance (to Sheet C)",
+        "Union dues and agency fees by the union's rule",
+        "Flags for payment details changed since the last run and for changes after the cut-off",
+        "Loan repayments over half of remaining pay flagged",
+        "Loan repayments over half of the pay left stop the run (Employment Act s.19(1)(h))",
+        "Notice pay on basic and regular allowances"
+      ]
+    },
+    {
+      "name": "Payments",
+      "features": [
+        "Bank bulk file with bank, branch and account",
+        "M-Pesa B2C bulk file and simulated sending, with failures shown per person",
+        "Retry after correcting a number, or switch the person to bank",
+        "Run marked paid only when every line is paid",
+        "Bank file with sort code, payment type (internal, EFT or PesaLink, RTGS from KES 1m) and purpose SALA",
+        "Safaricom M-PESA bulk template (number, ID type and number, amount, purpose, name), up to KES 250,000 a payment",
+        "Kopo Kopo send-to-bank file with each bank's paybill",
+        "Simulated emailing of payslips",
+        "Bank codes and SWIFT BICs for the main banks, checked against the Central Bank's RTGS list (Absa and NCBA keep the Barclays and CBA codes); BIC column in the bank file"
+      ]
+    },
+    {
+      "name": "Returns and remittances",
+      "features": [
+        "P10 in the columns of KRA's PAYE return",
+        "SHIF schedule by national ID, NSSF schedule by tier, Housing Levy and NITA, student loans",
+        "Remittances due on the 9th (15th for HELB) with references and penalty estimates when late",
+        "P9A cards for every employee, printable and in Excel",
+        "Casual muster roll outside Sheet B, disability exemption schedule, Sheet C lump sums, union and check-off schedules",
+        "Payment channel for each authority: PRN on iTax, NSSF UPN, SHA reference",
+        "NSSF Tier II contracted out to a named scheme",
+        "P10 recorded as filed with the iTax acknowledgement; at year end the P9 cards are checked month by month against what was filed, and any difference is listed",
+        "SHIF penalty at 2% for each month late; due on the banking day before a weekend or holiday 9th; warning that SHA blocks returns with unpaid months from 9 January 2027"
+      ]
+    },
+    {
+      "name": "Leave and attendance",
+      "features": [
+        "Annual leave accruing at 1.75 days a month with carry-over, sick leave at full then half pay, maternity, paternity, pre-adoptive, compassionate and unpaid",
+        "Working days counted without Sundays and public holidays",
+        "Requests approved by the line manager or HR; balances checked before booking",
+        "Clock-in CSV import: overtime over 52 hours a week at 1.5×, Sundays and holidays at 2×, absences at the daily rate"
+      ]
+    },
+    {
+      "name": "People and self-service",
+      "features": [
+        "Employee records with contracts, allowances, deductions and statutory numbers",
+        "Departments with headcount, line managers and monthly employer cost",
+        "Staff loans and salary advances recovered each month until cleared",
+        "Employee self-service: payslips, P9, leave requests and the status of deductions paid over",
+        "Roles: director, HR and payroll officer, line manager, employee",
+        "Employees declare reliefs with the document reference; HR applies or rejects",
+        "Download my data",
+        "Disability headcount against the 5% quota for employers with 20 or more staff",
+        "Carried-over leave tracked by the year it was earned: the company date is a reminder, the 18-month limit in s.28(4) is flagged, and an employer approval is recorded; nothing is removed automatically"
+      ]
+    }
+  ],
+  "emulates": {
+    "company": "Workpay, SeamlessHR, FaidiHR, Sage Payroll, Odoo Payroll (Kenya), Wingubox and Gusto's run-and-approve flow",
+    "simplified": [
+      "One page per pay run: checks, totals, payments and payslips together",
+      "Plain warnings that say what to fix and where",
+      "Payment files ready for bank bulk upload and M-Pesa bulk payments"
+    ],
+    "addedForKenya": [
+      "SHIF, NSSF tiers, Housing Levy and NITA from the 2026 rules, with dates of change",
+      "Minimum wages from the 2026 wage order and the 15% housing allowance check",
+      "Leave under the Employment Act and overtime under the Regulation of Wages (General) Order",
+      "P10 and P9A in KRA's column order",
+      "Disability exemption on the first KES 150,000 with the certificate tracked to expiry",
+      "Casuals paid by the day with no PAYE under a month and the s.37 conversion warning",
+      "Secondary employment at a flat rate with no reliefs",
+      "Safaricom M-PESA bulk template and bank files with sort codes and the payment rail"
+    ],
+    "improved": [
+      "Remittance tracker that employees can see, so deductions are never left unpaid unnoticed",
+      "Maker and checker on every run",
+      "Proposed tax changes shown side by side without being applied",
+      "Reliefs applied only with a document, and an employee's declared relief blocks the run until HR decides",
+      "Net pay reconciled to the bank and M-Pesa files on every paid run"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Are the statutory rates current?",
+      "a": "They were checked in December 2026 against KRA's PAYE brochure and simplified return guide and the NSSF Year 4 notice. Rates are versioned by month, so a change is added once and applies from its start date."
+    },
+    {
+      "q": "What about the proposed PAYE changes?",
+      "a": "The bill to tax the first KES 32,333 at 0% and remove personal relief is not law. It is shown as a what-if on the Statutory rules page and is not used in pay."
+    },
+    {
+      "q": "How are casual workers handled?",
+      "a": "A casual is paid by the day from the clock records. KRA does not charge PAYE on casual pay for an engagement under a month, but the Housing Levy applies, and NSSF and SHIF are deducted. Once a casual has worked a month continuously, the law treats it as a monthly contract: the run taxes the pay and asks you to move the person to a contract."
+    },
+    {
+      "q": "Does it handle staff with disabilities?",
+      "a": "Yes. With a valid KRA exemption certificate the first KES 150,000 a month of taxable pay is exempt. The certificate number and expiry are kept, and the run warns from 90 days before it expires, which is when KRA accepts renewal."
+    },
+    {
+      "q": "What happens to leave that is not taken?",
+      "a": "Days carried into a new year are tracked by the year they were earned. The Employment Act allows them to be taken up to 18 months after the end of that leave year, so a company cut-off is shown as a reminder, not a loss. After 18 months the days are flagged until you agree dates with the employee or record an approval to carry them. Leave not taken is paid out on leaving."
+    },
+    {
+      "q": "How do I know the P9s match what KRA has?",
+      "a": "Record each month's P10 as filed with its iTax acknowledgement. The P9 page then compares every employee's monthly gross, chargeable pay and PAYE with the P10 you filed and lists any month that differs, so you can amend the P10 before the cards go out. KRA pre-fills employees' returns from the P10s, not from the P9."
+    },
+    {
+      "q": "Does it pay salaries?",
+      "a": "It produces the bank bulk file and the M-Pesa bulk payment file. In this demo, sending M-Pesa payments is simulated."
+    },
+    {
+      "q": "Does it file P10 or pay KRA, SHA and NSSF?",
+      "a": "It prepares the schedules in each authority's layout and tracks the payments. Filing and paying happen on iTax and the SHA and NSSF portals."
+    },
+    {
+      "q": "Who can approve a pay run?",
+      "a": "A director. The person who prepared a run cannot approve it."
+    },
+    {
+      "q": "How are overtime and absences worked out?",
+      "a": "From the clock-in file: hours over 52 in a week at 1.5 times, and Sundays and public holidays at double time, at basic pay divided by 225 an hour. Unexplained absences come off at the daily rate."
+    },
+    {
+      "q": "What can an employee see?",
+      "a": "Only their own payslips, P9, leave and the status of the deductions taken from their pay."
+    },
+    {
+      "q": "Where is the data kept in the demo?",
+      "a": "Only in your browser. Use Reset demo to start again."
+    }
+  ],
+  "videoScript": {
+    "duration": "75 seconds",
+    "shots": [
+      {
+        "t": "0–8 s",
+        "screen": "Overview",
+        "action": "Push-in on the December run card and remittances due.",
+        "voice": "Pentarch Payroll & HR runs Kenyan payroll from preparation to payment."
+      },
+      {
+        "t": "8–20 s",
+        "screen": "December pay run",
+        "action": "Start the run; the check flags a missing KRA PIN; fix it on the employee; submit.",
+        "voice": "Every run is checked before it can be submitted: PINs, minimum wage, the one-third rule."
+      },
+      {
+        "t": "20–30 s",
+        "screen": "Payslip",
+        "action": "Open a payslip: earnings, PAYE workings, NSSF tiers, SHIF, Housing Levy.",
+        "voice": "PAYE, SHIF, NSSF and the Housing Levy, worked out on the rules for the month."
+      },
+      {
+        "t": "30–42 s",
+        "screen": "Approve and pay",
+        "action": "Sign in as the director, approve; send M-Pesa; one number fails; retry; record the bank file.",
+        "voice": "A director approves. Staff are paid by bank or M-Pesa, and a failed payment is retried."
+      },
+      {
+        "t": "42–54 s",
+        "screen": "Statutory returns and remittances",
+        "action": "P10 columns; SHIF schedule; record a late remittance.",
+        "voice": "P10, SHIF and NSSF schedules are ready, and every remittance is tracked to its due date."
+      },
+      {
+        "t": "54–66 s",
+        "screen": "Self-service and leave",
+        "action": "Employee requests leave; manager approves; employee sees deductions paid over.",
+        "voice": "Employees see their payslips and leave, and can check that their deductions were paid."
+      },
+      {
+        "t": "66–75 s",
+        "screen": "P9 cards",
+        "action": "Print a P9A.",
+        "voice": "P9 cards at year end. Pentarch Payroll & HR, by Pentarch Systems."
+      }
+    ]
+  },
+  "screenshots": [
+    "attendance-1366.png",
+    "attendance-1440.png",
+    "attendance-390.png",
+    "casual-muster-roll-1366.png",
+    "casual-muster-roll-1440.png",
+    "casual-muster-roll-390.png",
+    "disability-exemption-1366.png",
+    "disability-exemption-1440.png",
+    "disability-exemption-390.png",
+    "employee-1366.png",
+    "employee-1440.png",
+    "employee-390.png",
+    "employees-1366.png",
+    "employees-1440.png",
+    "employees-390.png",
+    "leave-1366.png",
+    "leave-1440.png",
+    "leave-390.png",
+    "leave-carried-1366.png",
+    "leave-carried-1440.png",
+    "leave-carried-390.png",
+    "loans-1366.png",
+    "loans-1440.png",
+    "loans-390.png",
+    "overview-1366.png",
+    "overview-1440.png",
+    "overview-390.png",
+    "p10-1366.png",
+    "p10-1440.png",
+    "p10-390.png",
+    "p9-1366.png",
+    "p9-1440.png",
+    "p9-390.png",
+    "pay-run-checks-1366.png",
+    "pay-run-checks-1440.png",
+    "pay-run-checks-390.png",
+    "pay-run-paid-1366.png",
+    "pay-run-paid-1440.png",
+    "pay-run-paid-390.png",
+    "payment-files-1366.png",
+    "payment-files-1440.png",
+    "payment-files-390.png",
+    "payslip-1366.png",
+    "payslip-1440.png",
+    "payslip-390.png",
+    "remittances-1366.png",
+    "remittances-1440.png",
+    "remittances-390.png",
+    "rules-1366.png",
+    "rules-1440.png",
+    "rules-390.png",
+    "self-service-1366.png",
+    "self-service-1440.png",
+    "self-service-390.png"
+  ],
+  "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/payroll/",
+  "brandLine": "by Pentarch Systems"
+}

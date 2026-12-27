@@ -1,0 +1,278 @@
+{
+  "slug": "etims",
+  "name": "Pentarch eTIMS Connect",
+  "category": "Tax compliance (KRA eTIMS)",
+  "format": "Web app; runs in the browser, works offline",
+  "tagline": "Signed eTIMS invoices from the books you already keep.",
+  "summary": "Pentarch eTIMS Connect is for VAT-registered businesses that invoice from Excel, QuickBooks, Sage or their own system. It imports their invoices, checks every buyer PIN, item code and tax type before anything is sent, transmits to KRA through an OSCU or VSCU device, and stores the signed control unit number, signature and QR code against each invoice. Credit notes cite the original and a KRA reason. Supplier invoices received under the company PIN are accepted or rejected, stock movements are reported, and the month's VAT3 lines are prepared from what KRA holds. Accountants work across all their client companies from one board. The demo runs in training mode against a simulated sandbox until the integration is certified.",
+  "targetBuyers": [
+    "VAT-registered wholesalers, distributors, hardware shops and agrovets that invoice from QuickBooks, Sage or Excel",
+    "Service firms (consultancies, transport, clearing and forwarding) with a few hundred invoices a month",
+    "Businesses with an in-house invoicing system that need a link to eTIMS",
+    "Accounting and tax firms that look after eTIMS and VAT returns for several clients",
+    "Finance managers preparing for KRA's 2026 checks of income and expenses against eTIMS data"
+  ],
+  "featureGroups": [
+    {
+      "name": "Import and check",
+      "features": [
+        "CSV and Excel upload with columns matched automatically for QuickBooks, Sage and plain Excel exports",
+        "Lines with the same invoice number grouped into one invoice",
+        "Row-by-row checks: KRA PIN format, unknown items, tax codes, dates in day-first or Excel formats",
+        "Send checks: item registered with eTIMS, classification code, buyer PIN for business buyers, stock on hand",
+        "Re-importing a file skips invoices already there instead of duplicating them",
+        "QuickBooks Online and Sage 50 column names recognised; unit price worked out from the line amount when there is no rate",
+        "VAT-inclusive prices converted to the price before VAT",
+        "Lower-case PINs put in capitals and the change reported",
+        "Warnings for vague line descriptions, missing unit codes and missing VAT Act references"
+      ]
+    },
+    {
+      "name": "Transmit and sign",
+      "features": [
+        "Transmission queue with statuses: queued, retrying, blocked by checks, failed, signed",
+        "KRA result codes explained in plain words, from 000 to 994 and 999",
+        "Automatic retries after 1, 2, 4, 8 and 16 minutes",
+        "After a time-out, a status check runs before any resend, so an invoice is never signed twice",
+        "Signed invoices carry the CU invoice number, SCU ID, receipt counters, internal data, signature, MRC and QR code",
+        "A4 tax invoice and 80 mm receipt, both printable or saved as PDF",
+        "VSCU signing while KRA is unreachable, for up to 24 hours, then upload",
+        "\"Number already used\" (994) fixed by reading the series and moving to the next free number",
+        "The request body shown with the OSCU field names",
+        "Optional approval before sending, set for each client: a clerk's invoices wait as \"01 Wait for Approval\" until a finance manager or the accountant approves; nobody approves their own work",
+        "Who prepared and who approved shown on every document"
+      ]
+    },
+    {
+      "name": "Corrections and purchases",
+      "features": [
+        "Credit notes against a signed original, full or partial, with KRA's reason codes: 01 to 06 on an OSCU, all thirteen on a VSCU",
+        "Credit notes limited to what is left to credit and to six months from the invoice",
+        "Returned goods booked back into stock",
+        "Supplier invoices received under the company PIN: accept to count input VAT and stock, or reject with a reason",
+        "Bills in your books matched to eTIMS; salaries, imports, air tickets, interest and bank fees left out as KRA excludes them",
+        "Debit notes for undercharges, citing the original",
+        "Wrong buyer PIN: full credit note (reason 07 on a VSCU, 06 with a note on an OSCU) and the sale reissued with the right PIN",
+        "Claim month for input VAT, up to six months after the invoice",
+        "Supplier compliance: PIN check, VAT special table, dormant VAT obligation, notice before the table",
+        "Missing bills exported in iTax's manual non-eTIMS layout",
+        "Invoice Number Checker on supplier invoices before paying",
+        "Supplier credit notes received on eTIMS: they cite the original invoice, cannot exceed it, and once accepted reduce input VAT in the month received (VAT Act s.16(3))",
+        "Goods sent back to a supplier recorded as stock out, code 12"
+      ]
+    },
+    {
+      "name": "Stock and VAT",
+      "features": [
+        "Item register with classification search and KRA item codes built from type, packaging and quantity units",
+        "Stock movements by eTIMS code: purchases, returns, sales, adjustments and discards",
+        "Monthly VAT3 preparation: standard-rated, other rate, zero-rated and exempt sales; purchases; credit brought forward; withholding VAT certificates",
+        "Warnings for unsigned invoices and unreviewed supplier invoices not yet in the figures",
+        "Exports to CSV and to Excel with live formulas",
+        "Classification search across about 1,100 UNSPSC segments, families and classes plus KRA's 99-codes",
+        "Stock roll-forward per item with sales above recorded stock flagged",
+        "Exports linked to iCMS customs entries",
+        "Optional apportionment of input VAT between taxable and exempt sales",
+        "PIN checker showing the tax office, VAT obligation, eTIMS status and compliance",
+        "Sheet B sales and Sheet F purchases CSVs in the return's column order, with the leading \"|\" on invoice numbers as in KRA's own files and credit notes citing the relevant invoice",
+        "Exported services counted without a customs entry; goods exports held until the entry is linked"
+      ]
+    },
+    {
+      "name": "Outages and audit trail",
+      "features": [
+        "Simulate a KRA outage to rehearse it: invoices wait, then sign when the link returns",
+        "Outage log with the 24-hour written notice to KRA tracked",
+        "Request log of every call with endpoint, reference, result and timing",
+        "Training mode marked on every screen and printed document",
+        "Outage evidence pack: start, end, errors seen and invoices affected",
+        "Connection checklist from sandbox sign-up to certification"
+      ]
+    },
+    {
+      "name": "For accountants",
+      "features": [
+        "One board for every client company: items to fix, queue, supplier invoices to review and VAT due",
+        "Switch between clients from the top bar",
+        "Roles: accountant (all clients), finance manager, invoicing clerk",
+        "Add a client and initialise its device in one step"
+      ]
+    }
+  ],
+  "emulates": {
+    "company": "DigiTax, Zoho Books Kenya, TallyPrime, Odoo (Kenya localisation), Smart eTIMS and KRA's own eTIMS Client",
+    "simplified": [
+      "One screen per job: import, queue, supplier invoices, VAT",
+      "No change of accounting package: invoices come in from the books already in use",
+      "Plain explanations next to every KRA result code"
+    ],
+    "addedForKenya": [
+      "KRA PIN and item code rules, tax types A to E and the credit note reason codes from the OSCU and VSCU specifications",
+      "Outage handling built around the Electronic Tax Invoice Regulations, 2024",
+      "Matching of bills against eTIMS for the 2026 income and expense validation",
+      "VAT3 lines in the order of the KRA return",
+      "VAT Act schedule references for exempt and zero-rated items, from KRA's TIMS list",
+      "Exports held out of the VAT3 until the customs entry is linked, as iTax does since May 2026",
+      "Input VAT refused from suppliers on the VAT special table or with a dormant VAT obligation"
+    ],
+    "improved": [
+      "Status check before resending, so time-outs never create duplicate signed invoices",
+      "Row-level import report that keeps good invoices moving while bad rows are fixed",
+      "Accountant board across several client companies",
+      "Exception report with the cause and the fix for every invoice not cleanly at KRA",
+      "VSCU keeps signing through an outage and uploads afterwards; OSCU queues",
+      "Supplier credit notes handled on the purchase side, which the main competitors' published guides do not describe"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Is this approved by KRA?",
+      "a": "Not yet. The demo runs in training mode against a simulated sandbox. Going live needs KRA certification of the integration and a production device for each client PIN. Nothing in the demo is a valid tax invoice."
+    },
+    {
+      "q": "Do I have to leave QuickBooks or Sage?",
+      "a": "No. Keep invoicing where you do now and export the invoices as CSV or Excel. Columns are matched for you, and you can change any match."
+    },
+    {
+      "q": "What happens when eTIMS is down?",
+      "a": "With a VSCU, invoices keep being signed on your own server and upload when KRA is back (for up to 24 hours). With an OSCU they wait in the queue and are retried. Either way the outage is logged with its evidence, and before any resend the system asks KRA whether the invoice already arrived, so nothing is signed twice."
+    },
+    {
+      "q": "Can I edit or cancel a signed invoice?",
+      "a": "No, and neither can KRA's own system. Raise a credit note against it with the reason, then a new invoice if the sale still stands."
+    },
+    {
+      "q": "Does it file my VAT return?",
+      "a": "It prepares the figures from signed invoices and accepted supplier invoices. You file and pay on iTax by the 20th."
+    },
+    {
+      "q": "What about exports?",
+      "a": "A zero-rated export counts in the VAT3 once its customs entry is linked, because iTax now takes export values from customs data. Until then it is shown as held."
+    },
+    {
+      "q": "Can a clerk send invoices without a manager seeing them?",
+      "a": "That is up to you. Approval before sending is off by default and can be switched on for each client. When it is on, a clerk's invoices and credit notes wait until a finance manager or the accountant approves them, and nobody can approve their own. KRA does not require this; it is a control some businesses want."
+    },
+    {
+      "q": "What happens when a supplier sends a credit note?",
+      "a": "It arrives with the supplier invoices and cites the invoice it credits. Accept it and the input VAT falls in the month you received it, as the VAT Act requires; it cannot be moved to another month. A credit note larger than the original cannot be accepted: reject it and ask the supplier to correct it."
+    },
+    {
+      "q": "What about suppliers who do not use eTIMS?",
+      "a": "Bills in your books are matched against invoices on eTIMS. Those missing are flagged, because input VAT and the expense deduction depend on them. Categories KRA excludes are not flagged."
+    },
+    {
+      "q": "Can my accountant use it for several companies?",
+      "a": "Yes. The accountant role sees every client, with a board of what each needs before the return."
+    },
+    {
+      "q": "Where is the data kept in the demo?",
+      "a": "Only in your browser. Use Reset demo to start again."
+    }
+  ],
+  "videoScript": {
+    "duration": "75 seconds",
+    "shots": [
+      {
+        "t": "0–8 s",
+        "screen": "Overview",
+        "action": "Slow push-in on the four counts and the attention list.",
+        "voice": "Pentarch eTIMS Connect gets your invoices signed by KRA without changing how you invoice."
+      },
+      {
+        "t": "8–22 s",
+        "screen": "Import invoices",
+        "action": "Load the QuickBooks sample; columns match; the check shows a bad PIN, an unknown item and an unregistered item.",
+        "voice": "Bring in a QuickBooks, Sage or Excel export. Every row is checked first."
+      },
+      {
+        "t": "22–32 s",
+        "screen": "Queue, then a signed invoice",
+        "action": "Queue and send five; open one with its CU number and QR code.",
+        "voice": "Clean invoices go straight through and come back signed, with the QR code KRA asks for."
+      },
+      {
+        "t": "32–44 s",
+        "screen": "Device and KRA link",
+        "action": "Take the link down, send, restore; the backlog signs.",
+        "voice": "If eTIMS goes down, invoices wait, the outage is logged, and nothing is ever sent twice."
+      },
+      {
+        "t": "44–54 s",
+        "screen": "Credit note and supplier invoices",
+        "action": "Partial credit note with reason 03; accept a supplier invoice.",
+        "voice": "Correct with credit notes, and accept the supplier invoices your input VAT depends on."
+      },
+      {
+        "t": "54–66 s",
+        "screen": "VAT return",
+        "action": "VAT3 lines and net payable; export to Excel.",
+        "voice": "The month's VAT3 figures are ready from what KRA already holds."
+      },
+      {
+        "t": "66–75 s",
+        "screen": "Clients board",
+        "action": "Three client cards; open one.",
+        "voice": "For accountants, every client on one board. Pentarch eTIMS Connect, by Pentarch Systems."
+      }
+    ]
+  },
+  "screenshots": [
+    "books-matching-1366.png",
+    "books-matching-1440.png",
+    "books-matching-390.png",
+    "checks-1366.png",
+    "checks-1440.png",
+    "checks-390.png",
+    "clients-1366.png",
+    "clients-1440.png",
+    "clients-390.png",
+    "device-1366.png",
+    "device-1440.png",
+    "device-390.png",
+    "export-held-1366.png",
+    "export-held-1440.png",
+    "export-held-390.png",
+    "import-check-1366.png",
+    "import-check-1440.png",
+    "import-check-390.png",
+    "invoice-print-1366.png",
+    "invoice-print-1440.png",
+    "invoice-print-390.png",
+    "invoices-1366.png",
+    "invoices-1440.png",
+    "invoices-390.png",
+    "item-register-1366.png",
+    "item-register-1440.png",
+    "item-register-390.png",
+    "outage-log-1366.png",
+    "outage-log-1440.png",
+    "outage-log-390.png",
+    "overview-1366.png",
+    "overview-1440.png",
+    "overview-390.png",
+    "queue-1366.png",
+    "queue-1440.png",
+    "queue-390.png",
+    "request-log-1366.png",
+    "request-log-1440.png",
+    "request-log-390.png",
+    "signed-invoice-1366.png",
+    "signed-invoice-1440.png",
+    "signed-invoice-390.png",
+    "stock-1366.png",
+    "stock-1440.png",
+    "stock-390.png",
+    "supplier-compliance-1366.png",
+    "supplier-compliance-1440.png",
+    "supplier-compliance-390.png",
+    "supplier-invoices-1366.png",
+    "supplier-invoices-1440.png",
+    "supplier-invoices-390.png",
+    "vat3-1366.png",
+    "vat3-1440.png",
+    "vat3-390.png"
+  ],
+  "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/etims/",
+  "brandLine": "by Pentarch Systems"
+}
