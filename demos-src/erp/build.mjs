@@ -38,7 +38,7 @@ async function buildApp(slug) {
   fs.copyFileSync(path.join(nm, 'exceljs/dist/exceljs.min.js'), path.join(out, 'vendor/exceljs.min.js'));
   fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
 <html lang="en-GB" data-theme="light">
-<head>
+<head><script src="../storage-guard.js"></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${a.title}</title>
