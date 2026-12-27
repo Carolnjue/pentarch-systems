@@ -69,7 +69,7 @@ KNOWN = {
 # (key, name, purpose, industries, type, page, demo url, demo label, screenshot, lead key, words)
 CATALOGUE = [
     ("medicore", "Pentarch MediCore", "Runs a pharmacy, clinic or hospital on one system, with or without internet", ["health"], "system",
-     "/medicore/", MEDICORE + "/try", "Start the 30-day online demo", "mc-dashboard", "medicore", "HMIS patients lab wards maternity SHA billing stock queue triage"),
+     "/medicore/", MEDICORE + "/try", "Start the 30-day online demo", "medicore-dashboard", "medicore", "HMIS patients lab wards maternity SHA billing stock queue triage"),
     ("pos", "Pentarch POS", "A till for shops, chemists, hardware stores, restaurants and bars that keeps selling offline", ["retail", "hospitality", "health"], "system",
      "/pos/", POS + "?demo=1&type=duka", "Open the live demo", "pos-sell", "pos", "point of sale M-Pesa receipts KRA stock credit book shifts branches"),
     ("complyscope", "Pentarch ComplyScope", "Every filing, permit and renewal a Kenyan business owes, national and county", ["services", "finance"], "tool",

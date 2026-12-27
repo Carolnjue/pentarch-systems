@@ -306,7 +306,7 @@ def work():
          [("Open the dashboard", AGILE), ("Dashboards and maps", "/data-maps/#dashboards")], "agile"),
         ("medicore", "MediCore pilots", "Kenya", "A community pharmacy with its own lab, and a maternity-focused clinic.",
          ["Counter, lab and referrals for the pharmacy", "Inpatient beds and maternity for the clinic", "Runs on the local network", "Sample data removed before real use"],
-         [("MediCore", "/medicore/")], "mc-queue"),
+         [("MediCore", "/medicore/")], "medicore-queue"),
     ]
     idx = "".join(f'<li><a href="#{k}"><span class="mono">{i + 1:02d}</span>{t}</a></li>' for i, (k, t, *_r) in enumerate(cases))
     hero = f'''<section class="hero hero-work t-white"><div class="wrap hero-2"><div>{crumb("Our work")}<h1>Our work, in use.</h1>

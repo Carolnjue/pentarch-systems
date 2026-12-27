@@ -8,9 +8,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function pss_meta_map() {
 	return array(
-		'home'         => array( 'Systems Kenyan organisations run on: MediCore for health facilities, Pentarch POS, school portals and websites your team edits itself. Built in Nairobi.', 'mc-dashboard' ),
+		'home'         => array( 'Systems Kenyan organisations run on: MediCore for health facilities, Pentarch POS, school portals and websites your team edits itself. Built in Nairobi.', 'medicore-dashboard' ),
 		'products'     => array( 'Seven products in daily use: MediCore, Pentarch POS, ComplyScope Kenya, Portal, BeautySuite, QR Analytics and Live Edit. Compare them and book a demo.', 'pos-home' ),
-		'medicore'     => array( 'Pentarch MediCore runs a pharmacy, clinic or hospital on one system, online or offline: counter, patients, lab, wards, billing, SHA and stock.', 'mc-dashboard' ),
+		'medicore'     => array( 'Pentarch MediCore runs a pharmacy, clinic or hospital on one system, online or offline: counter, patients, lab, wards, billing, SHA and stock.', 'medicore-dashboard' ),
 		'pos'          => array( 'Pentarch POS: an offline till for Kenyan shops, chemists, hardware stores, restaurants and bars, with M-Pesa, KRA tax codes and a credit book. Live demo.', 'pos-sell' ),
 		'complyscope'  => array( 'ComplyScope Kenya maps every filing, permit and renewal a Kenyan business owes, national and county, and keeps a compliance dossier ready for inspectors.', 'cs-overview' ),
 		'portal'       => array( 'Pentarch Portal: admissions, fees, LMS, exams, certificates with QR verification and alumni, running inside your own college website.', 'portal-dashboard' ),
@@ -25,7 +25,7 @@ function pss_meta_map() {
 		'websites'     => array( 'Ten websites built by Pentarch, each edited by its owner with Live Edit: colleges, consultancies, a car showcase, a media agency and an internet provider.', 'site-glamourvine' ),
 		'work'         => array( 'Systems and websites in use today: MediCore pilots, Glamourvine, Laqim Autoworld, Pentarch Training Institute, Zingira Pesa and AMALNA South Sudan.', 'agile' ),
 		'about'        => array( 'Pentarch Systems Solutions builds, installs and supports software for Kenyan organisations. Part of the Pentarch family, based in Nairobi.', 'pti-intake' ),
-		'contact'      => array( 'Book a demo or talk to the Pentarch Systems Solutions team in Nairobi by phone, WhatsApp or email.', 'mc-dashboard' ),
+		'contact'      => array( 'Book a demo or talk to the Pentarch Systems Solutions team in Nairobi by phone, WhatsApp or email.', 'medicore-dashboard' ),
 	);
 }
 

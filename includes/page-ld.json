@@ -276,7 +276,7 @@
    "name": "Pentarch MediCore",
    "description": "Runs a pharmacy, clinic or hospital on one system, with or without internet.",
    "url": "https://pentarchsystemssolutions.co.ke/medicore/",
-   "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-mc-dashboard.jpg",
+   "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-medicore-dashboard.jpg",
    "brand": {
     "@type": "Brand",
     "name": "Pentarch Systems"
@@ -958,7 +958,7 @@
      "name": "Does it connect to my accounting?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, with Pentarch One and Pentarch Books. In the sample, every deal won is a sales order in Pentarch One with the same customer, value and order number, and its invoice is received and reconciled in Pentarch Books. Open a won deal and follow the links. In this demo the three apps are seeded from the same records; live syncing between them is simulated."
+      "text": "Yes, with Pentarch One and Pentarch Books. When a quote is accepted, the won deal goes to Pentarch One as a quotation with the same customer, lines and salesperson. Accounts confirm it and invoice it there, and the deal shows the order, the invoice and whether it is paid. In the demo the apps exchange this in your browser; in production it runs over the Pentarch API."
      }
     },
     {

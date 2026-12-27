@@ -18,7 +18,7 @@ def home():
          "Systems Kenyan organisations run on, even when the internet is down.",
          "Pharmacies, shops, salons and colleges run on Pentarch systems every day, with M-Pesa and KRA tax codes built in and a demo before you commit.",
          [btn("/products/", "See our products", "p", "arrow"), btn("/pos/#live-demo", "Try the POS now", "g", "play")],
-         duo("mc-dashboard", "Pentarch MediCore dashboard at a pharmacy", "pos-sell", "Pentarch POS sell screen")),
+         duo("medicore-dashboard", "Pentarch MediCore dashboard at a pharmacy", "pos-sell", "Pentarch POS sell screen")),
         ("services", "web", "Services",
          "Websites and portals built around you, that your team edits itself.",
          "We design and build each website, portal and dashboard by hand, then hand it over with Pentarch Live Edit so you change any word or picture by clicking on it.",
@@ -148,7 +148,7 @@ def products():
 {duo("pos-home", "Pentarch POS home screen", "salon-calendar", "Pentarch BeautySuite bookings calendar")}</div></section>'''
 
     detail = {
-        "medicore": ("For pharmacies, clinics and hospitals", "Counter with batches and expiry, patients, queue and triage, lab, wards and beds, maternity, billing, shifts and cash-up, stock, branches and MOH reports.", "Runs on the facility computer and local network; works offline", "30-day online demo", "mc-dashboard"),
+        "medicore": ("For pharmacies, clinics and hospitals", "Counter with batches and expiry, patients, queue and triage, lab, wards and beds, maternity, billing, shifts and cash-up, stock, branches and MOH reports.", "Runs on the facility computer and local network; works offline", "30-day online demo", "medicore-dashboard"),
         "pos": ("For shops, chemists, restaurants, bars and salons", "Selling with M-Pesa and KRA tax codes, stock and expiry, credit book, staff PINs, shifts, reports and branches.", "Offline web app on your computer, with cloud backup", "Live demo and one month free", "pos-sell"),
         "complyscope": ("For every Kenyan business", "National and county obligations mapped from a short intake, a compliance score, deadlines worked out from the rules, a filing log and a dossier for inspectors and lenders.", "Web app, any browser", "Live dashboard demo, free pilot", "cs-overview"),
         "portal": ("For colleges and training schools", "Admissions, fees, classes, LMS with quizzes, CATs and exams, gradebook, hostel, store, graduation, certificates and alumni.", "WordPress plugin on your college website", "Live at glamourvinecollege.com/portal", "portal-dashboard"),

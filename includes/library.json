@@ -68,7 +68,7 @@
    "title": "Pentarch One",
    "doc_title": "Pentarch One: run the whole business on one set of books",
    "description": "Run the whole business on one set of books. Pentarch One is a modular ERP for Kenyan SMEs that sell goods, deliver jobs and employ staff.",
-   "og": "assets/img/pss-shot-lib-erp-accounting-overview-2ff9fc.jpg",
+   "og": "assets/img/pss-shot-lib-erp-accounting-overview-60bc1b.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -76,7 +76,7 @@
      "name": "Pentarch One",
      "description": "Pentarch One is a modular ERP for Kenyan SMEs that sell goods, deliver jobs and employ staff.",
      "url": "https://pentarchsystemssolutions.co.ke/products/erp/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-erp-accounting-overview-2ff9fc.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-erp-accounting-overview-60bc1b.jpg",
      "brand": {
       "@type": "Brand",
       "name": "Pentarch Systems"
@@ -180,7 +180,7 @@
    "title": "Pentarch CRM",
    "doc_title": "Pentarch CRM: every lead followed up. Every deal on the board",
    "description": "Every lead followed up. Every deal on the board. Pentarch CRM is a sales pipeline for Kenyan teams that sell by phone, WhatsApp and site visits.",
-   "og": "assets/img/pss-shot-lib-crm-activities-c46f50.jpg",
+   "og": "assets/img/pss-shot-lib-crm-activities-9e0fba.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -188,7 +188,7 @@
      "name": "Pentarch CRM",
      "description": "Pentarch CRM is a sales pipeline for Kenyan teams that sell by phone, WhatsApp and site visits.",
      "url": "https://pentarchsystemssolutions.co.ke/products/crm/",
-     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-crm-activities-c46f50.jpg",
+     "image": "https://pentarchsystemssolutions.co.ke/wp-content/plugins/pentarch-systems/assets/img/pss-shot-lib-crm-activities-9e0fba.jpg",
      "brand": {
       "@type": "Brand",
       "name": "Pentarch Systems"

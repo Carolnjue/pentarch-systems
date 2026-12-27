@@ -61,14 +61,14 @@ def medicore():
 <p class="hero-p">Counter sales, stock, patients, lab, wards and money in one system for pharmacies, clinics and hospitals in Kenya. It runs on a computer inside your facility and records every sale and every stock movement.</p>
 <div class="btns">{btn("#try", "Try it free for 30 days", "p", "arrow")}{btn("#demo", "Book a demo at your facility", "g")}</div>
 <ul class="hero-facts"><li>{ic("offline")}Works offline on the local network</li><li>{ic("cash")}Cash, M-Pesa, insurance and SHA billing</li><li>{ic("clock")}One day to install and train</li></ul></div>
-{duo("mc-dashboard", "MediCore dashboard at a pharmacy", "mc-queue", "MediCore patient queue")}</div></section>'''
+{duo("medicore-dashboard", "MediCore dashboard at a pharmacy", "medicore-queue", "MediCore patient queue")}</div></section>'''
 
     types = [("pill", "Pharmacies and chemists", "A fast scan-and-sell counter", ["Barcode and 2D medicine-pack scanning", "Expiry alerts and a reorder list from real sales", "Shifts and cash-up per cashier", "Customer accounts, loyalty points and returns"]),
              ("health", "Clinics and medical centres", "The whole patient journey", ["Registration, queue, triage and consultation", "Lab requests, results and referrals", "Prescriptions dispensed from the visit", "Bills for SHA, insurance, M-Pesa and cash"]),
              ("bed", "Hospitals and nursing homes", "Everything, plus wards", ["Admissions, wards and bed occupancy", "Maternity and inpatient charges", "Stores, purchase orders and branch transfers", "Several branches on one owner dashboard"])]
     ty = "".join(f'<li>{ic(i)}<p class="mono">{k}</p><h3>{t}</h3>{ticks(p)}</li>' for i, k, t, p in types)
     who = section(f'''{head("One system, set up for the way you work", "Choose your facility type when we install it. MediCore switches on the screens you need and keeps the rest out of the way. Add branches of any type later.")}
-<ul class="types types-3">{ty}</ul>{gallery([("mc-setup-type", "Choose the facility type"), ("mc-setup-services", "Choose services and departments"), ("mc-setup-start", "Start with sample data or your own")], "gal-3")}''', sid="who")
+<ul class="types types-3">{ty}</ul>{gallery([("medicore-setup-type", "Choose the facility type"), ("medicore-setup-services", "Choose services and departments"), ("medicore-setup-start", "Start with sample data or your own")], "gal-3")}''', sid="who")
 
     T = [
         ("counter", "Counter and pharmacy", "pill", feat_panel("A fast counter that knows your stock",
@@ -78,11 +78,11 @@ def medicore():
         ("patients", "Patients and queue", "users", feat_panel("Every patient, every visit, one timeline",
             "Register a patient once. Each visit moves through the queue, from triage to consultation, lab, pharmacy and the cashier, and stays on the patient's timeline.",
             ["Patient register and search", "Queue and triage with waiting times", "Vitals, notes, diagnoses and appointments", "Referrals out, with results recorded on return"],
-            shot("mc-patients", "MediCore patient register", "shot-n"))),
+            shot("medicore-patients", "MediCore patient register", "shot-n"))),
         ("lab", "Laboratory", "lab", feat_panel("Lab requests and results in the same record",
             "Clinicians request tests from the consultation. The lab works through its own list and enters results with normal ranges on the patient record.",
             ["Lab requests from consultation", "Results with normal ranges", "Printable lab reports", "Tests sent out and results taken back in"],
-            shot("mc-timeline", "MediCore visit timeline", "shot-n"))),
+            shot("medicore-timeline", "MediCore visit timeline", "shot-n"))),
         ("wards", "Wards and maternity", "bed", feat_panel("Wards, beds and maternity",
             "See which beds are free, admit and discharge, and follow mothers and babies through maternity care.",
             ["Wards and bed occupancy", "Admissions, transfers and discharge bills", "Maternity records", "Inpatient charges"],
@@ -90,7 +90,7 @@ def medicore():
         ("billing", "Billing and cash-up", "cash", feat_panel("Billing, payments and cash-up",
             "M-Pesa, cash, card, SHA and insurance on one bill, with claims follow-up. Each shift closes with a count of the drawer by note and coin.",
             ["Cash, M-Pesa, card, insurance and SHA", "Unpaid bills list and follow-up", "Shifts, cash-up and expenses", "Receipts and statements"],
-            shot("mc-unpaid", "MediCore unpaid bills list", "shot-n"))),
+            shot("medicore-unpaid", "MediCore unpaid bills list", "shot-n"))),
         ("stock", "Purchasing and branches", "box", feat_panel("Stock in, and stock between branches",
             "Suggested orders go to suppliers on WhatsApp. Partial deliveries are received against the order, and stock moves between branches in send and receive steps.",
             ["Suggested orders on WhatsApp", "Partial deliveries and what you owe each supplier", "Branch transfers with send and receive steps", "Batch and expiry from the pack's 2D code"],
@@ -98,7 +98,7 @@ def medicore():
         ("reports", "Reports", "chart", feat_panel("The owner's view, across branches",
             "Profit on the real cost of goods, prices below your markup, best and slowest sellers, and each cashier's takings, for any day or month. A daily summary goes to WhatsApp.",
             ["Branches dashboard", "Profit, dead stock and price checks", "MOH reports", "Daily summary on WhatsApp"],
-            shot("mc-dashboard", "MediCore dashboard", "shot-n"))),
+            shot("medicore-dashboard", "MediCore dashboard", "shot-n"))),
     ]
     feats = section(head("Every action has a name and a time", "Owners see who sold what, who changed a price and who opened the drawer, even from another branch. Screens are shown with sample data.") + tabs("mc", T), sid="features", tone="white")
 
@@ -111,17 +111,17 @@ def medicore():
     ], "steps steps-5"), sid="day")
 
     screens = section(head("This is MediCore, not a mock-up", "Screens from the demonstration edition with sample patients and staff. Pick a screen to see it.", "real screens") + tour("mcs", [
-        ("mc-dashboard", "Dashboard", "Collections, patients waiting, lab tests pending and unpaid bills, with the live queue.", ""),
-        ("mc-queue", "Service queue", "Patients move across the board from triage to clinician, lab, pharmacy and cashier.", ""),
-        ("mc-register", "Register a patient", "Search first, then register and send straight to the queue.", ""),
-        ("mc-patients", "Patients", "Every patient with number, SHA status, flags and last visit.", ""),
-        ("mc-patient", "Health overview", "Vitals and lab values against normal ranges, allergies and chronic conditions.", ""),
-        ("mc-timeline", "Patient timeline", "Every visit, result and diagnosis in order.", ""),
-        ("mc-waiting", "Patients waiting", "Who is waiting where, and for how long.", ""),
-        ("mc-collections", "Collections today", "Takings by payment method and by type, with every payment listed.", ""),
-        ("mc-unpaid", "Unpaid bills", "Open bills and balances, one click to billing.", ""),
-        ("mc-who", "Who is working?", "Staff pick their name and sign in with their own PIN.", ""),
-        ("mc-devices", "Other devices", "Other computers, tablets and phones open MediCore on the facility Wi-Fi.", "")], "tour-d"), sid="screens", tone="ink2")
+        ("medicore-dashboard", "Dashboard", "Collections, patients waiting, lab tests pending and unpaid bills, with the live queue.", ""),
+        ("medicore-queue", "Service queue", "Patients move across the board from triage to clinician, lab, pharmacy and cashier.", ""),
+        ("medicore-register", "Register a patient", "Search first, then register and send straight to the queue.", ""),
+        ("medicore-patients", "Patients", "Every patient with number, SHA status, flags and last visit.", ""),
+        ("medicore-patient", "Health overview", "Vitals and lab values against normal ranges, allergies and chronic conditions.", ""),
+        ("medicore-timeline", "Patient timeline", "Every visit, result and diagnosis in order.", ""),
+        ("medicore-waiting", "Patients waiting", "Who is waiting where, and for how long.", ""),
+        ("medicore-collections", "Collections today", "Takings by payment method and by type, with every payment listed.", ""),
+        ("medicore-unpaid", "Unpaid bills", "Open bills and balances, one click to billing.", ""),
+        ("medicore-who", "Who is working?", "Staff pick their name and sign in with their own PIN.", ""),
+        ("medicore-devices", "Other devices", "Other computers, tablets and phones open MediCore on the facility Wi-Fi.", "")], "tour-d"), sid="screens", tone="ink2")
 
     dep = section(f'''<div class="dep">{head("Your facility keeps working when the line or the power goes", "MediCore is a Node.js application installed on a computer inside your facility. Other computers, tablets and phones on your Wi-Fi connect to it. The internet is only needed for M-Pesa prompts, backups and checking the business from outside.", "offline first")}
 <div class="lan" aria-hidden="true"><div class="lan-srv">{ic("server")}<b>Facility computer</b><small>MediCore server</small></div>
