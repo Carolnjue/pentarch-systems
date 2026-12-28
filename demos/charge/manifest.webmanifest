@@ -1,0 +1,11 @@
+{
+  "name": "Pentarch Charge",
+  "short_name": "Charge",
+  "description": "Charging and battery-swap operations, rider wallets and site-host settlements. By Pentarch Systems.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f4f2",
+  "theme_color": "#0b6e4f",
+  "icons": [{ "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

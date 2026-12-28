@@ -1,0 +1,177 @@
+{
+ "slug": "rent",
+ "name": "Pentarch Rent",
+ "category": "Property and rent management",
+ "tagline": "Rent, water and landlord statements that add up every month.",
+ "summary": "Pentarch Rent is for letting agents and landlords who run blocks of flats, bedsitters and shops. Caretakers take water readings on a phone, the agency raises monthly invoices with rent, water, service charge and lease penalties, and tenants pay into one paybill with their unit as the account number. Payments match themselves, typos go to a short queue, and receipts go out by SMS or WhatsApp. Each landlord gets a statement with collections, management fee, repairs and monthly rental income tax set out line by line, and the agency sees exactly how much client money it holds. Move-ins, move-out inspections, deposit refunds, repairs and vacancies run through the same records.",
+ "targetBuyers": [
+  "Letting and property management agencies with 50 to 2,000 units",
+  "Landlords managing their own blocks in Nairobi, Kiambu, Kajiado and other towns",
+  "Mixed blocks with shops on the ground floor and flats above",
+  "Caretakers and agency cashiers who reconcile paybill payments by hand today"
+ ],
+ "featureGroups": [
+  {
+   "name": "Billing",
+   "features": [
+    "Monthly invoices for rent, water from meter readings, service charge, garbage and security",
+    "Penalties only where the lease provides for them, once per invoice, after the grace period",
+    "VAT on shop rent where the unit is Standard-rated; residential rent shown as Exempt",
+    "Water charged at cost per m³ with the source tariff noted, and unusual readings flagged before billing"
+   ]
+  },
+  {
+   "name": "Collections",
+   "features": [
+    "Paybill payments matched by unit account number, with common typos tidied",
+    "Unmatched payments held in a queue until the cashier assigns them",
+    "Receipts and arrears reminders by SMS or WhatsApp (demo), only to tenants who agreed to reminders",
+    "Arrears ageing, payment plans and a record of any referral to a licensed auctioneer"
+   ]
+  },
+  {
+   "name": "Landlords and tax",
+   "features": [
+    "Landlord statements: collections, management fee and VAT on the fee, repairs, remittances",
+    "Monthly rental income summary at 7.5% for residential rent in the KRA band, with the due date",
+    "Client money held: due to landlords, deposits, prepaid rent and unassigned payments",
+    "Remittances can never exceed what is held for that landlord"
+   ]
+  },
+  {
+   "name": "Tenancies",
+   "features": [
+    "Move-in with deposit and inventory; move-out inspection with charges for damage beyond wear and tear",
+    "Deposit statements: held, arrears, damages, final water, refund",
+    "Shop rent reviews as Cap 301 tenancy notices: grounds, two months from receipt, reply date, Tribunal status",
+    "Repairs with caretaker or fundi assignment and landlord approval above a set limit"
+   ]
+  },
+  {
+   "name": "People",
+   "features": [
+    "Roles for agency manager, cashier, caretaker, landlord and tenant",
+    "Tenant portal: balance, statement, pay by M-Pesa prompt (demo), report a repair",
+    "Reports and statements download as Excel with live totals"
+   ]
+  }
+ ],
+ "emulates": {
+  "company": "Kenyan rent software such as BomaHut, Nyumba Zetu, Nyumbani, EazzyRent and Rent-Rahisi, with landlord statements in the style of global tools like Buildium and AppFolio",
+  "simplified": [
+   "One agency per demo; no owners'-corporation (sectional title) levies",
+   "Integrations with M-Pesa, SMS, WhatsApp and KRA are simulated and labelled demo",
+   "No online lease signing"
+  ],
+  "addedForKenya": [
+   "Unit code as the paybill account number, with typo handling",
+   "Water billed from caretaker readings at the utility's multi-dwelling cost",
+   "Monthly rental income tax and Affordable Housing Levy lines per landlord",
+   "Cap 301 tenancy notices for shops and the Business Premises Rent Tribunal status",
+   "Client money summary for the Estate Agents accountant's certificate"
+  ],
+  "improved": [
+   "Statements and client money tie out to the shilling",
+   "Reminders respect tenant consent and go only to the tenant",
+   "No lock-out or disconnection tools; arrears enforcement is recorded, not automated"
+  ]
+ },
+ "faqs": [
+  {
+   "q": "Does it really receive M-Pesa payments?",
+   "a": "Not in the demo. Paybill payments, M-Pesa prompts, SMS and WhatsApp are simulated and marked demo. A live set-up connects to Safaricom Daraja and an SMS provider."
+  },
+  {
+   "q": "Does it file monthly rental income tax?",
+   "a": "No. It works out the figure per landlord and the due date and exports a working paper. Filing and payment stay on iTax."
+  },
+  {
+   "q": "Can a landlord log in?",
+   "a": "Yes. A landlord sees only their own properties, statements and repair approvals."
+  },
+  {
+   "q": "How are deposits handled?",
+   "a": "Deposits are tenant money held by the agency. They show in client money, never as income, and are refunded through a deposit statement after the move-out inspection."
+  },
+  {
+   "q": "What happens with a tenant who will not pay?",
+   "a": "Reminders, a payment plan, and if it comes to it a recorded referral to a licensed auctioneer. The system has no lock-out or disconnection features."
+  },
+  {
+   "q": "Where is the demo data kept?",
+   "a": "In your browser only. Reset demo restores the sample agency."
+  }
+ ],
+ "videoScript": {
+  "duration": "75 seconds",
+  "shots": [
+   {
+    "t": "0–8 s",
+    "screen": "Dashboard",
+    "action": "Collection rate, arrears and vacancies for the month.",
+    "voice": "Pentarch Rent runs rent collection for letting agents and landlords."
+   },
+   {
+    "t": "8–20 s",
+    "screen": "Readings, then Invoices",
+    "action": "Caretaker enters water readings; the manager raises the month's invoices.",
+    "voice": "Water readings in, invoices out, with rent, water and service charge on one bill."
+   },
+   {
+    "t": "20–32 s",
+    "screen": "Payments",
+    "action": "A paybill payment with a typo lands in Unallocated and is assigned; receipt goes out.",
+    "voice": "Tenants pay to one paybill. Payments match themselves; typos wait for the cashier."
+   },
+   {
+    "t": "32–44 s",
+    "screen": "Arrears",
+    "action": "Ageing bands; reminders sent to tenants who agreed to them.",
+    "voice": "See who owes and for how long, and remind only those who agreed to reminders."
+   },
+   {
+    "t": "44–58 s",
+    "screen": "Landlord statement",
+    "action": "Collections, fee, repairs, tax line and remittance.",
+    "voice": "Each landlord gets a statement that adds up, with fees and tax set out."
+   },
+   {
+    "t": "58–68 s",
+    "screen": "Reports",
+    "action": "Client money held panel and Excel download.",
+    "voice": "The agency always knows how much it holds for others."
+   },
+   {
+    "t": "68–75 s",
+    "screen": "Tenant portal",
+    "action": "Balance and pay by M-Pesa prompt.",
+    "voice": "Pentarch Rent, by Pentarch Systems."
+   }
+  ]
+ },
+ "screenshots": [
+  "dashboard-1440.png",
+  "payments-1440.png",
+  "tenant-1440.png",
+  "landlord-statement-1440.png",
+  "arrears-1440.png",
+  "reports-1440.png",
+  "portal-1440.png",
+  "dashboard-1366.png",
+  "payments-1366.png",
+  "tenant-1366.png",
+  "landlord-statement-1366.png",
+  "arrears-1366.png",
+  "reports-1366.png",
+  "portal-1366.png",
+  "dashboard-390.png",
+  "payments-390.png",
+  "tenant-390.png",
+  "landlord-statement-390.png",
+  "arrears-390.png",
+  "reports-390.png",
+  "portal-390.png"
+ ],
+ "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/rent/",
+ "brandLine": "by Pentarch Systems"
+}

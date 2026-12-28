@@ -1,0 +1,171 @@
+{
+ "slug": "chama",
+ "name": "Pentarch Chama",
+ "category": "Investment group and chama management",
+ "tagline": "Every shilling in the group, accounted for and approved.",
+ "summary": "Pentarch Chama keeps the books for investment groups and chamas. Members pay by M-Pesa with their member number; each payment clears fines first, then the merry-go-round, then savings and loan instalments. Loans need guarantors and two officials' approval, and no official can approve a payment to themselves. Meetings record attendance, minutes and fines. Land, shares, Treasury bills and money market funds are kept with their income and valuations, and the year-end share-out is worked out to the shilling. The treasurer report balances every time, and each member sees their own statement whenever they like.",
+ "targetBuyers": [
+  "Investment groups and chamas of 10 to 200 members",
+  "Treasurers keeping the books in exercise books or spreadsheets",
+  "Welfare and merry-go-round groups that want members to see every payment",
+  "Women's, youth and professional groups registered as self-help groups"
+ ],
+ "featureGroups": [
+  {
+   "name": "Contributions",
+   "features": [
+    "Weekly or monthly savings and merry-go-round schedules",
+    "M-Pesa contributions matched by member number (demo), cash with receipt numbers",
+    "Payments applied to fines, merry-go-round, savings and loan instalments in that order",
+    "Late fines raised once, waivers only with approval"
+   ]
+  },
+  {
+   "name": "Loans",
+   "features": [
+    "Limit as a multiple of savings, guarantors from their free savings",
+    "Flat or reducing-balance interest with a full schedule",
+    "Two officials approve; the maker and the borrower cannot approve",
+    "Late instalment fines and a bar on new loans after late repayment"
+   ]
+  },
+  {
+   "name": "Meetings and governance",
+   "features": [
+    "Attendance, apologies, lateness and absence fines",
+    "Minutes per meeting, agenda and resolutions",
+    "Member exit: savings less fines and the exit charge, blocked while guaranteeing a loan, kept in the register as Left",
+    "Approvals queue for loans, payouts, expenses, investments and dividends"
+   ]
+  },
+  {
+   "name": "Investments",
+   "features": [
+    "Land with title number and official search date",
+    "Treasury bills of at least KES 50,000 face value, with 15% withholding tax on interest",
+    "Money market fund and listed shares with income net of withholding tax",
+    "Valuations to a revaluation reserve, never to income"
+   ]
+  },
+  {
+   "name": "Reports",
+   "features": [
+    "Treasurer report with cash book, income statement and balance sheet that balance",
+    "Year-end share-out pro rata to savings with retained surplus",
+    "Member statements on the member's own login",
+    "Excel downloads with live totals"
+   ]
+  }
+ ],
+ "emulates": {
+  "company": "Chamasoft, with group features from M-Pesa Chama Account, KCB Mobi Chama, Equity EazzyChama and Kikundify",
+  "simplified": [
+   "One group per demo",
+   "No e-wallet: M-Pesa and bank flows are simulated and labelled demo",
+   "No group borrowing from banks or funds"
+  ],
+  "addedForKenya": [
+   "Merry-go-round with rotation swaps that need approval",
+   "Treasury bills, money market funds and NSE shares with Kenyan withholding tax",
+   "Land purchases recorded with title number and official search",
+   "Two-of-three officials approval, as Kenyan banks require for group accounts"
+  ],
+  "improved": [
+   "Double-entry books under the hood, so the treasurer report always balances",
+   "Officials cannot approve money going to themselves",
+   "Exits follow the constitution and never delete a member's history"
+  ]
+ },
+ "faqs": [
+  {
+   "q": "Do members need a smartphone?",
+   "a": "No. Members pay with any phone through the paybill. Those with smartphones can open their own statement."
+  },
+  {
+   "q": "Who can approve a loan?",
+   "a": "Two officials who did not make the request and are not the borrower. The number of approvals is set in the group's rules."
+  },
+  {
+   "q": "How is the year-end share-out worked out?",
+   "a": "Surplus after the amount the group keeps is shared pro rata to members' savings, with rounding settled to the shilling. Officials approve it before it is paid or credited."
+  },
+  {
+   "q": "What happens when a member leaves?",
+   "a": "Their savings are refunded less fines and the exit charge in the constitution, after two officials approve. A member still guaranteeing a loan has to be replaced as guarantor first."
+  },
+  {
+   "q": "Does it handle tax?",
+   "a": "It records withholding tax already deducted on T-bills, money market funds and dividends, and prepares a yearly income summary. It does not file returns."
+  },
+  {
+   "q": "Where is the demo data kept?",
+   "a": "In your browser only. Reset demo restores the sample group."
+  }
+ ],
+ "videoScript": {
+  "duration": "70 seconds",
+  "shots": [
+   {
+    "t": "0–8 s",
+    "screen": "Dashboard",
+    "action": "Savings, loans out, cash and this month's merry-go-round.",
+    "voice": "Pentarch Chama keeps a group's books straight."
+   },
+   {
+    "t": "8–20 s",
+    "screen": "Contributions",
+    "action": "An M-Pesa payment clears a fine, the merry-go-round and savings.",
+    "voice": "Members pay by M-Pesa. Each payment goes where the rules say."
+   },
+   {
+    "t": "20–34 s",
+    "screen": "Loans, then Approvals",
+    "action": "Loan with a guarantor; two officials approve; the borrower cannot.",
+    "voice": "Loans need guarantors and two officials. Nobody approves money for themselves."
+   },
+   {
+    "t": "34–46 s",
+    "screen": "Investments",
+    "action": "T-bill and land with income net of tax and a valuation.",
+    "voice": "Land, shares and T-bills, with income and valuations."
+   },
+   {
+    "t": "46–58 s",
+    "screen": "Treasurer report",
+    "action": "Everything balances; Excel download.",
+    "voice": "The treasurer report balances every time."
+   },
+   {
+    "t": "58–70 s",
+    "screen": "Dividends",
+    "action": "Share-out to the shilling, sent for approval.",
+    "voice": "Year-end share-out, worked out to the shilling. Pentarch Chama, by Pentarch Systems."
+   }
+  ]
+ },
+ "screenshots": [
+  "dashboard-1440.png",
+  "contributions-1440.png",
+  "loan-1440.png",
+  "approvals-1440.png",
+  "investments-1440.png",
+  "treasurer-report-1440.png",
+  "dividends-1440.png",
+  "dashboard-1366.png",
+  "contributions-1366.png",
+  "loan-1366.png",
+  "approvals-1366.png",
+  "investments-1366.png",
+  "treasurer-report-1366.png",
+  "dividends-1366.png",
+  "dashboard-390.png",
+  "contributions-390.png",
+  "loan-390.png",
+  "approvals-390.png",
+  "investments-390.png",
+  "treasurer-report-390.png",
+  "dividends-390.png"
+ ],
+ "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/chama/",
+ "brandLine": "by Pentarch Systems"
+}

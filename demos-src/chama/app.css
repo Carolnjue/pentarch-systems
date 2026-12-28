@@ -1,0 +1,12 @@
+/* Pentarch Chama — product styles */
+[data-product=chama]{--accent:#1e5b4f;--accent-2:#164539;--accent-soft:#e3efeb}
+[data-theme=dark][data-product=chama]{--accent:#3fa38c;--accent-2:#57b9a2}
+.role-sel{width:auto;max-width:230px;height:34px}
+.apcard{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--surface);margin-bottom:10px}
+.apcard:last-child{margin-bottom:0}
+.tag{display:inline-flex;align-items:center;gap:4px;min-height:24px}
+.tag .ico{width:13px;height:13px}
+.ok-tag{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.seg button{min-height:34px}
+.portal-wrap{align-items:start}
+@media (max-width:860px){.role-sel{max-width:132px;font-size:12px;padding-right:22px}.seg{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.seg button{border-bottom:1px solid var(--line)}}

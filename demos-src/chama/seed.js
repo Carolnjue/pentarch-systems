@@ -1,0 +1,62 @@
+/* Pentarch Chama — sample data for a fictional 18-member investment group, one financial year to today. */
+(function () {
+  const E = window.ChamaEngine;
+  window.CHAMA_SEED = function () {
+    const r = K.rng(1618); const now = Date.now(); const D = 864e5; const MK = K.masker([]); const ph = () => MK('07' + String(r.int(10000000, 99999999)));
+    let seq = 0; const id = (p) => p + (++seq).toString(36);
+    const fy = new Date(now).getFullYear(); const fyStart = new Date(fy, 0, 1).getTime();
+    const settings = { exitCharge: 10, group: 'Nuru Investment Group', sub: 'Self-help group · Kahawa West', regNo: 'SHG/KSN/•••/2023', kraPin: 'P05•••••37C', paybill: '5 104 870', bank: 'Group account · ••••2290', frequency: 'monthly', dueDay: 5, graceDays: 2, savingsAmt: 2000, mgrAmt: 3000, savingsWeekly: 500, mgrWeekly: 750, lateFine: 200, absentFine: 300, lateArrival: 50, approvalsNeeded: 2, fyStart: 1, retain: 20, divBasis: 'months', entranceFee: 1000,
+      loan: { multiple: 3, method: 'flat-month', rate: 1.5, maxTerm: 12, lateFine: 500, banMonths: 3 }, sender: 'NURU-GRP' };
+    const NAMES = ['Grace Wanjiru', 'Lucy Akinyi', 'Mary Wambui', 'Esther Chebet', 'Jane Mumbua', 'Rose Nyambura', 'Agnes Atieno', 'Ruth Kerubo', 'Pauline Njeri', 'Joyce Wairimu', 'Beatrice Naliaka', 'Faith Mwende', 'Salome Jepkosgei', 'Margaret Muthoni', 'Alice Adhiambo', 'Catherine Wangari', 'Eunice Moraa', 'Hellen Wafula'];
+    const members = NAMES.map((n, i) => ({ id: id('m'), no: 'M' + String(i + 1).padStart(2, '0'), name: n, phone: ph(), role: i === 0 ? 'Chairperson' : i === 1 ? 'Treasurer' : i === 2 ? 'Secretary' : 'Member', status: 'active', joined: new Date(2023, r.int(0, 5), 1).getTime(), idNo: '2•••••' + r.int(10, 99), nominee: ['husband', 'daughter', 'son', 'sister', 'mother'][i % 5], mgrPos: ((i * 7) % 18) + 1, wa: r.chance(0.8) }));
+    const d = { _seededAt: now, settings, members, journal: [], dues: [], loans: [], fined: {}, rounds: [], approvals: [], meetings: [], investments: [], messages: [], activity: [], expenses: [], seq: { loan: 40, inv: 6, mtg: 30, ap: 120, exp: 50 }, swaps: [] };
+    const M = (i) => members[i].id;
+    // opening position at the start of the financial year (three years of saving)
+    const open = { t: fyStart - D, ref: 'B/F', desc: 'Balances brought forward from ' + (fy - 1), lines: [] }; let sav = 0;
+    members.forEach((m, i) => { const s = 72000 + r.int(0, 40) * 1000 + (i < 3 ? 15000 : 0); sav += s; open.lines.push({ a: '2000', cr: s, m: m.id }); });
+    const landCost = 1200000; const retainedOpen = 264000; const bank = sav + retainedOpen - landCost;
+    open.lines.push({ a: '1220', dr: landCost, inv: 'plot' }, { a: '1010', dr: bank }, { a: '3000', cr: retainedOpen });
+    E.post(d, open);
+    d.investments.push({ id: 'plot', no: 'INV-001', kind: 'Land', name: 'Plot, Kitengela (50 × 100 ft)', cost: landCost, date: new Date(2024, 4, 10).getTime(), title: 'KAJIADO/KITENGELA/•••8', owner: 'Registered to the group (three officials as trustees)', search: new Date(2024, 3, 22).getTime(), status: 'held', income: [], valuations: [{ t: new Date(2024, 4, 10).getTime(), value: landCost, note: 'Purchase price' }] });
+    const approve = (kind, desc, amount, maker, t, refId, approvers = [0, 2]) => { const a = { id: id('a'), no: 'APR-' + ++d.seq.ap, kind, desc, amount, maker: M(maker), t, ref: refId, approvals: [], status: 'pending' }; approvers.forEach((k, j) => E.approve(d, a, M(k), t + (j + 1) * 3 * 36e5)); a.status = 'done'; d.approvals.push(a); return a; };
+    const months = []; for (let k = 0; k < 12; k++) { const p = E.period(new Date(fy, k, 1).getTime()); if (E.pStart(p) <= now) months.push(p); }
+    const beh = members.map((m, i) => (i === 9 || i === 15 ? 'late' : i === 12 ? 'struggling' : 'ontime'));
+    // loans across the year
+    const loanPlan = [[4, 60000, 1, 6], [7, 90000, 2, 10], [10, 45000, 3, 4], [13, 100000, 5, 12], [5, 30000, 7, 3], [12, 50000, 8, 6], [16, 75000, 9, 8], [3, 40000, 10, 3]];
+    months.forEach((p, k) => {
+      const ps = E.pStart(p);
+      E.raiseDues(d, p);
+      // meeting on the first Saturday
+      let md = new Date(ps); while (md.getDay() !== 6) md = new Date(md.getTime() + D); md = new Date(md.getFullYear(), md.getMonth(), md.getDate(), 14).getTime();
+      if (md < now) { const att = {}; members.forEach((m, i) => { const x = r(); att[m.id] = x < 0.78 ? 'present' : x < 0.88 ? 'late' : x < 0.96 ? 'apology' : 'absent'; }); const mt = { id: id('mt'), no: 'MTG-' + ++d.seq.mtg, date: md, venue: k % 3 === 0 ? 'Chairperson’s home, Kahawa West' : 'Kahawa Sukari Community Hall', agenda: ['Opening prayer', 'Confirmation of previous minutes', 'Treasurer’s report', 'Loan applications', 'Merry-go-round', 'AOB'], minutes: `Treasurer presented the ${E.pLabel(p)} report; collections and the merry-go-round were confirmed. ${k === 4 ? 'Members agreed to place KES 456,000 in a 364-day Treasury bill.' : k === 8 ? 'The plot valuation was discussed; the secretary to book a registered valuer.' : 'Loan applications were noted for approval by officials.'}`, attendance: att, finesDone: true, by: M(2) }; d.meetings.push(mt); members.forEach((m) => { if (att[m.id] === 'absent') E.fine(d, m.id, settings.absentFine, 'absent from ' + mt.no + ' without apology', md + 2 * 36e5); if (att[m.id] === 'late') E.fine(d, m.id, settings.lateArrival, 'late to ' + mt.no, md + 2 * 36e5); }); }
+      // payments via paybill
+      members.forEach((m, i) => { const b = beh[i]; const day = b === 'ontime' ? r.int(1, 5) : b === 'late' ? r.int(6, 14) : r.int(10, 25); const t = ps + (day - 1) * D + r.int(8, 20) * 36e5; if (t > now) return; if (k === months.length - 1 && (i === 9 || i === 15 || i === 12)) return; const owe = E.sum(E.duesOpen(d, m.id, t), (x) => x.amount - x.paid) + E.finesOwed(d, m.id) + E.sum(E.loansOf(d, m.id).filter((l) => l.status === 'active'), (l) => E.loanDue(l, t + 10 * D)); let amt = b === 'struggling' ? Math.round(owe * 0.6 / 100) * 100 : owe; if (b === 'ontime' && r.chance(0.15)) amt += 1000; if (amt > 0) { const je = E.receive(d, m.id, amt, t, E.mpesaCode(t, r)); je.billRef = m.no; je.payer = m.name; } });
+      E.runLateFines(d, Math.min(now, ps + 20 * D)); E.runLoanPenalties(d, Math.min(now, ps + 20 * D));
+      // merry-go-round payout on the 8th to this month's recipient
+      const rec = E.rotation(d)[k % 18]; const round = { id: id('rd'), period: p, member: rec.id, expected: E.mgrExpected(d, p) };
+      if (ps + 7 * D < now) { const a = approve('Merry-go-round payout', `${E.pLabel(p)} merry-go-round to ${rec.name}`, E.mgrPot(d, p), 1, ps + 7 * D, round.id); E.payMgr(d, round, ps + 7 * D + 6 * 36e5, '1020', E.mpesaCode(ps + 7 * D, r)); round.approval = a.id; }
+      d.rounds.push(round);
+      // loans disbursed after the meeting
+      loanPlan.filter((x) => x[2] === k + 1).forEach(([mi, amt, , months2]) => { const t = md + 2 * D; if (t > now) return; const m = members[mi]; const need = Math.max(0, amt - E.freeSavings(d, m.id)); const g1 = members.find((x, j) => j !== mi && E.freeSavings(d, x.id) > need / 2 && !E.loansOf(d, x.id).some((l) => l.status === 'active')); const g2 = members.find((x, j) => j !== mi && x !== g1 && E.freeSavings(d, x.id) > need / 2); const ln = { id: id('l'), no: 'LN-' + String(++d.seq.loan).padStart(3, '0'), member: m.id, amount: amt, months: months2, method: settings.loan.method, rate: settings.loan.rate, purpose: r.pick(['School fees', 'Stock for business', 'Medical bill', 'Farm inputs', 'House repairs']), applied: t - D, guarantors: need ? [{ m: g1.id, amount: Math.ceil(need / 2), accepted: true }, { m: g2.id, amount: Math.floor(need / 2), accepted: true }] : [], status: 'approved' }; d.loans.push(ln); const a = approve('Loan', `${ln.no} · KES ${amt.toLocaleString('en-GB')} to ${m.name}`, amt, 1, t - 12 * 36e5, ln.id); ln.approval = a.id; E.disburse(d, ln, t, '1020', E.mpesaCode(t, r)); });
+      // sweep M-Pesa to bank, keep KES 20,000 float; bank and paybill charges
+      const sweepT = ps + 22 * D; if (sweepT < now) { const mp = E.bal(d, '1020', undefined, sweepT); if (mp > 20000) E.post(d, { t: sweepT, ref: 'SWEEP', desc: 'Paybill balance moved to bank', lines: [{ a: '1010', dr: mp - 20000 }, { a: '1020', cr: mp - 20000 }] }); E.post(d, { t: sweepT + 36e5, ref: 'CHG', desc: 'Bank ledger fee and paybill charges', lines: [{ a: '5000', dr: 850 + r.int(0, 300) }, { a: '1010', cr: 850 + r.int(0, 300) }].map((l, j, arr) => (j === 1 ? Object.assign(l, { cr: arr[0].dr }) : l)) }); }
+      if (md < now && k % 1 === 0) E.post(d, { t: md + 36e5, ref: 'MTG', desc: 'Meeting refreshments', lines: [{ a: '5100', dr: 1500 }, { a: '1030', dr: 0 }, { a: '1010', cr: 1500 }] });
+      // MMF monthly interest from May
+      const mmf = d.investments.find((x) => x.id === 'mmf'); if (mmf && ps + 27 * D < now) E.invIncome(d, mmf, Math.round(mmf.cost * 0.1029 / 12), 15, ps + 27 * D, 'Monthly interest');
+      if (k === 2) { const tb = { id: 'tb1', no: 'INV-002', kind: 'T-bill', name: '364-day Treasury bill', cost: 456000, face: 500000, date: ps + 14 * D, maturity: ps + 14 * D + 364 * D, cds: 'DhowCSD ••••5521', status: 'held', income: [], valuations: [] }; d.investments.push(tb); approve('Investment', 'Buy 364-day T-bill, face KES 500,000', 456000, 1, ps + 12 * D, tb.id); E.buyInvestment(d, tb, ps + 14 * D); }
+      if (k === 4) { const mmf2 = { id: 'mmf', no: 'INV-003', kind: 'MMF', name: 'Faida Money Market Fund', cost: 300000, date: ps + 3 * D, account: 'Group account ••••7710', status: 'held', income: [], valuations: [] }; d.investments.push(mmf2); approve('Investment', 'Top up money market fund KES 300,000', 300000, 1, ps + 2 * D, mmf2.id); E.buyInvestment(d, mmf2, ps + 3 * D); }
+      if (k === 6) { const sh = { id: 'sh1', no: 'INV-004', kind: 'Shares', name: 'Taifa Holdings Plc ordinary shares (NSE) · 4,000 shares', cost: 88000, date: ps + 10 * D, units: 4000, cds: 'CDS ••••0412', status: 'held', income: [], valuations: [{ t: ps + 10 * D, value: 88000, note: 'Bought at KES 22.00' }] }; d.investments.push(sh); approve('Investment', 'Buy 4,000 Taifa Holdings shares', 88000, 1, ps + 8 * D, sh.id); E.buyInvestment(d, sh, ps + 10 * D); }
+      if (k === 8 && ps + 20 * D < now) { const sh = d.investments.find((x) => x.id === 'sh1'); E.invIncome(d, sh, 4000 * 1.2, 5, ps + 20 * D, 'Interim dividend KES 1.20 a share'); }
+      if (k === 10 && ps + 5 * D < now) { const plot = d.investments.find((x) => x.id === 'plot'); E.revalue(d, plot, 1450000, ps + 5 * D, 'Registered valuer’s report'); const sh = d.investments.find((x) => x.id === 'sh1'); E.revalue(d, sh, 4000 * 24.6, ps + 5 * D, 'NSE closing price KES 24.60'); }
+    });
+    // pending items for today
+    const t0 = now - 20 * 36e5; const ln = { id: id('l'), no: 'LN-' + String(++d.seq.loan).padStart(3, '0'), member: M(6), amount: 120000, months: 10, method: settings.loan.method, rate: settings.loan.rate, purpose: 'School fees (January term)', applied: t0, guarantors: [], status: 'pending' };
+    const need = Math.max(0, ln.amount - E.freeSavings(d, M(6))); ln.guarantors = need ? [{ m: M(0), amount: Math.ceil(need / 2), accepted: true }, { m: M(11), amount: Math.floor(need / 2), accepted: true }] : []; d.loans.push(ln);
+    const a1 = { id: id('a'), no: 'APR-' + ++d.seq.ap, kind: 'Loan', desc: `${ln.no} · KES 120,000 to ${members[6].name}`, amount: 120000, maker: M(1), t: t0, ref: ln.id, approvals: [{ by: M(0), t: t0 + 4 * 36e5 }], status: 'pending' }; d.approvals.push(a1); ln.approval = a1.id;
+    const ex = { id: id('x'), no: 'EXP-' + ++d.seq.exp, desc: 'AGM venue and lunch, 10 January', acc: '5100', amount: 18500, payee: 'Kahawa Sukari Community Hall', status: 'pending', t: now - 6 * 36e5, maker: M(1) }; d.expenses.push(ex);
+    d.approvals.push({ id: id('a'), no: 'APR-' + ++d.seq.ap, kind: 'Expense', desc: 'AGM venue and lunch, 10 January · KES 18,500', amount: 18500, maker: M(1), t: ex.t, ref: ex.id, approvals: [], status: 'pending' });
+    const fm = members[12]; const fo = E.finesOwed(d, fm.id); if (fo > 0) d.approvals.push({ id: id('a'), no: 'APR-' + ++d.seq.ap, kind: 'Fine waiver', desc: `Waive KES ${Math.min(fo, 500)} fines for ${fm.name} (hospitalised in October)`, amount: Math.min(fo, 500), maker: M(2), t: now - 30 * 36e5, ref: fm.id, approvals: [], status: 'pending' });
+    d.activity.unshift({ id: id('ac'), t: now - 3 * 36e5, msg: 'December contributions: reminders sent to members with arrears', kind: 'info' });
+    return d;
+  };
+})();

@@ -1,0 +1,11 @@
+{
+  "name": "Pentarch Fleet",
+  "short_name": "Fleet",
+  "description": "Collections, compliance, live map, fuel, maintenance and owner statements for Kenyan fleets. By Pentarch Systems.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f4f1",
+  "theme_color": "#1f47b8",
+  "icons": [{ "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

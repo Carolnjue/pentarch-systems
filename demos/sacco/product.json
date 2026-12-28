@@ -1,0 +1,176 @@
+{
+ "slug": "sacco",
+ "name": "Pentarch SACCO",
+ "category": "SACCO core system",
+ "tagline": "From member onboarding to SASRA returns, in one set of books.",
+ "summary": "Pentarch SACCO runs a savings and credit co-operative: member onboarding with KYC and nominees, share capital and deposits, loan products with multiples, guarantors and payslip checks, a credit committee workflow where the appraiser cannot approve and two members must, disbursement net of fees, excise duty and insurance, and employer check-off with variances. Month end accrues interest, puts non-performing interest in suspense and sets the loan loss allowance to the SASRA scale. Year end works out interest on deposits and dividends, the statutory reserve and withholding tax, and opens only after SASRA approval and the AGM resolution are recorded. The trial balance, income statement and statement of financial position tie out, and members check balances and apply for loans by USSD.",
+ "targetBuyers": [
+  "Non-withdrawable and deposit-taking SACCOs regulated by SASRA",
+  "Employer-based SACCOs that rely on payroll check-off",
+  "Community and farmer SACCOs moving off spreadsheets or ageing systems",
+  "Credit officers, credit committees and accountants who need clear separation of duties"
+ ],
+ "featureGroups": [
+  {
+   "name": "Members",
+   "features": [
+    "Onboarding with ID, IPRS and KRA PIN checks (demo), photo, signature and PEP question",
+    "Nominees by percentage, entrance fee and minimum shares",
+    "Dormant flag after twelve months without a transaction",
+    "Exit with loan offset, guarantor replacement, share transfer and a 60-day refund date"
+   ]
+  },
+  {
+   "name": "Loans",
+   "features": [
+    "Products with multiples of deposits, terms, flat or reducing rates and charges",
+    "Appraisal: free deposits, guarantor cover, two-thirds of basic pay, membership period, minimum shares",
+    "Guarantor rules: no more than three live guarantees, no board or supervisory members",
+    "Credit committee approval by two members; insiders go to the board; declines state the reason",
+    "Disbursement net of processing fee, 20% excise on the fee and insurance"
+   ]
+  },
+  {
+   "name": "Check-off and arrears",
+   "features": [
+    "Monthly deductions advice per employer, import of the remittance and variance treatment",
+    "Deducted-but-not-remitted amounts held as employer arrears, not member arrears",
+    "SASRA classification on days and instalments in arrears, with interest in suspense",
+    "Guarantor notices, CRB notice with the 30-day wait (demo), write-off of Loss loans against the allowance"
+   ]
+  },
+  {
+   "name": "Year end and reporting",
+   "features": [
+    "Interest on deposits on monthly weighted balances, dividends on share capital, 20% statutory reserve, withholding tax",
+    "Payout locked until SASRA approval and the AGM resolution are recorded",
+    "Trial balance, income statement and statement of financial position in the SASRA layout",
+    "Prudential ratios: core capital, liquidity, NPL, insider loans, largest borrower"
+   ]
+  },
+  {
+   "name": "Member self-service",
+   "features": [
+    "USSD screens for balances, mini statement, instant loans, guarantor requests and deposits (demo)",
+    "SMS confirmations for every transaction"
+   ]
+  }
+ ],
+ "emulates": {
+  "company": "SACCO core systems such as Kwara, Craft Silicon Bankers Realm, Franktek and Jisort",
+  "simplified": [
+   "One SACCO and one branch; no FOSA teller module in non-withdrawable mode",
+   "M-Pesa, USSD, SMS, IPRS and CRB connections are simulated and labelled demo",
+   "No IFRS 9 expected-loss model; provisioning follows the SASRA scale"
+  ],
+  "addedForKenya": [
+   "SASRA classification, provisioning and prudential ratios built in",
+   "Employer check-off with variance handling and employer arrears",
+   "Two-thirds-of-basic-pay check on every payroll loan",
+   "Excise duty on loan fees and withholding tax on dividends and deposit interest"
+  ],
+  "improved": [
+   "Separation of duties enforced: the appraiser never approves, no one approves twice",
+   "Write-offs and recoveries go through the allowance, never income",
+   "Every member sub-ledger reconciles to the general ledger"
+  ]
+ },
+ "faqs": [
+  {
+   "q": "Is it SASRA compliant?",
+   "a": "The demo follows the SASRA classification and provisioning scale, capital and liquidity ratios and the statement layouts. A live deployment still needs the SACCO's own policies and auditor sign-off."
+  },
+  {
+   "q": "Does it support deposit-taking SACCOs?",
+   "a": "Yes. Settings switch between non-withdrawable and deposit-taking, which changes the capital and liquidity tests and opens FOSA accounts."
+  },
+  {
+   "q": "How are loan approvals controlled?",
+   "a": "The credit officer appraises, two credit committee members approve, and accounts disburses. The appraiser cannot approve and nobody can approve the same loan twice. Insider loans go to the board."
+  },
+  {
+   "q": "What withholding tax rate does it use on dividends and interest?",
+   "a": "5% by default, as published by SACCOs for members. The rate is a setting so the SACCO can apply the figure its tax adviser confirms."
+  },
+  {
+   "q": "Can members use it on an ordinary phone?",
+   "a": "Yes. The USSD screens work on any phone. In the demo they run inside the page."
+  },
+  {
+   "q": "Where is the demo data kept?",
+   "a": "In your browser only. Reset demo restores the sample SACCO."
+  }
+ ],
+ "videoScript": {
+  "duration": "80 seconds",
+  "shots": [
+   {
+    "t": "0–8 s",
+    "screen": "Dashboard",
+    "action": "Shares, deposits, loans, NPL ratio and core capital.",
+    "voice": "Pentarch SACCO runs a SACCO in one set of books."
+   },
+   {
+    "t": "8–20 s",
+    "screen": "Onboarding",
+    "action": "KYC checklist, nominees, entrance fee; member number issued.",
+    "voice": "Members join with full KYC and nominees."
+   },
+   {
+    "t": "20–36 s",
+    "screen": "Loan",
+    "action": "Appraisal checks; two committee members approve; disbursement net of charges.",
+    "voice": "Loans are appraised against policy, approved by two people, and paid out net of fees and excise."
+   },
+   {
+    "t": "36–48 s",
+    "screen": "Check-off",
+    "action": "Employer remittance with a short line and an unknown payroll number.",
+    "voice": "Check-off variances are caught and treated, and unremitted deductions stay with the employer."
+   },
+   {
+    "t": "48–60 s",
+    "screen": "Arrears and provisioning",
+    "action": "SASRA classes; month end sets the allowance.",
+    "voice": "Arrears follow the SASRA scale, with interest in suspense."
+   },
+   {
+    "t": "60–72 s",
+    "screen": "Year end, then Financial statements",
+    "action": "Approval checklist, interest and dividends, statements tie out.",
+    "voice": "Year end pays out only after SASRA and the AGM, and the statements tie out."
+   },
+   {
+    "t": "72–80 s",
+    "screen": "Self-service (USSD)",
+    "action": "Member checks balance.",
+    "voice": "Members check balances on any phone. Pentarch SACCO, by Pentarch Systems."
+   }
+  ]
+ },
+ "screenshots": [
+  "dashboard-1440.png",
+  "loan-1440.png",
+  "checkoff-1440.png",
+  "arrears-1440.png",
+  "year-end-1440.png",
+  "statements-1440.png",
+  "ussd-1440.png",
+  "dashboard-1366.png",
+  "loan-1366.png",
+  "checkoff-1366.png",
+  "arrears-1366.png",
+  "year-end-1366.png",
+  "statements-1366.png",
+  "ussd-1366.png",
+  "dashboard-390.png",
+  "loan-390.png",
+  "checkoff-390.png",
+  "arrears-390.png",
+  "year-end-390.png",
+  "statements-390.png",
+  "ussd-390.png"
+ ],
+ "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/sacco/",
+ "brandLine": "by Pentarch Systems"
+}

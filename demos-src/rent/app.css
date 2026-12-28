@@ -1,0 +1,21 @@
+/* Pentarch Rent — product styles (on the shared Pentarch suite design system) */
+[data-product=rent]{--accent:#8a3b12;--accent-2:#6f2e0c;--accent-soft:#f8ece4}
+[data-theme=dark][data-product=rent]{--accent:#d9773f;--accent-2:#e88f5c}
+.role-sel{width:auto;max-width:230px;height:34px}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.ucell{display:flex;flex-direction:column;gap:2px;text-align:left;padding:9px 10px;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:var(--r-sm);background:var(--surface);cursor:pointer;font-size:12.5px;color:var(--text);min-height:84px}
+.ucell:hover{border-color:var(--line-2);box-shadow:var(--shadow)}
+.ucell b{font-family:var(--mono);font-size:14px}
+.ucell span{color:var(--text-2)}
+.ucell small{color:var(--text-3);font-size:11.5px}
+.ucell.vacant{border-left-color:var(--bad);background:var(--bad-soft)}
+.ucell.notice{border-left-color:var(--warn);background:var(--warn-soft)}
+.ucell i{font-style:normal}
+.insp{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r)}
+.insp-row{display:grid;grid-template-columns:minmax(140px,1.2fr) 130px minmax(120px,2fr) 110px;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.insp-row:last-child{border-bottom:0}
+.insp-row small{display:block;color:var(--text-3);font-size:12px}
+.insp-row:not(:has(input[data-f=charge])){grid-template-columns:minmax(140px,1.2fr) 130px minmax(120px,2fr)}
+.kcard:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.portal-wrap{align-items:start}
+@media (max-width:860px){.role-sel{max-width:132px;font-size:12px;padding-right:22px}.insp-row,.insp-row:not(:has(input[data-f=charge])){grid-template-columns:1fr 1fr}.insp-row>div{grid-column:1/-1}.ugrid{grid-template-columns:repeat(2,minmax(0,1fr))}.top .gsearch{min-width:0}}
