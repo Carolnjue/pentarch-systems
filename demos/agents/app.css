@@ -1,0 +1,16 @@
+/* Pentarch Agent Portal — product styles. by Pentarch Systems */
+[data-product=agents]{--accent:#4b2e83;--accent-2:#3a2367;--accent-soft:#eeeaf6}
+[data-theme=dark][data-product=agents]{--accent:#a68be0;--accent-2:#b9a3ea;--accent-ink:#1b1d21}
+.block{display:block}.wrap{flex-wrap:wrap}.grow{flex:1}.small{font-size:12.5px}.mt{margin-top:14px}.clip{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.warn{color:var(--warn)}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.linkbox{border:1px dashed var(--line-2);border-radius:var(--r);padding:10px 12px;background:var(--surface-2);min-width:0}
+.b.big{font-size:15px;padding:6px 12px}
+.prog-bar{height:8px;border-radius:4px;background:var(--surface-3);overflow:hidden;margin-bottom:10px}.prog-bar i{display:block;height:100%;background:var(--accent)}
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.checklist li{display:flex;gap:8px;align-items:center;color:var(--text-2)}.checklist li .ico{width:18px;height:18px;color:var(--text-3)}.checklist li.ok{color:var(--text)}.checklist li.ok .ico{color:var(--ok)}
+.rolepick .sel{max-width:260px;min-height:36px}
+@media (max-width:860px){.rolepick .sel{max-width:150px;font-size:12.5px}}
+.me-row td{background:var(--accent-soft)}
+.qz{border:1px solid var(--line);border-radius:var(--r);margin:0 0 10px;padding:8px 12px}.qz legend{font-weight:600;padding:0 4px}.qz .chk{display:flex;margin:4px 0;min-height:34px;align-items:center}
+.pgrid-k{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.run-open{border-color:var(--accent);margin-bottom:14px}.run-open>footer{padding:10px 14px;border-top:1px solid var(--line);gap:8px}
+.row-bad td{background:var(--bad-soft)}.row-warn td{background:var(--warn-soft)}

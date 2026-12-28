@@ -1,0 +1,190 @@
+{
+  "slug": "agents",
+  "name": "Pentarch Agent Portal",
+  "category": "Sales agent and reseller programme",
+  "format": "Web app (agent, channel manager and finance views)",
+  "tagline": "Run a commission-based sales force with clear rules, fair lead protection and payouts that add up.",
+  "summary": "Pentarch Agent Portal takes independent agents from sign-up and KYC to their first paid commission. Agents register leads that are protected for 30 days, book demos, and see every commission line from a client payment through release and payout. The channel manager approves agents and territories, records client payments and refunds, and prepares a monthly payout run that a second person approves with a one-time code before M-Pesa payments go out. Withholding tax schedules and KRA buyer-initiated invoice files come out of the same run.",
+  "targetBuyers": [
+    "Software and service companies selling through commission agents",
+    "Firms with county resellers who need lead protection and clear payouts",
+    "Finance teams who must withhold tax and keep payout records",
+    "Channel managers who need fair leaderboards without public earnings"
+  ],
+  "featureGroups": [
+    {
+      "name": "Joining and training",
+      "features": [
+        "Public sign-up with ID, KRA PIN and M-Pesa number in the agent's own name",
+        "Application review with ID check and approval by the channel manager",
+        "Product training and a short quiz (70% to pass) before leads can be registered",
+        "No joining fees and no commission for recruiting other agents"
+      ]
+    },
+    {
+      "name": "Leads and demos",
+      "features": [
+        "Referral link and code per agent",
+        "Lead registration with the owner's agreement to be contacted recorded",
+        "Duplicate check by phone, email and business name; leads protected for 30 days from the last activity",
+        "Demo booking, outcomes and lost reasons; do-not-contact flag",
+        "Expired leads return to the pool"
+      ]
+    },
+    {
+      "name": "Commission",
+      "features": [
+        "First-year share by level (Agent, Senior, Partner) with rule versions kept per line",
+        "Lines pending for 7 days after the client payment clears, then due",
+        "Clawback when a client is refunded within 60 days",
+        "Fraud check when a client pays from the agent's own number",
+        "Statements by month with opening balance, lines, deductions and net"
+      ]
+    },
+    {
+      "name": "Payouts",
+      "features": [
+        "Monthly payout run prepared by one person and approved by another",
+        "One-time approval code valid 60 seconds",
+        "M-Pesa payments to agents and paybill payments to resellers (simulated)",
+        "Failed payments (for example a number not on M-Pesa) retried on their own after the number is fixed",
+        "Minimum payout with balances carried forward"
+      ]
+    },
+    {
+      "name": "Tax and records",
+      "features": [
+        "Withholding tax at 5% by default (10% option) with a schedule showing payee KRA PIN and due date",
+        "KRA buyer-initiated invoice batch file, with red and yellow pre-checks before upload",
+        "Payout history to Excel; statements to print",
+        "Data incident reporting for agents"
+      ]
+    },
+    {
+      "name": "Programme management",
+      "features": [
+        "Agents by level, territory and status; suspend and reinstate",
+        "Leaderboard by county and level showing ranks, not earnings",
+        "Queries from agents with replies",
+        "Programme settings: rates, release days, clawback window, minimum payout"
+      ]
+    }
+  ],
+  "emulates": {
+    "company": "PartnerStack, Rewardful and field-sales commission tools used by Kenyan agent networks",
+    "simplified": [
+      "One programme and one company; no multi-tier marketplace",
+      "Client payment amounts stay in finance's records — the portal holds only commission lines",
+      "KYC checks, SMS and M-Pesa payouts are simulated in this demo"
+    ],
+    "addedForKenya": [
+      "M-Pesa payouts with real failure handling and the agent's name check",
+      "Withholding tax schedule and KRA buyer-initiated eTIMS invoice file",
+      "County territories and public holidays in due-date calculations",
+      "Consumer Protection Act rules on honest claims, and Data Protection Act consent for every lead"
+    ],
+    "improved": [
+      "Maker-checker approval with a one-time code before any money moves",
+      "Leads are protected for a fixed time, so agents do not fight over clients",
+      "Clawback is shown on the statement with the reason, not taken silently"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Do agents pay to join?",
+      "a": "No. There are no joining fees or starter kits, and agents earn only from clients who pay, never from recruiting other agents."
+    },
+    {
+      "q": "How long is a lead protected?",
+      "a": "30 days from the last recorded activity. If it is not worked by then, it returns to the pool and another agent may register it."
+    },
+    {
+      "q": "When is commission paid?",
+      "a": "Each line is released 7 days after the client's payment clears and is paid in the next monthly run, once the agent's balance passes the minimum payout."
+    },
+    {
+      "q": "What if a client asks for a refund?",
+      "a": "A refund within 60 days of a payment reverses the commission on that payment. The deduction appears on the agent's next statement with the reason."
+    },
+    {
+      "q": "Is tax withheld?",
+      "a": "Yes. Withholding tax is deducted at the rate set by finance (5% by default) and the schedule lists each payee's KRA PIN and the date the tax is due."
+    },
+    {
+      "q": "Does the demo show product prices?",
+      "a": "No. Commission amounts are sample figures; product prices are not shown anywhere in the portal."
+    }
+  ],
+  "videoScript": {
+    "duration": "75 seconds",
+    "shots": [
+      {
+        "t": "0–10 s",
+        "screen": "Join page",
+        "action": "Fill in name, ID, KRA PIN and M-Pesa number; submit.",
+        "voice": "Pentarch Agent Portal signs up agents properly — ID, KRA PIN and a payout number in their own name."
+      },
+      {
+        "t": "10–22 s",
+        "screen": "My leads",
+        "action": "Register a lead; try a duplicate and see the protection date.",
+        "voice": "Leads are checked for duplicates and protected for 30 days, so agents don't fight over clients."
+      },
+      {
+        "t": "22–36 s",
+        "screen": "Earnings",
+        "action": "Lines move from pending to due; a refund shows as a clawback.",
+        "voice": "Every shilling of commission traces back to a client payment, including refunds."
+      },
+      {
+        "t": "36–52 s",
+        "screen": "Payout runs",
+        "action": "Manager prepares the run; approver enters the one-time code.",
+        "voice": "One person prepares the payout run. Another approves it with a one-time code."
+      },
+      {
+        "t": "52–64 s",
+        "screen": "Failed payment",
+        "action": "One payment fails with code 18; fix the number and retry only that one.",
+        "voice": "If a payment fails, you fix it and retry that one alone."
+      },
+      {
+        "t": "64–75 s",
+        "screen": "Tax files",
+        "action": "Download the WHT schedule and the buyer-initiated invoice file.",
+        "voice": "Tax schedules and KRA invoice files come straight from the run. Pentarch Agent Portal, by Pentarch Systems."
+      }
+    ]
+  },
+  "screenshots": [
+    "agent-home-1366.png",
+    "agent-home-1440.png",
+    "agent-home-390.png",
+    "applications-1366.png",
+    "applications-1440.png",
+    "applications-390.png",
+    "earnings-1366.png",
+    "earnings-1440.png",
+    "earnings-390.png",
+    "join-1366.png",
+    "join-1440.png",
+    "join-390.png",
+    "leads-1366.png",
+    "leads-1440.png",
+    "leads-390.png",
+    "lines-1366.png",
+    "lines-1440.png",
+    "lines-390.png",
+    "overview-1366.png",
+    "overview-1440.png",
+    "overview-390.png",
+    "payouts-1366.png",
+    "payouts-1440.png",
+    "payouts-390.png",
+    "statements-1366.png",
+    "statements-1440.png",
+    "statements-390.png"
+  ],
+  "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/agents/",
+  "brandLine": "by Pentarch Systems"
+}

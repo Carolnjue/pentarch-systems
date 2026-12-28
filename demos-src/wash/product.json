@@ -1,0 +1,186 @@
+{
+  "slug": "wash",
+  "name": "Pentarch Wash",
+  "category": "Car wash management",
+  "format": "Web app (counter, bay and owner views, plus a waiting-area screen)",
+  "tagline": "Run a car wash from the counter: queue, bays, payments, attendants' pay and the day's cash.",
+  "summary": "Pentarch Wash checks a car in by plate with a condition record and photos, locks the price from the menu for that vehicle type, and puts it on a queue board with bays and attendants. Customers pay by M-Pesa or cash, fleet drivers sign with a code, and every sixth basic wash is free by plate. Attendants' commission and tips add up per day, consumables come off stock by recipe, and the day closes with a blind cash count that needs the owner's approval when it is out.",
+  "targetBuyers": [
+    "Car wash owners on busy roads and estate washes",
+    "Detailing studios running several bays",
+    "Washes with fleet contracts (couriers, clinics, schools)",
+    "Owners who are not on site and need the day's cash checked"
+  ],
+  "featureGroups": [
+    {
+      "name": "Check-in",
+      "features": [
+        "Plate lookup: returning cars bring their type, owner and visit history",
+        "Service menu priced by vehicle type: saloon, mini SUV, SUV, pickup, minibus, motorbike, tuk-tuk",
+        "Price locked at check-in; add-ons need the customer's recorded approval",
+        "Condition record by panel, photos and declared valuables before washing",
+        "Key custody: held at the office or with the customer"
+      ]
+    },
+    {
+      "name": "Queue and bays",
+      "features": [
+        "Queue board: waiting, in bay, inspection, ready, collected",
+        "Bays with type (wash or detailing) and out-of-order marking",
+        "Attendants assigned per car; only licensed drivers move customers' cars",
+        "Inspection checklist before a car is marked ready, or a redo",
+        "Waiting-area screen with shortened plates and a narrow ETA range"
+      ]
+    },
+    {
+      "name": "Payment and loyalty",
+      "features": [
+        "M-Pesa prompt or cash with change",
+        "Every sixth basic wash free, counted by plate",
+        "Prepaid bundles with balance shown at check-in",
+        "Fleet accounts: contract rates, driver sign-off code, monthly invoices and ageing",
+        "Hand-over only after payment, checked against the ticket or phone"
+      ]
+    },
+    {
+      "name": "Staff and pay",
+      "features": [
+        "Commission per car as a percentage or a fixed amount, split between attendants",
+        "Tips go 100% to the named attendant",
+        "Advances deducted on the pay sheet",
+        "Prompt when pay per day worked falls below the minimum wage"
+      ]
+    },
+    {
+      "name": "Day close and reports",
+      "features": [
+        "Blind cash count by note and coin",
+        "M-Pesa statement total compared with M-Pesa sales",
+        "Differences above the tolerance need an explanation and the owner's approval",
+        "X report mid-day and locked Z report at close",
+        "Reports by day, service, vehicle type and attendant; CSV and Excel"
+      ]
+    },
+    {
+      "name": "Stock and incidents",
+      "features": [
+        "Consumables deducted by service recipe on collection",
+        "Stock receiving with the supplier's eTIMS invoice number",
+        "Reorder alerts and cost per service",
+        "Incident log for damage claims, linked to the check-in record"
+      ]
+    }
+  ],
+  "emulates": {
+    "company": "DRB SiteWatch, WashPro and Zinen-style car wash systems",
+    "simplified": [
+      "No tunnel controller or conveyor integration",
+      "One site per account in this demo",
+      "M-Pesa, SMS and photos are simulated"
+    ],
+    "addedForKenya": [
+      "Vehicle types that matter in Kenya, including matatus, pickups, motorbikes and tuk-tuks",
+      "M-Pesa prompt, cash change and an M-Pesa statement check at day close",
+      "Minimum-wage prompt using the 2026 wage order for attendants on commission",
+      "Condition record and recorded approval for add-ons, in line with the Consumer Protection Act — no ‘owner's risk’ notices",
+      "Shortened plates on the waiting-area screen, in line with the Data Protection Act"
+    ],
+    "improved": [
+      "Blind count with remote owner approval stops quiet cash shortfalls",
+      "Loyalty by plate, so nobody needs a card",
+      "Commission, tips and advances add up to a pay sheet the attendant can check"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Can the price change after the car is checked in?",
+      "a": "Only if the customer approves an add-on, and that approval is recorded on the ticket. The quoted total is locked at check-in."
+    },
+    {
+      "q": "How does the free sixth wash work?",
+      "a": "It is counted by number plate. After five paid basic washes, the next basic wash is free. No card or app is needed."
+    },
+    {
+      "q": "How are attendants paid?",
+      "a": "Each attendant has a rule — a percentage per car or a fixed amount — and the commission is split equally between attendants on the same car. Tips go in full to the named attendant."
+    },
+    {
+      "q": "What stops cash going missing?",
+      "a": "The cashier counts the drawer before seeing the expected figure. Any difference above the tolerance needs an explanation and the owner's approval, which can be given remotely."
+    },
+    {
+      "q": "Can fleet customers pay monthly?",
+      "a": "Yes. Fleet cars wash at contract rates, the driver signs with a code, and the owner sends a monthly invoice with ageing shown."
+    },
+    {
+      "q": "Is this demo connected to M-Pesa?",
+      "a": "No. Payments, SMS and photos are simulated and marked DEMO. Data stays in your browser; Reset demo restores the sample wash."
+    }
+  ],
+  "videoScript": {
+    "duration": "75 seconds",
+    "shots": [
+      {
+        "t": "0–12 s",
+        "screen": "Check-in",
+        "action": "Type KDQ 482T, choose SUV, body wash and interior; mark a scratch and take photos.",
+        "voice": "Pentarch Wash checks a car in by plate, with a condition record and photos before anyone touches it."
+      },
+      {
+        "t": "12–24 s",
+        "screen": "Queue board",
+        "action": "Start the car in Bay 1 with two attendants.",
+        "voice": "The queue board shows every bay, every attendant and every car waiting."
+      },
+      {
+        "t": "24–36 s",
+        "screen": "Waiting-area screen",
+        "action": "The TV shows shortened plates and ETA ranges.",
+        "voice": "Customers see where their car is, without their full plate on show."
+      },
+      {
+        "t": "36–50 s",
+        "screen": "Payment and hand-over",
+        "action": "Pay cash with change, add a tip, hand over the keys.",
+        "voice": "M-Pesa or cash, tips straight to the attendant, and the car goes only to the right person."
+      },
+      {
+        "t": "50–64 s",
+        "screen": "Day close",
+        "action": "Count notes, enter the M-Pesa statement, owner approves a difference.",
+        "voice": "At close, the cashier counts blind. Any shortfall needs a reason and the owner's approval."
+      },
+      {
+        "t": "64–75 s",
+        "screen": "Staff and reports",
+        "action": "Pay sheet per attendant; reports by service and vehicle type.",
+        "voice": "Attendants' pay, stock and reports, all from the same day. Pentarch Wash, by Pentarch Systems."
+      }
+    ]
+  },
+  "screenshots": [
+    "day-close-1366.png",
+    "day-close-1440.png",
+    "day-close-390.png",
+    "fleets-1366.png",
+    "fleets-1440.png",
+    "fleets-390.png",
+    "queue-1366.png",
+    "queue-1440.png",
+    "queue-390.png",
+    "reports-1366.png",
+    "reports-1440.png",
+    "reports-390.png",
+    "staff-pay-1366.png",
+    "staff-pay-1440.png",
+    "staff-pay-390.png",
+    "stock-1366.png",
+    "stock-1440.png",
+    "stock-390.png",
+    "tv-1366.png",
+    "tv-1440.png",
+    "tv-390.png"
+  ],
+  "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/wash/",
+  "brandLine": "by Pentarch Systems"
+}

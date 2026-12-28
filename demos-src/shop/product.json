@@ -1,0 +1,185 @@
+{
+  "slug": "shop",
+  "name": "Pentarch Shop",
+  "category": "Online store for social sellers",
+  "format": "Web app (phone-first storefront and seller back office)",
+  "tagline": "A proper online shop for sellers who sell on Instagram, TikTok and WhatsApp.",
+  "summary": "Pentarch Shop gives a social seller one link to put in every bio and status: a light, phone-first storefront with sizes, colours and live stock, a cart, M-Pesa checkout with a clear prompt screen, and pay on delivery where the seller allows it. Behind it, the seller confirms, packs, dispatches and closes each order with the buyer's delivery code, sees which posts and links bring paying buyers, and exports the catalogue for Instagram and TikTok. Buyers track their parcel without logging in.",
+  "targetBuyers": [
+    "Fashion, shoe and beauty sellers taking orders in Instagram and TikTok DMs",
+    "WhatsApp Business sellers outgrowing the catalogue and a notebook",
+    "Boutiques in Nairobi and county towns delivering by rider and by courier",
+    "Small brands that sell made-to-order pieces on deposit"
+  ],
+  "featureGroups": [
+    {
+      "name": "Storefront",
+      "features": [
+        "Phone-first product pages with size and colour picker and live stock per variant",
+        "Made-to-order items with a deposit and a stated lead time",
+        "Shareable product links and an ‘Order on WhatsApp’ message that carries the item, size and link",
+        "Back-in-stock requests with the buyer's agreement recorded",
+        "Honest ‘was’ prices: one shows only if the item really sold at that price"
+      ]
+    },
+    {
+      "name": "Checkout and payment",
+      "features": [
+        "M-Pesa prompt screen with clear outcomes (paid, cancelled, low balance, phone off, expired) and a resend after 30 seconds",
+        "Paybill fallback with the order's account reference",
+        "Items held for 15 minutes while the buyer pays",
+        "Pay on delivery limited by zone and order size, with an optional commitment payment and a confirmation call",
+        "Discount codes with limits, dates and first-order rules",
+        "A review step before payment showing items, delivery and total"
+      ]
+    },
+    {
+      "name": "Delivery",
+      "features": [
+        "Delivery zones by Nairobi estate group and county town, with fees and cut-off times",
+        "Rider runs with delivery windows; courier dispatch with waybill numbers",
+        "Four-digit delivery code to close the order, so parcels go to the right person",
+        "Tracking page by order number and phone, no account needed",
+        "Failed-attempt log; repeat refusals switch off pay on delivery for that number"
+      ]
+    },
+    {
+      "name": "Seller back office",
+      "features": [
+        "Orders board from new to delivered, with packing checklist and packing slip",
+        "Orders logged from DMs in under a minute",
+        "Stock receiving, adjustments with reasons, and low-stock alerts",
+        "Customers with order history and marketing consent kept separately",
+        "Abandoned carts with a reminder sent only to buyers who agreed, 7 am to 7 pm, with STOP",
+        "Returns and exchanges within the stated window"
+      ]
+    },
+    {
+      "name": "Reports and exports",
+      "features": [
+        "Sales by day, product, zone and source link, with discounts and delivery shown separately",
+        "VAT line for VAT-registered sellers; Standard-rated, Zero-rated or Exempt per product",
+        "Meta (Instagram and Facebook) and TikTok catalogue CSV files",
+        "Orders, stock and customers to CSV or Excel; printable receipts"
+      ]
+    }
+  ],
+  "emulates": {
+    "company": "Shopify, Bumpa, Duka and LinkDuka style social-commerce stores",
+    "simplified": [
+      "One store, one currency (KES); no theme editor",
+      "No marketplace or multi-vendor features",
+      "Payments, SMS and courier booking are simulated in this demo"
+    ],
+    "addedForKenya": [
+      "M-Pesa prompt with the real result codes buyers see, plus Paybill fallback",
+      "Pay on delivery rules built around Kenyan rider practice: zone limits, commitment payment and a confirmation call",
+      "Nairobi estate delivery zones and county-town courier offices",
+      "Marketing messages only with consent, inside daytime hours, with STOP, in line with the Data Protection Act and Communications Authority rules",
+      "Buyer review step and honest ‘was’ prices, in line with the Consumer Protection Act"
+    ],
+    "improved": [
+      "Stock is held while the buyer pays, so two buyers cannot pay for the last piece",
+      "Delivery code closes each order, which cuts disputes about parcels that never arrived",
+      "Every sale is tied to the post or link that brought it"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Can buyers check out inside Instagram or TikTok?",
+      "a": "Not in Kenya at present. Buyers tap the link in your bio or DM and pay on your Pentarch Shop page. The catalogue export lets you tag products in posts."
+    },
+    {
+      "q": "What happens if the M-Pesa prompt fails?",
+      "a": "The buyer sees why (cancelled, low balance, phone off, or expired), can resend the prompt after 30 seconds, or pay by Paybill with the order reference. Items stay held for 15 minutes."
+    },
+    {
+      "q": "Do I have to offer pay on delivery?",
+      "a": "No. You choose the zones, the largest order allowed and whether a small commitment payment is needed first. Buyers who refuse parcels twice lose the option."
+    },
+    {
+      "q": "Will it send messages to my customers?",
+      "a": "Order updates go to every buyer. Offers and cart reminders go only to buyers who ticked the box, between 7 am and 7 pm, and each one includes STOP."
+    },
+    {
+      "q": "Does it handle VAT and eTIMS?",
+      "a": "If you are VAT-registered, each product carries its VAT class and receipts show VAT. The eTIMS invoice is issued from your eTIMS system; this demo shows where its number goes."
+    },
+    {
+      "q": "Is this demo connected to real payments?",
+      "a": "No. M-Pesa, SMS and courier steps are simulated and marked DEMO. Data stays in your browser and the Reset demo button restores the sample shop."
+    }
+  ],
+  "videoScript": {
+    "duration": "75 seconds",
+    "shots": [
+      {
+        "t": "0–8 s",
+        "screen": "Storefront on a phone",
+        "action": "Tap the link in an Instagram bio; the shop opens with new arrivals.",
+        "voice": "Your buyers already find you on Instagram and TikTok. Pentarch Shop gives them somewhere to buy."
+      },
+      {
+        "t": "8–20 s",
+        "screen": "Product page",
+        "action": "Pick terracotta, size S; stock shows ‘2 left’; add to cart.",
+        "voice": "Sizes, colours and real stock, so nobody pays for something you no longer have."
+      },
+      {
+        "t": "20–36 s",
+        "screen": "Checkout and M-Pesa prompt",
+        "action": "Choose Kilimani delivery, apply KARIBU10, pay; the prompt is cancelled, then paid.",
+        "voice": "M-Pesa checkout tells the buyer exactly what happened, and the item is held while they pay."
+      },
+      {
+        "t": "36–50 s",
+        "screen": "Back office orders",
+        "action": "Confirm, tick items into the parcel, assign a rider.",
+        "voice": "In the back office you confirm, pack and dispatch in a few taps."
+      },
+      {
+        "t": "50–62 s",
+        "screen": "Mark delivered",
+        "action": "Enter the buyer's four-digit code; order closes.",
+        "voice": "The rider closes each order with the buyer's code. No more parcels that ‘never arrived’."
+      },
+      {
+        "t": "62–75 s",
+        "screen": "Reports and catalogue",
+        "action": "Sales by source link; download the Meta catalogue file.",
+        "voice": "See which posts bring paying buyers, and keep your Instagram catalogue in step. Pentarch Shop, by Pentarch Systems."
+      }
+    ]
+  },
+  "screenshots": [
+    "back-office-1366.png",
+    "back-office-1440.png",
+    "back-office-390.png",
+    "catalogue-1366.png",
+    "catalogue-1440.png",
+    "catalogue-390.png",
+    "checkout-1366.png",
+    "checkout-1440.png",
+    "checkout-390.png",
+    "orders-1366.png",
+    "orders-1440.png",
+    "orders-390.png",
+    "product-1366.png",
+    "product-1440.png",
+    "product-390.png",
+    "reports-1366.png",
+    "reports-1440.png",
+    "reports-390.png",
+    "stock-1366.png",
+    "stock-1440.png",
+    "stock-390.png",
+    "storefront-1366.png",
+    "storefront-1440.png",
+    "storefront-390.png",
+    "track-1366.png",
+    "track-1440.png",
+    "track-390.png"
+  ],
+  "demoUrl": "https://pentarchsystemssolutions.co.ke/demo/shop/",
+  "brandLine": "by Pentarch Systems"
+}
